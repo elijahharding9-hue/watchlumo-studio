@@ -45,6 +45,9 @@ Render stills of EVERY shot and look at them. Fix and re-check until there's non
 - labels, props or particles on heads or faces; anything cut off at the edges
 - characters too small, empty frames, a blink on frame 1
 - a scene that doesn't match the voiceover line
+### 6b. Fresh-eyes review (owner asked for this)
+Before the full render, build a contact sheet of stills from every shot (about 1-2 per shot, labelled with their times) and save it as `/home/claude/<slot>/review.png`. Then use the Agent tool to start ONE separate reviewer (subagent_type `general-purpose`) that has not seen your work. Give it: the path to review.png (it can Read images), the script, the word timings for each shot, and the checklist above. Ask it to be harsh and to answer with numbered problems (shot, time, what's wrong, suggested fix), plus a 1-10 score for "would this stop someone scrolling in the first second?" and one suggestion to make the hook stronger. Fix every real problem it finds, re-render the affected stills, and only then do the full render. If it scores the hook under 7, improve frame 1 first. Save its review to `jobs/<slot>/review.md`.
+
 Then render the parts, mix (voice loudnorm I=-15, FX at 0.65, alimiter 0.8), and spot-check frames of the final mp4, including the first and last frame.
 
 ## 7. Get the file to vidIQ
