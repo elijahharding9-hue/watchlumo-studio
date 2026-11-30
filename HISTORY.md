@@ -1,4 +1,5 @@
 # Posted / made videos (newest first). Check this before picking a topic: never repeat one.
+- 2026-12-01 Napoleon lost to rabbits, Absurd True History (made 30 Nov, draft for 1 Dec 18:30)
 - 2026-11-30 Gravity turned off, 5 Seconds #2 (made, posting 1 Dec)
 - 2026-11-30 Earth stopped spinning, 5 Seconds #1 (scheduled 30 Nov 15:00)
 - 2026-11-30 Rogue planets, Space Is Scary (scheduled 30 Nov 12:30)
