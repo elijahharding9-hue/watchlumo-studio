@@ -12,3 +12,5 @@
 - Earlier: Glass planet (BEST: 4.4K views, 77 likes), Voyager 1 farthest thing, space dust, gold older than Earth, sun disappeared, casinos, pigeons, nicotine, monopoly, hot coffee, rats, Eiffel Tower, emu war
 - 2026-11-30 Lost in the Amazon Part 1 (choice story): deleted by owner after ~5 likes. Don't make Part 2 or repost it. If we try choices again, it must be a new video with the drama in the first second.
 - 2026-11-30 CRIME #1 Antwerp diamond heist caught by a half-eaten sandwich (93s, made; owner uploads manually to WatchLumo Crime)
+- 2026-11-30 CRIME #2 Alcatraz 1962: spoons and fake heads (85s, 33 shots, made)
+- 2026-11-30 SPACE Neptune diamond rain (voice and stills done, ON HOLD for owner, engine/n1.py)
