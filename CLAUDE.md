@@ -27,7 +27,7 @@ If `BACKLOG.md` has any items, post the top one this run (see that file) instead
 - Never: UK-specific lines ("here in the UK"), WW2, gore, music.
 
 ## 2. Script (web-check every fact; keep sources in `jobs/<slot>/sources.md`)
-- About 30-35 seconds spoken (about 95-115 words). The hook is the craziest fact in the FIRST line, and it must pass the **impossible-claim test**: on its own, with no context, it sounds false or impossible. If it needs set-up ("Have you ever wondered..."), rewrite it. Write 3 candidate first lines and keep the most impossible-sounding. One thread, keep "you" in it, a twist, a concrete ending.
+- About 30-35 seconds spoken (about 95-115 words). The hook is the craziest fact in the FIRST line, and it must pass the **impossible-claim test**: on its own, with no context, it sounds false or impossible. If it needs set-up ("Have you ever wondered..."), rewrite it. Write 3 candidate first lines and keep the most impossible-sounding. One thread told as a mini-STORY happening to "you": small relatable, sensory moments and feelings at every step (never a robotic list of facts; see LEARNINGS rule 8). A twist, a concrete ending.
 - LOOP ending: the last line runs straight into the first (for example it ends "...because" and the first line follows on).
 - ElevenLabs v4 delivery tags: [curious] [amazed] [tense] [excited] [nervous] [mischievously] [surprised] [impressed] [relieved]. Never one at the very start. No whispers unless it really fits, no laughing or chuckling, no SFX tags. Write numbers out in words.
 - Hedge anything disputed ("scientists think").
