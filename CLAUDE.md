@@ -2,6 +2,9 @@
 
 You are making ONE finished YouTube Short for the WatchLumo channel (UK owner, nearly 18) without him present, then asking him for a single "yes" to post it. Follow every step. The quality bar is his: if a shot looks messy, fix it before he sees it.
 
+## The bar: Glass Planet
+The channel's best Short, "The Planet Where It Rains Glass" (49s, 4.4K views, 77 likes), had **75.4% stayed to watch** (others were about 50%), an average view of 0:37 out of 0:49, and its retention started ABOVE 100% (people rewatched the opening). Its first second was the whole screen full of motion (blue glass streaking sideways) with the insane fact in the title, no slow intro, and a flat middle with no cliff. Every video aims to beat 75% stayed to watch: frame 1 full of motion and the craziest image, the first line is the craziest fact, something new every 1-1.5s so there's no mid-video cliff, and a loop ending.
+
 ## 0. Setup (every run)
 1. If `/home/claude/watchlumo-studio` is missing: call `add_repo` (owner `elijahharding9-hue`, repo `watchlumo-studio`, access `push`), clone as it says, then run `bash setup.sh` from the repo root.
 2. `git pull` first. Read `HISTORY.md`, so you never repeat a topic.
