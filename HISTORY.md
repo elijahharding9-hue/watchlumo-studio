@@ -20,3 +20,4 @@
 - 2026-11-30 Gravity turned off, TrES-2b darker than coal, Why yawns are contagious: all POSTED by the owner
 - 2026-11-30 5 seconds at the bottom of the ocean (made, BACKLOG 2)
 - 2026-11-30 Great Molasses Flood, Boston 1919 (made, BACKLOG 3)
+- 2026-11-30 22:55 | Why the second draw wins (gunslinger reactive advantage, Bohr toy pistols) | owner posting manually tonight

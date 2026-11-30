@@ -1,0 +1,3 @@
+# Fresh-eyes review (6b), first pass: hook 5/10
+Main problems found: small characters in the hook, a face cut off in the street shot, labels at the bottom, s_hand not reading as POV, figures cut off at the edges in the toys/lose shots, the hat crossing the face in the close-up, "REACTOR" being ambiguous, label spacing.
+Fixed: hook rebuilt (low angle, both characters bigger, label order fixed, muzzle flash removed from near the face); all labels moved to the top; POV look-down now shows the stranger up the street; added a zoom-through into his eye leading to the draw; figures moved inside the frame; react label now reads "THE ONE WHO WAITED WON"; the flying hat kept off the face.
