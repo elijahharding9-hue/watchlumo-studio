@@ -7,6 +7,9 @@ You are making ONE finished YouTube Short for the WatchLumo channel (UK owner, n
 2. `git pull` first. Read `HISTORY.md`, so you never repeat a topic.
 3. The slot name is `YYYY-MM-DD-HHMM` (UK time of this run). Your job folder is `jobs/<slot>/`.
 
+## 0b. Backlog first
+If `BACKLOG.md` has any items, post the top one this run (see that file) instead of making a new video.
+
 ## 1. Pick the topic (data first)
 - vidIQ `vidiq_user_videos` for channel `UCzejUhr-YNqRjNcxZeXGPuA` shows recent views and likes. When analytics have caught up, `vidiq_channel_analytics` shows engaged views / views, the share who didn't swipe away. Favour formats that beat the others.
 - vidIQ `vidiq_outliers` (contentType short, publishedWithin thisMonth, minEngagementRate 0.02) on space / "what if X for 5 seconds" / scary space facts, to see what's breaking out right now.
