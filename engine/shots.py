@@ -40,18 +40,33 @@ def closeup(T, x=540, y=1150, s=5.2, **kw):
     """a face filling the screen. kw go to Rig (mouth, brow, look, face, col, hat...)."""
     c = Cv(); r = Rig(x=x, fy=y + 640 * s, s=s, face=kw.pop("face", 1)); r.look = (0.3, 0); r.mouth = "open"; r.__dict__.update(kw)
     r.handR = (40, 236); r.handL = (-40, 236); r.blink = kw.get("blink", blink(T, 0.4)); r.draw(c); return c.out()
-def pov_hands(c, T, hold=None, col=(46, 96, 210), spread=1.0, lift=0.0):
-    """first-person: sleeves + hands from the bottom corners. hold: callable(c, x, y) drawn in the right hand"""
+def _hand(c, x, y, ang, s, sg, grip=False):
+    """a proper cartoon hand: palm + 4 fingers + thumb. ang = direction the fingers point. sg = -1 left, 1 right"""
+    ca, sa = math.cos(ang), math.sin(ang)
+    P = lambda u, v: (x + (u * ca - v * sa) * s, y + (u * sa + v * ca) * s)   # u along fingers, v across
+    c.poly([P(-40, -46), P(40, -50), P(46, 50), P(-40, 46)], INK); c.circ(*P(-36, 0), 46 * s, INK)
+    for i, v in enumerate((-36, -12, 12, 34)):
+        L = (64, 78, 74, 58)[i] * (0.55 if grip else 1.0); c.line([P(36, v), P(36 + L, v * 1.08)], INK, 22 * s)
+    c.line([P(-10, -sg * 46), P(30, -sg * 92)], INK, 24 * s)   # thumb on the inner side
+def pov_hands(c, T, hold=None, col=(46, 96, 210), spread=1.0, lift=0.0, grip=False):
+    """first-person: sleeves come up from the bottom corners, hands open and facing up/forward.
+    hold: callable(c, x, y) drawn just above the right hand"""
     for sg in (-1, 1):
-        bx = 540 + sg * 330 * spread; by = H + 40; hx = 540 + sg * 230 * spread + 12 * math.sin(T * 2 + sg); hy = 1500 - lift + 18 * math.sin(T * 1.6 + sg)
-        c.line([(bx, by), (hx, hy + 60)], col, 150); c.line([(bx, by), (hx, hy + 60)], shade(col, 0.82), 40)
-        c.rect(hx - 70, hy + 20, hx + 70, hy + 90, shade(col, 0.75), 30)   # cuff
-        c.circ(hx, hy, 72, INK); c.circ(hx + sg * 60, hy - 40, 26, INK); c.circ(hx - sg * 10, hy - 70, 24, INK); c.circ(hx - sg * 50, hy - 60, 22, INK)
-        if hold and sg > 0: hold(c, hx, hy - 120)
+        bx = 540 + sg * 520 * spread; by = H + 120
+        hx = 540 + sg * 250 * spread + 10 * math.sin(T * 2 + sg); hy = 1430 - lift + 14 * math.sin(T * 1.6 + sg)
+        ang = math.atan2(hy - by, hx - bx)
+        ex, ey = hx - math.cos(ang) * 120, hy - math.sin(ang) * 120
+        c.line([(bx, by), (ex, ey)], col, 170); c.line([(bx - sg * 30, by), (ex - sg * 20, ey + 10)], shade(col, 0.82), 50)
+        c.line([(ex, ey), (ex + math.cos(ang) * 40, ey + math.sin(ang) * 40)], shade(col, 0.72), 176)   # cuff
+        _hand(c, hx + math.cos(ang) * 10, hy + math.sin(ang) * 10, ang, 1.15, sg, grip)
+        if hold and sg > 0: hold(c, hx + math.cos(ang) * 120, hy + math.sin(ang) * 120 - 60)
 def run_pose(r, T, speed=1.0):
-    p = T * 9 * speed; r.lean = 0.35; r.bob = 18 * abs(math.sin(p))
-    r.footR = (60 * math.sin(p), 40 * max(0, math.sin(p))); r.footL = (-60 * math.sin(p), 40 * max(0, -math.sin(p))); r.kneeR = 0.4; r.kneeL = 0.4
-    r.handR = (60 * -math.sin(p) + 30, 160); r.handL = (60 * math.sin(p) - 30, 160); r.mouth = "open"
+    """a real run: big stride from the walk cycle, forward lean, bent arms pumping (no crossed legs)"""
+    walk_pose(r, T * 10 * speed, 1.7)
+    p = T * 10 * speed; sw = math.sin(p)
+    r.lean = 0.65; r.bob = 22 * abs(math.cos(p))
+    r.handR = (-175 * sw + 40, 185); r.handL = (175 * sw + 40, 185); r.handshapeR = r.handshapeL = "fist"
+    r.mouth = "open"; r.brow = 0.8
 def fall_pose(r, T):
     r.tilt = 0.4 * math.sin(T * 3); r.handR = (140, -160 + 30 * math.sin(T * 8)); r.handL = (-140, -150 + 30 * math.sin(T * 8 + 1))
     r.footR = (50, 80 + 20 * math.sin(T * 6)); r.footL = (-50, 40); r.kneeR = 0.5; r.kneeL = -0.4; r.mouth = "open"; r.mouth_k = 1.5; r.brow = 1.0
@@ -97,26 +112,15 @@ def lens_drops(o, T, n=14, seed=3):
         d.ellipse([x - r_, y - r_ * 1.2, x + r_, y + r_ * 1.2], fill=(220, 235, 255, 60), outline=(255, 255, 255, 120), width=3)
     o.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.5))); return o
 
-if __name__ == "__main__":   # demo sheet of the new shot types
+if __name__ == "__main__":   # demo sheet: POV hands + run cycle + fall + cower
     import iron3 as I
-    def bg(): return I.vgrad((90, 110, 140), (40, 50, 70))
     outs = []
-    # 1 close-up shocked face, dutch angle, lightning
-    im = bg(); im.alpha_composite(closeup(1.0, mouth="open", brow=1.0, look=(0.2, -0.4), mouth_k=1.6)); c = Cv(); bolt(c, 860, 0, 700, 4); im.alpha_composite(c.out())
-    o = cam(im, 1.0, 2.0, "dutch"); o = flash(o, 0.25); lens_drops(o, 1.0); kinetic(o, "THE WATER'S COMING IN", 0.6, 230, 60, red=("WATER'S",)); outs.append(o)
-    # 2 POV hands at a window, rain outside
-    im = I.vgrad((60, 70, 90), (30, 34, 46)); c = Cv(); c.rect(140, 300, 940, 1300, (230, 230, 226), 20); c.rect(170, 330, 910, 1270, (120, 150, 190)); c.rect(530, 330, 550, 1270, (230, 230, 226)); im.alpha_composite(c.out())
-    c = Cv(); pov_hands(c, 1.0, spread=1.1); im.alpha_composite(c.out()); o = cam(im, 1.0, 2.0, "push", (540, 800)); lens_drops(o, 1.0); kinetic(o, "YOU WAKE UP TO RAIN", 0.6, 230, 62, red=("RAIN",)); outs.append(o)
-    # 3 running from a wave, action + debris + speed lines
-    im = I.vgrad((150, 160, 180), (90, 100, 120)); c = Cv(); c.rect(0, 1600, W, H, (90, 90, 96))
-    c.poly([(0, 1700), (0, 900)] + [(x, 900 + 60 * math.sin(x / 90)) for x in range(0, 700, 30)] + [(700, 1700)], (60, 110, 160)); splash(c, 650, 1000, 0.5, size=1.4)
-    r = Rig(x=760, fy=1800, s=1.3, face=1, look=(-1, 0), brow=1.0); run_pose(r, 1.3); r.draw(c); debris(c, 1.3, 600, 1500, seed=2); im.alpha_composite(c.out())
-    o = cam(im, 1.0, 2.0, "pan_r", (540, 1300)); speedlines(o, 1.0, 20); kinetic(o, "RUN!", 0.6, 230, 100, red=("RUN!",)); outs.append(o)
-    # 4 overhead/top-down street flooding + zoom-through
-    im = I.vgrad((90, 96, 100), (80, 86, 90)); c = Cv()
-    for i in range(6): c.rect(60 + (i % 2) * 560, 200 + (i // 2) * 560, 460 + (i % 2) * 560, 660 + (i // 2) * 560, [(180, 90, 70), (90, 100, 130), (170, 150, 110)][i % 3], 10)
-    c.rect(470, 0, 610, H, (60, 110, 160, 220)); r = Rig(x=540, fy=1150, s=0.5, face=1); r.draw(c); im.alpha_composite(c.out())
-    o = cam(im, 0.0, 2.0, "push", (540, 1000)); o = zoom_through(o, 1.85, 2.0, pt_out=(540, 1000)); kinetic(o, "FROM ABOVE", 0.6, 230, 76, red=("ABOVE",)); outs.append(o)
-    sheet = Image.new("RGB", (4 * 360, 640))
-    for i, o in enumerate(outs): sheet.paste(finish(o, 0).resize((360, 640)), (i * 360, 0))
-    sheet.save("/tmp/shots_demo.png"); print("ok")
+    im = I.vgrad((60, 70, 90), (30, 34, 46)); c = Cv(); c.rect(140, 300, 940, 1200, (230, 230, 226), 20); c.rect(170, 330, 910, 1170, (120, 150, 190)); c.rect(530, 330, 550, 1170, (230, 230, 226)); im.alpha_composite(c.out())
+    c = Cv(); pov_hands(c, 1.0); im.alpha_composite(c.out()); outs.append(im)
+    for T in (0.0, 0.16, 0.32):
+        im = I.vgrad((150, 160, 180), (90, 100, 120)); c = Cv(); c.rect(0, 1700, W, H, (90, 90, 96)); r = Rig(x=540, fy=1760, s=1.4, face=1, look=(1, 0)); run_pose(r, T); r.draw(c); im.alpha_composite(c.out()); outs.append(im)
+    im = I.vgrad((150, 160, 180), (90, 100, 120)); c = Cv(); r = Rig(x=540, fy=1600, s=1.4, face=1); fall_pose(r, 0.5); r.draw(c); im.alpha_composite(c.out()); outs.append(im)
+    im = I.vgrad((150, 160, 180), (90, 100, 120)); c = Cv(); c.rect(0, 1700, W, H, (90, 90, 96)); r = Rig(x=540, fy=1760, s=1.4, face=1); cower_pose(r, 0.5); r.draw(c); im.alpha_composite(c.out()); outs.append(im)
+    sheet = Image.new("RGB", (len(outs) * 300, 533))
+    for i, o in enumerate(outs): sheet.paste(o.convert("RGB").resize((300, 533)), (i * 300, 0))
+    sheet.save("/tmp/poses.png"); print("ok")
