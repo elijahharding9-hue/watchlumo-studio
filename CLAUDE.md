@@ -47,6 +47,18 @@ If `BACKLOG.md` has any items, post the top one this run (see that file) instead
 - Write `/home/claude/v3/<slot>.py` with shots keyed to word times. **Every scene must match what's being said at that moment.** If the script mentions NASA or scientists, cut to a lab or control room with 2 workers. Top labels are kinetic, navy box, red keyword, at y=230. No bottom subtitles.
 - Frame 1 = the most insane image of the video plus its label. The last frame must match frame 1 (loop): use a hook_scene(Tm, label_t) function as the templates do.
 - SFX only: whoosh on cuts, pop on labels, ding on reveals, thud on impacts. No music.
+### 5b. SHOT VARIETY (owner, 30 Nov 2026: "camera don't move much, simple plain, characters just stand". He wants ALL of these)
+Use `engine/shots.py` (`from shots import *`). Every video must have, at minimum (scale up for longer videos):
+- **The camera moves in EVERY shot**: `cam(im, t, d, move, pt)` with push, pull, pan_l/pan_r, tilt_up/tilt_down, dutch or crash. Never use the same move twice in a row. A plain `zoom(im, 1.0)` hold is not allowed.
+- **2+ close-ups**: `closeup(T, mouth=..., brow=...)`, a face filling the screen at the big emotional beats (shock, fear, relief).
+- **2+ POV / first-person shots**: `pov_hands(c, T, hold=...)` for waking up, looking out of a window, holding things, looking down.
+- **2+ big action moments**: characters DOING things (`run_pose`, `fall_pose`, `jump_pose`, `cower_pose`) with `debris`, `splash`, `speedlines`, `bolt` + `flash(lightning_k)`, and shake.
+- **2+ zoom-through transitions**: `zoom_through(o, t, d, pt_out=...)` diving into a window, eye, screen or planet, and `pt_in=` on the next shot.
+- **Also vary the angle**: wide, medium, close, overhead, low angle. Never two similar framings in a row.
+- **Depth and detail**: a foreground layer (`fg_layer`, `lens_drops` kept to the edges), lit sets, weather and particles. No flat empty colour backgrounds.
+- **Characters always act**: nobody stands still with arms down unless the line is about standing still.
+- **Fewer label boxes**: a label only when it adds the key word, not on every shot. Some shots carry only the visual.
+In the 6b review, also ask the reviewer to count these and fail the video if any minimum is missing.
 
 ## 6. PRE-SEND CHECK (owner's hard rule)
 Render stills of EVERY shot and look at them. Fix and re-check until there's none of:
