@@ -14,6 +14,7 @@ Every run reads this before picking a topic. Step 1a of CLAUDE.md updates it. Ne
 2. **The impossible-claim test.** Line 1 must sound false or impossible on its own, with no context ("It rains glass sideways at five thousand miles an hour"). If it needs set-up ("Have you ever wondered why..."), rewrite it. The winners: Glass Planet, Emu War, Rats. The context-needed losers: Hot Coffee 31%, Monopoly 48%.
 3. **Space builds the channel.** Glass Planet gets 4.8 subs per 1K views; the facts videos get 0-1.6. Space stays the core.
 4. **Rotation** (approved by the owner 30 Nov 2026): Space Is Scary → 5 Seconds → Absurd True History (things like the Emu War, where a true story sounds made up; no WW2, no gore). Then repeat. Pick whichever of the three currently has the best swipe score more often.
+6. **Long video trigger:** when any Short passes 10K views OR the channel passes 300 subscribers, tell the owner it's time for the first long video (8-10 min, "Every Planet That Could Kill You", reusing Short research and visuals). Until then, Shorts only (owner agreed 30 Nov 2026).
 5. **Score bar:** swipe score ≥ 55% is a hit, under 45% is a miss. Copy what hits; drop formats that miss twice.
 
 ## Scoreboard (last 28 days, Windsor, pulled 2026-11-30)
