@@ -18,3 +18,5 @@
 - 2026-11-30 SPACE Neptune diamond rain (made, queued in BACKLOG for 1 Dec 8:23 run)
 - 2026-11-30 What if it rained for 100 years (simulation, 43s, 17 shots, made; owner uploads)
 - 2026-11-30 Gravity turned off, TrES-2b darker than coal, Why yawns are contagious: all POSTED by the owner
+- 2026-11-30 5 seconds at the bottom of the ocean (made, BACKLOG 2)
+- 2026-11-30 Great Molasses Flood, Boston 1919 (made, BACKLOG 3)
