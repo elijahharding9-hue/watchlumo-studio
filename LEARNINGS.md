@@ -1,0 +1,30 @@
+# WatchLumo LEARNINGS (the system teaches itself here)
+
+Every run reads this before picking a topic. Step 1a of CLAUDE.md updates it. Newest findings go at the top of "Log". Rules in "Current rules" are the ones the runs follow; change them only when the data says so (and write why in the Log).
+
+## Metrics (what we measure, and where)
+- **Swipe score** = engaged_views / views (Windsor `youtube` connector, `get_data`, last_28d; the trial only allows 30 days back). This is the closest thing to YouTube's "stayed to watch". Glass Planet's real "stayed to watch" was 75.4%, and its swipe score is 61%.
+- **Watch %** = average_view_percentage (above 100% means rewatches).
+- **Subs per 1K views** = subscribers_gained / views * 1000 (this tells us if the channel is gaining fans or just views).
+- **Likes per 1K views.**
+- vidIQ analytics give the same and more when credits are available (refill 28 Dec).
+
+## Current rules (learned from data)
+1. **The first second decides everything.** Viewers who stay usually rewatch (Watch % is 63-79% even on weak videos, and some curves start above 100%). Weak videos lose people at the swipe, not in the middle. So every hour of effort goes into frame 1 and line 1.
+2. **The impossible-claim test.** Line 1 must sound false or impossible on its own, with no context ("It rains glass sideways at five thousand miles an hour"). If it needs set-up ("Have you ever wondered why..."), rewrite it. The winners: Glass Planet, Emu War, Rats. The context-needed losers: Hot Coffee 31%, Monopoly 48%.
+3. **Space builds the channel.** Glass Planet gets 4.8 subs per 1K views; the facts videos get 0-1.6. Space stays the core.
+4. **Rotation** (approved by the owner 30 Nov 2026): Space Is Scary → 5 Seconds → Absurd True History (things like the Emu War, where a true story sounds made up; no WW2, no gore). Then repeat. Pick whichever of the three currently has the best swipe score more often.
+5. **Score bar:** swipe score ≥ 55% is a hit, under 45% is a miss. Copy what hits; drop formats that miss twice.
+
+## Scoreboard (last 28 days, Windsor, pulled 2026-11-30)
+| Video | Views | Swipe score | Watch % | Likes/1K | Subs/1K |
+|---|---|---|---|---|---|
+| Planet Where It Rains Glass | 2090 | 61.1% | 63.2% | 24.9 | 4.8 |
+| Baby Pigeons | 1231 | 48.6% | 64.4% | 21.9 | 1.6 |
+| Casinos No Clocks | 1251 | 48.2% | 78.7% | 19.2 | 0.0 |
+| Nicotine Never Existed | 1176 | 47.3% | 75.7% | 27.2 | 0.9 |
+Older (YouTube Studio screenshots, "stayed to watch"): Glass 75.4%, Emu War 62.8%, Rats 60.6%, Eiffel 56.2%, Casinos 53%, Voyager 52.4%, Pigeons 51.8%, Nicotine 50.4%, Monopoly 48.4%, Hot Coffee 31.1%. Channel average 56.9%.
+Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue planets, Earth stopped spinning. Score these on the next review.
+
+## Log
+- 2026-11-30: First self-review. Windsor confirmed as the WatchLumo channel. Glass Planet still leads on every metric that matters (swipe score and subs). The three facts videos have high Watch % but a weak swipe score, so their hooks fail and not their middles. Set rules 1-5 above.
