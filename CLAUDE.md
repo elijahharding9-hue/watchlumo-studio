@@ -8,7 +8,7 @@ You are making ONE finished YouTube Short for the WatchLumo channel (UK owner, n
 3. The slot name is `YYYY-MM-DD-HHMM` (UK time of this run). Your job folder is `jobs/<slot>/`.
 
 ## 0b. Backlog first
-If `BACKLOG.md` has any items, post the top one this run (see that file) instead of making a new video.
+If `BACKLOG.md` has any items, post the top one this run (see that file) instead of making a new video. Backlog posts go to YouTube AND TikTok too (step 8).
 
 ## 1. Pick the topic (data first)
 - vidIQ `vidiq_user_videos` for channel `UCzejUhr-YNqRjNcxZeXGPuA` shows recent views and likes. When analytics have caught up, `vidiq_channel_analytics` shows engaged views / views, the share who didn't swipe away. Favour formats that beat the others.
@@ -56,7 +56,8 @@ Then render the parts, mix (voice loudnorm I=-15, FX at 0.65, alimiter 0.8), and
 
 ## 8. Draft and ask for the yes
 - `vidiq_social_post_draft_create`: YouTube account `UCzejUhr-YNqRjNcxZeXGPuA`, title with an emoji (no hashtags in the title), description of 1-2 lines plus at most 5 hashtags, tags starting with `watchlumo`, categoryId 28, privacyStatus public, publishAt about 2 hours after the run started (UK time). The YouTube limit is 3 uploads a day, resetting at 8am UK.
-- Send the owner the mp4 (`SendUserFile`, status proactive) and a `SendUserMessage` with: the title, the time it'll go live, a one-line summary, and the TikTok caption (at most 5 hashtags). Ask "Post it?".
+- In the SAME draft, add a second destination for TikTok: platform `TIKTOK`, platformAccountId `_000xekwwujRcF9FzYV6QGx029f8sXcCFRgN` (Watchlumo), its own `text` = the TikTok caption (at most 5 hashtags, ending in #fyp), its own `publishAt` = the same time as YouTube, `privacyLevel` `PUBLIC_TO_EVERYONE`, `allowComment` true, `musicUsageConfirmed` true. The owner chose these settings himself on 30 Nov 2026 ("everyone, comments on, yes to music terms"). Never add music.
+- Send the owner the mp4 (`SendUserFile`, status proactive) and a `SendUserMessage` with: the title, the time it'll go live on YouTube and TikTok, a one-line summary, and the TikTok caption. Ask "Post it?".
 - Only call `vidiq_social_post_publish` after he says yes in this session. If the planned time has passed by then, update it to 15 minutes from now first.
 - Add a line to `HISTORY.md` and commit `jobs/<slot>/` (script, sources, words.json; NOT big files except raw.mp3).
 
