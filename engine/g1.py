@@ -5,6 +5,18 @@ from shots import _hand
 import meteor3 as M
 from touch3 import thud
 import iron3 as I
+
+# owner 30 Nov: arms bugging + no crazy effects -> elbows always bend downward, no flashes/shake/speedlines/zoom-throughs
+import eng as _E
+_ik0 = _E.ik
+def _ik_down(sx, sy, tx, ty, l1, l2, bend=1):
+    a = _ik0(sx, sy, tx, ty, l1, l2, 1); b = _ik0(sx, sy, tx, ty, l1, l2, -1)
+    return a if a[0][1] >= b[0][1] else b
+_E.ik = _ik_down
+def speedlines(o, *a, **k): return o
+def flash(o, *a, **k): return o
+def zoom_through(o, *a, **k): return o
+def muzzle(*a, **k): return None
 OUT = "/home/claude/v3/g1"; JOB = "/home/claude/g1"
 WD = json.load(open(f"{JOB}/words.json"))
 def w(i): return WD[i][1]
@@ -19,7 +31,8 @@ def lbl(o, T, items, size=70, y=230):
         if T >= t0 - 0.1: cur = (t0, tx, rd)
     if cur: kinetic(o, cur[1], T - (cur[0] - 0.1), y, size if len(cur[1]) < 20 else int(size * 0.8), red=tuple(cur[2]) if isinstance(cur[2], (list, tuple)) else (cur[2],))
 def fin(o, T, lut=WEST, bloom=0.3, vig=0.85): return finish(o, T, lut=lut, bloom=bloom, vig=vig)
-def shake(o, T, a): return o if not a else o.transform(o.size, Image.AFFINE, (1, 0, a * math.sin(T * 61), 0, 1, a * math.cos(T * 53)), resample=Image.BICUBIC)
+def shake(o, T, a): return o
+def _old_shake(o, T, a): return o if not a else o.transform(o.size, Image.AFFINE, (1, 0, a * math.sin(T * 61), 0, 1, a * math.cos(T * 53)), resample=Image.BICUBIC)
 
 # ---------------- props ----------------
 def srect(c, x0, y0, x1, y1, col, r=0): c.rect(min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1), col, r)
@@ -46,7 +59,7 @@ def gun(c, x, y, dirx=1, s=1.0, tilt=0.0, toy=False, flag=0.0):
         k = back(flag / 0.3, 1.6); fx, fy = P(120 + 60 * k, -8); c.line([P(120, -8), (fx, fy)], (90, 90, 90), 6)
         c.rect(fx - 10 if dirx > 0 else fx - 170 * k, fy - 60 * k, fx + 170 * k if dirx > 0 else fx + 10, fy + 10, (255, 255, 255), 8)
         if k > 0.6: c.text(fx + (80 if dirx > 0 else -80) * k, fy - 25 * k, "BANG!", int(44 * k), RED, heavy=True)
-def muzzle(c, x, y, k, dirx=1, size=1.0):
+def _muzzle_old(c, x, y, k, dirx=1, size=1.0):
     if k <= 0 or k >= 1: return
     r_ = (60 + 120 * k) * size; a = int(255 * (1 - k))
     pts = []
