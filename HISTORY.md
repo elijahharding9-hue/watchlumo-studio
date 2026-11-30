@@ -22,3 +22,4 @@
 - 2026-11-30 Great Molasses Flood, Boston 1919 (made, BACKLOG 3)
 - 2026-11-30 22:55 | Why the second draw wins (gunslinger reactive advantage, Bohr toy pistols) | REJECTED by owner (animation not good enough), not posted
 - 2026-11-30 23:25 | Neptune rains diamonds | POSTED by owner manually (YouTube + TikTok). Removed from the 1 Dec 10:00 slot.
+- 2026-12-01 00:30 | HORROR test #1: smart speaker says goodnight to two people (original story, voice Callum N2lVS1w4EtoT3dr4eOWO, dark flat 2D) | made, for a NEW horror channel, not WatchLumo
