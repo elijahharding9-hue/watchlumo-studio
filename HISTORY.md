@@ -15,3 +15,4 @@
 - 2026-11-30 CRIME #2 Alcatraz 1962: spoons and fake heads (85s, 33 shots, made)
 - 2026-11-30 SPACE Neptune diamond rain (voice and stills done, ON HOLD for owner, engine/n1.py)
 - 2026-11-30 What if it rained for 100 years (simulation, 43s, 17 shots, made; owner uploads)
+- 2026-11-30 Gravity turned off, TrES-2b darker than coal, Why yawns are contagious: all POSTED by the owner
