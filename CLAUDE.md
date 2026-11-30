@@ -43,7 +43,7 @@ If `BACKLOG.md` has any items, post the top one this run (see that file) instead
 - Force-align with pocketsphinx using `engine/align_template.py` as the pattern (add a new entry with the plain script; add missing words to PR with ARPAbet). Output `words.json` as [word, start, end].
 
 ## 5. Build the video (Style 3.2, the clean 2D engine)
-- Engine: `/home/claude/v3/eng.py` (Rig character, kinetic labels, finish, zoom cap 1.06, no grain). Templates to copy from: `iron3.py`, `jup3.py`, `rogue3.py` (Space Is Scary with Lumo the astronaut: `iron3.astro` + `iron3.helmet`), `spin3.py`, `grav3.py` (5 Seconds: hoodie "you", `spin3.countdown`, city/kitchen sets).
+- Engine: `/home/claude/v3/eng.py` (Rig character, kinetic labels, finish, no grain) + `shots.py`. **Start from `m1.py` (5 Seconds) or `h1.py` (true story): the owner called these 'legit perfect'.** Older templates: `iron3.py`, `jup3.py`, `rogue3.py` (Space Is Scary with Lumo the astronaut: `iron3.astro` + `iron3.helmet`), `spin3.py`, `grav3.py` (5 Seconds: hoodie "you", `spin3.countdown`, city/kitchen sets).
 - Write `/home/claude/v3/<slot>.py` with shots keyed to word times. **Every scene must match what's being said at that moment.** If the script mentions NASA or scientists, cut to a lab or control room with 2 workers. Top labels are kinetic, navy box, red keyword, at y=230. No bottom subtitles.
 - Frame 1 = the most insane image of the video plus its label. The last frame must match frame 1 (loop): use a hook_scene(Tm, label_t) function as the templates do.
 - SFX only: whoosh on cuts, pop on labels, ding on reveals, thud on impacts. No music.
