@@ -1,0 +1,4 @@
+# Sources: Kepler-13Ab sunscreen snow
+- NASA Hubble: "Hubble Observes Exoplanet that Snows Sunscreen". Titanium oxide snow falls only on the permanent night side; winds carry the gas to the cooler night side, where it condenses into flakes and clouds and falls as snow; the planet's gravity is 6x Jupiter's and pulls the snow into the lower atmosphere and traps it. https://science.nasa.gov/missions/hubble/hubble-observes-exoplanet-that-snows-sunscreen
+- NASA Exoplanets / Penn State (Beatty et al., Astronomical Journal, Oct 2017): dayside nearly 5,000 °F; first detection of a "cold trap" on an exoplanet. https://exoplanets.nasa.gov/news/1465/hubble-observes-exoplanet-that-snows-sunscreen
+- Penn State: titanium dioxide is the active ingredient in sunscreen; the planet is 1,730 light-years away and tidally locked (same face to its star). https://www.psu.edu/news/research/story/astronomers-discover-sunscreen-snow-falling-hot-exoplanet
