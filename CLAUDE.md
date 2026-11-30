@@ -1,0 +1,59 @@
+# WatchLumo Studio: automatic Shorts pipeline (runbook)
+
+You are making ONE finished YouTube Short for the WatchLumo channel (UK owner, nearly 18) without him present, then asking him for a single "yes" to post it. Follow every step. The quality bar is his: if a shot looks messy, fix it before he sees it.
+
+## 0. Setup (every run)
+1. If `/home/claude/watchlumo-studio` is missing: call `add_repo` (owner `elijahharding9-hue`, repo `watchlumo-studio`, access `push`), clone as it says, then run `bash setup.sh` from the repo root.
+2. `git pull` first. Read `HISTORY.md`, so you never repeat a topic.
+3. The slot name is `YYYY-MM-DD-HHMM` (UK time of this run). Your job folder is `jobs/<slot>/`.
+
+## 1. Pick the topic (data first)
+- vidIQ `vidiq_user_videos` for channel `UCzejUhr-YNqRjNcxZeXGPuA` shows recent views and likes. When analytics have caught up, `vidiq_channel_analytics` shows engaged views / views, the share who didn't swipe away. Favour formats that beat the others.
+- vidIQ `vidiq_outliers` (contentType short, publishedWithin thisMonth, minEngagementRate 0.02) on space / "what if X for 5 seconds" / scary space facts, to see what's breaking out right now.
+- Proven winners: weird or deadly planets (Glass Planet 4.4K, KELT-9b), "Space Is Scary" POV with Lumo, "What if ___ for 5 seconds?". The channel is SPACE-focused. Rotate between the series "Space Is Scary" and "5 Seconds".
+- Never: UK-specific lines ("here in the UK"), WW2, gore, music.
+
+## 2. Script (web-check every fact; keep sources in `jobs/<slot>/sources.md`)
+- About 30-35 seconds spoken (about 95-115 words). The hook is the craziest fact in the FIRST line. One thread, keep "you" in it, a twist, a concrete ending.
+- LOOP ending: the last line runs straight into the first (for example it ends "...because" and the first line follows on).
+- ElevenLabs v4 delivery tags: [curious] [amazed] [tense] [excited] [nervous] [mischievously] [surprised] [impressed] [relieved]. Never one at the very start. No whispers unless it really fits, no laughing or chuckling, no SFX tags. Write numbers out in words.
+- Hedge anything disputed ("scientists think").
+- Save it as `jobs/<slot>/script.txt` (with tags) and `jobs/<slot>/script_plain.txt` (no tags, used for alignment).
+
+## 3. Voiceover (Brady J, the owner's voice)
+- ElevenLabs connector: `creative_generate_speech`, voice_id `eVbXsk380msCd98VvvmQ` (Brady J - Engaging E-Learning Tutor), model `eleven_v4`, **generations_count 1**. Never call it twice for one script, because each call costs credits.
+- Get the mp3 link: wait about 10 seconds, then call `creative_get_flow_run_status` once and take `media[0].url`.
+- Your workspace CANNOT download from ElevenLabs (blocked). Write the link to `jobs/<slot>/audio_url.txt`, commit and push. The GitHub Action `fetch-audio` downloads it to `jobs/<slot>/raw.mp3` and commits it. `git pull` every 20 seconds (up to 5 minutes) until `raw.mp3` exists.
+
+## 4. Prepare and align the audio
+- Cut silences to about 0.15s (silencedetect -40dB d=0.25), atempo 1.05-1.08, and for a loop video NO tail pad. Export `vo.wav` (48k) and `vo16.wav` (16k s16 mono). Keep working files in `/home/claude/<slot>/`.
+- Force-align with pocketsphinx using `engine/align_template.py` as the pattern (add a new entry with the plain script; add missing words to PR with ARPAbet). Output `words.json` as [word, start, end].
+
+## 5. Build the video (Style 3.2, the clean 2D engine)
+- Engine: `/home/claude/v3/eng.py` (Rig character, kinetic labels, finish, zoom cap 1.06, no grain). Templates to copy from: `iron3.py`, `jup3.py`, `rogue3.py` (Space Is Scary with Lumo the astronaut: `iron3.astro` + `iron3.helmet`), `spin3.py`, `grav3.py` (5 Seconds: hoodie "you", `spin3.countdown`, city/kitchen sets).
+- Write `/home/claude/v3/<slot>.py` with shots keyed to word times. **Every scene must match what's being said at that moment.** If the script mentions NASA or scientists, cut to a lab or control room with 2 workers. Top labels are kinetic, navy box, red keyword, at y=230. No bottom subtitles.
+- Frame 1 = the most insane image of the video plus its label. The last frame must match frame 1 (loop): use a hook_scene(Tm, label_t) function as the templates do.
+- SFX only: whoosh on cuts, pop on labels, ding on reveals, thud on impacts. No music.
+
+## 6. PRE-SEND CHECK (owner's hard rule)
+Render stills of EVERY shot and look at them. Fix and re-check until there's none of:
+- arms or hands crossing the face, weird bends, pointing at nothing
+- faces hidden or messy, or semi-transparent shapes erasing faces (draw glass on its own layer)
+- labels, props or particles on heads or faces; anything cut off at the edges
+- characters too small, empty frames, a blink on frame 1
+- a scene that doesn't match the voiceover line
+Then render the parts, mix (voice loudnorm I=-15, FX at 0.65, alimiter 0.8), and spot-check frames of the final mp4, including the first and last frame.
+
+## 7. Get the file to vidIQ
+- Put the mp4 on the `media` branch: copy it to a temp worktree or orphan branch `media` as `media/<slot>.mp4`, commit, push. The public link is `https://raw.githubusercontent.com/elijahharding9-hue/watchlumo-studio/media/media/<slot>.mp4`.
+- vidIQ `vidiq_video_upload` with that `url` gives an uploadId.
+
+## 8. Draft and ask for the yes
+- `vidiq_social_post_draft_create`: YouTube account `UCzejUhr-YNqRjNcxZeXGPuA`, title with an emoji (no hashtags in the title), description of 1-2 lines plus at most 5 hashtags, tags starting with `watchlumo`, categoryId 28, privacyStatus public, publishAt about 2 hours after the run started (UK time). The YouTube limit is 3 uploads a day, resetting at 8am UK.
+- Send the owner the mp4 (`SendUserFile`, status proactive) and a `SendUserMessage` with: the title, the time it'll go live, a one-line summary, and the TikTok caption (at most 5 hashtags). Ask "Post it?".
+- Only call `vidiq_social_post_publish` after he says yes in this session. If the planned time has passed by then, update it to 15 minutes from now first.
+- Add a line to `HISTORY.md` and commit `jobs/<slot>/` (script, sources, words.json; NOT big files except raw.mp3).
+
+## Never
+- Never post without his yes. Never generate more than one voiceover per run.
+- Never mention the UK in scripts. Never use copyrighted music, characters or logos.

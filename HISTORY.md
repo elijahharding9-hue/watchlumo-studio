@@ -1,0 +1,12 @@
+# Posted / made videos (newest first). Check this before picking a topic: never repeat one.
+- 2026-11-30 Gravity turned off, 5 Seconds #2 (made, posting 1 Dec)
+- 2026-11-30 Earth stopped spinning, 5 Seconds #1 (scheduled 30 Nov 15:00)
+- 2026-11-30 Rogue planets, Space Is Scary (scheduled 30 Nov 12:30)
+- 2026-11-30 Jumped into Jupiter, Space Is Scary (scheduled 30 Nov 10:00)
+- 2026-11-30 Iron rain WASP-76b (posted)
+- 2026-11-30 Lost in the Amazon Part 1 (posted, comments vote A water / B smoke)
+- 2026-11-29 KELT-9b hotter than most stars (posted)
+- 2026-11-29 TrES-2b darker than coal (made, not posted)
+- 2026-11-29 Why yawns are contagious (made, not posted)
+- 2026-11-29 Hiccups inner tadpole, rock from space, giant bugs, never touched anything, spy gadgets (posted)
+- Earlier: Glass planet (BEST: 4.4K views, 77 likes), Voyager 1 farthest thing, space dust, gold older than Earth, sun disappeared, casinos, pigeons, nicotine, monopoly, hot coffee, rats, Eiffel Tower, emu war
