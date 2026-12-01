@@ -36,7 +36,6 @@ Every run reads this before picking a topic. Step 1a of CLAUDE.md updates it. Ne
    - Minimal look: dark navy space, one glowing hologram-blue icon per beat (human outline, burger, sun, Earth), a small blue label tag above, a new icon every 1 to 1.5s, everything centred.
    - Narration is dense and continuous, with no pauses.
    - It ends on an open loop and a CTA ("follow the page to find out about..."), which turns viewers into followers.
-   RESULT 1 Dec: our 'Humans Might Not Be From Earth' got only 3 views in 4h on YouTube (posted after 5 uploads and 2 deletes that day). It was probably held back by the churn and/or the conspiracy-style 'humans are aliens' framing. Keep 'you' topics, but frame them on the REAL fact ('NASA found the ingredients of your body in an asteroid'), not the conspiracy.
    Next tests: a "you" topic (your body or your brain plus space), word-by-word captions, a follow CTA on the last line, and keep facts honest (hedge fringe ideas).
 
 ## Scoreboard (last 28 days, Windsor, pulled 2026-11-30)
