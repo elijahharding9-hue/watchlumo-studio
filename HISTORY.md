@@ -27,3 +27,4 @@
 - 2026-12-01 00:20 | In-my-town 'Lies make you shorter' (Calvin voice) | STOPPED by owner before build: focus back on WatchLumo. Horror/3D pipeline kept in engine/horror3d for later.
 - 2026-12-01 01:05 | SPACE Cotton candy planet Kepler-51 (Glass-Planet formula: hook, 'imagine you're there', one thread, twist) | made, awaiting slot
 - 2026-12-01 14:24 | Mariana '5 seconds at the bottom of the ocean' YouTube (NGPcsTY2IQE) DELETED by owner ~25 min after going live (0 views at that point). TikTok copy still posted. Lesson: Shorts often show 0 for the first 1-2 hours; don't judge before 24h.
+- 2026-12-01 14:15 | Cotton Candy Planet POSTED by owner on YouTube manually (custom thumbnail). Studio 14:26: Sunscreen 1K/11 likes in 4.5h; Neptune 2K/35 likes in 15h; Rain 100y 2.2K; Earth stops spinning 1.7K. Channel 40.1K views / 235 watch hours (28d).
