@@ -25,3 +25,4 @@
 - 2026-12-01 00:30 | HORROR test #1: smart speaker says goodnight to two people (original story, voice Callum N2lVS1w4EtoT3dr4eOWO, dark flat 2D) | made, for a NEW horror channel, not WatchLumo
 - 2026-12-01 00:20 | HORROR test #2: Three Knocks (Roblox-style 3D stills + 2D camera/knock shakes, Callum voice) | made in ~20 min, sent for verdict
 - 2026-12-01 00:20 | In-my-town 'Lies make you shorter' (Calvin voice) | STOPPED by owner before build: focus back on WatchLumo. Horror/3D pipeline kept in engine/horror3d for later.
+- 2026-12-01 01:05 | SPACE Cotton candy planet Kepler-51 (Glass-Planet formula: hook, 'imagine you're there', one thread, twist) | made, awaiting slot
