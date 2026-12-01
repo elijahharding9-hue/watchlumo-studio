@@ -24,3 +24,4 @@
 - 2026-11-30 23:25 | Neptune rains diamonds | POSTED by owner manually (YouTube + TikTok). Removed from the 1 Dec 10:00 slot.
 - 2026-12-01 00:30 | HORROR test #1: smart speaker says goodnight to two people (original story, voice Callum N2lVS1w4EtoT3dr4eOWO, dark flat 2D) | made, for a NEW horror channel, not WatchLumo
 - 2026-12-01 00:20 | HORROR test #2: Three Knocks (Roblox-style 3D stills + 2D camera/knock shakes, Callum voice) | made in ~20 min, sent for verdict
+- 2026-12-01 00:20 | In-my-town 'Lies make you shorter' (Calvin voice) | STOPPED by owner before build: focus back on WatchLumo. Horror/3D pipeline kept in engine/horror3d for later.
