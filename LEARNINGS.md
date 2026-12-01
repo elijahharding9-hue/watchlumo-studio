@@ -30,6 +30,14 @@ Every run reads this before picking a topic. Step 1a of CLAUDE.md updates it. Ne
    6. TWIST + IMAGE ENDING: a callback to the familiar thing ("like cotton candy in the rain") that loops back to the hook.
    Rules: one thread only (no side facts like "it also orbits backwards"; owner said the ruby script was "all over the place"). The visuals follow the story literally: space, zoom in, standing, eating, looking down, sinking. About 100 to 115 words, about 35s.
 
+12. **REFERENCE: "Humans might not be from Earth" (Instagram, 50K likes, 61s), studied 1 Dec 2026.** What it does that we don't:
+   - The topic is about the VIEWER ("your body", "the sun burns you", "food makes you sick"), so they check it against themselves. It's debatable, which drives comments and shares.
+   - Captions show ONE WORD at a time in the centre (works with the sound off). We have no word captions: ADD THEM (centre, white, bold, under the main image).
+   - Minimal look: dark navy space, one glowing hologram-blue icon per beat (human outline, burger, sun, Earth), a small blue label tag above, a new icon every 1 to 1.5s, everything centred.
+   - Narration is dense and continuous, with no pauses.
+   - It ends on an open loop and a CTA ("follow the page to find out about..."), which turns viewers into followers.
+   Next tests: a "you" topic (your body or your brain plus space), word-by-word captions, a follow CTA on the last line, and keep facts honest (hedge fringe ideas).
+
 ## Scoreboard (last 28 days, Windsor, pulled 2026-11-30)
 | Video | Views | Swipe score | Watch % | Likes/1K | Subs/1K |
 |---|---|---|---|---|---|
