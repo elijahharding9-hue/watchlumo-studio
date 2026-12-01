@@ -26,3 +26,4 @@
 - 2026-12-01 00:20 | HORROR test #2: Three Knocks (Roblox-style 3D stills + 2D camera/knock shakes, Callum voice) | made in ~20 min, sent for verdict
 - 2026-12-01 00:20 | In-my-town 'Lies make you shorter' (Calvin voice) | STOPPED by owner before build: focus back on WatchLumo. Horror/3D pipeline kept in engine/horror3d for later.
 - 2026-12-01 01:05 | SPACE Cotton candy planet Kepler-51 (Glass-Planet formula: hook, 'imagine you're there', one thread, twist) | made, awaiting slot
+- 2026-12-01 14:24 | Mariana '5 seconds at the bottom of the ocean' YouTube (NGPcsTY2IQE) DELETED by owner ~25 min after going live (0 views at that point). TikTok copy still posted. Lesson: Shorts often show 0 for the first 1-2 hours; don't judge before 24h.
