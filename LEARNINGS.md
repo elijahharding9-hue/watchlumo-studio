@@ -21,6 +21,15 @@ Every run reads this before picking a topic. Step 1a of CLAUDE.md updates it. Ne
 6. **Long video trigger:** when any Short passes 10K views OR the channel passes 300 subscribers, tell the owner it's time for the first long video (8-10 min, "Every Planet That Could Kill You", reusing Short research and visuals). Until then, Shorts only (owner agreed 30 Nov 2026).
 5. **Score bar:** swipe score ≥ 55% is a hit, under 45% is a miss. Copy what hits; drop formats that miss twice.
 
+11. **THE SCRIPT FORMULA (owner, 1 Dec 2026, Cotton Candy Planet: "that script is elite"):** engine/cc1.py + jobs/2026-12-01-0050. Every script follows these beats:
+   1. HOOK = something cute, familiar or harmless made impossible ("a planet as light as COTTON CANDY"). Frame 1 shows that exact thing.
+   2. BAIT = "Imagine you're there." Put the viewer inside it straight away.
+   3. FUN BEAT = a relatable, sensory moment (grab a handful, soft "just like at the fair"). They're enjoying it.
+   4. TURN = "But then you look down..." The mood flips to danger in one line (no ground, you start sinking).
+   5. ONE REAL FACT, as simple numbers: the name (Kepler-51), then ONE comparison anyone gets (as big as Jupiter, 100x lighter). Show it as a picture (balance scale).
+   6. TWIST + IMAGE ENDING: a callback to the familiar thing ("like cotton candy in the rain") that loops back to the hook.
+   Rules: one thread only (no side facts like "it also orbits backwards"; owner said the ruby script was "all over the place"). The visuals follow the story literally: space, zoom in, standing, eating, looking down, sinking. About 100 to 115 words, about 35s.
+
 ## Scoreboard (last 28 days, Windsor, pulled 2026-11-30)
 | Video | Views | Swipe score | Watch % | Likes/1K | Subs/1K |
 |---|---|---|---|---|---|
