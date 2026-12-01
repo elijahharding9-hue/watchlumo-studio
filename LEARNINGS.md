@@ -38,6 +38,8 @@ Every run reads this before picking a topic. Step 1a of CLAUDE.md updates it. Ne
    - It ends on an open loop and a CTA ("follow the page to find out about..."), which turns viewers into followers.
    Next tests: a "you" topic (your body or your brain plus space), word-by-word captions, a follow CTA on the last line, and keep facts honest (hedge fringe ideas).
 
+13. **ASK BEFORE BUILDING (owner, 1 Dec 2026):** never pick a topic and build it without his OK. First send him 3 to 4 topic options with their hook lines, and build only the one he picks. He also wants MASS-APPEAL topics that everyone already cares about (your body, sleep, death, the Moon or Sun disappearing, black holes and you, money, phones). Obscure space facts (Sgr B2 'raspberry cloud', HAT-P-7b) are "cool but most people won't care".
+
 ## Scoreboard (last 28 days, Windsor, pulled 2026-11-30)
 | Video | Views | Swipe score | Watch % | Likes/1K | Subs/1K |
 |---|---|---|---|---|---|
