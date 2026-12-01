@@ -40,6 +40,8 @@ Every run reads this before picking a topic. Step 1a of CLAUDE.md updates it. Ne
 
 13. **ASK BEFORE BUILDING (owner, 1 Dec 2026):** never pick a topic and build it without his OK. First send him 3 to 4 topic options with their hook lines, and build only the one he picks. He also wants MASS-APPEAL topics that everyone already cares about (your body, sleep, death, the Moon or Sun disappearing, black holes and you, money, phones). Obscure space facts (Sgr B2 'raspberry cloud', HAT-P-7b) are "cool but most people won't care".
 
+14. **NEW DIRECTION (owner, 1 Dec 2026 23:09):** "professional, slow and clean, better details, not blocky; scripts must be professional." Chosen: CALM DOCUMENTARY narration (measured, no slang or jokey lines). Visual recommendation: DETAILED ILLUSTRATION (shading, textures, rich backgrounds, slow camera drifts, no bouncy moves). Do a style-test still first and get his OK before making full videos in it.
+
 ## Scoreboard (last 28 days, Windsor, pulled 2026-11-30)
 | Video | Views | Swipe score | Watch % | Likes/1K | Subs/1K |
 |---|---|---|---|---|---|
