@@ -8,9 +8,10 @@ WORDS = json.load(open("/home/claude/sun/words.json"))
 def P(x): return int(x * K)
 # ---------------------------------------------------------------- characters (front view, proper bodies, simple faces)
 SKIN = [(120, 80, 60), (230, 185, 150), (190, 140, 100), (90, 60, 45)]
+TX = [0, 0, K]
 def person(d, cx, fy, s, top=(30, 110, 120), leg=(38, 48, 78), skin=SKIN[0], hair=(34, 24, 22), pose="stand", face="calm", old=False, kid=False, back=False, phase=0):
     """cx, fy in design units (feet), s = scale (1 = 470px tall adult)."""
-    S = K * s; X = lambda v: cx * K + v * S; Y = lambda v: fy * K + v * S
+    S = TX[2] * s; X = lambda v: (cx - TX[0]) * TX[2] + v * S; Y = lambda v: (fy - TX[1]) * TX[2] + v * S
     hh = 0.8 if kid else 1.0
     legL = 230 * (0.75 if kid else 1)
     # legs
@@ -29,7 +30,7 @@ def person(d, cx, fy, s, top=(30, 110, 120), leg=(38, 48, 78), skin=SKIN[0], hai
     shy = tt + 40 * hh
     for sg in (-1, 1):
         sx = 78 * hh * sg
-        if pose == "wave" and sg == 1: el, ha = (sx + 60, shy + 70), (sx + 70, shy - 90)
+        if pose == "wave" and sg == 1: el, ha = (sx + 60, shy + 70), (sx + 70 + 35 * math.sin(phase * 5), shy - 90)
         elif pose == "hold" : el, ha = (sx + 14 * sg, shy + 130), (24 * sg, shy + 110)
         elif pose == "head" : el, ha = (sx + 70 * sg, shy + 40), (52 * sg, tt - 120 * hh)
         elif pose == "walk": a = 0.35 * math.sin(phase + (0 if sg > 0 else math.pi)); el, ha = (sx + 14 * sg + 30 * a, shy + 120), (sx + 18 * sg + 70 * a, shy + 230 * hh)
@@ -51,7 +52,9 @@ def person(d, cx, fy, s, top=(30, 110, 120), leg=(38, 48, 78), skin=SKIN[0], hai
         ey = hy + 6; ink = (30, 24, 24)
         for sg in (-1, 1):
             ex = 28 * sg
-            if face == "tired":
+            if face == "blink":
+                d.line([(X(ex - 12), Y(ey + 2)), (X(ex + 12), Y(ey + 2))], fill=ink, width=int(5 * S))
+            elif face == "tired":
                 d.ellipse([X(ex - 13), Y(ey - 11), X(ex + 13), Y(ey + 13)], fill=(250, 248, 242)); d.ellipse([X(ex - 7), Y(ey - 2), X(ex + 7), Y(ey + 12)], fill=ink)
                 d.arc([X(ex - 16), Y(ey + 8), X(ex + 16), Y(ey + 26)], 20, 160, fill=tuple(max(0, c - 45) for c in skin), width=int(4 * S))
                 d.line([(X(ex - 16), Y(ey - 18)), (X(ex + 16), Y(ey - 22 + 6 * sg))], fill=ink, width=int(5 * S))
@@ -68,7 +71,8 @@ def person(d, cx, fy, s, top=(30, 110, 120), leg=(38, 48, 78), skin=SKIN[0], hai
             for sg in (-1, 1): d.ellipse([X(28 * sg - 20), Y(ey - 18), X(28 * sg + 20), Y(ey + 20)], outline=(60, 50, 40), width=int(4 * S))
             d.line([(X(-8), Y(ey)), (X(8), Y(ey))], fill=(60, 50, 40), width=int(4 * S))
 def shadow_at(im, cx, fy, s, a=110):
-    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([P(cx - 110 * s), P(fy - 18 * s), P(cx + 110 * s), P(fy + 18 * s)], fill=(30, 15, 20, a)); im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(P(8))))
+    Q = lambda x, y: ((x - TX[0]) * TX[2], (y - TX[1]) * TX[2])
+    d = ImageDraw.Draw(im, "RGBA"); x0, y0 = Q(cx - 110 * s, fy - 18 * s); x1, y1 = Q(cx + 110 * s, fy + 18 * s); d.ellipse([x0, y0, x1, y1], fill=(30, 15, 20, a))
 def F(sz, b=True): return ImageFont.truetype(BOLD if b else SEMI, int(sz * K))
 # ---------------------------------------------------------------- sets (each built once at 2x)
 def street(with_sam=True):
