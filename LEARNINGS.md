@@ -70,3 +70,5 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
   6. TWIST = a moral dilemma with a catch (AI saves millions but watches everyone forever).
   7. Countdown "10... 9... 8... 3, 2, 1" for tension.
   8. Ending = a binary CHOICE ("Would you activate it or destroy it?"), which drives comments.
+
+18. **LOCKED LOOK (owner, 2 Dec 2026: "way better"): the Stickadox look.** Black round heads with big white oval eyes, small black pupils, white brows and mouth; main character in an ORANGE hoodie (226,92,52), thin black legs, white trainers; side characters in muted blue/purple hoodies; moody navy/purple night gradients, stars, lit city skylines; soft glow rings around heads (cyan = curious, orange/red = danger); glowing navy thought/speech bubbles; Poppins Bold titles in cream + warm yellow with glow. Engine: engine/sx_demo.py (look) + engine/sx_thoughts.py (full video). Scripts follow rule 17 (Stickadox formula). Replaces the documentary (rule 15) and stickman looks.
