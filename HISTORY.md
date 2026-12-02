@@ -34,3 +34,4 @@
 - 2026-12-01 23:30 | No sleep for 11 days (Randy Gardner; owner-approved calm 'telling a mate' script, 58s) | made for 2 Dec
 - 2026-12-02 sun-full: 'What if the sun never set?' 1:43 documentary style (Daniel voice), built, not posted yet
 - 2026-12-02 last-person: 'What if you were the last person on Earth?' 1:13 STICKMAN style test (Daniel voice), built for the morning, not posted yet
+- 2026-12-02 thoughts: 'What if you could hear 1,000,000 thoughts?' 1:43 stickman, first video on the Stickadox formula (rule 17), not posted yet

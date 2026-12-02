@@ -48,7 +48,6 @@ def head(p, x, y, r, face="calm", look=(0, 0), blink=False, hair="curly"):
 BF = {}
 def bubble(p, x, y, txt, sz=48, tail=None, col=(255, 255, 255), tcol=INK, pop=1.0):
     if pop <= 0: return
-    f = BF.setdefault(sz, ImageFont.truetype(MARK, int(sz * SS * pop)))
     f = ImageFont.truetype(MARK, max(4, int(sz * SS * pop)))
     tw = p.d.textlength(txt, font=f) / SS; w2, h2 = tw / 2 + 40 * pop, sz * 0.9 * pop + 20
     pts = [(x + math.cos(a / 18 * 2 * math.pi) * (w2 + 10 * math.sin(a * 2.3)), y + math.sin(a / 18 * 2 * math.pi) * (h2 + 8 * math.cos(a * 1.7))) for a in range(18)]
@@ -178,7 +177,7 @@ def s_billions(p, t):
     man(p, 540, 1700, 0.9, t, "shock", "stand"); card(p, "$1,000,000,000", 350, (60, 150, 60), 100)
 def s_valuable(p, t):
     p.d.rectangle([0, 0, W * SS, H * SS], fill=(250, 220, 170)); rect(p, 200, 300, 880, 1600, (255, 255, 255), 9)
-    p.text(540, 420, "TIME", 120, (200, 40, 30)); head(p, 540, 900, 250, "smile")
+    p.text(540, 420, "WORLD NEWS", 90, (200, 40, 30)); head(p, 540, 900, 250, "smile")
     p.text(540, 1300, "MOST VALUABLE", 60); p.text(540, 1400, "PERSON ON EARTH", 60)
 def s_change(p, t):
     p.d.rectangle([0, 0, W * SS, H * SS], fill=(60, 50, 80)); rr = random.Random(11)
