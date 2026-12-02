@@ -54,3 +54,5 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
 
 ## Log
 - 2026-11-30: First self-review. Windsor confirmed as the WatchLumo channel. Glass Planet still leads on every metric that matters (swipe score and subs). The three facts videos have high Watch % but a weak swipe score, so their hooks fail and not their middles. Set rules 1-5 above.
+
+15. **LOCKED STYLE (owner, 2 Dec 2026: "that style is now it, keep it"):** the "Sun Never Set" look. Calm documentary narration (Daniel voice 8GmsjNWRZ3Rk8VmRpvBZ, eleven_v4), 1:30-2:00 "What if ___?" story following ONE named character through time (Stickadox-style arc: hook question → big one-word card → "imagine waking up" → fun → problems escalate → science twist → years later, old character + grandchild → ending question for comments). Visuals: engine/sun_full.py + sun_demo.py: warm graded flat-illustration sets built once at 2x, slow camera moves, front-view characters from person() (hair, hoodie, jeans, trainers, hands, simple faces), sparing navy pill labels, big Poppins word cards, bottom phrase subtitles, soft whooshes only. A full 1:43 video cost about 7% of the weekly Pro limit.
