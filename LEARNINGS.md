@@ -57,3 +57,16 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
 
 15. **LOCKED STYLE (owner, 2 Dec 2026: "that style is now it, keep it"):** the "Sun Never Set" look. Calm documentary narration (Daniel voice 8GmsjNWRZ3Rk8VmRpvBZ, eleven_v4), 1:30-2:00 "What if ___?" story following ONE named character through time (Stickadox-style arc: hook question → big one-word card → "imagine waking up" → fun → problems escalate → science twist → years later, old character + grandchild → ending question for comments). Visuals: engine/sun_v2.py (built on sun_full.py + sun_demo.py): warm graded flat-illustration sets built once at 2x, slow camera moves, front-view characters from person() (hair, hoodie, jeans, trainers, hands, simple faces), sparing navy pill labels, big Poppins word cards, bottom phrase subtitles, soft whooshes only. A full 1:43 video cost about 7% of the weekly Pro limit.
 16. **Motion + pacing (owner, 2 Dec 2026, on Sun v1: "images not moving, want more scenes, whoosh way too loud"):** a new shot every 2-3 s (~35 for 1:43), reusing each set with different framings (wide, then close on the clock/sign/face). Characters are drawn EVERY frame as actors (walking, waving, blinking, breathing, crowds moving, gauges rising), never baked still. Whooshes: soft band-passed air at about 0.1 amplitude, fx bus 0.5.
+
+17. **STICKADOX STUDY (2 Dec 2026, vidIQ data + transcript). Channel started ~1 Nov 2026, 61 Shorts in a month (~2/day), now 14.4K subs.**
+- Top: "What If You Had an IQ of 1000" 1.3M views (393x breakout, 2,182 comments), "IQ Reached 1,000,000" 1.4M, then sequels 100M (506K), 10M (129K), 1B: they milk a winner with escalating-number sequels.
+- PERSONAL POWER fantasies ("What if YOU had/could ___") massively beat nature/space disasters (Earth 100 suns 62K, sun disappeared 51K, 1000 ft tall only 24K). Every title has a BIG NUMBER. All 2:00-3:00 long.
+- Winning script formula (IQ 1000):
+  1. Hook: "What if you woke up tomorrow with X? Not A. Not B. X." (escalating negation works, data beats taste)
+  2. "Day one." Time markers (Day 1 / 3 / 7 / 30) but each is a vivid mini-SCENE, not a list item.
+  3. Concrete power-fantasy moments (chess vs grandmasters, spotting errors in a 600-page textbook).
+  4. A hero moment with shouted dialogue ("EVERYONE, GET OUT!" building collapses, 20 saved).
+  5. Escalation to world-scale (billion-dollar company, world knows your name).
+  6. TWIST = a moral dilemma with a catch (AI saves millions but watches everyone forever).
+  7. Countdown "10... 9... 8... 3, 2, 1" for tension.
+  8. Ending = a binary CHOICE ("Would you activate it or destroy it?"), which drives comments.
