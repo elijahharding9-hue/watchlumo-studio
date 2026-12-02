@@ -3,7 +3,7 @@ import numpy as np, math, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H, FPS, K = 1080, 1920, 30, 2
 BOLD = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
-SEMI = "/usr/share/fonts/truetype/google-fonts/Poppins-SemiBold.ttf"
+SEMI = "/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf"
 rng = np.random.default_rng(7)
 def grad(w, h, stops):
     t = np.linspace(0, 1, h); out = np.zeros((h, w, 3), np.float32)
@@ -18,18 +18,18 @@ def noise(w, h, amt, s=2):
 def img(a): return Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert("RGBA")
 def glow(im, x, y, r, col, a):
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([x - r, y - r, x + r, y + r], fill=col + (a,)); im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(r * 0.45)))
-SUNX, SUNY, HOR = 540, 1010, 1080   # sun centre and horizon (design units)
+SUNX, SUNY, HOR = 540, 800, 1080   # sun centre and horizon (design units)
 def build_street():
     w, h = W * K, H * K
-    sky = grad(w, h, [(0, (70, 90, 150)), (0.35, (235, 150, 90)), (0.55, (255, 205, 130)), (0.6, (255, 225, 160)), (1, (255, 225, 160))]) + noise(w, h, 4, 4)
+    sky = grad(w, h, [(0, (70, 90, 150)), (0.25, (235, 150, 90)), (0.42, (255, 205, 130)), (0.56, (255, 225, 160)), (1, (255, 225, 160))]) + noise(w, h, 4, 4)
     im = img(sky)
     glow(im, SUNX * K, SUNY * K, 700 * K, (255, 170, 90), 120); glow(im, SUNX * K, SUNY * K, 330 * K, (255, 230, 170), 230)
     d = ImageDraw.Draw(im); d.ellipse([(SUNX - 120) * K, (SUNY - 120) * K, (SUNX + 120) * K, (SUNY + 120) * K], fill=(255, 250, 225))
     # thin clouds across the sun
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
-    for cx, cy, cw in ((300, 760, 380), (820, 820, 300), (560, 640, 260)):
-        dl.ellipse([(cx - cw) * K, (cy - 18) * K, (cx + cw) * K, (cy + 18) * K], fill=(255, 210, 170, 120))
-    im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(10 * K)))
+    for cx, cy, cw in ((250, 560, 420), (860, 640, 360), (560, 470, 300)):
+        dl.ellipse([(cx - cw) * K, (cy - 26) * K, (cx + cw) * K, (cy + 26) * K], fill=(255, 215, 180, 90))
+    im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(22 * K)))
     # far skyline (hazy), then near buildings on both sides of the street
     d = ImageDraw.Draw(im)
     x = -20
@@ -76,7 +76,7 @@ def sam(im, T):
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     cx, fy = 540 * K, 1560 * K; S = K * 1.0; br = math.sin(T * 1.7) * 2 * K
     # long shadow stretching toward the camera
-    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).polygon([(cx - 60 * S, fy), (cx + 60 * S, fy), (cx + 170 * S, H * K), (cx - 170 * S, H * K)], fill=(40, 20, 30, 150))
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).polygon([(cx - 60 * S, fy), (cx + 60 * S, fy), (cx + 170 * S, H * K), (cx - 170 * S, H * K)], fill=(40, 20, 30, 200))
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8 * K)))
     rim = (255, 215, 150)
     # legs (jeans) and trainers
@@ -99,25 +99,26 @@ def sam(im, T):
     hy = top - 110 * S
     d.ellipse([cx - 74 * S, hy - 80 * S, cx + 74 * S, hy + 80 * S], fill=(120, 80, 60))
     for s in (-1, 1): d.ellipse([cx + s * 74 * S - 14 * S, hy - 14 * S, cx + s * 74 * S + 14 * S, hy + 22 * S], fill=(120, 80, 60))   # ears
-    d.chord([cx - 80 * S, hy - 92 * S, cx + 80 * S, hy + 70 * S], 160, 380, fill=(34, 24, 22))   # hair
+    d.ellipse([cx - 80 * S, hy - 92 * S, cx + 80 * S, hy + 58 * S], fill=(34, 24, 22))   # hair covers the back of the head
+    d.chord([cx - 60 * S, hy + 20 * S, cx + 60 * S, hy + 78 * S], 0, 180, fill=(34, 24, 22))
     for i in range(7):   # hair tufts
         a = math.pi * (1.1 + i * 0.13); d.ellipse([cx + math.cos(a) * 70 * S - 22 * S, hy + math.sin(a) * 70 * S - 22 * S, cx + math.cos(a) * 70 * S + 22 * S, hy + math.sin(a) * 70 * S + 22 * S], fill=(34, 24, 22))
     im.alpha_composite(lay)
     # rim light from the sun on the outline
-    a = np.array(lay)[..., 3]; edge = Image.fromarray(a).filter(ImageFilter.FIND_EDGES).filter(ImageFilter.GaussianBlur(3 * K))
+    a = np.array(lay)[..., 3]; edge = Image.fromarray(a).filter(ImageFilter.FIND_EDGES).filter(ImageFilter.GaussianBlur(1.2 * K))
     rl = Image.new("RGBA", im.size, rim + (0,)); rl.putalpha(edge.point(lambda v: min(255, v * 2))); im.alpha_composite(rl)
 STREET = None
 def shotA(T):
     global STREET
     if STREET is None: STREET = build_street()
-    im = STREET.copy(); sam(im, T)
-    glow(im, SUNX * K, SUNY * K, 260 * K, (255, 240, 200), int(70 + 15 * math.sin(T * 2)))
+    im = STREET.copy()
+    glow(im, SUNX * K, SUNY * K, 200 * K, (255, 240, 200), int(70 + 15 * math.sin(T * 2))); sam(im, T)
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(lay)   # floating dust in the light
     for i in range(50):
         px = ((i * 97) % W + 15 * math.sin(T * 0.6 + i)) * K; py = ((i * 173) % 1500 + 200 - T * 18) * K
         dd.ellipse([px, py, px + 5 * K, py + 5 * K], fill=(255, 240, 200, 110))
     im.alpha_composite(lay)
-    z = 1.0 + 0.07 * T / 3; cw, ch = W * K / z, H * K / z; cx, cy = 540 * K, 1150 * K
+    z = 1.0 + 0.07 * T / 3; cw, ch = W * K / z, H * K / z; cx, cy = 540 * K, 1050 * K
     cy = min(max(cy, ch / 2), H * K - ch / 2)
     return im.resize((W, H), Image.LANCZOS, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
 def shotB(t, base):

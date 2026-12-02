@@ -32,3 +32,4 @@
 - 2026-12-01 19:18 | Molasses Flood ('syrup') DELETED by owner ~1h after 18:00 ('it was ass'). Humans Might Not Be From Earth POSTED by owner on YouTube instead (~19:15). Note: owner's 'legit perfect' rating of h1 was about visuals; the topic or hook didn't hold up live.
 - 2026-12-01 23:00 | SPACE Raspberry cloud Sgr B2 (Cotton Candy formula + one-word captions) | made for 2 Dec
 - 2026-12-01 23:30 | No sleep for 11 days (Randy Gardner; owner-approved calm 'telling a mate' script, 58s) | made for 2 Dec
+- 2026-12-02 sun-full: 'What if the sun never set?' 1:43 documentary style (Daniel voice), built, not posted yet

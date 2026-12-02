@@ -94,10 +94,10 @@ def bedroom(clock="3:00", face="calm", sitting=True):
     d = ImageDraw.Draw(im)
     # bed with Sam sitting up
     d.rounded_rectangle([P(30), P(1180), P(130), P(1560)], radius=P(14), fill=(110, 75, 55))   # headboard
-    if sitting: person(d, 330, 1430, 0.95, top=(30, 110, 120), face=face)
-    d.rounded_rectangle([P(60), P(1300), P(760), P(1560)], radius=P(30), fill=(250, 246, 238))   # duvet
-    d.rounded_rectangle([P(60), P(1380), P(760), P(1600)], radius=P(30), fill=(90, 130, 170))
-    d.rounded_rectangle([P(80), P(1200), P(260), P(1300)], radius=P(30), fill=(255, 252, 245))   # pillow
+    d.rounded_rectangle([P(150), P(1000), P(330), P(1110)], radius=P(30), fill=(255, 252, 245))   # pillow behind him
+    if sitting: person(d, 380, 1400, 0.95, top=(30, 110, 120), face=face)
+    d.rounded_rectangle([P(60), P(1150), P(760), P(1560)], radius=P(30), fill=(250, 246, 238))   # duvet pulled up over his legs
+    d.rounded_rectangle([P(60), P(1230), P(760), P(1600)], radius=P(30), fill=(90, 130, 170))
     # bedside table + clock
     d.rectangle([P(800), P(1280), P(1040), P(1600)], fill=(130, 92, 66)); d.rectangle([P(810), P(1300), P(1030), P(1310)], fill=(110, 76, 54))
     d.rounded_rectangle([P(830), P(1170), P(1010), P(1280)], radius=P(16), fill=(40, 40, 46))
@@ -250,8 +250,8 @@ def migration():
     d = ImageDraw.Draw(im); d.chord([P(400), P(900), P(680), P(1180)], 180, 360, fill=(255, 235, 190)); glow(im, P(540), P(1015), P(340), (255, 200, 130), 180)
     d = ImageDraw.Draw(im)
     rr = np.random.default_rng(9)
-    for i in range(60):   # long line of walkers shrinking toward the horizon
-        t = i / 59; y = 1880 - t ** 0.5 * 840; s = 0.9 * (1 - t) ** 1.4 + 0.05; x = 540 + (rr.uniform(-1, 1) * 240) * (1 - t) ** 1.2
+    for i in reversed(range(34)):   # long line of walkers shrinking toward the horizon (far ones drawn first)
+        t = i / 33; y = 1880 - t ** 0.6 * 820; s = 0.75 * (1 - t) ** 1.5 + 0.05; x = 540 + ((-1) ** i * (140 + rr.uniform(0, 260))) * (1 - t) ** 1.3
         person(d, x, y, s, top=tuple(int(v) for v in rr.choice([(30, 110, 120), (200, 70, 70), (240, 190, 60), (120, 90, 170), (160, 110, 70)])), skin=SKIN[i % 4], pose="walk", back=True, phase=i)
     return im
 def porch(close=False):
@@ -263,9 +263,8 @@ def porch(close=False):
     d.rectangle([0, P(1500), w, h], fill=(110, 80, 60))
     for i in range(0, W, 60): d.line([(P(i), P(1500)), (P(i), h)], fill=(95, 68, 50), width=P(3))
     # rocking chair + old Sam
-    d.rectangle([P(160), P(1050), P(200), P(1600)], fill=(90, 60, 40)); d.rectangle([P(440), P(1050), P(480), P(1600)], fill=(90, 60, 40))
+    d.rounded_rectangle([P(180), P(1020), P(460), P(1500)], radius=P(40), fill=(110, 76, 50))   # armchair back behind him
     person(d, 320, 1640, 1.0, top=(30, 110, 120), face="smile", old=True)
-    d.rectangle([P(150), P(1360), P(490), P(1400)], fill=(110, 76, 50))
     # granddaughter looking up at him
     person(d, 720, 1700, 0.68, top=(240, 190, 60), skin=SKIN[0], face="calm", kid=True, pose="stand")
     return im
