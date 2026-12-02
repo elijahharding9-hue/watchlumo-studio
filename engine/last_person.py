@@ -77,12 +77,17 @@ def car(p, x, y, s, col=(220, 40, 40)):
 def bird(p, x, y, s, t):
     f = 25 * math.sin(t * 10) * s; p.line([(x - 40 * s, y - f), (x, y), (x + 40 * s, y - f)], 6)
 def deer(p, x, y, s, t):
-    k = math.sin(t * 6)
-    p.poly([(x - 120 * s, y - 220 * s), (x + 100 * s, y - 220 * s), (x + 110 * s, y - 140 * s), (x - 120 * s, y - 140 * s)], (170, 110, 60), 6)
-    for lx, ph in ((-100, 0), (-60, math.pi), (60, 0), (95, math.pi)): p.line([(x + lx * s, y - 145 * s), (x + (lx + 18 * math.sin(t * 6 + ph)) * s, y)], 7)
-    p.line([(x + 95 * s, y - 210 * s), (x + 150 * s, y - 330 * s)], 10, (170, 110, 60)); p.circle(x + 165 * s, y - 345 * s, 40 * s, fill=(170, 110, 60), w=6)
-    p.d.ellipse([(x + 175 * s - 7) * SS, (y - 355 * s - 7) * SS, (x + 175 * s + 7) * SS, (y - 355 * s + 7) * SS], fill=INK)
-    for sg in (-1, 1): p.line([(x + 155 * s, y - 380 * s), (x + (155 + sg * 40) * s, y - 470 * s), (x + (155 + sg * 70) * s, y - 500 * s)], 6, (110, 70, 40))
+    BR = (175, 112, 60)
+    for lx, ph in ((-95, 0), (-55, math.pi), (60, 0.5), (100, math.pi + 0.5)):
+        fx = x + (lx + 22 * math.sin(t * 6 + ph)) * s; p.line([(x + lx * s, y - 170 * s), (fx, y)], 14 * s, INK); p.line([(x + lx * s, y - 170 * s), (fx, y - 4)], 7 * s, BR)
+    p.d.ellipse([(x - 140 * s) * SS, (y - 290 * s) * SS, (x + 140 * s) * SS, (y - 150 * s) * SS], fill=BR, outline=INK, width=int(7 * SS))
+    p.d.ellipse([(x - 150 * s) * SS, (y - 260 * s) * SS, (x - 115 * s) * SS, (y - 225 * s) * SS], fill=(255, 255, 255), outline=INK, width=int(4 * SS))
+    p.poly([(x + 90 * s, y - 270 * s), (x + 135 * s, y - 400 * s), (x + 185 * s, y - 390 * s), (x + 140 * s, y - 230 * s)], BR, 6)
+    p.d.ellipse([(x + 120 * s) * SS, (y - 450 * s) * SS, (x + 250 * s) * SS, (y - 370 * s) * SS], fill=BR, outline=INK, width=int(6 * SS))
+    p.d.ellipse([(x + 238 * s - 9) * SS, (y - 418 * s - 9) * SS, (x + 238 * s + 9) * SS, (y - 418 * s + 9) * SS], fill=INK)
+    p.d.ellipse([(x + 185 * s - 8) * SS, (y - 425 * s - 8) * SS, (x + 185 * s + 8) * SS, (y - 425 * s + 8) * SS], fill=INK)
+    p.poly([(x + 140 * s, y - 440 * s), (x + 115 * s, y - 490 * s), (x + 160 * s, y - 455 * s)], BR, 5)
+    for sg in (-1, 1): p.line([(x + 165 * s, y - 448 * s), (x + (165 + sg * 35) * s, y - 540 * s), (x + (165 + sg * 75) * s, y - 575 * s)], 7, (110, 70, 40)); p.line([(x + (165 + sg * 30) * s, y - 525 * s), (x + (165 + sg * 5) * s, y - 580 * s)], 6, (110, 70, 40))
 def fire(p, x, y, t, s=1.0):
     for k in range(3): p.line([(x - 80 * s + k * 20 * s, y + 10), (x + 80 * s - k * 20 * s, y - 20 + k * 15)], 12, (110, 70, 40))
     h = 150 + 25 * math.sin(t * 9); p.poly([(x - 70 * s, y), (x - 30 * s, y - h * 0.6 * s), (x, y - h * s), (x + 35 * s, y - h * 0.65 * s), (x + 70 * s, y)], (250, 140, 40), 6)
@@ -106,8 +111,8 @@ def s_earth(p, t):
     for k in range(80): x, y = rr.uniform(0, W), rr.uniform(0, H); p.d.ellipse([(x - 3) * SS, (y - 3) * SS, (x + 3) * SS, (y + 3) * SS], fill=(255, 255, 255))
     p.circle(540, 1350, 520, fill=(70, 140, 220), w=9)
     for bx, by, r in ((380, 1150, 140), (650, 1300, 180), (480, 1500, 110)): p.circle(bx, by, r, fill=(110, 180, 90), w=6)
-    man(p, 540, 835, 0.55, t, "shock", "stand", look=(0, -0.5))
-    label(p, "THE LAST PERSON", 300, (255, 255, 255), 96); label(p, "ON EARTH", 420, (240, 70, 60), 120)
+    man(p, 540, 840, 0.75, t, "shock", "stand", look=(0, -0.5))
+    label(p, "THE LAST PERSON", 170, (255, 255, 255), 96); label(p, "ON EARTH", 280, (240, 70, 60), 120)
 def s_clock(p, t):
     p.d.rectangle([0, 0, W * SS, H * SS], fill=(240, 222, 190)); rect(p, 200, 1200, 880, 1500, (150, 100, 65), 7)
     p.circle(540, 900, 300, fill=(255, 255, 255), w=10)
@@ -119,6 +124,8 @@ def s_window(p, t):
     p.d.rectangle([0, 0, W * SS, H * SS], fill=(240, 222, 190)); rect(p, 120, 300, 960, 1300, SKY, 10)
     rect(p, 130, 900, 950, 1290, ROAD, 0); buildings(p, 900)
     for k in range(5): rect(p, 160 + k * 170, 1080, 240 + k * 170, 1100, (255, 255, 255), 0)
+    for r in ((-20, -20, W + 20, 300), (-20, -20, 120, H), (960, -20, W + 20, H)): p.d.rectangle([max(0, r[0]) * SS, max(0, r[1]) * SS, min(W, r[2]) * SS, min(H, r[3]) * SS], fill=(240, 222, 190))
+    rect(p, 120, 300, 960, 1300, None, 10) if False else p.line([(120, 300), (960, 300), (960, 1300), (120, 1300), (120, 300)], 10)
     p.line([(540, 300), (540, 1300)], 9); man(p, 540, 1900, 1.1, t, "calm", "stand", look=(0, -0.6))
     label(p, "NO TRAFFIC", 200, (200, 40, 30), 110)
 def s_phone1(p, t):
@@ -175,7 +182,7 @@ def s_sadface(p, t):
 def s_birds(p, t):
     p.d.rectangle([0, 0, W * SS, H * SS], fill=SKY)
     for k in range(7): bird(p, (k * 170 + t * 160) % 1300 - 100, 500 + (k % 3) * 160 + 20 * math.sin(t + k), 1.6, t + k)
-    sky_ground(p, 9999, SKY, SKY); buildings(p, 1920)
+    buildings(p, 1920)
     for k in range(7): bird(p, (k * 170 + t * 160) % 1300 - 100, 400 + (k % 3) * 140 + 20 * math.sin(t + k), 1.6, t + k)
 def s_fridge(p, t):
     p.d.rectangle([0, 0, W * SS, H * SS], fill=(230, 225, 215)); rect(p, 240, 300, 840, 1650, (240, 245, 248), 9)
@@ -210,10 +217,10 @@ def s_deer(p, t):
     for k in range(5): rect(p, 80 + k * 180, 1600, 160 + k * 180, 1620, (255, 255, 255), 0)
     deer(p, lerp(-200, 700, t / 3.0), 1750, 1.3, t); deer(p, lerp(-500, 400, t / 3.0), 1600, 0.9, t + 1)
 def s_fire(p, t):
-    p.d.rectangle([0, 0, W * SS, H * SS], fill=(20, 25, 60)); rr = random.Random(2)
+    p.d.rectangle([0, 0, W * SS, H * SS], fill=(55, 60, 115)); rr = random.Random(2)
     for k in range(70): x, y = rr.uniform(0, W), rr.uniform(0, 1100); a = 0.5 + 0.5 * math.sin(t * 3 + k); p.d.ellipse([(x - 3) * SS, (y - 3) * SS, (x + 3) * SS, (y + 3) * SS], fill=(int(255 * a), int(255 * a), int(255 * a)))
-    rect(p, -20, 1300, W + 20, H + 20, (70, 55, 50), 0); glow(p.im, 700, 1500, 450, (255, 160, 70), 160)
-    man(p, 360, 1720, 1.1, t, "sad", "sit", look=(1, 0.3)); fire(p, 720, 1680, t, 1.3)
+    rect(p, -20, 1300, W + 20, H + 20, (130, 100, 80), 0); glow(p.im, 700, 1500, 450, (255, 170, 80), 180)
+    man(p, 360, 1720, 1.1, t, "sad", "sit", look=(1, 0.3)); fire(p, 720, 1680, t, 1.8)
 def s_lonely(p, t):
     p.d.rectangle([0, 0, W * SS, H * SS], fill=(30, 30, 60)); glow(p.im, 900, 1300, 500, (255, 160, 70), 140)
     head(p, 500, 1050, 430, "calm", (0.5, 0.2), (t % 3) < 0.15)
@@ -222,7 +229,7 @@ def s_lonely(p, t):
 def s_morning(p, t):
     sky_ground(p, 1300, (250, 200, 150), (200, 160, 100)); sun(p, 800, 900, 110, t)
     for k in range(3): p.line([(560 + k * 30, 1640), (700 + k * 20, 1600)], 12, (60, 50, 50))
-    head(p, 330, 1550, 110, "calm", blink=True)
+    rect(p, 380, 1500, 760, 1600, (90, 140, 200), 7); head(p, 330, 1550, 110, "calm", blink=True)
     p.text(450, 1380, "z", 60); p.text(500, 1310, "z", 46)
     bz = 1 if t > 1.2 else 0; rect(p, 760 + math.sin(t * 60) * 8 * bz, 1600, 860 + math.sin(t * 60) * 8 * bz, 1650, (40, 40, 45), 6)
     if bz:
