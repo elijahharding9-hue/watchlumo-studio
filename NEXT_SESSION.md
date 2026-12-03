@@ -20,3 +20,7 @@ Older Shorts: ~1,000-5,000 views, ~50-59% engaged, 70-97% avg viewed. New upload
 ## Ready but unposted
 - jobs/last-person (stickman, /home/claude/lp/WatchLumo_LastPersonOnEarth.mp4 in the old session; re-render from engine/last_person.py if needed)
 - jobs/thoughts (stickman; voice raw.mp3 + words.json reusable)
+
+## Update 3 Dec 00:30
+- The full SX engine now exists: `engine/sx.py` (reusable: characters with poses/legs, faces/moods, sets, titles, pills, bubbles, fx, camera, zoom-throughs, word subtitles) + `engine/strong.py` (first video, use as the template: shot functions + phrase-keyed shot list, `stills` contact sheet, `render a b out`). Render ~0.25 s/frame; run two halves in parallel (2 cores) ≈ 8 min for 1:50.
+- New video = copy strong.py, set SXJOB, write new shot functions; reuse sets (city_night, bedroom, kitchen, park, dusk_bridge, lab, space, home_hall).

@@ -86,12 +86,12 @@ def face(d, cx, cy, r, look=(0, 0), mood="calm", blink=False):
         pr = r * (0.075 if mood == "shock" else 0.09); px, py = ex + look[0] * ew * 0.5, ey + look[1] * eh * 0.5
         d.ellipse([P(px - pr), P(py - pr), P(px + pr), P(py + pr)], fill=HEAD)
         by = ey - eh - r * 0.12
-        tilt = {"calm": 0, "smile": -0.02, "shock": -0.07, "worried": 0.1, "sad": 0.12, "shout": -0.1, "strain": -0.12, "determined": -0.1, "proud": -0.03}.get(mood, 0) * r
+        tilt = {"calm": 0, "smile": -0.02, "shock": -0.07, "worried": -0.1, "sad": -0.12, "shout": -0.1, "strain": -0.12, "determined": -0.1, "proud": -0.03}.get(mood, 0) * r
         if mood in ("shout", "strain", "determined"): tilt = -tilt; by += r * 0.03
         d.line([(P(ex - ew), P(by + sg * tilt)), (P(ex + ew), P(by - sg * tilt))], fill=WHITE, width=max(1, P(r * 0.06)))
     my = cy + r * 0.45
     if mood == "shock": d.ellipse([P(cx - r * 0.1), P(my - r * 0.12), P(cx + r * 0.1), P(my + r * 0.14)], fill=WHITE)
-    elif mood in ("shout",): d.chord([P(cx - r * 0.2), P(my - r * 0.18), P(cx + r * 0.2), P(my + r * 0.24)], 0, 180, fill=WHITE); d.line([(P(cx - r * 0.2), P(my + r * 0.03)), (P(cx + r * 0.2), P(my + r * 0.03))], fill=WHITE, width=max(1, P(r * 0.05)))
+    elif mood in ("shout",): d.ellipse([P(cx - r * 0.2), P(my - r * 0.14), P(cx + r * 0.2), P(my + r * 0.26)], fill=WHITE); d.ellipse([P(cx - r * 0.13), P(my - r * 0.06), P(cx + r * 0.13), P(my + r * 0.19)], fill=(150, 30, 40))
     elif mood == "strain": d.rounded_rectangle([P(cx - r * 0.2), P(my - r * 0.05), P(cx + r * 0.2), P(my + r * 0.1)], radius=P(r * 0.04), fill=WHITE)
     elif mood in ("worried", "sad"): d.arc([P(cx - r * 0.18), P(my - r * 0.0), P(cx + r * 0.18), P(my + r * 0.22)], 200, 340, fill=WHITE, width=max(1, P(r * 0.05)))
     elif mood == "determined": d.line([(P(cx - r * 0.15), P(my)), (P(cx + r * 0.15), P(my - r * 0.02))], fill=WHITE, width=max(1, P(r * 0.05)))
@@ -99,7 +99,7 @@ def face(d, cx, cy, r, look=(0, 0), mood="calm", blink=False):
     else: d.arc([P(cx - r * 0.2), P(my - r * 0.18), P(cx + r * 0.2), P(my + r * 0.08)], 20, 160, fill=WHITE, width=max(1, P(r * 0.05)))
 # arm poses: (upper, lower) angle in degrees measured from straight down, + = outward; per side (left, right)
 POSES = {
-    "stand": ((14, 6), (14, 6)), "wave": ((14, 6), (150, 170)), "flex": ((92, 175), (92, 175)), "lift": ((168, 178), (168, 178)),
+    "stand": ((14, 6), (14, 6)), "wave": ((14, 6), (150, 170)), "flex": ((92, 175), (92, 175)), "lift": ((132, 176), (132, 176)),
     "push": ((95, 80), (95, 80)), "hug": ((70, 100), (70, 100)), "hold": ((20, -70), (20, -70)), "palms": ((40, 150), (40, 150)),
     "point": ((14, 6), (95, 95)), "cheer": ((150, 165), (150, 165)), "reach": ((120, 125), (120, 125)), "pull": ((60, 30), (60, 30)),
     "shrug": ((50, 120), (50, 120)), "fly": ((165, 178), (40, 30)), "float": ((60, 80), (60, 80)), "hands_hips": ((40, -40), (40, -40)),
@@ -184,7 +184,9 @@ def title(im, lines, t, y0=330, pop=0.35):
     if t < 0: return
     a = min(1, t / pop)
     for k, (txt, sz, col) in enumerate(lines):
-        y = y0 + sum(l[1] * 1.12 for l in lines[:k]); sc = 1 + 0.18 * (1 - eout(a))
+        y = y0 + sum((lines[j][1] + lines[j + 1][1]) * 0.56 for j in range(k)); sc = 1 + 0.18 * (1 - eout(a))
+        tw = ImageDraw.Draw(im).textlength(txt, font=font(sz)) / K
+        if tw > 800: sz = sz * 800 / tw
         f = font(sz * sc)
         def fn(dd, txt=txt, y=y, f=f, col=col):
             dd.text((P(540), P(y)), txt, font=f, fill=col + (int(255 * a),), anchor="mm", stroke_width=P(4), stroke_fill=(10, 10, 25, int(255 * a)))
@@ -288,7 +290,7 @@ def camera(im, u, move="push", amt=0.08, pt=(540, 960), shake=0.0, T=0.0, dutch=
     elif move == "drift": z = z0 + amt * 0.5 + amt * 0.5 * e; cx, cy = pt[0] + 30 * math.sin(u * 2), pt[1]
     else: z = z0; cx, cy = pt
     if shake: cx += shake * math.sin(T * 61) * 1.0; cy += shake * math.cos(T * 47)
-    cw, ch = W / z, H / z; cx = min(max(cx, cw / 2), W - cw / 2); cy = min(max(cy, ch / 2), H - ch / 2)
+    cw, ch = W / z, H / z; cx = min(max(cx, cw / 2), W - cw / 2); cy = min(max(cy, ch / 2), H - ch / 2, 150 + ch / 2)
     if dutch:
         im = im.rotate(dutch * (0.5 + 0.5 * e), resample=Image.BILINEAR, center=(P(cx), P(cy)))
         cw, ch = cw / 1.08, ch / 1.08
@@ -308,9 +310,10 @@ def make_groups(words, n=4):
         if len(cur) >= n or x[0][-1:] in '.,?!"' or x[0].endswith("..."): G.append(cur); cur = []
     if cur: G.append(cur)
     return G
-def subtitle(o, T, words, groups, y=1560):
+def subtitle(o, T, words, groups, y=1470, cut=None):
     g = next((g for g in groups if words[g[0]][1] - 0.08 <= T <= words[g[-1]][2] + 0.25), None)
     if not g: return
+    if cut is not None and words[g[-1]][2] < cut + 0.05 and T >= cut: return
     d = ImageDraw.Draw(o); f = ImageFont.truetype(BOLD, 60)
     parts = [(words[i][0].replace("...", "…").strip('"'), words[i][1] - 0.08 <= T) for i in g]
     full = " ".join(p for p, _ in parts); tw = d.textlength(full, font=f); x = W / 2 - tw / 2

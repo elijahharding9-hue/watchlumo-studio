@@ -35,3 +35,4 @@
 - 2026-12-02 sun-full: 'What if the sun never set?' 1:43 documentary style (Daniel voice), built, not posted yet
 - 2026-12-02 last-person: 'What if you were the last person on Earth?' 1:13 STICKMAN style test (Daniel voice), built for the morning, not posted yet
 - 2026-12-02 thoughts: 'What if you could hear 1,000,000 thoughts?' 1:43 stickman, first video on the Stickadox formula (rule 17), not posted yet
+- 2026-12-02-2339 | 'What if you were 1,000,000x stronger?' 1:50, FIRST full Stickadox-look video (engine/sx.py + engine/strong.py, 61 shots, Daniel voice) | made, vidIQ draft abefbd6b for 3 Dec 17:00 UK (YT+TikTok), needs his yes
