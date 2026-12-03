@@ -517,21 +517,21 @@ def s_hug(im, t, u):
     sparkles(im, t, 540, 1050, 10, 380, (255, 210, 180))
 def s_leave(im, t, u):
     im.paste(space(9, (540, 2300, 900))); y = lerp(1650, 1150, ease(u))
-    character(im, 540, y, 0.7, t, "determined", (0, -1), (255, 140, 70), pose="fly", legs="float")
+    character(im, 540, y, 0.7, t, "determined", (0, -1), None, pose="fly", legs="float", suit=True)
     glow(im, lambda dd: dd.polygon([(P(500), P(y + 20)), (P(580), P(y + 20)), (P(540), P(y + 420))], fill=(255, 190, 120, 170)), 24)
     title(im, [("LEAVE EARTH?", 110, CREAM)], t - 0.1, 380)
 def s_space(im, t, u):
-    im.paste(space(12)); character(im, 540 + 40 * math.sin(t * 0.8), 1250, 0.6, t, "calm", (0.4, 0.2), pose="float", legs="float", bob=False)
+    im.paste(space(12)); character(im, 540 + 40 * math.sin(t * 0.8), 1250, 0.6, t, "calm", (0.4, 0.2), pose="float", legs="float", bob=False, suit=True)
     pill(im, 540, 380, "NOTHING TO BREAK", 56, t - 0.2)
 def moon_set(im):
     im.paste(space(15, (760, 520, 260))); d = D(im); d.ellipse([P(-700), P(1350), P(W + 700), P(3800)], fill=(150, 150, 170))
     for x, y, r in ((200, 1500, 50), (800, 1600, 70), (520, 1800, 40)): d.ellipse([P(x - r), P(y - r * 0.4), P(x + r), P(y + r * 0.4)], fill=(120, 120, 140))
 def s_watch(im, t, u):
-    moon_set(im); character(im, 420, 1500, 0.62, t, "sad", (1, -0.8), pose="sit", legs="sit")
+    moon_set(im); character(im, 420, 1500, 0.62, t, "sad", (1, -0.8), pose="sit", legs="sit", suit=True)
 def s_alone(im, t, u):
     def b():
         im = grad((4, 6, 20), (18, 14, 50)); moon_set(im); return im
-    im.paste(bg("alone", b)); character(im, 540, 1450, 0.2, t, "sad", (1, -1), pose="sit", legs="sit")
+    im.paste(bg("alone", b)); character(im, 540, 1450, 0.2, t, "sad", (1, -1), pose="sit", legs="sit", suit=True)
     title(im, [("ALONE.", 150, CREAM)], t - 0.15, 960)
 def s_needle(im, t, u):
     im.paste(grad((10, 20, 40), (4, 10, 24))); d = D(im); soft_light(im, 540, 900, 300, (90, 220, 255), 120); d = D(im)

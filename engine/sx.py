@@ -106,7 +106,7 @@ POSES = {
     "cup": ((18, -80), (25, -70)), "phone": ((14, 6), (25, -95)), "sit": ((25, -40), (25, -40)),
 }
 def character(im, x, fy, s, t, mood="calm", look=(0, 0), ring=None, hood=HOOD, pose="stand", legs="stand", ph=0.0, hair=None,
-              blinkoff=0.0, arms=None, flip=False, coat=False, lean=0.0, bob=True):
+              blinkoff=0.0, arms=None, flip=False, coat=False, lean=0.0, bob=True, suit=False):
     """Front-view actor. fy = feet y. s = scale (1 = ~720 px tall). legs: stand/run/walk/jump/crouch/float/sit/stepback."""
     d = D(im); br = (3 * math.sin(t * 1.8 + ph) if bob else 0) * s; L = ((14, 6), (14, 6))
     ap = arms or POSES.get(pose, L)
@@ -142,12 +142,17 @@ def character(im, x, fy, s, t, mood="calm", look=(0, 0), ring=None, hood=HOOD, p
         for sg in (-1, 1): leg(sg, (x + sg * 50 * s, fy), (x + sg * 60 * s, hipy + 10 * s))
     top = fy - 560 * s + br + (hipy - (fy - 300 * s))
     tx = x + dx
-    body = COAT if coat else hood
+    body = COAT if coat else ((222, 226, 234) if suit else hood)
     d.rounded_rectangle([P(tx - 85 * s), P(top), P(tx + 85 * s), P(hipy + 20 * s)], radius=P(55 * s), fill=body)
     if coat: d.line([(P(tx), P(top + 40 * s)), (P(tx), P(hipy + 18 * s))], fill=(190, 196, 206), width=P(5 * s)); d.polygon([(P(tx - 30 * s), P(top + 5 * s)), (P(tx), P(top + 70 * s)), (P(tx + 30 * s), P(top + 5 * s))], fill=(70, 110, 170))
     else:
         d.rounded_rectangle([P(tx - 87 * s), P(hipy - 25 * s), P(tx + 87 * s), P(hipy + 22 * s)], radius=P(16 * s), fill=tuple(max(0, c - 40) for c in body))
         d.rounded_rectangle([P(tx - 45 * s), P(top + 170 * s), P(tx + 45 * s), P(top + 215 * s)], radius=P(14 * s), fill=tuple(max(0, c - 25) for c in body))
+    if suit:
+        rect(d, tx - 50 * s, top + 70 * s, tx + 50 * s, top + 160 * s, HOOD, 14 * s)
+        for k in range(3): circ(d, tx - 25 * s + k * 25 * s, top + 115 * s, 8 * s, [(90, 220, 255), (255, 200, 90), (120, 230, 140)][k])
+        rect(d, tx - 87 * s, hipy - 25 * s, tx + 87 * s, hipy + 22 * s, (170, 176, 190), 16 * s)
+        for sg in (-1, 1): rect(d, tx + sg * 95 * s - 22 * s, top + 30 * s, tx + sg * 95 * s + 22 * s, top + 230 * s, (180, 186, 200), 16 * s)
     sh = top + 40 * s
     hands = []
     for k, sg in enumerate((-1, 1)):
@@ -167,6 +172,13 @@ def character(im, x, fy, s, t, mood="calm", look=(0, 0), ring=None, hood=HOOD, p
     if coat:   # glasses for scientists
         for sg in (-1, 1): d.ellipse([P(hx0 + sg * hr * 0.36 - hr * 0.27), P(hy0 - hr * 0.33), P(hx0 + sg * hr * 0.36 + hr * 0.27), P(hy0 + hr * 0.23)], outline=(140, 200, 255), width=max(1, P(hr * 0.04)))
     face(d, hx0, hy0, hr, look, mood, blink=((t + blinkoff) % 3.4) < 0.11 and t > 0.3)
+    if suit:   # glass helmet on its own layer so the face stays fully visible
+        hrr = hr * 1.28
+        rect(d, hx0 - hr * 0.95, hy0 + hr * 0.9, hx0 + hr * 0.95, hy0 + hr * 1.25, (200, 204, 214), hr * 0.15)
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); g = ImageDraw.Draw(lay)
+        g.ellipse([P(hx0 - hrr), P(hy0 - hrr), P(hx0 + hrr), P(hy0 + hrr)], fill=(150, 200, 255, 38), outline=(210, 235, 255, 235), width=max(2, P(7 * s)))
+        g.arc([P(hx0 - hrr * 0.8), P(hy0 - hrr * 0.85), P(hx0 + hrr * 0.6), P(hy0 + hrr * 0.6)], 200, 250, fill=(255, 255, 255, 200), width=max(2, P(10 * s)))
+        glow_lay(im, lay, 4)
     return {"head": (hx0, hy0, hr), "hands": hands, "hip": (tx, hipy), "top": top}
 def big_head(im, x, y, r, t, mood="calm", look=(0, 0), ring=None, hood=HOOD, hair=None):
     """Close-up: head fills the frame, hoodie shoulders below."""
