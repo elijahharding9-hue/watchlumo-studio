@@ -17,20 +17,6 @@ Ten. Nine. Eight... Three. Two...
 Would you take the cure... or keep the speed?
 Facts: walking 1.4 m/s x 1,000,000 = 1,400 km/s; London-New York 5,570 km = 4 s; Earth 40,075 km = 29 s; 1,000,000 s = 11.6 days. https://en.wikipedia.org/wiki/Preferred_walking_speed
 
-## 3. What if you woke up 1,000 years in the future?  [WAITING FOR OWNER OK] (v5, no museum wake-up, no Day labels)
-Title: What If You Woke Up 1,000 Years In The Future? ⏳ | TikTok: You wake up 1,000 years in the future… would you stay or go home? 👇 #whatif #future #animation #story #fyp
-Script:
-Everyone you know has been gone for a thousand years... and you just woke up.
-You fell asleep in your own bed. You open your eyes in a white room, and a stranger is staring at you.
-You say hello. He has no idea what you just said. A thousand years ago, English sounded so different we couldn't understand a word of it. Now the old language is yours.
-You look outside. There are no cars. No roads. Just silent pods flying between buildings covered in trees.
-You pay for a snack with the coins in your pocket. The shopkeeper calls them treasure.
-Then a storm knocks out every screen in the city. Nobody here has ever been lost before. But you have. "EVERYONE, FOLLOW ME!" You lead a hundred people home by the stars.
-A month later, you find where your street used to be. It's a forest. And in a museum, you see your family's name... under a sign that says "ancient people".
-That night, the scientists bring a machine. One trip home. But you can never come back.
-The machine is humming.
-Ten. Nine. Eight... Three. Two...
-Would you stay in the future... or go home?
-Facts: Old English (~1,000 years ago) is unreadable to modern speakers without study. https://en.wikipedia.org/wiki/Old_English
+## NEXT TOPIC: What if you had an IQ of 1,000? (Stickadox's 1.3M-view topic). Owner dropped the Future script (5 Dec).
 
-## Still to write: 4, 5, 6, 7, 8, 10, 11, 12, 13, 14
+## Still to write: 5, 6, 7, 8, 10, 11, 12, 13, 14
