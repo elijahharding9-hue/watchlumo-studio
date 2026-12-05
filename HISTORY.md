@@ -37,3 +37,4 @@
 - 2026-12-02 thoughts: 'What if you could hear 1,000,000 thoughts?' 1:43 stickman, first video on the Stickadox formula (rule 17), not posted yet
 - 2026-12-02-2339 | 'What if you were 1,000,000x stronger?' 1:50, FIRST full Stickadox-look video (engine/sx.py + engine/strong.py, 61 shots, Daniel voice) | made, vidIQ draft abefbd6b for 3 Dec 17:00 UK (YT+TikTok), needs his yes
 - 2026-12-05-2140 | 'What if you were 1,000,000x faster?' 1:01, Stickadox look (engine/faster.py, 29 shots, Daniel voice), owner-approved script | made, vidIQ draft 84e80cdd for 5 Dec 22:20 UK (YT+TikTok), needs his yes
+- 2026-12-05 22:20 | Faster remade with Brady J voice + no Day markers (owner). Daniel version went up on YouTube (pvrENRlQJQo) before the switch; TikTok cancelled. Owner posting the Brady version himself.
