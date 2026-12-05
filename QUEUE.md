@@ -1,7 +1,7 @@
 # Script queue (top = next). Only build scripts marked APPROVED by the owner.
 # Owner's picks for 6-12 Dec (5 Dec): 1 faster, 3 1000 years future, 4 IQ 1000, 5 never die, 6 1 inch tall, 7 invisible 24h, 8 fly 1000mph, 10 see 10s future, 11 talk to animals, 12 Moon for a year, 13 1000 lives, 14 breathe underwater.
 
-## 1. What if you were 1,000,000x faster?  [APPROVED by owner 5 Dec, LOCKED] (v4)
+## 1. What if you were 1,000,000x faster?  [DONE 5 Dec, made as 2026-12-05-2140, do not build again]
 Title: What If You Were 1,000,000x Faster? ⚡ | TikTok: What if you were 1,000,000x faster? Would you take the cure or keep the speed? 👇 #whatif #superpower #animation #story #fyp
 Script:
 You just ran around the entire planet... before your toast popped.
