@@ -11,7 +11,7 @@ Usage resets every **Saturday 9pm UK**. Last week it ran out on Wednesday. The p
 1. Skip step 1 (topic research) and step 1a's long analysis. Only refresh the LEARNINGS scoreboard if it hasn't been done today.
 2. Take the TOP script in `QUEUE.md` marked `APPROVED`. Use it word for word (no rewrite). Then remove it from the queue.
 3. If `QUEUE.md` has no approved script: write ONE short script (150-180 words, HOOK RULE below) for the `NEXT TOPIC` (or the next of the owner's picks), save it to QUEUE.md, send it to the owner with SendUserMessage ("Here's the script for today's video, OK to make it?"), and end the turn. Build it only if he says yes in that session. Do not write a second version unless he asks.
-4. Build in the **Stickadox look** (`engine/sx.py`, copy `engine/strong.py`). **60-80 seconds (owner: keep them short)**, **35-45 shots**, reuse existing sets. Voice: Daniel `8GmsjNWRZ3Rk8VmRpvBZ`, eleven_v4, ONE generation.
+4. Build in the **Stickadox look** (`engine/sx.py`, copy `engine/strong.py`). **60-80 seconds (owner: keep them short)**, **35-45 shots**, reuse existing sets. Voice: **Brady J `eVbXsk380msCd98VvvmQ`** (owner picked him over Daniel, 5 Dec), eleven_v4, ONE generation.
 5. Checks, kept light: one contact sheet, ONE reviewer subagent pass, one round of fixes, then render. No second review loop.
 6. Upload, draft (YouTube + TikTok, same time), send the mp4 + "Post it?".
 
