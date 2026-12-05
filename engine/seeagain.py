@@ -100,7 +100,7 @@ def s_morning(im, t, u):
     gtext(im, 540, 560, "4,112", 150, MINT); bubble(im, 300, 1650, "Morning!", 64, min(1, t / 0.2), (420, 1560), speech=True)
 def s_tick(im, t, u):
     im.paste(grad((10, 14, 24), (4, 6, 12))); soft_light(im, 540, 900, 600, MINT, 70)
-    k = t - (wt("ticks down") - at("it ticks down")) - 0.25; n = "4,112" if k < 0 else "4,111"
+    k = t - (wt("eleven") - at("it ticks down")); n = "4,112" if k < 0 else "4,111"
     if 0 < k < 0.22: glitch(im, n, 900, 230)
     card(im, n, 1.0, MINT, None, y=900, sz=230)
     if k > 0: gtext(im, 760, 1080, "-1", 90, LOW, min(1, k * 3))
@@ -119,7 +119,7 @@ def s_driver(im, t, u):
     im.paste(street()); d = D(im); rect(d, 120, 760, 1100, 1560, (230, 180, 50), 50); rect(d, 160, 820, 640, 1180, (150, 200, 230), 20); rect(d, 700, 820, 1060, 1180, (150, 200, 230), 20)
     for x in (300, 900): circ(d, x, 1560, 90, (30, 30, 36)); circ(d, x, 1560, 36, (140, 140, 150))
     ch = character(im, 400, 1330, 0.55, t, "smile", (0.5, 0), hood=(60, 90, 80), pose="hold", bob=False)
-    rect(D(im), 160, 1120, 640, 1180, (150, 200, 230), 0); tag(im, ch, 1, 1.6)
+    rect(D(im), 160, 1120, 640, 1180, (150, 200, 230), 0); tag(im, ch, 1, 2.4)
     pill(im, 540, 380, "BUS DRIVER", 56, t - 0.1, (90, 16, 20), WHITE, LOW)
 def s_visit(im, t, u):
     im.paste(living()); d = D(im); rect(d, 640, 1150, 1000, 1460, (110, 60, 60), 40); rect(d, 600, 1080, 680, 1460, (120, 66, 66), 30)
@@ -159,7 +159,7 @@ def s_knock(im, t, u):
     gtext(im, 540, 300, "KNOCK KNOCK", 90, CREAM, min(1, t * 3))
 def s_grandoor(im, t, u):
     im.paste(doorway(True)); d = D(im); rect(d, 320, 400, 760, 1560, (255, 220, 160), 8); soft_light(im, 540, 1000, 500, (255, 220, 160), 120)
-    ch = grandad(im, 540, 1560, 0.9, t, "smile", (0, 0.2), pose="wave"); tag(im, ch, 3, 1.4, LOW)
+    ch = grandad(im, 540, 1560, 0.9, t, "smile", (0, 0.2), pose="wave"); tag(im, ch, 3, 2.4, LOW)
 def s_two(im, t, u):
     im.paste(grad((20, 8, 12), (6, 4, 8))); soft_light(im, 540, 900, 600, LOW, 70)
     k = t - 0.45; n = "3" if k < 0 else "2"
@@ -169,7 +169,7 @@ def s_two(im, t, u):
 def s_either(im, t, u):
     s_testing(im, t, u, 2); d = D(im)
     for k in range(3): y = 760 + k * 150; line(d, [(210, y - 30), (270, y + 30)], LOW, 10); line(d, [(270, y - 30), (210, y + 30)], LOW, 10)
-    gtext(im, 540, 500, "2", 120, LOW); gtext(im, 540, 1350, "IT GOES DOWN", 76, LOW, min(1, t * 2)); gtext(im, 540, 1450, "EITHER WAY", 76, LOW, min(1, t * 2 - 0.3))
+    gtext(im, 540, 500, "2", 120, LOW); gtext(im, 540, 1160, "IT GOES DOWN", 80, LOW, min(1, t * 2)); gtext(im, 540, 1260, "EITHER WAY", 80, LOW, min(1, t * 2 - 0.3))
 def s_run(im, t, u):
     im.paste(street()); shade(im, (10, 10, 30), 60); hlines(im, t, 18, (255, 220, 200), 3, -1, 150, 900, 1700)
     character(im, 540 + 30 * math.sin(t * 2), 1700, 0.95, t, "determined", (1, 0), pose="run", legs="run", lean=55)
@@ -177,7 +177,7 @@ def s_run(im, t, u):
 def s_opens(im, t, u):
     im.paste(doorway(False)); d = D(im); op = ease(t / 0.8); rect(d, 320, 400, 320 + 440 * (1 - op), 1560, (120, 80, 60), 8)
     rect(d, 320 + 440 * (1 - op), 400, 760, 1560, (255, 220, 160), 8); soft_light(im, 540, 1000, 500 * op, (255, 220, 160), 120)
-    if op > 0.5: ch = grandad(im, 600, 1560, 0.9, t, "shock", (-0.3, 0.2), pose="stand"); tag(im, ch, 2, 1.4, LOW)
+    if op > 0.5: ch = grandad(im, 600, 1560, 0.9, t, "shock", (-0.3, 0.2), pose="stand"); tag(im, ch, 2, 2.4, LOW)
     character(im, 200, 1800, 0.75, t, "sad", (1, -0.4), pose="stand")
 def s_hug(im, t, u):
     im.paste(doorway(False)); d = D(im); rect(d, 320, 400, 760, 1560, (255, 220, 160), 8); soft_light(im, 540, 1100, 650, (255, 200, 140), 160)
@@ -191,7 +191,7 @@ def s_one(im, t, u):
 def s_dontlet(im, t, u):
     im.paste(doorway(False)); d = D(im); rect(d, 320, 400, 760, 1560, (255, 220, 160), 8); soft_light(im, 540, 1100, 650, (255, 200, 140), 160)
     ch = grandad(im, 610, 1620, 0.95, t, "smile", (-1, 0.3), pose="hug"); character(im, 440, 1680, 0.8, t, "sad", (1, -0.3), pose="hug")
-    tag(im, ch, 1, 1.5, LOW, a=0.5 + 0.5 * abs(math.sin(t * 2)))
+    tag(im, ch, 1, 2.6, LOW, a=0.6 + 0.4 * abs(math.sin(t * 2)))
     if t > 1.2: shade(im, (0, 0, 0), int(min(220, (t - 1.2) * 140)))
 S = [
     ("what if you", s_hook, "pull", 0.08, (540, 1000), {}),
