@@ -11,7 +11,7 @@ Usage resets every **Saturday 9pm UK**. Last week it ran out on Wednesday. The p
 1. Skip step 1 (topic research) and step 1a's long analysis. Only refresh the LEARNINGS scoreboard if it hasn't been done today.
 2. Take the TOP script in `QUEUE.md` marked `APPROVED`. Use it word for word (no rewrite). Then remove it from the queue.
 3. If `QUEUE.md` has no approved script: do NOT write one. Send the owner one short SendUserMessage ("Queue's empty, send me a yes on these ideas: ..." with 4 one-line ideas) and stop.
-4. Build in the **Stickadox look** (`engine/sx.py`, copy `engine/strong.py`). **as long as the approved script (Stickadox style, about 1:30-2:00)**, **about 45-55 shots**, reuse existing sets. Voice: Daniel `8GmsjNWRZ3Rk8VmRpvBZ`, eleven_v4, ONE generation.
+4. Build in the **Stickadox look** (`engine/sx.py`, copy `engine/strong.py`). **60-80 seconds (owner: keep them short)**, **35-45 shots**, reuse existing sets. Voice: Daniel `8GmsjNWRZ3Rk8VmRpvBZ`, eleven_v4, ONE generation.
 5. Checks, kept light: one contact sheet, ONE reviewer subagent pass, one round of fixes, then render. No second review loop.
 6. Upload, draft (YouTube + TikTok, same time), send the mp4 + "Post it?".
 
@@ -25,4 +25,5 @@ Sun 20% · Mon 35% · Tue 50% · Wed 65% · Thu 80% · Fri 90%.
 - Never delete a video before 24 hours.
 
 ## Style (locked)
+HOOK RULE (owner, 5 Dec): line 1 must grab instantly: the craziest image or claim, mid-action, no build-up and no "Not A. Not B. X." opener. Scripts about 150-180 words.
 "What if YOU ___ [big number]?", day-by-day mini-scenes, a hero moment, a twist, and a CHOICE ending ("Would you keep it or take the cure? 👇") for comments. Best performers: 1,000,000x Stronger (TikTok 3,276 views, 133 likes; YouTube 60% stayed), Gravity Off 5 Seconds (TikTok 2,304).
