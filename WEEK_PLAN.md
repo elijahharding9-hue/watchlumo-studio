@@ -1,0 +1,28 @@
+# WatchLumo week plan (owner-approved 5 Dec 2026). OVERRIDES CLAUDE.md where they differ.
+
+Usage resets every **Saturday 9pm UK**. Last week it ran out on Wednesday. The plan exists so it lasts all 7 days.
+
+## Rhythm
+- **2 videos a day** (owner chose this on 5 Dec 2026). Automatic runs at **10:23** (post about **13:00**) and **15:23** (post about **18:00**) UK, YouTube + TikTok in one vidIQ draft. The owner still says yes to each post.
+- **Saturday 9pm planning chat** (owner + Claude, live): stats check, pitch ideas, owner picks about 12, scripts written and OK'd, then put in `QUEUE.md`.
+- **Saturday daytime**: no building. Post anything left in the queue.
+
+## What each automatic run does
+1. Skip step 1 (topic research) and step 1a's long analysis. Only refresh the LEARNINGS scoreboard if it hasn't been done today.
+2. Take the TOP script in `QUEUE.md` marked `APPROVED`. Use it word for word (no rewrite). Then remove it from the queue.
+3. If `QUEUE.md` has no approved script: do NOT write one. Send the owner one short SendUserMessage ("Queue's empty, send me a yes on these ideas: ..." with 4 one-line ideas) and stop.
+4. Build in the **Stickadox look** (`engine/sx.py`, copy `engine/strong.py`). **60-80 seconds**, **35-45 shots**, reuse existing sets. Voice: Daniel `8GmsjNWRZ3Rk8VmRpvBZ`, eleven_v4, ONE generation.
+5. Checks, kept light: one contact sheet, ONE reviewer subagent pass, one round of fixes, then render. No second review loop.
+6. Upload, draft (YouTube + TikTok, same time), send the mp4 + "Post it?".
+
+## Usage brakes
+If the owner says usage is past these lines (or a run hits a usage error), drop to **1 video a day** until the reset:
+Sun 20% · Mon 35% · Tue 50% · Wed 65% · Thu 80% · Fri 90%.
+
+## Rules that save usage
+- One video = one fresh chat. Never build two videos or test a new style in one chat.
+- No experiments (new styles, other channels) Sunday-Thursday.
+- Never delete a video before 24 hours.
+
+## Style (locked)
+"What if YOU ___ [big number]?", day-by-day mini-scenes, a hero moment, a twist, and a CHOICE ending ("Would you keep it or take the cure? 👇") for comments. Best performers: 1,000,000x Stronger (TikTok 3,276 views, 133 likes; YouTube 60% stayed), Gravity Off 5 Seconds (TikTok 2,304).

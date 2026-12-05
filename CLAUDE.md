@@ -1,5 +1,7 @@
 # WatchLumo Studio: automatic Shorts pipeline (runbook)
 
+> **READ `WEEK_PLAN.md` FIRST. It overrides this file** (2 videos a day, build only APPROVED scripts from `QUEUE.md`, Stickadox look, 60-80s, light checks, usage brakes).
+
 You are making ONE finished YouTube Short for the WatchLumo channel (UK owner, nearly 18) without him present, then asking him for a single "yes" to post it. Follow every step. The quality bar is his: if a shot looks messy, fix it before he sees it.
 
 ## The bar: Glass Planet
