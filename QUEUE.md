@@ -26,7 +26,7 @@ Title: What If You Woke Up 1,000 Years In The Future? ⏳ | TikTok: You wake up 
 Script:
 You fall asleep tonight. When you wake up, your phone is in a museum. Behind glass. With a little sign that says "ancient tablet". Because you've been asleep for a thousand years.
 Day one. A man walks in and says something. You smile and say hello. He stares at you like you just barked. A thousand years ago, English sounded so different you wouldn't understand a single word of it. Now you're the one nobody understands.
-Day three. They teach you their language with a headset in one afternoon. You step outside. No roads. No cars. Just silent pods gliding through the sky, and trees growing on top of every building. You try to pay for a snack with the coins in your pocket. The shopkeeper puts them in a museum.
+Day three. They teach you their language with a headset in one afternoon. You step outside. No roads. No cars. Just silent pods gliding through the sky, and trees growing on top of every building. You try to pay for a snack with the coins in your pocket. The shopkeeper gasps and calls them treasure.
 Day seven. A storm knocks out every screen in the city. Nobody knows where they are. Nobody has ever been lost before. But you have. You climb onto a roof, find the stars, and shout "EVERYONE, FOLLOW ME!" You lead a hundred people home with no map at all.
 Day thirty. You're famous. The kid from the past. Millions watch you on screens in the sky. You're the only person alive who remembers the world you came from.
 But then you go looking for your home. Your street is gone. Your town is a forest. And on a stone wall in a museum, you find your family's name... under a sign that says "ancient people".
