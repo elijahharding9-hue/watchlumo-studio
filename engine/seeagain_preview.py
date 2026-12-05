@@ -23,14 +23,15 @@ def number(im, x, y, n, sz, a=1.0, col=MINT):
     title(im, [(f"{n:,}", sz, col)], 1.0 if a >= 1 else a, y)
 def shot1(im, t):   # wide: you come down, mom at the counter, a glowing number above her head; title card
     im.paste(kitchen_dark()); d = D(im)
-    character(im, 720, 1600, 0.78, t, "smile", (-0.6, 0.2), hood=PURPH, hair="bun", pose="cup")
-    ch = character(im, 260, 1720, 0.62, t, "shock" if t > 1.4 else "calm", (1, -0.6), ORANGE_ if False else HOOD, pose="stand")
-    if t > 1.2: number(im, 720, 860, 4112, 74, min(1, (t - 1.2) / 0.4))
+    character(im, 540, 1640, 0.8, t, "smile", (-0.6, 0.2), hood=PURPH, hair="bun", pose="cup")
+    ch = character(im, 170, 1760, 0.6, t, "shock" if t > 1.4 else "calm", (1, -0.6), ORANGE_ if False else HOOD, pose="stand")
+    if t > 1.0: soft_light(im, 540, 1000, 220, MINT, int(90 * min(1, (t - 1.0) / 0.4))); number(im, 540, 960, 4112, 96, min(1, (t - 1.0) / 0.4))
     rect(D(im), 120, 190, 960, 560, (14, 18, 40, 230), 40, MINT, 4)
     title(im, [("HOW MANY TIMES", 66, CREAM), ("WILL YOU SEE THEM", 66, CREAM), ("AGAIN?", 118, MINT)], 1.0, 255)
 def shot2(im, t):   # close-up: mom's face, the number ticks 4,112 -> 4,111
     im.paste(kitchen_dark()); shade(im, (10, 8, 20), 60)
-    big_head(im, 540, 1180, 300, t, "smile", (0.2, 0.1), hood=PURPH, hair="bun")
+    circ(D(im), 540, 880, 105, HEAD); big_head(im, 540, 1200, 300, t, "smile", (0.2, 0.1), hood=PURPH, hair="bun")
+    soft_light(im, 540, 560, 300, MINT, 70)
     tick = TICK - T2; n = 4112 if t < tick else 4111
     k = t - tick
     if k > 0 and k < 0.25:
@@ -39,7 +40,7 @@ def shot2(im, t):   # close-up: mom's face, the number ticks 4,112 -> 4,111
     if k > 0: title(im, [("-1", 80, (255, 100, 100))], min(1, k * 3), 720)
 def frame(T):
     im = Image.new("RGBA", (W * K, H * K))
-    if T < T2: shot1(im, T); u = T / T2; o = camera(im, u, "push", 0.08, (600, 1000), 0, T)
+    if T < T2: shot1(im, T); u = T / T2; o = camera(im, u, "push", 0.08, (540, 1000), 0, T)
     else:
         t = T - T2; shot2(im, t); u = t / (DUR - T2); sh = 8 * max(0, 1 - (t - (TICK - T2)) / 0.4) if t > TICK - T2 else 0
         o = camera(im, u, "pull", 0.06, (540, 900), sh, T)
