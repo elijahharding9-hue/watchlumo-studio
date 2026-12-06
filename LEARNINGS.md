@@ -158,3 +158,30 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
   13. Beck Weathers: left for dead on Everest overnight, then walked back into camp (1996).
   14. WHAT IF: "What if you traveled 1,000 years into the future and came back?" (light-speed lane, thread: your little brother is now old).
   15. Poon Lim: 133 days alone on a raft in the ocean (1942); fishing with a nail hook.
+
+32. **THE ALGORITHM PLAYBOOK (6 Dec 2026, owner: "this YouTube is your account, try break the algorithm"). Research + our own channel. Every video and every decision follows this.**
+- **HOW SHORTS GET PUSHED (YouTube's own description, via Todd Sherman, plus 2026 guides):** each Short goes to a small "seed" test group. The ONE number that decides if it widens is **"viewed vs swiped away"** (Studio: "How many chose to view"). Then average % viewed (loops count, over 100% is possible), then shares and comments. There's no click-through rate on Shorts: no thumbnail is clicked, frame 1 IS the thumbnail. Posting time and frequency don't matter. Deleting and re-uploading is not a fix. A Short can take off days later.
+- **The bars:** under about 60% viewed means it stays in the seed test (1-2K views). 70%+ means it gets pushed wider. 80%+ is viral territory. APV target is 80%+ on 40s, 100%+ with a loop.
+- **OUR DIAGNOSIS (public counts, 6 Dec):** 34 Shorts, 76 subs. **31 of 34 sit at 1.0-1.8K views = the seed test, never widened.** It's not bad luck, it's the first second. Only 3 broke out, and they share one thing: **an impossible-sounding claim about YOU/your world, true, visual in frame 1**:
+  - "You've Never Actually Touched Anything" 5.3K (best ever)
+  - "The Planet Where It Rains Glass" 4.5K
+  - "What If It Rained for 100 Years Straight?" 2.8K
+  - Zack D's biggest are the same type ("Why Your Stomach Growls" 4.9M, "How Far Could Your DNA Stretch?" 7M, "How Handshakes Transfer Bacteria" 8.1M).
+- **PROBLEM 2: we've changed lane almost daily** (space, facts, crime, horror, what-if, true story; 6 looks in a week). The system learns who to seed from past videos' viewers. Constant pivots mean it never finds our audience. **FIX: one lane for at least 15 videos.**
+- **THE LANE (pick this): "IMPOSSIBLE BUT TRUE", stickman marker style.** Two formats in it, alternating:
+  - A) true stories that sound made up (Juliane, Roy, Okene, Larry Walters...)
+  - B) "you" facts that sound false ("You've never touched anything", "You're a different person every 7 years?", "Your body glows").
+  - Same look, voice, title style and end question every time so viewers (and the system) recognise us. Different story each time, which keeps us clear of YouTube's July 2026 "inauthentic / template content" demonetisation rule (it targets the same characters in the same situation over and over, low-value AI farms). Real research, real narration, and a varied story = safe.
+- **FIRST SECOND CHECKLIST (no video ships without all 5):**
+  1. Frame 0 already moving, showing the impossible thing (not a title card, not a set-up).
+  2. The hook as big on-screen text for the first ~2s (works with the sound off).
+  3. Voice starts on frame 0, line 1 at most 8-10 words, sounds false.
+  4. Something changes every ~1s for the first 5s.
+  5. The title says the same impossible fact in plain words (past tense for true stories), with one emoji.
+- **KEEP THEM WATCHING:** one open question held to the end. The last line flows back into the first (loop). Choice question in the last 2s for comments. Something every viewer would SEND to a friend ("you won't believe this is real") = shares, which TikTok weighs above likes.
+- **LENGTH: the data disagrees, so we TEST it.** Galloway (5,400 Shorts, 2023): 50-60s did best. Quso (108K Shorts): 11-20s peak. Virlo (10.8K Shorts, Oct 2026): under 15s and 90s-3min both beat 30-90s. Stickadoxy's hits are all ~2.5 min. Ours: 110-145 words held 63-86% viewed, 200+ words held 48-60%. **Test: alternate ~40s (130 words) and ~90s (250 words, only for stories with a real middle) and compare viewed % + APV at 48h.**
+- **SEQUELS:** any Short past 3K views (3x our usual) gets a follow-up in the same lane within 48h (Stickadoxy's IQ 1000 → 1,000,000 → 100M made the channel).
+- **MEASURE EVERY VIDEO at 48h:** ask the owner for the Studio screenshot of "chose to view" % + APV (Windsor can't see "stayed to watch"; engaged/views is the proxy, and its YouTube quota runs out). Log it in the scoreboard. Two videos in a row under 60% viewed = change the hook style, not the lane.
+- **LONG VIDEOS:** one a week in the same lane (e.g. "7 People Who Survived The Impossible"). Link each Short to it with the Shorts "related video" link so Shorts viewers become long-video watch time and subs.
+- **Honest note:** nobody "hacks" this. There's no hidden setting. The algorithm is just viewers voting in the first second; the only lever is making frame 1 + line 1 impossible to swipe past, then staying in one lane long enough to be learned.
+- **NEXT 7 VIDEOS (the test plan):** alternate A/B formats, alternate 40s/90s, all stickman, all through the 5-point checklist. Topics from rule 31's list + "you" facts. Review at video 7.
