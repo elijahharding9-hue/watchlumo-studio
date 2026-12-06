@@ -85,6 +85,9 @@ Also read GAME_PLAN.md (the agreed long-video plan). Then read, in order: `WEEK_
   6. Limit: 3 YouTube uploads a day through vidIQ.
 - **Commit trailer lines** go on every commit (see the system's attribution instructions).
 
+## UPDATE 6 Dec ~midnight: READ LEARNINGS rules 40-41 FIRST (why Ep1 failed + the plan)
+- This week: WatchLumo stickman Shorts only. Okene live 7 Dec 1pm. Then the look A/B test (rule 41).
+
 ## UPDATE 6 Dec ~11:15pm: Days Later Ep1 PAUSED
 - Script approved + voice generated and aligned (jobs/dayslater-ep1, words.json). Do NOT regenerate voice.
 - 2D engine (engine/ep1.py) judged not good enough by owner: "too many mess ups, weird animations, no animations". Don't keep patching it.
