@@ -13,7 +13,7 @@ WORDS = json.load(open(f"{JOB}/words.json"))
 WS = [x[0].lower().strip('.,?!":') for x in WORDS]
 def at(phrase, n=0):
     q = phrase.lower().split(); hits = [i for i in range(len(WS)) if WS[i:i + len(q)] == q]; return WORDS[hits[n]][1] - 0.1
-END = WORDS[-1][2] + 2.0
+END = WORDS[-1][2] + 4.5
 YEL, SKY, NIGHT, ROAD, GRASS, BROWN = (255, 226, 70), (130, 205, 240), (24, 28, 58), (110, 110, 118), (110, 165, 85), (130, 86, 52)
 HOOD = (70, 120, 200); SUIT = (235, 238, 242)
 def bg(p, col): p.d.rectangle([0, 0, W * SS, H * SS], fill=col)
@@ -742,6 +742,6 @@ if __name__ == "__main__":
         pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "19", "-preset", "veryfast", "-pix_fmt", "yuv420p", out + "_tmp.mp4"], stdin=subprocess.PIPE)
         for fr in range(int(round(a * FPS)), int(round(min(b, END) * FPS))):
             T = fr / FPS; o = frame(T)
-            if T > END - 0.6: o = Image.blend(Image.new("RGB", (W, H)), o, max(0, (END - T) / 0.6))
+            if T > END - 1.5: o = Image.blend(Image.new("RGB", (W, H)), o, max(0, (END - T) / 1.5))
             pr.stdin.write(o.tobytes())
         pr.stdin.close(); pr.wait(); os.rename(out + "_tmp.mp4", out); print("ok", out)
