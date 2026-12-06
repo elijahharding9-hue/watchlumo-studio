@@ -62,7 +62,7 @@ Then read, in order: `WEEK_PLAN.md` (overrides CLAUDE.md), `LEARNINGS.md` (rules
 - **Audio:** the workspace can't download ElevenLabs links.
   - Write the URL to `jobs/<slot>/audio_url.txt` (must be a TOP-LEVEL folder `jobs/<name>/`, not nested) and push.
   - The GitHub Action fetch-audio commits `raw.mp3`. Run `git pull` until it appears.
-- **Prep:** `silenceremove ... stop_silence=0.15` plus atempo, then `vo.wav` (48k) and `vo16.wav` (16k mono). Align with pocketsphinx (aligner in the old chat's scratchpad; a copy of its logic is in `engine/align_template.py`, add ARPAbet entries for missing words).
+- **Prep:** `silenceremove ... stop_silence=0.15` plus atempo, then `vo.wav` (48k) and `vo16.wav` (16k mono). Align with pocketsphinx with `python3 engine/align.py <workdir with vo16.wav> <script_plain.txt>` (writes words.json; add ARPAbet entries to its PR dict for missing words).
 - **Render:** 2 halves in parallel (2 CPUs).
 - **Mix:** voice loudnorm I=-15, FX at 0.65 (`engine/lib/sfx.py`: whoosh, boom, ding, pop), alimiter 0.8.
 - **Posting via vidIQ** (0 research credits until 28 Dec; drafting, upload and publish are free):
