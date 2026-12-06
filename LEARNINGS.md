@@ -123,3 +123,38 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
 29. **DIRECTION CHECK (owner, 6 Dec 2026, after Juliane was posted: the plane flew BACKWARDS, "rookie mistake").** Anything that moves (planes, cars, boats, people walking, animals) must travel the way its nose/face points, and the background must scroll the opposite way. Stills can't show this: before sending, watch every moving shot in the real video (or render 3 frames per moving shot and compare positions). Add it to the reviewer checklist. **OWNER RULE (6 Dec 2026): everything that moves goes LEFT TO RIGHT** (faces right, travels right, background scrolls left). Planes, cars, boats, walkers, animals, falling things drifting sideways: all rightward.
 
 30. **PACE (owner, 6 Dec 2026, on Lightning 7 Times: "a bit fast", script "could have been better").** 170 words + atempo 1.06 + 6 quick strike cards felt rushed. Next time: about 130-150 words, atempo 1.0-1.03 (no more speed-up), and fewer separate title cards (put a counter in the corner of the action shot instead).
+
+31. **CHANNEL RESEARCH (6 Dec 2026, built-in browser, public view counts). Hit = 3x+ the channel's median, flop = under 1/3 (ignoring Shorts under 3 days old).**
+- NOTE: `@Stickadox` is a different comedy channel (1.35K subs). The real one is **`@stickadoxy`** (14.8K subs, 48 Shorts, median about 34K views).
+- **Stickadoxy hits:** IQ 1,000,000 (1.4M), 99.999% Speed of Light (626K), IQ 100,000,000 (534K), 1000 Years of Knowledge (237K), Live 10,000 Years (211K), Aliens IQ 1000 (174K), Woke Up 500 Years in the Future (149K), Rain 100 Years (116K), Earth 100x Bigger (105K).
+- **Stickadoxy flops:** WW2 D-Day 1944 (654), $1 Cancer Cure (2.8K), Cancer Cure (3.4K), 1000x Brainpower (4.9K), 100% of Your Brain (6.7K), 1,000,000 Years of Knowledge (6.9K), Predict 1000 Years (7K), Clones (7.8K), IQ 999 (8K), Fell Off a Cruise Ship (8.2K). Dec uploads are sliding overall (AI Turned Evil 1.2K): sequel fatigue.
+- Their pattern: every video is 148-179s. Hook = "What if YOU [huge number]?" then "Imagine waking up tomorrow..." then "Not one week. Not one month. FOR ONE HUNDRED YEARS!". **Hits = YOU + a giant number + TIME (future, centuries, light speed), with one emotional thread** (the light-speed one: you promise your 8-year-old daughter you'll be back). **Flops = serious real-world issues (cancer, WW2), realistic survival (cruise ship), and the 3rd+ rewording of the same idea (brainpower / 100% brain / IQ 999).** First frame: a big character face close-up or one glowing word ("FREE WILL"), dark navy.
+- **Zack D. Films** (29.9M subs, median about 4.5M): true-story hits Trapped In A Car With No Brakes (10M, 74s), She Poisoned Her Opponent With Mercury (5.1M, 28s), Why This Morgue Left The Light On (5M), Entertainers Took Charge As The Ship Sank (4.3M, 33s). Flops: Why People Wait Until Problems Get Worse (86K), Woman Donates A Kidney And Gets Fired (427K, 53s), How An Elephant Trunk Works (976K). Almost all 28-38s. Titles = a plain past-tense sentence of the craziest fact + one emoji, never "what if". First frame = a close-up face or the subject, no text. **Flops are slow "why" lessons and sad injustice; hits are danger + a body/survival twist.**
+- **Stick Knows** (4.95K subs, stickman history, median about 1.1K, 47-59s): hits Sports Fans Who Nearly Ended Rome (1.9K), King Tut Skipped Gym (1.6K), Caesar Told His Kidnappers To Raise His Ransom (1.4K), Dragged 72 Ships Over a Hill (1.3K). Flops: Caesar Got Every Warning (96), Caesar's Last Work Meeting (195), Egypt's Queen Asked the Enemy for a Husband (238). **Hits = one absurd ACTION + a number in the title; flops = famous stories everyone already knows told straight.**
+- `@paperhours17`: a brand-new animated survival channel already doing Juliane-style stories ("17 years old, alone in the jungle", "Lightning hit her plane at 10,000 feet") at 0-630 views. Proof the topic isn't enough: the title must state the impossible thing.
+- **OUR TRUE-STORY FORMULA (stickman, 130-150 words, about 45-55s):**
+  1. TITLE: a past-tense statement of the impossible fact with a number. "He Survived 3 Days At The Bottom Of The Ocean", not "The Story of Harrison Okene". No "what if" on true stories.
+  2. FRAME 1 + LINE 1: the impossible moment itself, mid-action, under 10 words ("A baby fell four floors. Onto the same man. Twice."). Voice from frame 0.
+  3. LINE 2: "And this really happened." (the true-story bait; it's what makes "sounds made up" work).
+  4. ROLL BACK to an ordinary moment (breakfast, the job, the weather), then the story flows forward with ONE thread, in literal detailed scenes, one shot per phrase.
+  5. ONE clear number on screen as a corner counter (days, feet, years), not separate title cards.
+  6. TWIST that recontextualises (the survival detail nobody expects, or the ironic ending), a different twist type each video.
+  7. CHOICE question for comments ("Would you have jumped?").
+  - Avoid: war-heavy / medical-tragedy topics, stories everyone already knows (Titanic sinking itself, Caesar), slow "why" explanations.
+- **For "what if" videos:** use Stickadoxy's winning lane, YOU + giant number + TIME, with one emotional person-thread, at OUR length (130-150 words). Don't do a 3rd version of any idea.
+- **15 RANKED TOPICS (true stories unless marked; web-check every fact before scripting):**
+  1. Harrison Okene: trapped about 60 hours in an air bubble inside a sunk tugboat on the seabed (2013).
+  2. Larry Walters: flew a lawn chair tied to 45 weather balloons to about 16,000 ft near LAX (1982).
+  3. Joseph Figlock: two babies fell from windows onto the same man a year apart (Detroit, 1930s; hedge details).
+  4. Violet Jessop, "Miss Unsinkable": aboard the Olympic crash, the Titanic AND the Britannic sinking, and lived.
+  5. Ann Hodges: a meteorite crashed through her roof and hit her on her sofa (1954).
+  6. Mauro Prosperi: lost about 9 days in the Sahara in a sandstorm mid-race, ended up in another country (1994).
+  7. Hiroo Onoda: kept hiding in the jungle for 29 years because nobody told him the war was over (light on war, about the not-knowing).
+  8. Vincenzo Peruggia: hid in a cupboard overnight and walked out of the Louvre with the Mona Lisa under his smock (1911).
+  9. WHAT IF: "What if you slept for 1,000 years?" (YOU + number + TIME, thread: the note you left your MOM).
+  10. Frane Selak: "world's luckiest unluckiest man", 7 near-death escapes then won the lottery (heavily disputed, hedge: "he says").
+  11. Charles Joughin: the Titanic baker who drank whisky and treaded freezing water for hours (twist angle, not the sinking).
+  12. Mike the Headless Chicken: lived 18 months after losing his head (1945-47); keep it cartoony, no gore.
+  13. Beck Weathers: left for dead on Everest overnight, then walked back into camp (1996).
+  14. WHAT IF: "What if you traveled 1,000 years into the future and came back?" (light-speed lane, thread: your little brother is now old).
+  15. Poon Lim: 133 days alone on a raft in the ocean (1942); fishing with a nail hook.
