@@ -259,6 +259,10 @@ def face(c, cx, cy, r, w, look=(0, 0), expr="calm", hair="short", hcol=(30, 28, 
         c.line([(ex - er * 1.0, by + sg * er * 0.15), (ex + er * 1.0, by - sg * er * 0.15)], max(1, w * 0.9))
     mx, my = cx + look[0] * r * 0.05, cy + r * 0.5
     if expr == "shock": c.ell(mx, my, r * 0.13, r * 0.17, (110, 40, 50), w * 0.7)
+    elif expr == "happy": c.d.chord([P(mx - r * 0.26, my - r * 0.12), P(mx + r * 0.26, my + r * 0.3)], 0, 180, fill=(110, 40, 50), outline=INK, width=max(1, int(w * 0.7 * SS)))
+    elif expr == "cry":
+        c.d.arc([P(mx - r * 0.18, my), P(mx + r * 0.18, my + r * 0.2)], 200, 340, fill=INK, width=max(1, int(w * 0.8 * SS)))
+        for sg in (-1, 1): c.ell(cx + sg * r * 0.36, cy + r * (0.32 + 0.25 * ((TT * 0.8 + (sg > 0) * 0.5) % 1)), r * 0.05, r * 0.08, (120, 190, 240), 0)
     elif expr == "worried": c.d.arc([P(mx - r * 0.18, my), P(mx + r * 0.18, my + r * 0.2)], 200, 340, fill=INK, width=max(1, int(w * 0.8 * SS)))
     else: c.line([(mx - r * 0.12, my), (mx + r * 0.12, my)], max(1, w * 0.8))
 POSES = {
@@ -275,11 +279,18 @@ def figure(c, X, Z, spec, hero=False):
     sd = spec.get('seed', 0); bob = 0.008 * math.sin(TT * 3 + sd)
     walking = spec.get("pose") == "walk"; ph = TT * 7.5 + sd
     if walking: bob = 0.025 * abs(math.sin(ph))
-    fy = lambda y: (y - 0.12 + bob) if y >= 0.8 else y * 0.85
+    SIT = 0.4 if spec.get('sit') else 0.0
+    fy = lambda y: (y - 0.12 + bob - SIT) if y >= 0.8 else y * 0.85
     U = lambda dx, y: proj(X + dx * s, fy(y) * s, Z)
     shadow(c, X, Z, 0.3 * s, 0.5 * s)
     top, pants, shoe = spec["top"], spec.get("pants", (54, 62, 90)), spec.get("shoe", (238, 238, 238))
-    for sg in (-1, 1):
+    if SIT:   # seated: knees up, shins down to the ground
+        top, pants, shoe = spec["top"], spec.get("pants", (54, 62, 90)), spec.get("shoe", (238, 238, 238))
+        for sg in (-1, 1):
+            c.poly([U(sg * 0.02, 0.82), U(sg * 0.2, 0.82), U(sg * 0.2, 0.62 + SIT / 0.85 * 0 ), U(sg * 0.03, 0.62)], fog(pants, Z), w * 0.7) if False else None
+            kn = proj(X + sg * 0.12 * s, 0.48 * s, Z - 0.25 * (-1 if spec.get("back") else 1)); c.limb([U(sg * 0.1, 0.82), kn, proj(X + sg * 0.13 * s, 0.05 * s, Z - 0.3 * (-1 if spec.get("back") else 1))], max(1.5, k * 0.17), fog(pants, Z), w * 0.6)
+            a = proj(X + sg * 0.14 * s, 0.03 * s, Z - 0.3 * (-1 if spec.get("back") else 1)); c.ell(a[0], a[1], 0.12 * k, 0.06 * k, fog(shoe, Z), w * 0.6)
+    for sg in ((-1, 1) if not SIT else ()):
         pp = ph + (0 if sg > 0 else math.pi)
         lift = 0.1 * max(0, math.sin(pp)) if walking else 0
         dz = -0.3 * math.cos(pp) if walking else 0   # foot steps toward/away from camera
@@ -309,6 +320,7 @@ def figure(c, X, Z, spec, hero=False):
     for (el, ha, sh) in ((pose[0], pose[1], (-0.25, 1.2)), (pose[2], pose[3], (0.25, 1.2))):
         c.limb([U(*sh), U(*el), U(*ha)], max(1.5, k * 0.09), fog(top, Z), max(0.5, w * 0.35))
         p = U(*ha); c.ell(p[0], p[1], 0.055 * k, 0.055 * k, fog((250, 245, 239), Z), w * 0.5)
+    if spec.get("prop"): spec["prop"](c, U(*pose[3]), k)
     ph = pose[4]
     if ph:
         hx, hy = {"both": (0, 1.1), "R": pose[3], "L": pose[1]}[ph]
