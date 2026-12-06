@@ -62,9 +62,9 @@ def air_room(p, t, level, x0=120, x1=960, top=520, bot=1500, glowon=True):
     p.poly([(x1 - 200, top), (x1 - 80, top), (x1 - 90, top + 90), (x1 - 190, top + 90)], (225, 225, 230), 6)
     p.circle(x1 - 140, top + 130, 55, fill=(225, 225, 230), w=6)
     rect(p, x0 + 40, top, x0 + 70, top + 160, (150, 150, 160), 5)
-def hours_counter(p, n):
-    rect(p, 700, 60, 1040, 190, (20, 20, 30), 7)
-    p.text(870, 115, f"{int(n)} HOURS", 64, YEL)
+def hours_counter(p, n, y=60):
+    rect(p, 700, y, 1040, y + 130, (20, 20, 30), 7)
+    p.text(870, y + 55, f"{int(n)} HOURS", 64, YEL)
 def diver(p, x, y, s, t, beam=True):   # swims RIGHT, horizontal
     k = math.sin(t * 6)
     if beam:
@@ -88,7 +88,7 @@ def s_hook(p, t):   # frame 1: upside-down boat on the seabed, cutaway, him brea
     for k in range(2): u = (t * 1.2 + k / 2) % 1; p.circle(650 + 40 * u, level - 160 - u * 120, 18 + 16 * u, fill=(220, 235, 245), w=4)
     bubbles(p, t, 0, 130, 5, 4); bubbles(p, t, 950, W, 5, 6)
     fish(p, (t * 160) % 1300 - 150, 1700, 0.8, t)
-    hours_counter(p, min(60, t * 60))
+
     label(p, "3 DAYS", 290, YEL, 200, 10); label(p, "AT THE BOTTOM", 445, (255, 255, 255), 84, 8); label(p, "OF THE OCEAN", 525, (255, 255, 255), 84, 8)
 def s_lived(p, t):   # big face, eyes snap open, AND LIVED
     underwater(p, t, (20, 70, 110)); bubbles(p, t, n=16)
@@ -306,7 +306,7 @@ def s_end(p, t):   # would you ever go back in the water? (loops back to the oce
     person(p, 260, 1050, 0.75, t, "shock", "stand", look=(1, 1), hair="curly", shirt=(226, 92, 52))
     p.text(760, 750, "YOU?", 140 + 10 * math.sin(t * 5), RED, 6)
     label(p, "WOULD YOU EVER", 230, INK, 100); label(p, "GO BACK IN?", 360, RED, 130)
-S = [("he spent three", s_hook, 1.12, 1.0, 0), ("and lived", s_lived, 1.0, 1.1, 8), ("and this really", s_true, 1.0, 1.06, 10),
+S = [("he spent three", s_hook, 1.05, 1.0, 0), ("and lived", s_lived, 1.0, 1.1, 8), ("and this really", s_true, 1.0, 1.06, 10),
      ("it's four fifty", s_clock, 1.0, 1.08, 0), ("harrison is the", s_cook, 1.0, 1.06, 0), ("on a tugboat", s_tug, 1.0, 1.06, 0),
      ("and he's in", s_toilet, 1.0, 1.06, 0), ("the whole boat", s_roll, 1.0, 1.08, 6), ("water smashes in", s_smash, 1.0, 1.1, 14),
      ("the boat flips", s_flip, 1.0, 1.06, 8), ("and sinks a", s_sink, 1.0, 1.06, 0), ("to the seabed", s_seabed, 1.0, 1.08, 10),
