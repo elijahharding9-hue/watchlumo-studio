@@ -10,7 +10,7 @@ JOB = os.environ.get("JDIR", "/home/claude/jul")
 WORDS = json.load(open(f"{JOB}/words.json"))
 WS = [x[0].lower().strip('.,?!":') for x in WORDS]
 def at(phrase, n=0):
-    p = phrase.lower().split(); hits = [i for i in range(len(WS)) if WS[i:i + len(p)] == p]; return WORDS[hits[n]][1] - 0.1
+    p = phrase.lower().split(); hits = [i for i in range(len(WS)) if WS[i:i + len(p)] == p]; return WORDS[hits[n]][1] - 0.1 if len(hits) > n else 0.0   # safe when imported as a library by other videos
 END = WORDS[-1][2] + 1.4
 SKY, STORM = (130, 205, 240), (70, 76, 112)
 G1, G2, G3, G4 = (36, 92, 60), (52, 128, 70), (84, 160, 80), (120, 186, 90)
