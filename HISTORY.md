@@ -1,0 +1,49 @@
+# Posted / made videos (newest first). Check this before picking a topic: never repeat one.
+- 2026-12-01-1230 Oxygen vanished for 5 seconds, 5 Seconds #3 (made 30 Nov night, vidIQ draft e42a9628 for 1 Dec 12:30 UK, needs his yes)
+- 2026-12-01 Napoleon lost to rabbits, Absurd True History (made 30 Nov, draft for 1 Dec 18:30)
+- 2026-11-30 Gravity turned off, 5 Seconds #2 (made, posting 1 Dec)
+- 2026-11-30 Earth stopped spinning, 5 Seconds #1 (scheduled 30 Nov 15:00)
+- 2026-11-30 Rogue planets, Space Is Scary (scheduled 30 Nov 12:30)
+- 2026-11-30 Jumped into Jupiter, Space Is Scary (scheduled 30 Nov 10:00)
+- 2026-11-30 Iron rain WASP-76b (posted)
+- 2026-11-30 Lost in the Amazon Part 1 (posted, comments vote A water / B smoke)
+- 2026-11-29 KELT-9b hotter than most stars (posted)
+- 2026-11-29 TrES-2b darker than coal (made, not posted)
+- 2026-11-29 Why yawns are contagious (made, not posted)
+- 2026-11-29 Hiccups inner tadpole, rock from space, giant bugs, never touched anything, spy gadgets (posted)
+- Earlier: Glass planet (BEST: 4.4K views, 77 likes), Voyager 1 farthest thing, space dust, gold older than Earth, sun disappeared, casinos, pigeons, nicotine, monopoly, hot coffee, rats, Eiffel Tower, emu war
+- 2026-11-30 Lost in the Amazon Part 1 (choice story): deleted by owner after ~5 likes. Don't make Part 2 or repost it. If we try choices again, it must be a new video with the drama in the first second.
+- 2026-11-30 CRIME #1 Antwerp diamond heist caught by a half-eaten sandwich (93s, made; owner uploads manually to WatchLumo Crime)
+- 2026-11-30 CRIME #2 Alcatraz 1962: spoons and fake heads (85s, 33 shots, made)
+- 2026-11-30 SPACE Neptune diamond rain (made, queued in BACKLOG for 1 Dec 8:23 run)
+- 2026-11-30 What if it rained for 100 years (simulation, 43s, 17 shots, made; owner uploads)
+- 2026-11-30 Gravity turned off, TrES-2b darker than coal, Why yawns are contagious: all POSTED by the owner
+- 2026-11-30 5 seconds at the bottom of the ocean (made, BACKLOG 2)
+- 2026-11-30 Great Molasses Flood, Boston 1919 (made, BACKLOG 3)
+- 2026-11-30 22:55 | Why the second draw wins (gunslinger reactive advantage, Bohr toy pistols) | REJECTED by owner (animation not good enough), not posted
+- 2026-11-30 23:25 | Neptune rains diamonds | POSTED by owner manually (YouTube + TikTok). Removed from the 1 Dec 10:00 slot.
+- 2026-12-01 00:30 | HORROR test #1: smart speaker says goodnight to two people (original story, voice Callum N2lVS1w4EtoT3dr4eOWO, dark flat 2D) | made, for a NEW horror channel, not WatchLumo
+- 2026-12-01 00:20 | HORROR test #2: Three Knocks (Roblox-style 3D stills + 2D camera/knock shakes, Callum voice) | made in ~20 min, sent for verdict
+- 2026-12-01 00:20 | In-my-town 'Lies make you shorter' (Calvin voice) | STOPPED by owner before build: focus back on WatchLumo. Horror/3D pipeline kept in engine/horror3d for later.
+- 2026-12-01 01:05 | SPACE Cotton candy planet Kepler-51 (Glass-Planet formula: hook, 'imagine you're there', one thread, twist) | made, awaiting slot
+- 2026-12-01 14:24 | Mariana '5 seconds at the bottom of the ocean' YouTube (NGPcsTY2IQE) DELETED by owner ~25 min after going live (0 views at that point). TikTok copy still posted. Lesson: Shorts often show 0 for the first 1-2 hours; don't judge before 24h.
+- 2026-12-01 14:15 | Cotton Candy Planet POSTED by owner on YouTube manually (custom thumbnail). Studio 14:26: Sunscreen 1K/11 likes in 4.5h; Neptune 2K/35 likes in 15h; Rain 100y 2.2K; Earth stops spinning 1.7K. Channel 40.1K views / 235 watch hours (28d).
+- 2026-12-01 15:20 | 'Humans might not be from Earth' (our own script; hologram style + one-word captions + follow CTA; real twist = Bennu amino acids) | made
+- 2026-12-01 19:18 | Molasses Flood ('syrup') DELETED by owner ~1h after 18:00 ('it was ass'). Humans Might Not Be From Earth POSTED by owner on YouTube instead (~19:15). Note: owner's 'legit perfect' rating of h1 was about visuals; the topic or hook didn't hold up live.
+- 2026-12-01 23:00 | SPACE Raspberry cloud Sgr B2 (Cotton Candy formula + one-word captions) | made for 2 Dec
+- 2026-12-01 23:30 | No sleep for 11 days (Randy Gardner; owner-approved calm 'telling a mate' script, 58s) | made for 2 Dec
+- 2026-12-02 sun-full: 'What if the sun never set?' 1:43 documentary style (Daniel voice), built, not posted yet
+- 2026-12-02 last-person: 'What if you were the last person on Earth?' 1:13 STICKMAN style test (Daniel voice), built for the morning, not posted yet
+- 2026-12-02 thoughts: 'What if you could hear 1,000,000 thoughts?' 1:43 stickman, first video on the Stickadox formula (rule 17), not posted yet
+- 2026-12-02-2339 | 'What if you were 1,000,000x stronger?' 1:50, FIRST full Stickadox-look video (engine/sx.py + engine/strong.py, 61 shots, Daniel voice) | made, vidIQ draft abefbd6b for 3 Dec 17:00 UK (YT+TikTok), needs his yes
+- 2026-12-05-2140 | 'What if you were 1,000,000x faster?' 1:01, Stickadox look (engine/faster.py, 29 shots, Daniel voice), owner-approved script | made, vidIQ draft 84e80cdd for 5 Dec 22:20 UK (YT+TikTok), needs his yes
+- 2026-12-05 22:20 | Faster remade with Brady J voice + no Day markers (owner). Daniel version went up on YouTube (pvrENRlQJQo) before the switch; TikTok cancelled. Owner posting the Brady version himself.
+- 2026-12-05-2240 | 'What if you could see how many times you'll ever see someone again?' 57s, FIRST video on rule 19 (battery-video template), engine/seeagain.py, Brady J | made, sent to owner
+- 2026-12-06-0100 | 'What if every time you slept, you woke up one day earlier?' 54s, rule 19-21 template + new hook rules (frame 1 = phone FRIDAY->THURSDAY, voice from frame 0), loop twist ending, engine/backwards.py, Brady J | made, sent to owner (he posts manually)
+- 2026-12-06-0125 | 'What if you got a text from your own number?' 53s, FIRST full Look 2.0 video (engine/owntext.py + look2.py), no subtitles, loop twist, Brady J | made, sent to owner (he posts manually)
+- 2026-12-06-0225 | 'What if your bones disappeared?' 34s, FIRST video on rule 23 playbook (30-40s, hook text 2s, timer motif, X-ray look), engine/bones.py, Brady J | made, sent to owner. TEST: short physical-spectacle vs the ~55s story videos
+- 2026-12-06-0345 | 'What if you could freeze time?' (story version, owner-shaped: fun first, mystery number = your age twist, choice ending) 52s, Look 2.0, Daniel, engine/freeze.py | made, sent to owner
+- 2026-12-06-0515 | 'What if your IQ was 1,000?' 41s, ~130 words (rule 26 combo: power hook + short script), 21 phrase beats, Daniel, engine/iq.py | made, sent to owner
+- 2026-12-06 | The Girl Who Fell 2 Miles And Lived (Juliane Koepcke, true story) | stickman marker style (last_person look), Daniel voice, 51s, 32 shots
+- 2026-12-06 | Struck By Lightning 7 Times (Roy Sullivan, true story) | stickman marker style, Daniel voice, 57s, 31 shots, everything moves right
+- 2026-12-06 | LONG: What If You Were The Last Person On Earth? (Full Version) | stickman 16:9, Daniel voice (3 parts), 5:36, 99 shots, ISS twist

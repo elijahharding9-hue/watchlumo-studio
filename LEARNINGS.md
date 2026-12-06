@@ -1,0 +1,187 @@
+# WatchLumo LEARNINGS (the system teaches itself here)
+
+Every run reads this before picking a topic. Step 1a of CLAUDE.md updates it. Newest findings go at the top of "Log". Rules in "Current rules" are the ones the runs follow; change them only when the data says so (and write why in the Log).
+
+## Metrics (what we measure, and where)
+- **Swipe score** = engaged_views / views (Windsor `youtube` connector, `get_data`, last_28d; the trial only allows 30 days back). This is the closest thing to YouTube's "stayed to watch". Glass Planet's real "stayed to watch" was 75.4%, and its swipe score is 61%.
+- **Watch %** = average_view_percentage (above 100% means rewatches).
+- **Subs per 1K views** = subscribers_gained / views * 1000 (this tells us if the channel is gaining fans or just views).
+- **Likes per 1K views.**
+- vidIQ analytics give the same and more when credits are available (refill 28 Dec).
+
+## Current rules (learned from data)
+1. **The first second decides everything.** Viewers who stay usually rewatch (Watch % is 63-79% even on weak videos, and some curves start above 100%). Weak videos lose people at the swipe, not in the middle. So every hour of effort goes into frame 1 and line 1.
+2. **The impossible-claim test.** Line 1 must sound false or impossible on its own, with no context ("It rains glass sideways at five thousand miles an hour"). If it needs set-up ("Have you ever wondered why..."), rewrite it. The winners: Glass Planet, Emu War, Rats. The context-needed losers: Hot Coffee 31%, Monopoly 48%.
+3. **Space builds the channel.** Glass Planet gets 4.8 subs per 1K views; the facts videos get 0-1.6. Space stays the core.
+4. **Rotation** (approved by the owner 30 Nov 2026): Space Is Scary → 5 Seconds → Absurd True History (things like the Emu War, where a true story sounds made up; no WW2, no gore). Then repeat. Pick whichever of the three currently has the best swipe score more often.
+10. **THE STANDARD (owner, 30 Nov 2026: 'legit perfect, all the shots and angles'):** engine/m1.py (5 seconds at the bottom of the ocean) and engine/h1.py (Molasses Flood). Copy their structure for every new video: a mini-story script, a camera move in every shot, close-ups, POV hands and feet, action poses, zoom-throughs, countdown or counters, and a reviewer pass before rendering.
+9. **Visual variety (owner, 30 Nov 2026):** the videos felt 'all the same': a static camera, plain backgrounds, characters standing. Fix: CLAUDE.md 5b and engine/shots.py (camera moves every shot, close-ups, POV hands, action poses, zoom-throughs, depth layers, fewer labels).
+8. **Story, not a list (owner, 30 Nov 2026):** write every script as a mini-story happening to YOU, with small, relatable, sensory moments (waking up to rain on the window, shoes sinking into grass, a smell in your room, your best friend's family leaving). Each step needs a feeling or a personal detail, not just a fact. Never a robotic 'Day 1: X. Day 3: Y.' The visuals follow the same personal moments.
+7. **More scenes (owner, 30 Nov 2026):** a NEW scene or a big visual change every 1.5-2s. Never hold one screen while the voice keeps talking. Plan about 1 shot per sentence-part: for a 90s video, 40+ shots; for a 35s one, 18+. Every list in the script (tools, ingredients, names) gets one quick shot per item. Crime uses the bright 2D stickman style (the owner rejected the dark and realistic tests).
+6. **Long video trigger:** when any Short passes 10K views OR the channel passes 300 subscribers, tell the owner it's time for the first long video (8-10 min, "Every Planet That Could Kill You", reusing Short research and visuals). Until then, Shorts only (owner agreed 30 Nov 2026).
+5. **Score bar:** swipe score ≥ 55% is a hit, under 45% is a miss. Copy what hits; drop formats that miss twice.
+
+11. **THE SCRIPT FORMULA (owner, 1 Dec 2026, Cotton Candy Planet: "that script is elite"):** engine/cc1.py + jobs/2026-12-01-0050. Every script follows these beats:
+   1. HOOK = something cute, familiar or harmless made impossible ("a planet as light as COTTON CANDY"). Frame 1 shows that exact thing.
+   2. BAIT = "Imagine you're there." Put the viewer inside it straight away.
+   3. FUN BEAT = a relatable, sensory moment (grab a handful, soft "just like at the fair"). They're enjoying it.
+   4. TURN = "But then you look down..." The mood flips to danger in one line (no ground, you start sinking).
+   5. ONE REAL FACT, as simple numbers: the name (Kepler-51), then ONE comparison anyone gets (as big as Jupiter, 100x lighter). Show it as a picture (balance scale).
+   6. TWIST + IMAGE ENDING: a callback to the familiar thing ("like cotton candy in the rain") that loops back to the hook.
+   Rules: one thread only (no side facts like "it also orbits backwards"; owner said the ruby script was "all over the place"). The visuals follow the story literally: space, zoom in, standing, eating, looking down, sinking. About 100 to 115 words, about 35s.
+
+12. **REFERENCE: "Humans might not be from Earth" (Instagram, 50K likes, 61s), studied 1 Dec 2026.** What it does that we don't:
+   - The topic is about the VIEWER ("your body", "the sun burns you", "food makes you sick"), so they check it against themselves. It's debatable, which drives comments and shares.
+   - Captions show ONE WORD at a time in the centre (works with the sound off). We have no word captions: ADD THEM (centre, white, bold, under the main image).
+   - Minimal look: dark navy space, one glowing hologram-blue icon per beat (human outline, burger, sun, Earth), a small blue label tag above, a new icon every 1 to 1.5s, everything centred.
+   - Narration is dense and continuous, with no pauses.
+   - It ends on an open loop and a CTA ("follow the page to find out about..."), which turns viewers into followers.
+   Next tests: a "you" topic (your body or your brain plus space), word-by-word captions, a follow CTA on the last line, and keep facts honest (hedge fringe ideas).
+
+13. **ASK BEFORE BUILDING (owner, 1 Dec 2026):** never pick a topic and build it without his OK. First send him 3 to 4 topic options with their hook lines, and build only the one he picks. He also wants MASS-APPEAL topics that everyone already cares about (your body, sleep, death, the Moon or Sun disappearing, black holes and you, money, phones). Obscure space facts (Sgr B2 'raspberry cloud', HAT-P-7b) are "cool but most people won't care".
+
+14. **NEW DIRECTION (owner, 1 Dec 2026 23:09):** "professional, slow and clean, better details, not blocky; scripts must be professional." Chosen: CALM DOCUMENTARY narration (measured, no slang or jokey lines). Visual recommendation: DETAILED ILLUSTRATION (shading, textures, rich backgrounds, slow camera drifts, no bouncy moves). Do a style-test still first and get his OK before making full videos in it.
+
+## Scoreboard (last 28 days, Windsor, pulled 2026-11-30)
+| Video | Views | Swipe score | Watch % | Likes/1K | Subs/1K |
+|---|---|---|---|---|---|
+| Planet Where It Rains Glass | 2090 | 61.1% | 63.2% | 24.9 | 4.8 |
+| Baby Pigeons | 1231 | 48.6% | 64.4% | 21.9 | 1.6 |
+| Casinos No Clocks | 1251 | 48.2% | 78.7% | 19.2 | 0.0 |
+| Nicotine Never Existed | 1176 | 47.3% | 75.7% | 27.2 | 0.9 |
+Older (YouTube Studio screenshots, "stayed to watch"): Glass 75.4%, Emu War 62.8%, Rats 60.6%, Eiffel 56.2%, Casinos 53%, Voyager 52.4%, Pigeons 51.8%, Nicotine 50.4%, Monopoly 48.4%, Hot Coffee 31.1%. Channel average 56.9%.
+Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue planets, Earth stopped spinning. Score these on the next review.
+
+## Log
+- 2026-11-30: First self-review. Windsor confirmed as the WatchLumo channel. Glass Planet still leads on every metric that matters (swipe score and subs). The three facts videos have high Watch % but a weak swipe score, so their hooks fail and not their middles. Set rules 1-5 above.
+
+15. **LOCKED STYLE (owner, 2 Dec 2026: "that style is now it, keep it"):** the "Sun Never Set" look. Calm documentary narration (Daniel voice 8GmsjNWRZ3Rk8VmRpvBZ, eleven_v4), 1:30-2:00 "What if ___?" story following ONE named character through time (Stickadox-style arc: hook question → big one-word card → "imagine waking up" → fun → problems escalate → science twist → years later, old character + grandchild → ending question for comments). Visuals: engine/sun_v2.py (built on sun_full.py + sun_demo.py): warm graded flat-illustration sets built once at 2x, slow camera moves, front-view characters from person() (hair, hoodie, jeans, trainers, hands, simple faces), sparing navy pill labels, big Poppins word cards, bottom phrase subtitles, soft whooshes only. A full 1:43 video cost about 7% of the weekly Pro limit.
+16. **Motion + pacing (owner, 2 Dec 2026, on Sun v1: "images not moving, want more scenes, whoosh way too loud"):** a new shot every 2-3 s (~35 for 1:43), reusing each set with different framings (wide, then close on the clock/sign/face). Characters are drawn EVERY frame as actors (walking, waving, blinking, breathing, crowds moving, gauges rising), never baked still. Whooshes: soft band-passed air at about 0.1 amplitude, fx bus 0.5.
+
+17. **STICKADOX STUDY (2 Dec 2026, vidIQ data + transcript). Channel started ~1 Nov 2026, 61 Shorts in a month (~2/day), now 14.4K subs.**
+- Top: "What If You Had an IQ of 1000" 1.3M views (393x breakout, 2,182 comments), "IQ Reached 1,000,000" 1.4M, then sequels 100M (506K), 10M (129K), 1B: they milk a winner with escalating-number sequels.
+- PERSONAL POWER fantasies ("What if YOU had/could ___") massively beat nature/space disasters (Earth 100 suns 62K, sun disappeared 51K, 1000 ft tall only 24K). Every title has a BIG NUMBER. All 2:00-3:00 long.
+- Winning script formula (IQ 1000):
+  1. Hook: "What if you woke up tomorrow with X? Not A. Not B. X." (escalating negation works, data beats taste)
+  2. "Day one." Time markers (Day 1 / 3 / 7 / 30) but each is a vivid mini-SCENE, not a list item.
+  3. Concrete power-fantasy moments (chess vs grandmasters, spotting errors in a 600-page textbook).
+  4. A hero moment with shouted dialogue ("EVERYONE, GET OUT!" building collapses, 20 saved).
+  5. Escalation to world-scale (billion-dollar company, world knows your name).
+  6. TWIST = a moral dilemma with a catch (AI saves millions but watches everyone forever).
+  7. Countdown "10... 9... 8... 3, 2, 1" for tension.
+  8. Ending = a binary CHOICE ("Would you activate it or destroy it?"), which drives comments.
+
+18. **LOCKED LOOK (owner, 2 Dec 2026: "way better"): the Stickadox look.** Black round heads with big white oval eyes, small black pupils, white brows and mouth; main character in an ORANGE hoodie (226,92,52), thin black legs, white trainers; side characters in muted blue/purple hoodies; moody navy/purple night gradients, stars, lit city skylines; soft glow rings around heads (cyan = curious, orange/red = danger); glowing navy thought/speech bubbles; Poppins Bold titles in cream + warm yellow with glow. Engine: engine/sx_demo.py (look) + engine/sx_thoughts.py (full video). Scripts follow rule 17 (Stickadox formula). Replaces the documentary (rule 15) and stickman looks.
+
+19. **OWNER'S GOLD STANDARD (5 Dec 2026): "What if your life had a battery percentage?" (Stickadox, 73s, ref NzoVMe67nps).** Owner: "visuals unbelievable, concept is class". Why it works, and why our power-fantasy lists ("Faster") felt "poor, not fun":
+- CONCEPT = one simple, original RULE with a visible NUMBER (a battery % over every head; at 0% you die). Not a superpower montage.
+- It's a MYSTERY the viewer solves with "you": see the number -> everyone has one (neighbour 64%, best friend 91%, MUM 32%) -> a stranger hits 1% and drops = proof it's real (~33s) -> EXPERIMENTS in threes (sleep 12h: nothing / exercise: nothing / healthiest meal: nothing) -> the discovery (an argument with your boss: 87% -> 86%; extreme stress costs battery, PERMANENTLY) -> you change your life, it still drains -> open ending ("Day 5", 78%), begging for part 2.
+- Calm, plain narration. No jokes, no shouting, no hero rescue, no "Day 3" jumps for their own sake.
+- VISUALS: one recurring UI motif (the battery) in almost every shot, so the number changing IS the "something new every second"; dark moody navy/brown sets with warm windows; small figure in a big set, then a big face close-up reaction every ~5-8s; full-screen clean UI cards (giant battery, "EXPERIMENT LOG" checklist that gets ticked/crossed, red "PERMANENT" stamp, "-1%" ticks); soft blur/depth of field; a glitch on "no change". Cuts every 2-3s, slow camera.
+- Template for every new script: "What if [a hidden rule of life became visible as a number]?" -> discover -> everyone has one (someone you love is low) -> proof it's deadly real -> 3 experiments that fail -> the real rule (twist) -> cost -> open ending / choice.
+
+20. **Twist endings (owner, 5 Dec 2026):** 'See them again' was 'really good' but needed 'a twist or a better end'. Fix that landed: flip who the story is about in the last line (grandad: "I know. I can see them too." ...he's looking at YOUR number: 1). Every script ends on a twist that recontextualises the whole video, not a soft emotional fade.
+
+21. **LOOK LOCKED (owner, 6 Dec 2026): the dark battery-video look** used in "See Them Again" (engine/seeagain.py): moody navy/brown sets, glowing number motif, big face close-ups, full-screen UI cards, red/mint glow. A bright outlined "toon" test (engine/toon_test.py, copying a 3D-camera cartoon reference) was rejected as "nothing like it": our 2D code engine can't match 3D-camera productions, so don't chase that style. Revisit only with a Blender test after a usage reset.
+
+22. **LOOK 2.0 LOCKED (owner, 6 Dec 2026: "so much better"), replaces rule 21's flat look. Engine: engine/look2.py.** Real light sources (sunset window + light shaft on the floor, lamp cones, glowing windows, add_light/shaft), warm/cool grade, vignette + grain; ONLY two shot sizes: tiny figures in big wide sets OR huge rim-lit close-ups (gold rim ring) with a heavy depth-of-field blur behind; thin stick characters in blue shirts (stick/bigface); the rule's number/date glows ABOVE the head (diegetic, like the battery). Almost no on-screen text: no title boxes, no pill labels. Detailed reusable sets: bedroom_sunset, street_dusk (add kitchen-with-lamp, city night, lab as needed).
+
+23. **THE BLOW-UP PLAYBOOK (research, 6 Dec 2026). Every video is built to these numbers.**
+- The gate is VIEWED vs SWIPED AWAY (our engaged_views/views). Industry benchmarks (not official, but they match our own data exactly): ~55% viewed = capped around 500-2K views (that's us: 47-60%), 70%+ = YouTube keeps expanding, 80%+ = viral. Target 70%+.
+- Second signal: average % viewed / view duration. Loops push it over 100% (replays count as views since 31 Mar 2025). Paddy Galloway data: high-AVD Shorts massively outperform.
+- YouTube (Todd Sherman): posting time and frequency don't matter, deleting/reposting is treated as spam, Shorts look for a "seed audience" and can take off later. TikTok: watch time/completion, rewatches, shares and saves outweigh likes.
+- LENGTH: 30-40 seconds (Zack D. Films, 20M avg views, sub-minute animated curiosity). Our 55-60s versions sit at ~55% viewed. Cut the middle, keep setup -> one test -> twist.
+- FIRST 2 SECONDS: frame 0 already moving, a face/number on screen, the hook as big on-screen text for the first ~2s (no subtitles otherwise), voice from frame 0, line 1 <= 8 words and impossible-sounding. No context, no intro.
+- Something changes every ~1-1.5s for the first 5s. One open question held until the last 2 seconds; the last line/frame flows straight back into the first (loop).
+- Series: when a video beats 65% viewed, make Part 2 / a sequel with a bigger number within 48h (Stickadox: IQ 1000 -> 1,000,000 -> 100M).
+- Measure: 48h after each post, pull engaged/views + avg % viewed (Windsor) and log it; drop formats under 55%, double down on 65%+.
+
+24. **VOICE LOCKED: Daniel 8GmsjNWRZ3Rk8VmRpvBZ** (owner, 6 Dec 2026, after hearing Brady vs Daniel on the same Bones script). Early TikTok signal: 1,000,000x Faster = 561 views, 44 likes (7.8% like rate, ~2x our usual) and a "cure" comment within 4h: the binary CHOICE ending gets people commenting their answer. Keep choice/twist endings.
+
+25. **CONSTANT MOTION RULE (owner, 6 Dec 2026, angry: "basically a still image for loads of talking... how many times do I have to say").** One shot PER PHRASE (~1-1.5s, ~30+ beats per 50s), never one shot per sentence. Every phrase is shown LITERALLY as an action ("walk over" = a walk cycle, "move him" = carrying him, "for hours" = a spinning clock). Characters always animate (walk cycles, gesturing arms, head turns, jumps), plus particles, ticking numbers and a camera that tracks the action. A held picture with a slow zoom is a fail.
+
+26. **OWN-CHANNEL SCRIPT MINING (6 Dec 2026, script word counts vs Windsor stats).**
+| Script | Words | Stayed (swipe) | Avg % viewed |
+|---|---|---|---|
+| Rain 100 years | 142 | 51% | 86% |
+| Neptune diamonds | 118 | 56% | 83% |
+| Cotton candy | 111 | 57% | 71% |
+| Sunscreen planet | 133 | 47% | 63% |
+| Last person on Earth | 199 | 48% | 60% |
+| 1,000,000x Stronger | 357 | 60% | 57% |
+| Sun never set | 284 | 54% | 55% |
+| 1,000,000 Thoughts | 280 | 60% | 48% |
+- LENGTH drives % viewed: every 110-145-word script held 63-86%; every 200+ word script held 48-60%. Keep scripts ~110-150 words (~35-45s).
+- HOOK TYPE drives stayed %: "What if YOU woke up with [huge power]" got the channel's joint-best stayed (60%) twice; "There's a planet where..." space hooks 47-57%.
+- Best combo we haven't shipped yet: the 60%-stay "you + huge power" hook in a ~130-word script (Stronger's hook, Rain's length).
+- TOMORROW (owner's PC on, built-in browser): research Stickadox + similar channels, hits vs flops, transcripts + views -> build the formula table.
+
+27. **DETAILED, LITERAL SCENES IN EVERY VIDEO (owner, 6 Dec 2026: "the vid is better now with that... I want that for every vid").** Every line is shown in a real, specific, detailed place doing exactly what the voice says: "at breakfast" = the kitchen (engine/sets2.py kitchen_morning) with you seated at the table eating cereal; "at school" = the classroom_day set with kids at desks. Props and set-dressing are what let viewers imagine it. Add new sets to sets2.py whenever a script needs a place (living room, corridor, hospital, park, car...), never a vague backdrop. Long video: NOT Freeze Time (owner: "ass") - pick the long topic from research.
+
+28. **STICKMAN MARKER STYLE LIKED (owner, 6 Dec 2026, on the Juliane Koepcke true story: "I like that style a lot, that vid's good").** Engine: `engine/juliane.py` (self-contained, the newest version of the `last_person.py` look): wobbly marker outlines that "boil", white round heads with hair variants (long/bun/curly/hard hat/hair blown up when falling), flat colours, Permanent Marker labels with ink stroke, marker subtitles at the bottom, a white pop on every cut, shake on impacts. Made with ONE shot per phrase (32 shots / 51s), every shot literal and detailed (x-ray for "broken collarbone", one bare foot for "one shoe", a blurred view for "glasses are gone", 92 heads greying out to 1). True story + this look = a strong combo. TRIAL: the owner chose to make the next few videos in this style and compare the stats against Look 2.0.
+
+29. **DIRECTION CHECK (owner, 6 Dec 2026, after Juliane was posted: the plane flew BACKWARDS, "rookie mistake").** Anything that moves (planes, cars, boats, people walking, animals) must travel the way its nose/face points, and the background must scroll the opposite way. Stills can't show this: before sending, watch every moving shot in the real video (or render 3 frames per moving shot and compare positions). Add it to the reviewer checklist. **OWNER RULE (6 Dec 2026): everything that moves goes LEFT TO RIGHT** (faces right, travels right, background scrolls left). Planes, cars, boats, walkers, animals, falling things drifting sideways: all rightward.
+
+30. **PACE (owner, 6 Dec 2026, on Lightning 7 Times: "a bit fast", script "could have been better").** 170 words + atempo 1.06 + 6 quick strike cards felt rushed. Next time: about 130-150 words, atempo 1.0-1.03 (no more speed-up), and fewer separate title cards (put a counter in the corner of the action shot instead).
+
+31. **CHANNEL RESEARCH (6 Dec 2026, built-in browser, public view counts). Hit = 3x+ the channel's median, flop = under 1/3 (ignoring Shorts under 3 days old).**
+- NOTE: `@Stickadox` is a different comedy channel (1.35K subs). The real one is **`@stickadoxy`** (14.8K subs, 48 Shorts, median about 34K views).
+- **Stickadoxy hits:** IQ 1,000,000 (1.4M), 99.999% Speed of Light (626K), IQ 100,000,000 (534K), 1000 Years of Knowledge (237K), Live 10,000 Years (211K), Aliens IQ 1000 (174K), Woke Up 500 Years in the Future (149K), Rain 100 Years (116K), Earth 100x Bigger (105K).
+- **Stickadoxy flops:** WW2 D-Day 1944 (654), $1 Cancer Cure (2.8K), Cancer Cure (3.4K), 1000x Brainpower (4.9K), 100% of Your Brain (6.7K), 1,000,000 Years of Knowledge (6.9K), Predict 1000 Years (7K), Clones (7.8K), IQ 999 (8K), Fell Off a Cruise Ship (8.2K). Dec uploads are sliding overall (AI Turned Evil 1.2K): sequel fatigue.
+- Their pattern: every video is 148-179s. Hook = "What if YOU [huge number]?" then "Imagine waking up tomorrow..." then "Not one week. Not one month. FOR ONE HUNDRED YEARS!". **Hits = YOU + a giant number + TIME (future, centuries, light speed), with one emotional thread** (the light-speed one: you promise your 8-year-old daughter you'll be back). **Flops = serious real-world issues (cancer, WW2), realistic survival (cruise ship), and the 3rd+ rewording of the same idea (brainpower / 100% brain / IQ 999).** First frame: a big character face close-up or one glowing word ("FREE WILL"), dark navy.
+- **Zack D. Films** (29.9M subs, median about 4.5M): true-story hits Trapped In A Car With No Brakes (10M, 74s), She Poisoned Her Opponent With Mercury (5.1M, 28s), Why This Morgue Left The Light On (5M), Entertainers Took Charge As The Ship Sank (4.3M, 33s). Flops: Why People Wait Until Problems Get Worse (86K), Woman Donates A Kidney And Gets Fired (427K, 53s), How An Elephant Trunk Works (976K). Almost all 28-38s. Titles = a plain past-tense sentence of the craziest fact + one emoji, never "what if". First frame = a close-up face or the subject, no text. **Flops are slow "why" lessons and sad injustice; hits are danger + a body/survival twist.**
+- **Stick Knows** (4.95K subs, stickman history, median about 1.1K, 47-59s): hits Sports Fans Who Nearly Ended Rome (1.9K), King Tut Skipped Gym (1.6K), Caesar Told His Kidnappers To Raise His Ransom (1.4K), Dragged 72 Ships Over a Hill (1.3K). Flops: Caesar Got Every Warning (96), Caesar's Last Work Meeting (195), Egypt's Queen Asked the Enemy for a Husband (238). **Hits = one absurd ACTION + a number in the title; flops = famous stories everyone already knows told straight.**
+- `@paperhours17`: a brand-new animated survival channel already doing Juliane-style stories ("17 years old, alone in the jungle", "Lightning hit her plane at 10,000 feet") at 0-630 views. Proof the topic isn't enough: the title must state the impossible thing.
+- **OUR TRUE-STORY FORMULA (stickman, 130-150 words, about 45-55s):**
+  1. TITLE: a past-tense statement of the impossible fact with a number. "He Survived 3 Days At The Bottom Of The Ocean", not "The Story of Harrison Okene". No "what if" on true stories.
+  2. FRAME 1 + LINE 1: the impossible moment itself, mid-action, under 10 words ("A baby fell four floors. Onto the same man. Twice."). Voice from frame 0.
+  3. LINE 2: "And this really happened." (the true-story bait; it's what makes "sounds made up" work).
+  4. ROLL BACK to an ordinary moment (breakfast, the job, the weather), then the story flows forward with ONE thread, in literal detailed scenes, one shot per phrase.
+  5. ONE clear number on screen as a corner counter (days, feet, years), not separate title cards.
+  6. TWIST that recontextualises (the survival detail nobody expects, or the ironic ending), a different twist type each video.
+  7. CHOICE question for comments ("Would you have jumped?").
+  - Avoid: war-heavy / medical-tragedy topics, stories everyone already knows (Titanic sinking itself, Caesar), slow "why" explanations.
+- **For "what if" videos:** use Stickadoxy's winning lane, YOU + giant number + TIME, with one emotional person-thread, at OUR length (130-150 words). Don't do a 3rd version of any idea.
+- **15 RANKED TOPICS (true stories unless marked; web-check every fact before scripting):**
+  1. Harrison Okene: trapped about 60 hours in an air bubble inside a sunk tugboat on the seabed (2013).
+  2. Larry Walters: flew a lawn chair tied to 45 weather balloons to about 16,000 ft near LAX (1982).
+  3. Joseph Figlock: two babies fell from windows onto the same man a year apart (Detroit, 1930s; hedge details).
+  4. Violet Jessop, "Miss Unsinkable": aboard the Olympic crash, the Titanic AND the Britannic sinking, and lived.
+  5. Ann Hodges: a meteorite crashed through her roof and hit her on her sofa (1954).
+  6. Mauro Prosperi: lost about 9 days in the Sahara in a sandstorm mid-race, ended up in another country (1994).
+  7. Hiroo Onoda: kept hiding in the jungle for 29 years because nobody told him the war was over (light on war, about the not-knowing).
+  8. Vincenzo Peruggia: hid in a cupboard overnight and walked out of the Louvre with the Mona Lisa under his smock (1911).
+  9. WHAT IF: "What if you slept for 1,000 years?" (YOU + number + TIME, thread: the note you left your MOM).
+  10. Frane Selak: "world's luckiest unluckiest man", 7 near-death escapes then won the lottery (heavily disputed, hedge: "he says").
+  11. Charles Joughin: the Titanic baker who drank whisky and treaded freezing water for hours (twist angle, not the sinking).
+  12. Mike the Headless Chicken: lived 18 months after losing his head (1945-47); keep it cartoony, no gore.
+  13. Beck Weathers: left for dead on Everest overnight, then walked back into camp (1996).
+  14. WHAT IF: "What if you traveled 1,000 years into the future and came back?" (light-speed lane, thread: your little brother is now old).
+  15. Poon Lim: 133 days alone on a raft in the ocean (1942); fishing with a nail hook.
+
+32. **THE ALGORITHM PLAYBOOK (6 Dec 2026, owner: "this YouTube is your account, try break the algorithm"). Research + our own channel. Every video and every decision follows this.**
+- **HOW SHORTS GET PUSHED (YouTube's own description, via Todd Sherman, plus 2026 guides):** each Short goes to a small "seed" test group. The ONE number that decides if it widens is **"viewed vs swiped away"** (Studio: "How many chose to view"). Then average % viewed (loops count, over 100% is possible), then shares and comments. There's no click-through rate on Shorts: no thumbnail is clicked, frame 1 IS the thumbnail. Posting time and frequency don't matter. Deleting and re-uploading is not a fix. A Short can take off days later.
+- **The bars:** under about 60% viewed means it stays in the seed test (1-2K views). 70%+ means it gets pushed wider. 80%+ is viral territory. APV target is 80%+ on 40s, 100%+ with a loop.
+- **OUR DIAGNOSIS (public counts, 6 Dec):** 34 Shorts, 76 subs. **31 of 34 sit at 1.0-1.8K views = the seed test, never widened.** It's not bad luck, it's the first second. Only 3 broke out, and they share one thing: **an impossible-sounding claim about YOU/your world, true, visual in frame 1**:
+  - "You've Never Actually Touched Anything" 5.3K (best ever)
+  - "The Planet Where It Rains Glass" 4.5K
+  - "What If It Rained for 100 Years Straight?" 2.8K
+  - Zack D's biggest are the same type ("Why Your Stomach Growls" 4.9M, "How Far Could Your DNA Stretch?" 7M, "How Handshakes Transfer Bacteria" 8.1M).
+- **PROBLEM 2: we've changed lane almost daily** (space, facts, crime, horror, what-if, true story; 6 looks in a week). The system learns who to seed from past videos' viewers. Constant pivots mean it never finds our audience. **FIX: one lane for at least 15 videos.**
+- **THE LANE (pick this): "IMPOSSIBLE BUT TRUE", stickman marker style.** Two formats in it, alternating:
+  - A) true stories that sound made up (Juliane, Roy, Okene, Larry Walters...)
+  - B) "you" facts that sound false ("You've never touched anything", "You're a different person every 7 years?", "Your body glows").
+  - Same look, voice, title style and end question every time so viewers (and the system) recognise us. Different story each time, which keeps us clear of YouTube's July 2026 "inauthentic / template content" demonetisation rule (it targets the same characters in the same situation over and over, low-value AI farms). Real research, real narration, and a varied story = safe.
+- **FIRST SECOND CHECKLIST (no video ships without all 5):**
+  1. Frame 0 already moving, showing the impossible thing (not a title card, not a set-up).
+  2. The hook as big on-screen text for the first ~2s (works with the sound off).
+  3. Voice starts on frame 0, line 1 at most 8-10 words, sounds false.
+  4. Something changes every ~1s for the first 5s.
+  5. The title says the same impossible fact in plain words (past tense for true stories), with one emoji.
+- **KEEP THEM WATCHING:** one open question held to the end. The last line flows back into the first (loop). Choice question in the last 2s for comments. Something every viewer would SEND to a friend ("you won't believe this is real") = shares, which TikTok weighs above likes.
+- **LENGTH: the data disagrees, so we TEST it.** Galloway (5,400 Shorts, 2023): 50-60s did best. Quso (108K Shorts): 11-20s peak. Virlo (10.8K Shorts, Oct 2026): under 15s and 90s-3min both beat 30-90s. Stickadoxy's hits are all ~2.5 min. Ours: 110-145 words held 63-86% viewed, 200+ words held 48-60%. **Test: alternate ~40s (130 words) and ~90s (250 words, only for stories with a real middle) and compare viewed % + APV at 48h.**
+- **SEQUELS:** any Short past 3K views (3x our usual) gets a follow-up in the same lane within 48h (Stickadoxy's IQ 1000 → 1,000,000 → 100M made the channel).
+- **MEASURE EVERY VIDEO at 48h:** ask the owner for the Studio screenshot of "chose to view" % + APV (Windsor can't see "stayed to watch"; engaged/views is the proxy, and its YouTube quota runs out). Log it in the scoreboard. Two videos in a row under 60% viewed = change the hook style, not the lane.
+- **LONG VIDEOS:** one a week in the same lane (e.g. "7 People Who Survived The Impossible"). Link each Short to it with the Shorts "related video" link so Shorts viewers become long-video watch time and subs.
+- **Honest note:** nobody "hacks" this. There's no hidden setting. The algorithm is just viewers voting in the first second; the only lever is making frame 1 + line 1 impossible to swipe past, then staying in one lane long enough to be learned.
+- **NEXT 7 VIDEOS (the test plan):** alternate A/B formats, alternate 40s/90s, all stickman, all through the 5-point checklist. Topics from rule 31's list + "you" facts. Review at video 7.

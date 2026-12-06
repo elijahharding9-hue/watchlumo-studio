@@ -1,0 +1,27 @@
+name: fetch-audio
+# Claude's workspace can't download from ElevenLabs, but it can reach GitHub.
+# When a job folder gets an audio_url.txt, this downloads the MP3 into the same folder and commits it.
+on:
+  push:
+    paths: ["jobs/**/audio_url.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download voiceovers
+        run: |
+          changed=0
+          for f in jobs/*/audio_url.txt; do
+            d=$(dirname "$f")
+            if [ ! -s "$d/raw.mp3" ]; then
+              curl -fsSL --retry 3 -o "$d/raw.mp3" "$(head -n1 "$f")" && changed=1 || echo "failed $d"
+            fi
+          done
+          if [ "$changed" = 1 ]; then
+            git config user.name "watchlumo-bot"; git config user.email "bot@users.noreply.github.com"
+            git add jobs/*/raw.mp3; git commit -m "Fetch voiceover audio"; git push
+          fi

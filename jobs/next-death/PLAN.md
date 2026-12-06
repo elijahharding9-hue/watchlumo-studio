@@ -1,0 +1,1 @@
+PLAN (owner-approved 1 Dec 23:38): first video in the NEW style (detailed illustration, calm documentary, voice Daniel 8GmsjNWRZ3Rk8VmRpvBZ, subtitle groups like engine/demo_pro.py). Build after the Saturday usage reset. Character: an elderly man in a softly lit room, family beside him; gentle, not scary. Hook = option 2.
