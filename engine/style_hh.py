@@ -305,6 +305,7 @@ def figure(c, X, Z, spec, hero=False):
     elif pname == "walk":
         for i_, sg in ((1, -1), (3, 1)): pose[i_] = (sg * 0.31, 0.76 + 0.07 * math.sin(ph + (math.pi if sg > 0 else 0)))
     elif pname == "point": pose[3] = (0.62 + 0.03 * math.sin(TT * 3 + sd), 1.42 + 0.03 * math.sin(TT * 6 + sd))
+    if spec.get("arms"): pose = list(spec["arms"])
     for (el, ha, sh) in ((pose[0], pose[1], (-0.25, 1.2)), (pose[2], pose[3], (0.25, 1.2))):
         c.limb([U(*sh), U(*el), U(*ha)], max(1.5, k * 0.09), fog(top, Z), max(0.5, w * 0.35))
         p = U(*ha); c.ell(p[0], p[1], 0.055 * k, 0.055 * k, fog((250, 245, 239), Z), w * 0.5)

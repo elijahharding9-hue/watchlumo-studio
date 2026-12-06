@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(
 import sfx, ep1
 SR = sfx.SR; rng = np.random.default_rng(5)
 def names(f):
+    if not hasattr(f, "__code__"): return set()
     out = set(f.__code__.co_names) | {str(c) for c in f.__code__.co_consts}
     for c in f.__code__.co_consts:
         if hasattr(c, "co_names"): out |= set(c.co_names) | {str(k) for k in c.co_consts}
@@ -52,6 +53,12 @@ def build():
         if s["chapter"]: sfx.place(buf, a + 0.05, sfx.ding(880, 1.0, 0.15), 1.0)
         if "ins_phone" in nm or "ins_calls" in nm:
             for k in range(int((b - a) / 0.9)): sfx.place(buf, a + 0.3 + k * 0.9, np.concatenate([np.sin(2 * np.pi * f * np.arange(int(0.14 * SR)) / SR) * sfx.env_ar(int(0.14 * SR), 0.005, 0.06) * 0.12 for f in (880, 587)]), 1.0)
+        if "clock_close" in nm:
+            for k in range(int(b - a) + 1): sfx.place(buf, a + k + 0.02, noise(int(0.03 * SR), 2000, 8000) * np.exp(-np.arange(int(0.03 * SR)) / SR * 200) * 0.5, 1.0)
+        if "notebook" in nm and "pov" not in nm: x2 = noise(int((b - a) * SR), 1500, 7000) * (np.abs(np.sin(np.arange(int((b - a) * SR)) / SR * 2 * math.pi * 3)) ** 2) * 0.05; buf[i0:i0 + len(x2)] += x2[:len(buf) - i0]
+        if "overhead_phones" in nm:
+            for k in range(int((b - a) / 0.6)): sfx.place(buf, a + 0.2 + k * 0.6, np.sin(2 * np.pi * 180 * np.arange(int(0.18 * SR)) / SR) * (np.sin(2 * np.pi * 30 * np.arange(int(0.18 * SR)) / SR) > 0) * 0.06, 1.0)
+        if "black_end" in nm: sfx.place(buf, a + 0.45, sfx.boom() * 0.25, 1.0)
         if "lightning" in s["p"]: sfx.place(buf, a + 0.05, thunder(), 1.0)
         if "parrot" in nm and ("talk" in nm or "True" in nm): sfx.place(buf, a + 0.4, sfx.squeak() * 0.25, 1.0)
         if "walkers_right" in nm or "side_walker" in nm:
