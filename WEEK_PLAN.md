@@ -25,5 +25,6 @@ Sun 20% · Mon 35% · Tue 50% · Wed 65% · Thu 80% · Fri 90%.
 - Never delete a video before 24 hours.
 
 ## Style (locked)
+LOOK TRIAL (owner, 6 Dec 2026): the next few videos use the STICKMAN MARKER style (`engine/juliane.py`, LEARNINGS rule 28) instead of Look 2.0, to see how it performs. Compare views / stayed % against the Look 2.0 videos before deciding.
 SAY "MOM", NEVER "MUM" (owner, 5 Dec). HOOK RULE (owner, 5 Dec): line 1 must grab instantly: the craziest image or claim, mid-action, no build-up and no "Not A. Not B. X." opener. Scripts about 150-180 words. NO "Day three / Day seven" markers (owner, 5 Dec: "out of nowhere day 3... so bad"): scenes flow straight into each other.
 "What if YOU ___ [big number]?", day-by-day mini-scenes, a hero moment, a twist, and a CHOICE ending ("Would you keep it or take the cure? 👇") for comments. Best performers: 1,000,000x Stronger (TikTok 3,276 views, 133 likes; YouTube 60% stayed), Gravity Off 5 Seconds (TikTok 2,304).
