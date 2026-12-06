@@ -3,7 +3,7 @@
 Goal: a fresh channel that grows on LONG "What If ___? (Day 1 to Day 365)" animated stories (Hardy Humans model), with Shorts as trailers.
 
 ## Week 1 (setup + first video)
-1. CHANNEL CREATED (6 Dec 21:22): "Days Later", @DaysLaterTV, channel ID UCqGGBRVWJwvWaMyxHDhV52Q. Owner creates the YouTube channel + TikTok, then connects both in vidIQ.
+1. CHANNEL CREATED (6 Dec 21:22): "Days Later", @DaysLaterTV, channel ID UCqGGBRVWJwvWaMyxHDhV52Q. Owner posts to Days Later HIMSELF (no vidIQ connection for now): Claude hands over the mp4 + title, description, chapters, tags and thumbnail, ready to paste.
 2. Engine upgrade (style_hh.py): side-view walk cycle, moving traffic, birds/pigeons/litter, so the world is alive (rule 35). Owner checks a 5s test.
 3. Script "What If The Internet Disappeared Forever? (Day 1 to Day 365)" Part 1 (~12-15 min): chapters "Day N · The Thing" every 40-60s, one city, named companions, cliffhanger ending. Owner OKs the script before voice.
 4. Build the sets it needs (bedroom, kitchen, street, supermarket, subway...) in world space. Contact sheet -> owner flaw check -> render.
