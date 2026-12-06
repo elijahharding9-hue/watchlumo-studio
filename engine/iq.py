@@ -84,8 +84,11 @@ def classroom():
         d.rectangle([0, P(1400), P(W), P(H)], fill=(40, 30, 30)); add_light(im, 540, 300, 500, (255, 220, 160), 0.6); return im
     return bgset("class", b)
 def iq_tag(im, x, y, n, sz=64): c = GOLDN; add_light(im, x, y, sz * 1.6, c, 0.4); tagtext(im, x, y, f"IQ {n:,}", sz, c)
+MF = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+from PIL import ImageFont
+def mfont(sz): return ImageFont.truetype(MF, P(sz))
 def scribbles(d, x0, y0, x1, y1, n, seed=1, col=(230, 240, 235)):
-    rr = random.Random(seed); f = font(40)
+    rr = random.Random(seed); f = mfont(40)
     for k in range(n):
         x, y = rr.uniform(x0, x1 - 120), y0 + (k * 56) % (y1 - y0); d.text((P(x), P(y)), rr.choice(["x²+y²", "∫f(x)dx", "Σn³", "e^iπ+1", "√π", "∂ψ/∂t", "dy/dx", "lim→∞", "Δ=b²-4ac"]), font=f, fill=col)
 def b_wake(im, t, u):   # frame 0: you jolt awake, IQ counter racing 100 -> 1,000 above your head
@@ -127,7 +130,7 @@ def b_cure(im, t, u):  # a glowing vial, a DNA helix spinning
         d.line([(P(540 - math.sin(a) * 160), P(yy)), (P(540 + math.sin(a) * 160), P(yy))], fill=(180, 200, 220, 120), width=P(4))
     tagtext(im, 540, 1480, "CURE: FOUND", 96, (120, 240, 160)) if t > 0.8 else None
 def b_night(im, t, u):  # formulas orbit you in the dark
-    im.paste(night()); x, y, r = actor(im, 540, 1600, 1.3, t, "calm", (0, -0.6), rim=GOLDN, arms="up"); d = D(im); f = font(44)
+    im.paste(night()); x, y, r = actor(im, 540, 1600, 1.3, t, "calm", (0, -0.6), rim=GOLDN, arms="up"); d = D(im); f = mfont(44)
     for k in range(10):
         a = t * 0.8 + k * 0.63; px, py = 540 + math.cos(a) * 380, 1100 + math.sin(a) * 260
         d.text((P(px), P(py)), ["E=mc²", "∞", "π", "ψ", "Σ", "∫", "√2", "λ", "Ω", "∂"][k], font=f, fill=GOLDN + (220,), anchor="mm")
@@ -157,17 +160,41 @@ def b_choice(im, t, u):
     tagtext(im, 290, 760, "KEEP", 100, GOLDN); tagtext(im, 290, 880, "IQ 1,000", 70, GOLDN); tagtext(im, 790, 760, "GO BACK", 90, ICE); tagtext(im, 790, 880, "TO NORMAL", 64, ICE)
     actor(im, 290, 1260, 0.8, t, "calm", (0, 0), arms="up", rim=GOLDN); actor(im, 790, 1260, 0.8, t, "calm", (0, 0), arms="shrug")
     tagtext(im, 540, 380, "WOULD YOU KEEP IT?", 72, CREAM); tagtext(im, 540, 1560, "COMMENT BELOW", 64, MINT)
+def b_bro(im, t, u):
+    im.paste(room(False, 14)); bigface(im, 540, 1220, 300, "shock", (0, 0), rim=RIM); tagtext(im, 540, 640, "?!", 140, CREAM)
+def b_joke(im, t, u):  # teacher smirks
+    im.paste(classroom()); bigface(im, 540, 1220, 300, "calm", (0.5, 0), rim=RIM); d = D(im); d.arc([P(450), P(1300), P(640), P(1400)], 20, 160, fill=WHITE, width=P(10))
+def b_ten(im, t, u):
+    im.paste(card_bg((14, 10, 4))); sc = 1 + 0.25 * max(0, 1 - t * 4); add_light(im, 540, 900, 600, GOLDN, 0.6); tagtext(im, 540, 880, "10", int(320 * sc), GOLDN); tagtext(im, 540, 1120, "SECONDS", 100, CREAM)
+def b_doctors(im, t, u):
+    im.paste(card_bg((8, 18, 26))); add_light(im, 540, 800, 500, (90, 220, 255), 0.5)
+    for k in range(3): x, y, r = actor(im, 220 + k * 320, 1600, 1.2, t + k, "shock", (0, 0), rim=(120, 220, 255), arms="up" if k == 1 else "shrug")
+    tagtext(im, 540, 500, "100 YEARS", 120, (120, 230, 255))
+def b_everything(im, t, u):  # flash-cut icons: planet, atom, brain, black hole
+    im.paste(card_bg((6, 6, 14))); i = int(t / 0.3) % 4; d = D(im); add_light(im, 540, 960, 500, GOLDN, 0.4)
+    if i == 0: d.ellipse([P(340), P(760), P(740), P(1160)], fill=(60, 120, 200)); d.ellipse([P(200), P(930), P(880), P(990)], outline=GOLDN, width=P(10))
+    elif i == 1:
+        for a in range(3): d.ellipse([P(540 - 300), P(960 - 110), P(540 + 300), P(960 + 110)], outline=(120, 230, 255), width=P(8)) if a == 0 else None
+        d.ellipse([P(500), P(920), P(580), P(1000)], fill=GOLDN)
+        for a in (60, 120): d.line([(P(540 - 260 * math.cos(math.radians(a))), P(960 - 260 * math.sin(math.radians(a)))), (P(540 + 260 * math.cos(math.radians(a))), P(960 + 260 * math.sin(math.radians(a))))], fill=(120, 230, 255), width=P(8))
+    elif i == 2: d.ellipse([P(360), P(780), P(720), P(1140)], fill=(240, 130, 160)); [d.arc([P(380 + k * 40), P(800), P(560 + k * 40), P(1100)], 200, 340, fill=(200, 80, 110), width=P(8)) for k in range(6)]
+    else: d.ellipse([P(390), P(810), P(690), P(1110)], fill=(0, 0, 0)); d.ellipse([P(300), P(920), P(780), P(1000)], outline=(255, 150, 60), width=P(16))
 S = [
     ("you wake up", b_wake, "push", 0.05, (540, 960), {}),
     ("and your iq", b_card, "crash", 0.1, (540, 900), {"shake": 6}),
     ("at breakfast you", b_breakfast, "pan_r", 0.06, (540, 1300), {}),
     ("and solve it", b_solve, "push", 0.08, (540, 1000), {}),
+    ("before he's even", b_bro, "push", 0.1, (540, 1100), {}),
     ("at school your", b_board, "pull", 0.06, (540, 1000), {}),
+    ("as a joke", b_joke, "push", 0.08, (540, 1100), {}),
     ("you walk up", b_walkup, "pan_r", 0.06, (540, 1200), {}),
     ("and finish it", b_finish, "push", 0.1, (540, 900), {}),
+    ("in ten seconds", b_ten, "crash", 0.1, (540, 900), {"shake": 6}),
     ("the whole class", b_silent, "pull", 0.08, (540, 1400), {}),
     ("by lunch you've", b_cure, "push", 0.08, (540, 1000), {}),
+    ("doctors have been", b_doctors, "pull", 0.06, (540, 1200), {}),
     ("by night you", b_night, "pull", 0.08, (540, 1100), {}),
+    ("how almost everything", b_everything, "push", 0.08, (540, 960), {}),
     ("then you work", b_onemore, "push", 0.1, (540, 1100), {}),
     ("the exact date", b_date, "crash", 0.1, (540, 950), {"shake": 6}),
     ("and it's a", b_sooner, "push", 0.08, (540, 900), {}),
