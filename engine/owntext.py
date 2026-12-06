@@ -81,16 +81,16 @@ def phone_ui(im, msgs, typing=None, buzz=0.0, room=("bed", bedroom_night)):
     d.rectangle([P(x0), P(y0 + 40), P(x1), P(y0 + 190)], fill=(22, 26, 44)); d.ellipse([P(x0 + 40), P(y0 + 70), P(x0 + 130), P(y0 + 160)], fill=(70, 110, 190))
     d.text((P(x0 + 85), P(y0 + 115)), "ME", font=font(32), fill=WHITE, anchor="mm"); d.text((P(x0 + 160), P(y0 + 100)), "Me", font=font(46), fill=WHITE, anchor="lm")
     d.text((P(x0 + 160), P(y0 + 145)), "+44 7••• your number", font=font(26), fill=(160, 170, 200), anchor="lm")
-    y = y1 - 60
-    for side, txt, a in reversed(msgs):
-        f = font(38); lines = wrap(txt, 17); hh = 60 + 46 * len(lines); y -= hh
-        if side == "in": bx0, bx1, col = x0 + 30, x0 + 470, (52, 56, 70)
-        else: bx0, bx1, col = x1 - 470, x1 - 30, (40, 120, 255)
-        lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); dd = D(lay); dd.rounded_rectangle([P(bx0), P(y), P(bx1), P(y + hh - 20)], radius=P(30), fill=col + (int(255 * a),))
-        for k, ln in enumerate(lines): dd.text((P(bx0 + 30), P(y + 30 + k * 46)), ln, font=f, fill=(255, 255, 255, int(255 * a)), anchor="lm")
-        im.alpha_composite(lay); y -= 16
+    y = y0 + 240
+    for side, txt, a in msgs:
+        f = font(50); lines = wrap(txt, 15); hh = 70 + 62 * len(lines)
+        if side == "in": bx0, bx1, col = x0 + 26, x0 + 500, (58, 62, 78)
+        else: bx0, bx1, col = x1 - 500, x1 - 26, (40, 120, 255)
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); dd = D(lay); dd.rounded_rectangle([P(bx0), P(y), P(bx1), P(y + hh - 16)], radius=P(34), fill=col + (int(255 * a),))
+        for k, ln in enumerate(lines): dd.text((P(bx0 + 32), P(y + 42 + k * 62)), ln, font=f, fill=(255, 255, 255, int(255 * a)), anchor="lm")
+        im.alpha_composite(lay); y += hh + 10
     if typing is not None:
-        d = D(im); y -= 90; d.rounded_rectangle([P(x0 + 30), P(y), P(x0 + 190), P(y + 70)], radius=P(30), fill=(52, 56, 70))
+        d = D(im); d.rounded_rectangle([P(x0 + 30), P(y), P(x0 + 190), P(y + 70)], radius=P(30), fill=(52, 56, 70))
         for k in range(3): r = 9 + 4 * max(0, math.sin(typing * 6 - k)); d.ellipse([P(x0 + 70 + k * 40 - r), P(y + 35 - r), P(x0 + 70 + k * 40 + r), P(y + 35 + r)], fill=(200, 200, 210))
     d = D(im)
     for sg in (-1, 1): d.rounded_rectangle([P(540 + sg * 300 - 70), P(1500), P(540 + sg * 300 + 70), P(1950)], radius=P(60), fill=HEAD)
@@ -106,7 +106,7 @@ def s_hook(im, t, u):
     im.paste(cached("bed", bedroom_night)); add_light(im, 360, 1180, 260, (90, 160, 255), 0.9 + 0.1 * math.sin(t * 20))
     x, y, r = stick(im, 330, 1300, 1.0, "shock", (0.6, 0.3), rim=(110, 180, 255), sit=True)
     d = D(im); d.rounded_rectangle([P(352), P(1150), P(392), P(1210)], radius=P(6), fill=(140, 200, 255))
-    tagtext(im, x, y - r - 60, "NEW MESSAGE: ME", 40, LOW)
+    tagtext(im, 560, y - r - 140, "NEW MESSAGE", 46, CREAM); tagtext(im, 560, y - r - 80, "FROM: ME", 64, LOW)
 def s_msg1(im, t, u): phone_ui(im, [("in", "Don't get on the bus tomorrow.", fade(t))])
 def s_laugh(im, t, u):
     im.paste(cached_dof("bed", bedroom_night)); add_light(im, 540, 1500, 500, (90, 150, 255), 0.6); bigface(im, 540, 1150, 300, "calm", (0.3, 0.4), rim=(110, 180, 255))
@@ -148,8 +148,16 @@ def s_news(im, t, u):
     im.paste(cached("tv", living_tv)); flick = 0.1 * math.sin(t * 13); add_light(im, 540, 720, 400, (90, 140, 255), 0.3 + flick)
     stick(im, 440, 1450, 0.9, "shock", (0.2, -0.6), rim=(110, 160, 255), sit=True)
 def s_bridge(im, t, u):
-    im.paste(cached("br", bridge_night)); on = int(t * 4) % 2
-    add_light(im, 470, 1140, 260, (255, 60, 60) if on else (60, 100, 255), 0.9); add_light(im, 940, 1150, 220, (60, 100, 255) if on else (255, 60, 60), 0.8)
+    im.paste(cached("br", bridge_night)); on = int(t * 4) % 2; d = D(im)
+    for x in (150, 450, 750, 1050): d.rectangle([P(x), P(820), P(x + 8), P(1180)], fill=(50, 50, 66)); add_light(im, x + 4, 820, 200, (255, 200, 120), 0.7); d = D(im)
+    d.polygon([(P(560), P(1180)), (P(840), P(1150)), (P(860), P(1090)), (P(760), P(1040)), (P(610), P(1090))], fill=(70, 70, 84))
+    d.rounded_rectangle([P(140), P(1110), P(420), P(1185)], radius=P(20), fill=(230, 232, 240)); d.rectangle([P(240), P(1090), P(320), P(1112)], fill=(40, 40, 60))
+    add_light(im, 470, 1120, 320, (255, 60, 60) if on else (60, 100, 255), 1.0); add_light(im, 940, 1130, 280, (60, 100, 255) if on else (255, 60, 60), 0.9)
+    rr = random.Random(5)
+    for k in range(7):
+        p = (t * 0.5 + k / 7) % 1.0; sx = 730 + rr.uniform(-40, 40) + p * 60; sy = 1060 - p * 500; r = 40 + p * 120
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); D(lay).ellipse([P(sx - r), P(sy - r), P(sx + r), P(sy + r)], fill=(120, 120, 140, int(90 * (1 - p)))); im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(P(18))))
+    stick(im, 980, 1250, 0.8, "worried", (-1, 0), rim=(255, 120, 120))
 def s_thanks(im, t, u): phone_ui(im, [("in", "Don't let Sam drive on Saturday.", 1), ("in", "Thank you.", fade(t - 0.3))])
 def s_nothing(im, t, u):
     im.paste(cached("bed", bedroom_night)); x, y, r = stick(im, 330, 1300, 1.0, "worried", (0.6, 0.4), rim=(110, 180, 255), sit=True)
@@ -163,8 +171,8 @@ def s_find(im, t, u):
 def s_typing(im, t, u):
     full = "Don't get on the bus tomorrow."; n = int(len(full) * min(1, t / 2.2))
     phone_ui(im, [("in", "Thank you.", 1), ("out", full[:n] if n < len(full) else full, 1)], room=("hos", hospital))
-    if t > 2.6:
-        k = t - 2.6
+    if t > 3.0:
+        k = t - 3.0
         if k < 0.25: im.paste(blank((0, 0, 0)))
         else: s_hook(im, k, 0); shade_all(im, max(0, 180 - k * 400))
 def shade_all(im, a):
