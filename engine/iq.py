@@ -3,6 +3,7 @@ import math, subprocess, sys, json, random, os
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import look2 as L
+import sets2 as S2
 from look2 import tagtext, add_light, grade, vignette, dof, blank, bigface, eyes, HEAD, WHITE, SHIRT, MINT, LOW, RIM
 from sx import W, H, FPS, K, P, lerp, ease, eout, grad, D, glow, font, camera, zoom_through, debris, burst, ring_wave, title
 JOB = os.environ.get("SXJOB", "/home/claude/iq")
@@ -98,30 +99,50 @@ def b_wake(im, t, u):   # frame 0: you jolt awake, IQ counter racing 100 -> 1,00
     title(im, [("YOU WAKE UP WITH", 76, CREAM), ("AN IQ OF 1,000", 104, GOLDN)], 1.0, 300)
 def b_card(im, t, u):
     im.paste(card_bg((14, 10, 4))); sc = 1 + 0.2 * max(0, 1 - t * 4); add_light(im, 540, 900, 650, GOLDN, 0.6); tagtext(im, 540, 820, "IQ", 140, CREAM); tagtext(im, 540, 1020, "1,000", int(280 * sc), GOLDN)
-def b_breakfast(im, t, u):  # you glance at your brother's homework
-    im.paste(room(False, 6)); d = D(im); d.rectangle([P(100), P(1380), P(980), P(1420)], fill=(90, 64, 50))
-    d.rectangle([P(520), P(1300), P(760), P(1385)], fill=(240, 240, 245)); scribbles(d, 530, 1305, 760, 1380, 2, 3, (60, 60, 70))
-    actor(im, 760, 1600, 0.9, t, "worried", (-1, 0.5), rim=RIM, arms="write"); x, y, r = actor(im, lerp(220, 380, ease(t / 0.8)), 1640, 1.3, t, "calm", (1, 0.6), walk=0.6 if t < 0.8 else 0); iq_tag(im, x, y - r - 80, 1000, 52)
-def b_solve(im, t, u):  # close: the sheet fills itself, a glowing tick, brother's jaw drops
-    im.paste(room(False, 14)); d = D(im); d.rectangle([P(160), P(600), P(920), P(1400)], fill=(245, 245, 240)); n = int(min(13, t * 12))
-    scribbles(d, 200, 650, 900, 1350, n, 5, (40, 40, 60))
-    if t > 1.0: glow(im, lambda dd: dd.line([(P(380), P(1000)), (P(500), P(1130)), (P(760), P(820))], fill=(90, 220, 120), width=P(30)), 16, 2)
-def b_board(im, t, u):  # the teacher writes the hardest problem as a joke
-    im.paste(classroom()); d = D(im); n = int(min(4, t * 4)); scribbles(d, 140, 430, 940, 900, n, 9)
-    actor(im, 860, 1500, 1.3, t, "calm", (-1, -0.3), rim=RIM, arms="write"); tagtext(im, 540, 980, "HARDEST PROBLEM IN THE WORLD", 44, LOW)
-    for k in range(4): actor(im, 120 + k * 150, 1750, 0.7, t + k, "calm", (0, -1), rim=RIM)
-def b_walkup(im, t, u):
-    im.paste(classroom()); d = D(im); scribbles(d, 140, 430, 940, 900, 4, 9)
-    for k in range(4): actor(im, 120 + k * 150, 1750, 0.7, t + k, "shock", (1, -1), rim=RIM)
-    x, y, r = actor(im, lerp(100, 520, ease(t / 0.9)), 1500, 1.3, t, "calm", (1, 0), walk=1.0); iq_tag(im, x, y - r - 80, 1000, 52)
-def b_finish(im, t, u):  # equations flood the board, chalk dust, a 10-second timer
-    im.paste(classroom()); d = D(im); n = int(4 + t * 22); scribbles(d, 140, 430, 940, 900, min(n, 30), 9)
-    actor(im, 540, 1500, 1.3, t * 3, "calm", (0, -1), arms="write", rim=GOLDN); rr = random.Random(int(t * 15))
-    for k in range(12): x, y = rr.uniform(300, 800), rr.uniform(900, 1300); d.ellipse([P(x - 5), P(y - 5), P(x + 5), P(y + 5)], fill=(240, 240, 240, 160))
-    tagtext(im, 540, 1820, f"00:{min(10, int(t * 6)):02d}", 80, GOLDN)
-def b_silent(im, t, u):  # the whole class, jaws on the floor
-    im.paste(classroom()); d = D(im); scribbles(d, 140, 430, 940, 900, 30, 9)
-    for k in range(5): actor(im, 110 + k * 215, 1700, 1.0, 1.0, "shock", (0, -0.5), rim=RIM, frozen=True)
+def kitchen(blur=0): return bgset("kitchen2", S2.kitchen_morning, blur)
+def cls(): return bgset("class2", S2.classroom_day)
+def seat(im, x, ty, s, t, mood, look, arms="down", rim=RIM, frozen=False): return actor(im, x, ty + 150 * s, s, t, mood, look, rim, arms=arms, frozen=frozen)
+def eat_arm(im, x, ty, s, t):   # spoon going bowl -> mouth
+    d = D(im); k = 0.5 + 0.5 * math.sin(t * 5); hx, hy = x + 40 * s, ty - 20 - k * 170 * s
+    d.line([(P(x + 22 * s), P(ty - 230 * s)), (P(hx), P(hy))], fill=HEAD, width=P(6 * s)); d.line([(P(hx), P(hy)), (P(hx + 10 * s), P(hy - 50 * s))], fill=(200, 200, 210), width=P(6 * s))
+def b_breakfast(im, t, u):  # you and your brother at the breakfast table; he's stuck on his maths
+    im.paste(kitchen()); x, y, r = seat(im, 320, 1500, 1.7, t, "calm", (1, 0.6)); eat_arm(im, 320, 1500, 1.7, t)
+    seat(im, 770, 1500, 1.35, t, "worried", (-0.6, 0.6), arms="write"); iq_tag(im, x, y - r - 90, 1000, 60)
+    S2.breakfast_table_front(im, 1500, bowls=((290, 0),)); d = D(im); d.rectangle([P(650), P(1440), P(900), P(1485)], fill=(245, 245, 240)); scribbles(d, 660, 1442, 890, 1480, 1, 3, (60, 60, 70))
+def b_solve(im, t, u):  # over-the-shoulder: the worksheet fills itself, cereal beside it, glowing tick
+    im.paste(kitchen(16)); d = D(im); d.rectangle([P(0), P(1150), P(W), P(H)], fill=(150, 104, 74))
+    d.chord([P(780), P(1180), P(1060), P(1400)], 0, 180, fill=(240, 240, 245)); d.rectangle([P(120), P(700), P(740), P(1500)], fill=(245, 245, 240))
+    for k in range(10): d.line([(P(150), P(780 + k * 70)), (P(710), P(780 + k * 70))], fill=(190, 210, 235), width=P(3))
+    scribbles(d, 160, 740, 700, 1440, int(min(12, t * 11)), 5, (40, 40, 60))
+    if t > 1.0: glow(im, lambda dd: dd.line([(P(300), P(1100)), (P(420), P(1230)), (P(660), P(920))], fill=(90, 220, 120), width=P(30)), 16, 2)
+def b_bro(im, t, u):  # brother at the table, jaw drop, spoon falls
+    im.paste(kitchen(10)); bigface(im, 540, 1200, 300, "shock", (0, 0), rim=RIM); d = D(im)
+    sy = 1500 + 900 * min(1, t / 0.6) ** 2; d.line([(P(820), P(sy)), (P(860), P(sy - 120))], fill=(200, 200, 210), width=P(14)); tagtext(im, 540, 640, "?!", 140, CREAM)
+def kids_at_desks(im, t, look=(0, -0.5), mood="calm", frozen=False, skip_front=False):
+    for ry, s, xs in DESKS:
+        for k, x in enumerate(xs):
+            if skip_front and ry == DESKS[-1][0] and k == 1: continue
+            seat(im, x, ry, s, t + k, mood, look, frozen=frozen)
+        d = D(im)
+        for x in xs: S2.desk_front(d, x, ry, s)
+DESKS = S2.DESK_ROWS
+def b_board(im, t, u):  # teacher writes the hardest problem in the world; class watches
+    im.paste(cls()); d = D(im); n = int(min(4, t * 4)); scribbles(d, 500, 260, 1020, 590, n, 9)
+    actor(im, 900, 1120, 0.9, t, "calm", (-1, -0.3), rim=RIM, arms="write"); tagtext(im, 760, 700, "HARDEST PROBLEM IN THE WORLD", 34, (200, 60, 50))
+    kids_at_desks(im, t, (0.4, -0.8))
+def b_joke(im, t, u):  # teacher smirks at the class
+    im.paste(bgset("class2b", lambda: L.dof(S2.classroom_day(), 12))); bigface(im, 540, 1220, 300, "calm", (0.5, 0), rim=RIM); d = D(im); d.arc([P(450), P(1300), P(640), P(1400)], 20, 160, fill=WHITE, width=P(10))
+def b_walkup(im, t, u):  # you stand up from your desk and walk to the board
+    im.paste(cls()); d = D(im); scribbles(d, 500, 260, 1020, 590, 4, 9)
+    kids_at_desks(im, t, (1, -0.8), "shock", skip_front=True)
+    k = ease(t / 0.9); x, y, r = actor(im, lerp(380, 640, k), lerp(1900, 1140, k), lerp(1.0, 0.9, k), t, "calm", (1, -0.5), walk=1.0, rim=(255, 210, 110)); iq_tag(im, x, y - r - 70, 1000, 46)
+def b_finish(im, t, u):  # the whole board floods with working, chalk dust
+    im.paste(cls()); d = D(im); scribbles(d, 500, 260, 1020, 590, min(30, int(4 + t * 22)), 9)
+    actor(im, 760, 1140, 0.9, t * 3, "calm", (0, -1), arms="write", rim=(255, 210, 110)); rr = random.Random(int(t * 15))
+    for k in range(14): x, y = rr.uniform(600, 950), rr.uniform(500, 900); d.ellipse([P(x - 5), P(y - 5), P(x + 5), P(y + 5)], fill=(240, 240, 240, 170))
+    kids_at_desks(im, t, (0.8, -1), "shock", skip_front=True)
+def b_silent(im, t, u):  # the class, frozen with jaws open
+    im.paste(cls()); d = D(im); scribbles(d, 500, 260, 1020, 590, 30, 9); kids_at_desks(im, 1.0, (0, -0.3), "shock", frozen=True)
 def b_cure(im, t, u):  # a glowing vial, a DNA helix spinning
     im.paste(card_bg((6, 14, 20))); d = D(im); add_light(im, 540, 900, 500, (90, 220, 255), 0.6)
     for k in range(24):
@@ -160,9 +181,9 @@ def b_choice(im, t, u):
     tagtext(im, 290, 760, "KEEP", 100, GOLDN); tagtext(im, 290, 880, "IQ 1,000", 70, GOLDN); tagtext(im, 790, 760, "GO BACK", 90, ICE); tagtext(im, 790, 880, "TO NORMAL", 64, ICE)
     actor(im, 290, 1260, 0.8, t, "calm", (0, 0), arms="up", rim=GOLDN); actor(im, 790, 1260, 0.8, t, "calm", (0, 0), arms="shrug")
     tagtext(im, 540, 380, "WOULD YOU KEEP IT?", 72, CREAM); tagtext(im, 540, 1560, "COMMENT BELOW", 64, MINT)
-def b_bro(im, t, u):
+def _old_bro(im, t, u):
     im.paste(room(False, 14)); bigface(im, 540, 1220, 300, "shock", (0, 0), rim=RIM); tagtext(im, 540, 640, "?!", 140, CREAM)
-def b_joke(im, t, u):  # teacher smirks
+def _old_joke(im, t, u):  # teacher smirks
     im.paste(classroom()); bigface(im, 540, 1220, 300, "calm", (0.5, 0), rim=RIM); d = D(im); d.arc([P(450), P(1300), P(640), P(1400)], 20, 160, fill=WHITE, width=P(10))
 def b_ten(im, t, u):
     im.paste(card_bg((14, 10, 4))); sc = 1 + 0.25 * max(0, 1 - t * 4); add_light(im, 540, 900, 600, GOLDN, 0.6); tagtext(im, 540, 880, "10", int(320 * sc), GOLDN); tagtext(im, 540, 1120, "SECONDS", 100, CREAM)
