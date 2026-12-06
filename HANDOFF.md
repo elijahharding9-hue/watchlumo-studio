@@ -46,7 +46,13 @@ Then read, in order: `WEEK_PLAN.md` (overrides CLAUDE.md), `LEARNINGS.md` (rules
   - Thumbnail: the owner made "THEY'RE ALIVE?!" / "EVERYONE'S GONE" versions in his "YouTube thumbnail design" chat. Claude recommended **"THEY'RE ALIVE?!"**. Claude's own versions were rejected as not good enough; the second try is `engine/thumb_lastperson.py`.
 - Earlier ones are in HISTORY.md (Faster, See Them Again, Backwards, Own Number, Bones, Freeze, IQ 1000). The owner posts these himself; which are posted isn't tracked.
 
-## NEXT STEPS (what the owner asked for)
+## UPDATE 6 Dec ~7:15pm: DIRECTION LOCKED BY CLAUDE (owner: "go with whatever you think, it's your shit")
+- Research done: LEARNINGS rules 31 (channels) + 32 (algorithm playbook). READ RULE 32 BEFORE EVERY VIDEO.
+- LANE LOCKED for 15+ videos: "IMPOSSIBLE BUT TRUE", stickman marker style. Alternate A) true stories that sound made up and B) "you" facts that sound false. No more lane/style switching.
+- Running a 7-video test (alternate A/B, alternate ~40s/~90s). Video 1 = Harrison Okene, script in QUEUE.md, waiting for the owner's OK, then build it in a fresh chat.
+- Every video passes rule 32's 5-point first-second checklist. Ask the owner for Studio "chose to view" + APV 48h after each post.
+
+## NEXT STEPS (older, from before the research)
 1. **YouTube research in the browser (the reason for moving chats):**
    - Go through Stickadox plus 3-4 similar animated "what if" / true-story Shorts channels.
    - Sort their recent Shorts into hits and flops compared with that channel's usual views.
