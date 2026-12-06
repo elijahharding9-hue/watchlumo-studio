@@ -64,7 +64,7 @@ def skeleton(im, x, fy, s, a=1.0, gone=0.0, col=XR, extra=False):
         sx = x + sg * 150 * s; bone((sx, top + 290 * s), (sx + sg * 30 * s, top + 520 * s)); bone((sx + sg * 30 * s, top + 520 * s), (sx + sg * 40 * s, top + 740 * s))
         hx = x + sg * 75 * s; bone((hx, top + 740 * s), (hx, top + 1010 * s), 1.2); bone((hx, top + 1010 * s), (hx, fy - 40 * s), 1.1); bone((hx, fy - 30 * s), (hx + sg * 50 * s, fy), 0.9)
     if extra:
-        ex, ey = x + 190 * s, top + 600 * s; d.line([(P(ex), P(ey)), (P(ex + 60 * s), P(ey + 150 * s))], fill=LOW + (255,), width=w)
+        ex, ey = x + 200 * s, top + 520 * s; d.line([(P(ex), P(ey)), (P(ex + 90 * s), P(ey + 300 * s))], fill=LOW + (255,), width=int(w * 1.3)); [d.ellipse([P(px) - w, P(py) - w, P(px) + w, P(py) + w], fill=LOW + (255,)) for px, py in ((ex, ey), (ex + 90 * s, ey + 300 * s))]
     glow(im, lambda dd: dd.bitmap((0, 0), lay.split()[3], fill=col + (200,)), 10, 1); im.alpha_composite(lay)
     if extra: add_light(im, x + 220 * s, top + 680 * s, 160 * s, LOW, 0.9)
     return cut
@@ -82,10 +82,10 @@ def puddle(im, x, fy, s, t):
     for sg in (-1, 1): d.line([(P(x + sg * 210 * s), P(fy)), (P(x + sg * 300 * s), P(fy + 10 * s))], fill=HEAD, width=P(5 * s))
 # ---------------- shots
 def s_hook(im, t, u):   # frame 0: X-ray of you, skeleton dissolving from the feet up, timer above; big hook text 2s
-    im.paste(cached("xr", xray_bg)); silhouette(im, 540, 1820, 1.0)
-    g = min(1, t / 2.0); cut = skeleton(im, 540, 1820, 1.0, 1.0, g); particles(im, 540, cut, 1.0, t)
-    timer(im, 540, 380, 10)
-    if t < 2.4: title(im, [("YOUR BONES JUST", 84, CREAM), ("DISAPPEARED", 120, LOW)], 1.0, 140)
+    im.paste(cached("xr", xray_bg)); silhouette(im, 540, 1860, 0.9)
+    g = min(1, t / 2.2); cut = skeleton(im, 540, 1860, 0.9, 1.0, g); particles(im, 540, cut, 0.9, t)
+    timer(im, 540, 590, 10, 80)
+    title(im, [("YOUR BONES JUST", 80, CREAM), ("DISAPPEARED", 116, LOW)], 1.0, 250)
 def s_count(im, t, u):
     im.paste(cached("xr", xray_bg)); n = int(lerp(206, 0, ease(t / 1.2)))
     tagtext(im, 540, 820, f"{n}", 300, XR); tagtext(im, 540, 1060, "BONES", 90, CREAM); timer(im, 540, 380, 9)
@@ -108,8 +108,7 @@ def s_lungs(im, t, u):
     if t < 0.8: skeleton(im, 540, 1820, 1.0, max(0, 0.8 - t))
 def s_breath(im, t, u):
     im.paste(cached("st", street, 14)); bigface(im, 540, 1150, 300, "worried", (0, 0.3)); timer(im, 540, 640, 6)
-    for k in range(3):
-        p = (t * 0.8 + k * 0.33) % 1; D(im).ellipse([P(540 - 30 - p * 80), P(1300 + p * 100), P(540 + 30 + p * 80), P(1340 + p * 140)], fill=(220, 230, 255, int(120 * (1 - p))))
+
 def s_heart(im, t, u):
     im.paste(cached("xr", xray_bg)); beat = (t % 0.75) / 0.75; sc = 1 + 0.15 * max(0, 1 - beat * 5)
     pts = [(540, 1180), (360, 980), (360, 860), (440, 790), (540, 860), (640, 790), (720, 860), (720, 980)]
@@ -139,7 +138,7 @@ def s_plusone(im, t, u):
     if 0.35 < t < 0.6:
         for dx, c in ((-14, (255, 70, 90)), (14, (80, 200, 255))): D(im).text((P(540 + dx), P(380)), n, font=font(170), fill=c + (170,), anchor="mm")
 S = [
-    ("your bones just", s_hook, "push", 0.06, (540, 1000), {}),
+    ("your bones just", s_hook, "push", 0.05, (540, 960), {}),
     ("all two hundred", s_count, "crash", 0.08, (540, 900), {"shake": 4}),
     ("you drop like", s_drop, "push", 0.06, (540, 1400), {"hit": 0.35, "shake": 14}),
     ("your skull's gone", s_brain, "push", 0.08, (540, 900), {"zi": True}),

@@ -41,3 +41,4 @@
 - 2026-12-05-2240 | 'What if you could see how many times you'll ever see someone again?' 57s, FIRST video on rule 19 (battery-video template), engine/seeagain.py, Brady J | made, sent to owner
 - 2026-12-06-0100 | 'What if every time you slept, you woke up one day earlier?' 54s, rule 19-21 template + new hook rules (frame 1 = phone FRIDAY->THURSDAY, voice from frame 0), loop twist ending, engine/backwards.py, Brady J | made, sent to owner (he posts manually)
 - 2026-12-06-0125 | 'What if you got a text from your own number?' 53s, FIRST full Look 2.0 video (engine/owntext.py + look2.py), no subtitles, loop twist, Brady J | made, sent to owner (he posts manually)
+- 2026-12-06-0225 | 'What if your bones disappeared?' 34s, FIRST video on rule 23 playbook (30-40s, hook text 2s, timer motif, X-ray look), engine/bones.py, Brady J | made, sent to owner. TEST: short physical-spectacle vs the ~55s story videos
