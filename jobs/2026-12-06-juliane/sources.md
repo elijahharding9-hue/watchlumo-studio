@@ -1,0 +1,1 @@
+- https://en.wikipedia.org/wiki/Juliane_Koepcke : LANSA Flight 508, 24 Dec 1971, lightning strike, broke up mid-air; Juliane (17) fell ~3 km strapped in a seat row; broken collarbone, lost glasses and a shoe; followed water (father's advice); after 9 days found a hut/camp; found by lumberjacks; only survivor of 92 on board.
