@@ -2,7 +2,7 @@
 
 The owner (Elijah, UK, nearly 18) is moving from the old cloud chat "WatchLumo daily Shorts" to a NEW desktop chat, so Claude can use the built-in browser on his PC. This file is the full state so the new chat picks up exactly where we left off.
 
-Then read, in order: `WEEK_PLAN.md` (overrides CLAUDE.md), `LEARNINGS.md` (rules 1-30, the newest rules win), `HISTORY.md` (never repeat a topic), `QUEUE.md`. `CLAUDE.md` is the older runbook. Its pipeline steps still work, but its style/voice parts are out of date (see below).
+Also read GAME_PLAN.md (the agreed long-video plan). Then read, in order: `WEEK_PLAN.md` (overrides CLAUDE.md), `LEARNINGS.md` (rules 1-30, the newest rules win), `HISTORY.md` (never repeat a topic), `QUEUE.md`. `CLAUDE.md` is the older runbook. Its pipeline steps still work, but its style/voice parts are out of date (see below).
 
 ## How the owner works now
 - **Automation is OFF.** The scheduled task is disabled (owner: "imma just do it manual"). He asks for each video in chat.
