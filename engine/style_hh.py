@@ -15,6 +15,7 @@ FONT = os.path.join(HERE, "fonts", "pm.woff")
 HY, F, CAMH, CAMX = 520, 1000, 1.6, -5.8
 ROAD, CURB, FACADE = 5.0, 5.25, 9.5
 SUN = (1090, 470)
+TT = 0.0   # animation time (s)
 WARM = (255, 206, 140)
 def proj(X, Y, Z): return (960 + F * (X - CAMX) / Z, HY + F * (CAMH - Y) / Z)
 def ppm(Z): return F / Z
@@ -183,7 +184,7 @@ def tree(c, X, Z, s, cols):
     c.limb([proj(X, 2.6 * s, Z), proj(X - 0.7 * s, 3.5 * s, Z)], max(1, k * 0.12 * s), fog((106, 74, 50), Z), w * 0.3)
     rr = random.Random(int(Z * 100 + X * 7))
     for j in range(rr.randint(4, 6)):
-        dx, dy, r = rr.uniform(-1.0, 1.0) * s, rr.uniform(3.6, 5.4) * s, rr.uniform(1.0, 1.6) * s
+        dx, dy, r = rr.uniform(-1.0, 1.0) * s + 0.07 * math.sin(TT * 1.3 + Z + j), rr.uniform(3.6, 5.4) * s, rr.uniform(1.0, 1.6) * s
         p = proj(X + dx, dy, Z); col = fog(cols[j % len(cols)], Z)
         c.ell(p[0], p[1], r * k, r * k * 0.88, col, w * 0.8)
         c.d.chord([P(p[0] - r * k * 0.9, p[1] - r * k * 0.8), P(p[0] + r * k * 0.9, p[1] + r * k * 0.8)], 200, 320, fill=WARM + (45,))
@@ -222,7 +223,7 @@ def car(c, X, Z, col, front):
     for wx in (x0 + 0.08, x1 - 0.33): c.poly([proj(wx, 0, Z), proj(wx + 0.25, 0, Z), proj(wx + 0.25, 0.36, Z), proj(wx, 0.36, Z)], (38, 38, 44), w * 0.5)
     if col == (246, 196, 50): c.poly([proj(X - 0.3, 1.45, Z), proj(X + 0.3, 1.45, Z), proj(X + 0.3, 1.62, Z), proj(X - 0.3, 1.62, Z)], (250, 250, 236), w * 0.5)
 TEAL = (38, 156, 158)
-def face(c, cx, cy, r, w, look=(0, 0), expr="calm", hair="short", hcol=(30, 28, 34)):
+def face(c, cx, cy, r, w, look=(0, 0), expr="calm", hair="short", hcol=(30, 28, 34), blink=False):
     if hair == "long":
         c.poly([(cx + math.cos(math.radians(a)) * r * 1.08, cy + math.sin(math.radians(a)) * r * 1.08) for a in range(180, 361, 10)] + [(cx + r * 1.12, cy + r * 1.05), (cx - r * 1.12, cy + r * 1.05)], hcol, w)
     if hair == "bun": c.ell(cx, cy - r * 1.02, r * 0.38, r * 0.34, hcol, w)
@@ -247,6 +248,8 @@ def face(c, cx, cy, r, w, look=(0, 0), expr="calm", hair="short", hcol=(30, 28, 
     er = r * (0.2 if expr == "shock" else 0.16)
     for sg in (-1, 1):
         ex, ey = cx + sg * r * 0.34, cy + r * 0.06
+        if blink:
+            c.line([(ex - er, ey), (ex + er, ey)], max(1, w * 0.8)); by = ey - er * 1.55; c.line([(ex - er * 1.0, by + sg * er * 0.15), (ex + er * 1.0, by - sg * er * 0.15)], max(1, w * 0.9)); continue
         c.ell(ex, ey, er, er * 1.18, (255, 255, 255), w * 0.7)
         pr = er * (0.42 if expr == "shock" else 0.55); c.ell(ex + look[0] * er * 0.45, ey + look[1] * er * 0.5, pr, pr, INK, 0)
         if r > 25: c.ell(ex + look[0] * er * 0.45 - pr * 0.35, ey + look[1] * er * 0.5 - pr * 0.35, pr * 0.3, pr * 0.3, (255, 255, 255), 0)
@@ -266,7 +269,9 @@ POSES = {
 }
 def figure(c, X, Z, spec, hero=False):
     s = spec.get("h", 1.0); k = ppm(Z) * s; w = lw(Z) * (1.6 if hero else 1.0)
-    U = lambda dx, y: proj(X + dx * s, y * s, Z)
+    sd = spec.get('seed', 0); bob = 0.008 * math.sin(TT * 3 + sd)
+    fy = lambda y: (y - 0.12 + bob) if y >= 0.8 else y * 0.85
+    U = lambda dx, y: proj(X + dx * s, fy(y) * s, Z)
     shadow(c, X, Z, 0.3 * s, 0.5 * s)
     top, pants, shoe = spec["top"], spec.get("pants", (54, 62, 90)), spec.get("shoe", (238, 238, 238))
     for sg in (-1, 1):
@@ -281,7 +286,11 @@ def figure(c, X, Z, spec, hero=False):
         for sg in (-1, 1): c.line([U(sg * 0.06, 1.13), U(sg * 0.07, 0.98)], max(1, w * 0.5), (236, 236, 236))
         c.poly([U(-0.14, 0.98), U(0.14, 0.98), U(0.16, 0.86), U(-0.16, 0.86)], fog(shade(top, 0.85), Z), w * 0.4)
     if spec.get("bag"): c.line([U(-0.24, 1.25), U(0.2, 0.86)], max(1, k * 0.04), fog((90, 60, 40), Z))
-    pose = POSES[spec.get("pose", "arms_down")]
+    pname = spec.get("pose", "arms_down"); pose = list(POSES[pname])
+    if pname == "head_hand": pose[3] = (0.26 + 0.035 * math.sin(TT * 13), 1.62 + 0.02 * math.cos(TT * 13))
+    elif pname == "phone_up": pose[3] = (0.44 + 0.04 * math.sin(TT * 2.5 + sd), 1.86 + 0.06 * math.sin(TT * 5 + sd)); pose[2] = (0.40, 1.48 + 0.03 * math.sin(TT * 5 + sd))
+    elif pname == "shrug": u = 0.05 * abs(math.sin(TT * 2 + sd)); pose[1] = (-0.52, 1.2 + u); pose[3] = (0.52, 1.2 + u)
+    elif pname == "point": pose[3] = (0.62 + 0.03 * math.sin(TT * 3 + sd), 1.42 + 0.03 * math.sin(TT * 6 + sd))
     for (el, ha, sh) in ((pose[0], pose[1], (-0.25, 1.2)), (pose[2], pose[3], (0.25, 1.2))):
         c.limb([U(*sh), U(*el), U(*ha)], max(1.5, k * 0.09), fog(top, Z), max(0.5, w * 0.35))
         p = U(*ha); c.ell(p[0], p[1], 0.055 * k, 0.055 * k, fog((250, 245, 239), Z), w * 0.5)
@@ -294,14 +303,14 @@ def figure(c, X, Z, spec, hero=False):
         c.d.rectangle([P(p[0] - pw * 0.78, p[1] - phh * 0.84), P(p[0] + pw * 0.78, p[1] + phh * 0.84)], fill=(236, 240, 248))
         if hero:
             ix, iy = p[0], p[1] - phh * 0.15
-            for rr_ in (0.62, 0.42, 0.22): c.d.arc([P(ix - pw * rr_, iy - pw * rr_), P(ix + pw * rr_, iy + pw * rr_)], 220, 320, fill=(150, 150, 160), width=max(1, int(pw * 0.1 * SS)))
+            for j_, rr_ in enumerate((0.22, 0.42, 0.62)): c.d.arc([P(ix - pw * rr_, iy - pw * rr_), P(ix + pw * rr_, iy + pw * rr_)], 220, 320, fill=(60, 140, 230) if int(TT * 5) % 4 == j_ else (170, 170, 180), width=max(1, int(pw * 0.1 * SS)))
             c.line([(ix - pw * 0.6, iy - pw * 0.6), (ix + pw * 0.55, iy + pw * 0.25)], max(1, pw * 0.12), (225, 50, 45))
             ft = ImageFont.truetype(FONT, max(8, int(pw * 0.34 * SS))); c.d.text(P(ix, p[1] + phh * 0.55), "NO INTERNET", font=ft, fill=(225, 50, 45), anchor="mm")
             c.ell(p[0] - pw * 1.0, p[1] + phh * 0.35, 0.06 * k, 0.07 * k, (250, 245, 239), w * 0.5)   # fingers wrapped round the phone's left edge
         if ph == "both":
             for q in (U(-0.07, 1.06), U(0.07, 1.06)): c.ell(q[0], q[1], 0.055 * k, 0.055 * k, fog((250, 245, 239), Z), w * 0.5)
     hc = U(0, 1.6)
-    face(c, hc[0], hc[1], 0.33 * k, w * 0.9, spec.get("look", (0, 0.5)), spec.get("expr", "worried"), spec.get("hair", "short"), fog(spec.get("hcol", (30, 28, 34)), Z * 0.5))
+    face(c, hc[0], hc[1], 0.33 * k, w * 0.9, spec.get("look", (0, 0.5)), spec.get("expr", "worried"), spec.get("hair", "short"), fog(spec.get("hcol", (30, 28, 34)), Z * 0.5), blink=((TT + sd * 0.37) % 2.6) < 0.12)
     if hero:
         r = 0.33 * k; c.d.polygon([P(hc[0] + r * 1.08, hc[1] - r * 0.25), P(hc[0] + r * 1.2, hc[1] + r * 0.05), P(hc[0] + r * 0.96, hc[1] + r * 0.05)], fill=(140, 200, 245))
 def grade(im):
@@ -314,8 +323,16 @@ def title(im, t1, t2):
     d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, 60); w1 = d.textlength(t1, font=f); w2 = d.textlength(t2, font=f)
     d.rounded_rectangle([60, 50, 170 + w1 + w2, 140], radius=20, fill=(20, 20, 30))
     d.text((90, 95), t1, font=f, fill=(255, 226, 70), anchor="lm"); d.ellipse([110 + w1, 89, 124 + w1, 103], fill=(255, 255, 255)); d.text((140 + w1, 95), t2, font=f, fill=(255, 255, 255), anchor="lm")
+_BASE = None
+def birds(c):
+    for k in range(5):   # left to right (owner rule)
+        x = (TT * 140 + k * 90) % (W + 300) - 150 + k * 40; y = 210 + k * 22 + 8 * math.sin(TT * 3 + k); f = 10 * math.sin(TT * 14 + k)
+        c.line([(x - 14, y - f), (x, y), (x + 14, y - f)], 3)
 def scene():
-    c = C(); sky(c); skyline(c); ground(c); buildings(c)
+    global _BASE
+    if _BASE is None:
+        c0 = C(); sky(c0); skyline(c0); ground(c0); buildings(c0); _BASE = c0.im
+    c = C(); c.im = _BASE.copy(); c.d = ImageDraw.Draw(c.im, "RGBA"); birds(c)
     rr = random.Random(11); objs = []; occ = []
     def free(X, Z, r): return all((X - a) ** 2 + ((Z - b) * 0.8) ** 2 > (r + rb) ** 2 for a, b, rb in occ)
     def take(X, Z, r): occ.append((X, Z, r))
@@ -344,16 +361,16 @@ def scene():
     while n < 30 and tries < 4000:
         tries += 1; sg = rr.choice((-1, 1)); X = sg * rr.uniform(CURB + 0.5, FACADE - 0.5); Z = rr.uniform(5.5, 60) if rr.random() < 0.8 else rr.uniform(60, 110)
         if not free(X, Z, 0.45): continue
-        take(X, Z, 0.45); n += 1
+        take(X, Z, 0.45); n += 1; sd = n * 1.7
         hair = rr.choice(hairs)
         spec = dict(top=rr.choice(tops), pants=rr.choice(pants), hair=hair, hcol=rr.choice(hcols), pose=rr.choice(poses), h=rr.uniform(0.9, 1.06),
-                    hood=rr.random() < 0.4, bag=rr.random() < 0.3, expr=rr.choice(["worried", "shock", "calm"]))
+                    hood=rr.random() < 0.4, bag=rr.random() < 0.3, expr=rr.choice(["worried", "shock", "calm"]), seed=sd)
         if hair in ("long", "bun") and rr.random() < 0.5: spec["skirt"] = rr.choice([(60, 60, 80), (150, 60, 80), (90, 120, 160)])
         if spec["pose"] in ("phone_down", "head_hand"): spec["look"] = (0, 0.7)
         elif spec["pose"] == "phone_up": spec["look"] = (0.5, -0.7)
         else: spec["look"] = (rr.choice((-0.6, 0.6)), 0)
         objs.append((Z, "person", X, spec))
-    hero_spec = dict(top=TEAL, pants=(48, 58, 92), hair="short", pose="head_hand", h=1.0, hood=True, expr="shock", look=(-0.55, 0.6))
+    hero_spec = dict(top=TEAL, pants=(48, 58, 92), hair="short", pose="head_hand", h=1.0, hood=True, expr="shock", look=(-0.55, 0.6), seed=0.9)
     objs.append((2.9, "hero", -7.4, hero_spec))
     for o in sorted(objs, key=lambda o: -o[0]):
         k = o[1]
@@ -367,6 +384,21 @@ def scene():
         elif k == "car": car(c, o[2], o[0], o[3], o[4])
         elif k == "person": figure(c, o[2], o[0], o[3])
         elif k == "hero": figure(c, o[2], o[0], o[3], hero=True)
-    im = grade(c.im); title(im, "DAY 1", "NO SIGNAL"); return im
+    return c.im
+def frame(t, dur=3.0):
+    global TT
+    TT = t; big = scene()
+    u = t / dur; u = u * u * (3 - 2 * u); z = 1.0 + 0.07 * u   # slow push-in toward the hero
+    cx, cy = (960 - 120 * u) * SS, (540 + 40 * u) * SS; hw, hh = W * SS / 2 / z, H * SS / 2 / z
+    cx = min(max(cx, hw), W * SS - hw); cy = min(max(cy, hh), H * SS - hh)
+    im = grade(big.crop((int(cx - hw), int(cy - hh), int(cx + hw), int(cy + hh))).resize((W * SS, H * SS)))
+    title(im, "DAY 1", "NO SIGNAL"); return im
 if __name__ == "__main__":
-    out = os.environ.get("OUT", "/home/claude/style_hh.png"); scene().save(out); print(out)
+    import sys, subprocess
+    if len(sys.argv) > 1 and sys.argv[1] == "clip":
+        a, b, out = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+        pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+        for fr in range(a, b): pr.stdin.write(frame(fr / 30).tobytes())
+        pr.stdin.close(); pr.wait(); print("ok", out)
+    else:
+        out = os.environ.get("OUT", "/home/claude/style_hh.png"); frame(float(os.environ.get("T", "0"))).save(out); print(out)
