@@ -46,6 +46,11 @@ Then read, in order: `WEEK_PLAN.md` (overrides CLAUDE.md), `LEARNINGS.md` (rules
   - Thumbnail: the owner made "THEY'RE ALIVE?!" / "EVERYONE'S GONE" versions in his "YouTube thumbnail design" chat. Claude recommended **"THEY'RE ALIVE?!"**. Claude's own versions were rejected as not good enough; the second try is `engine/thumb_lastperson.py`.
 - Earlier ones are in HISTORY.md (Faster, See Them Again, Backwards, Own Number, Bones, Freeze, IQ 1000). The owner posts these himself; which are posted isn't tracked.
 
+## UPDATE 6 Dec ~9pm: NEW MAIN FORMAT
+- Owner wants Hardy Humans-style LONG videos (LEARNINGS 34-35). First one: "What If The Internet Disappeared Forever? (Day 1 to Day 365)". Look = engine/style_hh.py (world-space illustrated street, owner loved it). Fix first: the world must MOVE (walkers, driving cars, birds), see rule 35.
+- Okene Short scheduled 7 Dec 1pm (YT Hq2Nh2_hnn8). Ask for its Studio 'chose to view' screenshot ~9 Dec.
+- Owner is at high usage this week: keep the next chat lean (script first, OK, then build).
+
 ## UPDATE 6 Dec ~7:15pm: DIRECTION LOCKED BY CLAUDE (owner: "go with whatever you think, it's your shit")
 - Research done: LEARNINGS rules 31 (channels) + 32 (algorithm playbook). READ RULE 32 BEFORE EVERY VIDEO.
 - LANE LOCKED for 15+ videos: "IMPOSSIBLE BUT TRUE", stickman marker style. Alternate A) true stories that sound made up and B) "you" facts that sound false. No more lane/style switching.
