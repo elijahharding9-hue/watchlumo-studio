@@ -99,3 +99,19 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
 24. **VOICE LOCKED: Daniel 8GmsjNWRZ3Rk8VmRpvBZ** (owner, 6 Dec 2026, after hearing Brady vs Daniel on the same Bones script). Early TikTok signal: 1,000,000x Faster = 561 views, 44 likes (7.8% like rate, ~2x our usual) and a "cure" comment within 4h: the binary CHOICE ending gets people commenting their answer. Keep choice/twist endings.
 
 25. **CONSTANT MOTION RULE (owner, 6 Dec 2026, angry: "basically a still image for loads of talking... how many times do I have to say").** One shot PER PHRASE (~1-1.5s, ~30+ beats per 50s), never one shot per sentence. Every phrase is shown LITERALLY as an action ("walk over" = a walk cycle, "move him" = carrying him, "for hours" = a spinning clock). Characters always animate (walk cycles, gesturing arms, head turns, jumps), plus particles, ticking numbers and a camera that tracks the action. A held picture with a slow zoom is a fail.
+
+26. **OWN-CHANNEL SCRIPT MINING (6 Dec 2026, script word counts vs Windsor stats).**
+| Script | Words | Stayed (swipe) | Avg % viewed |
+|---|---|---|---|
+| Rain 100 years | 142 | 51% | 86% |
+| Neptune diamonds | 118 | 56% | 83% |
+| Cotton candy | 111 | 57% | 71% |
+| Sunscreen planet | 133 | 47% | 63% |
+| Last person on Earth | 199 | 48% | 60% |
+| 1,000,000x Stronger | 357 | 60% | 57% |
+| Sun never set | 284 | 54% | 55% |
+| 1,000,000 Thoughts | 280 | 60% | 48% |
+- LENGTH drives % viewed: every 110-145-word script held 63-86%; every 200+ word script held 48-60%. Keep scripts ~110-150 words (~35-45s).
+- HOOK TYPE drives stayed %: "What if YOU woke up with [huge power]" got the channel's joint-best stayed (60%) twice; "There's a planet where..." space hooks 47-57%.
+- Best combo we haven't shipped yet: the 60%-stay "you + huge power" hook in a ~130-word script (Stronger's hook, Rain's length).
+- TOMORROW (owner's PC on, built-in browser): research Stickadox + similar channels, hits vs flops, transcripts + views -> build the formula table.
