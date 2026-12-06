@@ -20,3 +20,6 @@ Facts: walking 1.4 m/s x 1,000,000 = 1,400 km/s; London-New York 5,570 km = 4 s;
 ## NEXT TOPIC: What if you had an IQ of 1,000? (Stickadox's 1.3M-view topic). Owner dropped the Future script (5 Dec).
 
 ## Still to write: 5, 6, 7, 8, 10, 11, 12, 13, 14
+
+## LONG VIDEO PICK (owner, 6 Dec 2026)
+"What If You Were The Last Person On Earth? (Full Version)": day 1, week 1, 1 year, 10 years, 100 years, then the twist (a message from someone else). Stickman style. NOT made yet: owner will say when. Research similar long videos first.
