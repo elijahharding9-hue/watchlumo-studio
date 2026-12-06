@@ -1,5 +1,5 @@
 # Posted / made videos (newest first). Check this before picking a topic: never repeat one.
-- 2026-12-06 | He Survived 3 Days At The Bottom Of The Ocean (Harrison Okene, true story) | stickman, 52s, 30 shots, engine/okene.py | TEST 1/7 of rule 32 lane | vidIQ draft efe569b9 for 7 Dec 13:00 UK YT+TikTok, waiting for owner yes
+- 2026-12-06 | He Survived 3 Days At The Bottom Of The Ocean (Harrison Okene, true story) | stickman, 52s, 30 shots, engine/okene.py | TEST 1/7 of rule 32 lane | SCHEDULED 7 Dec 13:00 UK: YouTube Hq2Nh2_hnn8, TikTok post efe569b9 (owner said yes)
 - 2026-12-01-1230 Oxygen vanished for 5 seconds, 5 Seconds #3 (made 30 Nov night, vidIQ draft e42a9628 for 1 Dec 12:30 UK, needs his yes)
 - 2026-12-01 Napoleon lost to rabbits, Absurd True History (made 30 Nov, draft for 1 Dec 18:30)
 - 2026-11-30 Gravity turned off, 5 Seconds #2 (made, posting 1 Dec)
