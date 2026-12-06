@@ -71,8 +71,8 @@ def s_hook(im, t, u):   # frame 1: you bolt up in bed, phone glitches FRIDAY -> 
     im.paste(bedroom()); d = D(im); bed(d)
     character(im, 330, 1480, 0.75, t, "shock", (1, -0.4), (90, 220, 255), pose="palms", legs="sit"); rect(D(im), 80, 1360, 820, 1490, (50, 60, 120), 30)
     k = t - (wt("thursday") - 0.0); day = "FRIDAY" if k < 0 else "THURSDAY"
-    phone(im, 790, 1080, 0.95, day, t, "SLEPT: FRIDAY" if k >= 0 else None, BLUE if k < 0 else LOW)
-    if -0.25 < k < 0.2 or (k < 0 and int(t * 5) % 4 == 0): glitch(im, day, 790, 1090, 60)
+    phone(im, 770, 1080, 0.9, day, t, "SLEPT: FRIDAY" if k >= 0 else None, BLUE if k < 0 else LOW)
+    if -0.25 < k < 0.2 or (k < 0 and int(t * 5) % 4 == 0): glitch(im, day, 770, 1090, 56)
     rect(D(im), 110, 170, 970, 520, (14, 18, 40, 235), 40, LOW, 5)
     title(im, [("YOU SLEPT ON FRIDAY", 66, CREAM), ("WOKE UP ON", 66, CREAM), ("THURSDAY", 120, LOW)], 1.0, 230)
 def s_breakfast(im, t, u):
@@ -152,15 +152,15 @@ def s_years(im, t, u):   # years rewind; you shrink
     im.paste(street()); shade(im, (10, 10, 30), 50); yr = int(lerp(14, 3, ease(u)))
     character(im, 540, 1720, lerp(0.55, 0.32, ease(u)), t, "smile", (0, -0.4), pose="walk", legs="walk")
     hlines(im, t, 16, (220, 230, 255), 5, 1, 120, 300, 1600)
-    gtext(im, 540, 600, f"AGE {yr}", 150, CREAM, 1, 18); counter_small(im, int(lerp(3000, 800, ease(u))))
+    gtext(im, 540, 520, f"AGE {yr}", 150, CREAM, 1, 18); gtext(im, 540, 700, f"{int(lerp(3000, 800, ease(u))):,} DAYS LEFT", 64, MINT)
 def s_youngmom(im, t, u):
     im.paste(kitchen()); soft_light(im, 540, 1100, 600, (255, 200, 140), 150); big_head(im, 540, 1250, 300, t, "smile", (0, 0), hood=PURPH)
     d = D(im); circ(d, 540, 940, 100, HEAD); sparkles(im, t, 540, 1100, 8, 360, (255, 220, 180))
     title(im, [("NO GREY HAIR", 96, CREAM)], t - 0.6, 380)
 def s_lastnight(im, t, u):
     im.paste(nursery()); d = D(im)
-    ch = character(im, 600, 1640, 0.85, t, "smile", (-0.6, 0.4), hood=PURPH, hair="bun", pose="hug")
-    hx = (ch["hands"][0][0] + ch["hands"][1][0]) / 2; hy = ch["hands"][0][1]; baby(D(im), hx, hy - 20, 0.9)
+    ch = character(im, 600, 1640, 0.85, t, "smile", (-0.6, 0.4), hood=PURPH, hair="bun", pose="hold")
+    baby(D(im), 640, 1640 - 0.85 * 330, 1.1)
     gtext(im, 540, 470, "DAYS LEFT", 66, CREAM); gtext(im, 540, 620, "1", 200, LOW, 1, 22)
 def s_whisper(im, t, u):
     im.paste(nursery()); shade(im, (10, 6, 12), 80); big_head(im, 540, 1250, 310, t, "calm", (0.4, 0.3), hood=PURPH); circ(D(im), 540, 930, 105, HEAD)
@@ -174,7 +174,7 @@ def s_lasttime(im, t, u):  # the twist: then hard cut back to frame 1's phone: F
     else:
         im.paste(bedroom()); phone(im, 540, 1000, 1.3, "FRIDAY", t, None, BLUE); gtext(im, 540, 1520, "AGAIN.", 110, LOW, min(1, (k - 0.6) * 3))
 S = [
-    ("you went to", s_hook, "push", 0.1, (600, 1000), {"shake": 3}),
+    ("you went to", s_hook, "push", 0.08, (540, 900), {"shake": 3}),
     ("same breakfast", s_breakfast, "pan_r", 0.06, (540, 1300), {}),
     ("your mom says", s_samewords, "push", 0.08, (540, 1000), {"zi": True}),
     ("so you test", s_test, "pull", 0.06, (540, 900), {}),
