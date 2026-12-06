@@ -3,6 +3,7 @@
 Usage resets every **Saturday 9pm UK**. Last week it ran out on Wednesday. The plan exists so it lasts all 7 days.
 
 ## Rhythm
+**UPDATE 6 Dec 2026: automation is OFF; the owner asks for each video in chat and posts himself or approves a vidIQ schedule. See HANDOFF.md.**
 - **2 videos a day** (owner chose this on 5 Dec 2026). Automatic runs at **10:23** (post about **13:00**) and **15:23** (post about **18:00**) UK, YouTube + TikTok in one vidIQ draft. The owner still says yes to each post.
 - **Saturday 9pm planning chat** (owner + Claude, live): stats check, pitch ideas, owner picks about 12, scripts written and OK'd, then put in `QUEUE.md`.
 - **Saturday daytime**: no building. Post anything left in the queue.
