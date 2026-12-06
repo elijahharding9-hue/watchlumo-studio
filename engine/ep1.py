@@ -108,8 +108,9 @@ def street_base(tod="day", lit=0.3, lamps=True, snow=False, bus=True, fountain=F
         q = proj(0, 1.6, Zf + 1.5); c.limb([proj(0, 0.4, Zf + 1.5), q], 0.35 * k_, (200, 196, 190), S.lw(Zf) * 0.5)
     return c
 # ------------------------------------------------------------------ INTERIORS (camera inside a room box)
+LOCK = [None]
 def room(c, wall, floor, ceil, Wd=5.0, Hc=3.2, Zb=10.0, windows="left", outside=(150, 200, 235), lights=True, plank=False):
-    cam(560, 900, 1.5, 0.0)
+    cam(*(LOCK[0] or (560, 900, 1.5, 0.0)))
     c.d.rectangle([0, 0, W * SS, H * SS], fill=ceil)
     quad(c, [(-Wd, Hc, Zb), (Wd, Hc, Zb), (Wd, 0, Zb), (-Wd, 0, Zb)], wall, 4)
     quad(c, [(-Wd, Hc, 0.9), (-Wd, Hc, Zb), (-Wd, 0, Zb), (-Wd, 0, 0.9)], shade(wall, 0.9), 4)
@@ -142,7 +143,7 @@ def desk(c, x, z, phone=True, bag=None, w=None, kid=None):
         a = proj(x + 0.1, 0.78, z - 0.1); k = S.ppm(z); c.d.polygon([P(a[0] - 0.05 * k, a[1]), P(a[0] + 0.05 * k, a[1]), P(a[0] + 0.07 * k, a[1] - 0.05 * k), P(a[0] - 0.03 * k, a[1] - 0.05 * k)], fill=(170, 220, 255))
         c.d.ellipse([P(a[0] - 0.25 * k, a[1] - 0.2 * k), P(a[0] + 0.25 * k, a[1] + 0.1 * k)], fill=(150, 210, 255, 40))
     if bag: box(c, x + 0.6, x + 0.9, 0, 0.45, z - 0.1, z + 0.12, bag)
-def classroom(c, lit=True, warm=False, kids=False):
+def classroom(c, lit=True, warm=False, kids=False, desks=True):
     room(c, (214, 224, 210) if not warm else (230, 214, 180), (176, 160, 140), (232, 234, 226), Zb=11, outside=(150, 200, 235) if not warm else (236, 238, 246))
     quad(c, [(-2.6, 2.5, 10.98), (2.6, 2.5, 10.98), (2.6, 1.1, 10.98), (-2.6, 1.1, 10.98)], (46, 74, 60), 5)
     rr = random.Random(4)
@@ -155,6 +156,7 @@ def classroom(c, lit=True, warm=False, kids=False):
     for zi, z in enumerate((3.2, 4.9, 6.6, 8.2)):
         for x in (-3.4, -1.15, 1.15, 3.4): rows.append((z, x))
     kr = random.Random(1)
+    if not desks: return
     for z, x in sorted(rows, key=lambda r: -r[0]):
         kid = None
         if kids and (z, x) == (4.9, -1.15): kid = who(MAYA, back=True, h=0.7)
@@ -445,17 +447,46 @@ def SH():
         sh.append(dict(p=phrase, n=n, base=base, anim=anim, cam=camv, chapter=chapter))
     st = lambda **k: (lambda: street_base(**k))
     # ---------------- COLD OPEN
-    add("it's eight fourteen", lambda: (lambda c: (classroom(c, kids=True), c)[1])(C()), classroom_full, (1.0, 1.08, 0, 0, 0, 0))
-    add("you're sitting two rows", lambda: (lambda c: (classroom(c, kids=True), c)[1])(C()), lambda c, t: (classroom_full(c, t), figure(c, -1.3, 2.25, who(YOU, back=True, h=0.9))), (1.15, 1.25, -120, -80, 60, 60))
-    add("you've planned it all", lambda: (lambda c: (classroom(c), c)[1])(C()), lambda c, t: figure(c, -1.15, 3.0, who(YOU, pose="phone_down", expr="worried", look=(0.3, -0.6))), (1.3, 1.4, -100, -100, 60, 60))
-    add("the teacher turns", lambda: (lambda c: (classroom(c, kids=True), c)[1])(C()), classroom_full, (1.05, 1.12, 120, 160, -40, -40))
-    add("you blink", lambda: (lambda c: (classroom(c), c)[1])(C()), lambda c, t: figure(c, -1.15, 2.2, who(YOU, pose="arms_down", expr="calm" if t < 0.4 else "shock", look=(0, 0))), (1.6, 1.6, -100, -100, -120, -120))
-    add("and the room is empty", lambda: (lambda c: (classroom(c), c)[1])(C()), NOANIM, (1.0, 1.1, 0, 0, 0, 0))
-    add("thirty chairs", lambda: (lambda c: (classroom(c), c)[1])(C()), NOANIM, (1.35, 1.5, 300, 260, 160, 160))
-    add("every single person on", lambda: (lambda c: (street_base("day"), )[0])(None) if False else street_base("day"), NOANIM, (1.0, 1.1, 0, 0, 0, 0))
-    add("every single person except", lambda: (lambda c: (classroom(c), c)[1])(C()), lambda c, t: figure(c, -1.15, 2.4, who(YOU, pose="shrug", expr="shock", look=(0.5, 0))), (1.2, 1.3, -60, -60, 40, 40))
-    add("and her", lambda: (lambda c: (classroom(c), c)[1])(C()), lambda c, t: figure(c, 0.2, 8.2, who(MAYA, pose="arms_down", expr="shock", look=(0, 0))), (1.0, 1.25, 0, 40, 0, 40))
-    add("the last two", lambda: C(), ins_title, (1.0, 1.0, 0, 0, 0, 0)) if False else None
+    import ep1_open as O
+    CR = lambda **k: (lambda: (lambda c: (classroom(c, desks=False, **k), c)[1])(C()))
+    BW = lambda: (lambda c: (O.back_wall_room(c), c)[1])(C())
+    TEACH = dict(top=(90, 90, 110), pants=(50, 50, 60), hair="short", hcol=(120, 120, 120), h=1.0, seed=7, expr="calm")
+    def teacher_write(c, t, x=0.2, z=10.2):
+        sx = 0.06 * math.sin(t * 9); sy = 0.04 * math.sin(t * 14)
+        figure(c, x, z, dict(TEACH, back=True, arms=((-0.30, 0.98), (-0.31, 0.76), (0.42, 1.45), (0.55 + sx, 1.85 + sy), None)))
+    def teacher_turn(c, t, x=0.2, z=10.2):
+        if t < 0.7: figure(c, x, z, dict(TEACH, pose="shrug" if t < 0.35 else "arms_down", look=(0, 0)))
+        else: teacher_write(c, t, x, z)
+    def chalk_drop(c, t):
+        y = max(0.0, 1.15 - 4.9 * t * t); bx = 0.4 + 0.3 * t
+        if y == 0.0: bx = 0.4 + 0.3 * 0.48 + 0.25 * min(1.5, t - 0.48)
+        p = proj(bx, y + 0.03 * abs(math.sin(t * 9)) * (y == 0.0) * max(0, 1 - (t - 0.48)), 10.4); k = S.ppm(10.4)
+        c.d.rectangle([P(p[0] - 0.07 * k, p[1] - 0.025 * k), P(p[0] + 0.07 * k, p[1] + 0.02 * k)], fill=(250, 250, 246), outline=INK, width=2 * SS)
+    def litter_blow(c, t):
+        rr = random.Random(3)
+        for k in range(6):
+            x = (rr.uniform(-200, 1900) + t * rr.uniform(220, 420)) % 2200 - 150; y = 880 + rr.uniform(-60, 120) + 30 * math.sin(t * 3 + k)
+            a = t * 4 + k; c.poly([(x + 40 * math.cos(a), y + 15 * math.sin(a)), (x - 40 * math.cos(a), y - 15 * math.sin(a)), (x - 30 * math.cos(a) + 10, y + 30), (x + 30 * math.cos(a) + 10, y + 30)], (240, 236, 226), 2)
+    def black_end(c, t, at=0.45):
+        if t > at: c.d.rectangle([0, 0, W * SS, H * SS], fill=(0, 0, 0))
+    add("it's eight fourteen", C, lambda c, t: O.clock_close(c, t), (1.0, 1.22, 0, 0, 0, 0))
+    add("third period", CR(), lambda c, t: (O.class_live(c, t), teacher_write(c, t)), (1.12, 1.2, -140, 120, 0, -20))
+    add("chemistry", C, lambda c, t: O.board_close(c, t), (1.05, 1.18, 0, 80, 0, -20))
+    add("you're sitting two rows", CR(), lambda c, t: (O.class_live(c, t), teacher_write(c, t)), (1.15, 1.95, -100, -157, 30, 55))
+    add("the girl you've been", BW, lambda c, t: O.class_live(c, t, mirror=True), (1.2, 1.75, 150, 216, 40, 70))
+    add("you've planned it all", C, lambda c, t: O.notebook(c, t), (1.0, 1.12, -60, 60, 0, 0))
+    add("when the bell rings", C, lambda c, t: O.bell_close(c, t), (1.0, 1.25, 0, 0, 0, -30))
+    add("you're finally going", C, lambda c, t: O.face_close(c, t, YOU, "worried", look=(0.5, -0.3)), (1.0, 1.18, 0, 0, 0, -40))
+    add("the teacher turns", CR(), lambda c, t: (O.class_live(c, t), teacher_turn(c, t)), (1.0, 1.35, 120, 20, 0, -40))
+    add("you look down at", C, lambda c, t: O.notebook(c, t, pov=True), (1.25, 1.12, 0, 0, -160, 40))
+    add("you blink", C, lambda c, t: (O.face_close(c, t, YOU, "worried", blink_at=(0.22, 0.45), look=(0, 0.3)), black_end(c, t)), (1.3, 1.45, 0, 0, -60, -60))
+    add("and the room is empty", CR(), lambda c, t: (O.class_live(c, t, empty=True), chalk_drop(c, t)), (1.6, 1.0, 0, 0, 0, 0))
+    add("thirty chairs", C, lambda c, t: O.chairs_low(c, t), (1.05, 1.12, 0, 0, 0, 0))
+    add("thirty backpacks", C, lambda c, t: O.backpacks(c, t), (1.05, 1.1, 0, 0, 0, 0))
+    add("thirty phones", C, lambda c, t: O.overhead_phones(c, t), (1.2, 1.05, 60, -60, 30, -30))
+    add("every single person on", lambda: street_base("day"), lambda c, t: litter_blow(c, t), (1.6, 1.0, -60, 0, 60, 0))
+    add("every single person except", BW, lambda c, t: (O.class_live(c, t, mirror=True, empty=True), figure(c, 1.15, 6.6, who(YOU, pose="shrug" if t > 1.0 else "arms_down", expr="shock", look=(math.sin(t * 2.2) * 0.7, 0)))), (1.1, 1.6, 100, 200, 30, 70))
+    add("and her", CR(), lambda c, t: (O.class_live(c, t, empty=True), figure(c, 0.2, 8.6, who(MAYA, pose="arms_down", expr="shock", look=(-0.3 * min(1, t * 3), 0)))), (1.0, 1.75, 0, 21, 0, 31))
     # ---------------- DAY 1 THE CLASSROOM
     add("maya is standing", lambda: (lambda c: (classroom(c), c)[1])(C()), lambda c, t: figure(c, 0.2, 8.0, who(MAYA, pose="point", expr="worried", look=(-0.6, 0))), (1.4, 1.55, 40, 40, 40, 40), chapter=("DAY 1", "THE CLASSROOM"))
     add("she looks at you", lambda: (lambda c: (classroom(c), c)[1])(C()), lambda c, t: figure(c, 0.2, 5.0, who(MAYA, pose="arms_down", expr="worried", look=(-0.5, 0.2))), (1.5, 1.6, 40, 40, 160, 160))
