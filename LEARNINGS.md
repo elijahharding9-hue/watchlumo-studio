@@ -97,3 +97,5 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
 - Measure: 48h after each post, pull engaged/views + avg % viewed (Windsor) and log it; drop formats under 55%, double down on 65%+.
 
 24. **VOICE LOCKED: Daniel 8GmsjNWRZ3Rk8VmRpvBZ** (owner, 6 Dec 2026, after hearing Brady vs Daniel on the same Bones script). Early TikTok signal: 1,000,000x Faster = 561 views, 44 likes (7.8% like rate, ~2x our usual) and a "cure" comment within 4h: the binary CHOICE ending gets people commenting their answer. Keep choice/twist endings.
+
+25. **CONSTANT MOTION RULE (owner, 6 Dec 2026, angry: "basically a still image for loads of talking... how many times do I have to say").** One shot PER PHRASE (~1-1.5s, ~30+ beats per 50s), never one shot per sentence. Every phrase is shown LITERALLY as an action ("walk over" = a walk cycle, "move him" = carrying him, "for hours" = a spinning clock). Characters always animate (walk cycles, gesturing arms, head turns, jumps), plus particles, ticking numbers and a camera that tracks the action. A held picture with a slow zoom is a fail.
