@@ -44,3 +44,4 @@
 - 2026-12-06-0225 | 'What if your bones disappeared?' 34s, FIRST video on rule 23 playbook (30-40s, hook text 2s, timer motif, X-ray look), engine/bones.py, Brady J | made, sent to owner. TEST: short physical-spectacle vs the ~55s story videos
 - 2026-12-06-0345 | 'What if you could freeze time?' (story version, owner-shaped: fun first, mystery number = your age twist, choice ending) 52s, Look 2.0, Daniel, engine/freeze.py | made, sent to owner
 - 2026-12-06-0515 | 'What if your IQ was 1,000?' 41s, ~130 words (rule 26 combo: power hook + short script), 21 phrase beats, Daniel, engine/iq.py | made, sent to owner
+- 2026-12-06 | The Girl Who Fell 2 Miles And Lived (Juliane Koepcke, true story) | stickman marker style (last_person look), Daniel voice, 51s, 32 shots
