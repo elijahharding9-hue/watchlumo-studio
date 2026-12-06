@@ -167,7 +167,7 @@ def plane(p, x, y, s, t, split=0.0, a=0.0):
     front = [(0, -70), (-330, -70), (-400, -50), (-440, 0), (-400, 45), (-330, 70)] + zig
     back = [(0, -70), (330, -70), (420, -215), (485, -215), (465, -40), (440, 40), (330, 70)] + zig[::-1][:-1]
     for half, pts, ox, oy, ra in (("f", front, -230, -60, -0.35), ("b", back, 240, 140, 0.55)):
-        f = rot(x + ox * split * s, y + oy * split * s, s, a + ra * split)
+        f0 = rot(x - ox * split * s, y + oy * split * s, s, a - ra * split); f = lambda lx, ly, f0=f0: f0(-lx, ly)   # mirrored: nose points RIGHT (owner rule: things move right)
         if half == "f": p.poly([f(-150, 30), f(-50, 30), f(90, 170), f(20, 170)], (150, 155, 165), 6)
         else: p.poly([f(330, -10), f(420, -10), f(470, 30), f(390, 30)], (150, 155, 165), 5)
         p.poly([f(*q) for q in pts], (240, 240, 245), 7)
@@ -267,9 +267,9 @@ def s_lived(p, t):   # eyes snap open: alive
         for k in range(8): a = k / 8 * 2 * math.pi; r0 = 470 + 30 * math.sin(t * 8); p.line([(540 + math.cos(a) * r0, 1020 + math.sin(a) * r0), (540 + math.cos(a) * (r0 + 70), 1020 + math.sin(a) * (r0 + 70))], 10, (255, 230, 90))
     label(p, "AND SHE LIVED", 320, (255, 230, 90), 104, 7)
 def s_xmas(p, t):   # plane over the Amazon, Christmas Eve 1971
-    bg(p, SKY); canopy(p, 1450, 0.9, [G1, G2], 1, t * 30); canopy(p, 1600, 1.1, [G2, G3], 2, t * 50); canopy(p, 1790, 1.4, [G1, G3, G4], 3, t * 80)
-    for k in range(3): cloud(p, (k * 420 + t * 160) % 1500 - 200, 700 + k * 140, 0.8)
-    plane(p, lerp(820, 300, t / 2.6), 960, 0.95, t)  # nose points left, so it flies left
+    bg(p, SKY); canopy(p, 1450, 0.9, [G1, G2], 1, -t * 30); canopy(p, 1600, 1.1, [G2, G3], 2, -t * 50); canopy(p, 1790, 1.4, [G1, G3, G4], 3, -t * 80)
+    for k in range(3): cloud(p, (k * 420 - t * 160) % 1500 - 200, 700 + k * 140, 0.8)
+    plane(p, lerp(250, 760, t / 2.6), 960, 0.95, t)  # nose points right, flies right
     p.d.rectangle([0, 0, W * SS, 420 * SS], fill=(130, 205, 240))
     label(p, "CHRISTMAS EVE", 210, (40, 120, 60), 104); label(p, "1971", 345, RED, 140)
     for k in range(10): sx = 120 + k * 95; sy = (k * 77 + t * 120) % 420; p.circle(sx, sy, 7, fill=(255, 255, 255), w=0)
