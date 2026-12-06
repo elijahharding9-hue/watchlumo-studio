@@ -217,3 +217,17 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
 
 38. **REFERENCE (owner sent, 6 Dec 2026): "Claude Code built me a niche finder" reel (37s).** Creator had Claude build a tool that lists NEW animation channels (under 1 month old) getting 10M+ views in 7 days, then "bring it to English": copy a format that's exploding in another language (his example: a 3-week-old Spanish animated channel, 100M views in 7 days) into English. Ends with comment-bait ("comment FINDER").
 - ACTION for Days Later: build our own niche finder in the built-in browser before locking topics: YouTube searches (upload date = this week, sort by views) across "what if" / animated story / survival terms in English AND Spanish/Portuguese/Hindi equivalents ("qué pasaría si", "e se", "agar"), keep channels under ~60 days old with breakout views, record format/topic/length/thumbnail. Run it weekly; it feeds the topic bank (GAME_PLAN.md).
+
+39. **NICHE FINDER RUN #1 (6 Dec 2026, built-in browser: YouTube search, uploaded this week, sorted by views; EN/ES/PT/HI/DE).** Brand-new animated "What if YOU" channels breaking out THIS WEEK:
+| Channel | Age / size | Breakout this week |
+|---|---|---|
+| Curious What If | 7 videos, oldest 6 days ago, 8.2K subs | "What If You Got STUCK in an Elevator With Your CRUSH for 16 HOURS?" 1.0M (7:53); "What If Your CRUSH Was Your BABYSITTER?" 590K |
+| YsiVerso (Spanish) | 10 videos, ~2 wks, 14.1K subs | "¿Qué Pasaría si Estuvieras Esposado con tu CRUSH por 1 Semana?" (handcuffed to your crush for 1 week) 1.4M (13:47) |
+| IFNation | ~2 months, 44.5K subs | "Reborn as Your Crush's Little Brother" 1.7M; "Secretly Owned the Company You Work At" 750K; "Stuck in the Year Your Parents Met" 573K |
+| Only You Noticed | 12 videos, ~2 wks, 4.6K subs | "If Mom Is Asleep in the Car… but She's Also Waiting at Every Stop…" 822K (eerie family) |
+| Lost Signal Space | 11 videos, ~12 days, 3.7K subs | "Survive 1 Year on a Planet Where Aliens Live Only 1 Day" 571K |
+| TV Head Kid | 5 videos, 9 days, 4.5K subs | "What If You Grew 1 Inch Every Time You Lied?" 362K |
+| Miko | ~1 month, 30K subs | "What If You Wore 1,000-Pound Weights for 10 Years?" 2.0M (14:52) |
+| Mikey | 10 videos, 2 wks, 1.1K subs | "What If Your Crush Moved Into Your House?" 358K |
+- PATTERNS: (1) **CRUSH + forced closeness + a time limit** is the hottest lane by far (elevator 16 hours, handcuffed 1 week, crush moves in, crush babysitter, reborn as crush's brother), in English AND Spanish. (2) Wish-fulfilment life swaps (secret owner of the company, reborn, back to 5th grade with an adult mind; the same topics appear in EN/ES/PT channels = cross-language copying works). (3) "Survive 1 Year in/on ___" survival. (4) Eerie family twists ("If Mom texts… but she's…"). Lengths 7-20 min. Titles: "What If You ___ [CAPS key word] for [time]?".
+- Brand-new channels (under 2 weeks, under 15 videos) are getting 300K-1.4M on single videos, so the lane is open RIGHT NOW. Don't copy titles; combine a hot lane with our Day-1-to-365 series format.
