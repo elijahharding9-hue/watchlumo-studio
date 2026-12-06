@@ -16,6 +16,7 @@ Goal: a fresh channel that grows on LONG "What If ___? (Day 1 to Day 365)" anima
 - 48h after each upload: owner sends Studio screenshots (long: CTR + avg view duration; Shorts: chose-to-view + APV). Claude logs them in LEARNINGS and adjusts topics, hooks, thumbnails.
 
 ## Topic bank (long, Day 1 to Day 365)
+HOT NOW (niche finder 6 Dec, LEARNINGS 39): crush + forced closeness + time limit; wish-fulfilment life swaps; 'Survive 1 Year in ___'; eerie family twists.
 Internet disappeared forever / Everyone fell asleep except you / Money became worthless overnight / You woke up 100 years in the future / Every phone exploded at once / Gravity got weaker every day / The ocean drained / Nobody could see colour / You stopped ageing / The Moon got closer every night.
 Ranked by the owner before each script; avoid Hardy Humans' exact titles (Last Human, Rain 1 Year, Earth Stopped Spinning).
 
