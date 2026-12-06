@@ -45,7 +45,7 @@ def s_hook(im, t, u):   # frame 0: the snap; colour drains to frozen blue; birds
     fr = t > 0.35; im.paste(cached("st", L.street_dusk, frozen=fr)); birds(im, t, fr); rain(im, fr, t)
     x, y, r = stick(im, 540, 1560, 1.6, "shock" if fr else "calm", (0, -0.4), rim=ICE if fr else L.RIM)
     if 0.3 < t < 0.6: ring_wave(im, 600, 1200, (t - 0.3) / 0.3, 900, (220, 240, 255), 14, 1.0, 1.0); im.alpha_composite(Image.new("RGBA", im.size, (220, 240, 255, int(160 * (1 - (t - 0.3) / 0.3)))))
-    title(im, [("YOU JUST FROZE", 80, CREAM), ("THE ENTIRE WORLD", 96, ICE)], 1.0, 250)
+    title(im, [("YOU JUST FROZE", 80, CREAM), ("THE ENTIRE WORLD", 96, ICE)], 1.0, 330)
 def s_birds(im, t, u):
     im.paste(cached("st", L.street_dusk, frozen=True)); birds(im, t, True, 800)
 def s_raindrop(im, t, u):  # extreme close-up: a raindrop hanging an inch from your eye
@@ -73,7 +73,8 @@ def s_nobody(im, t, u):  # the world moves again; the kid is safe; you walk away
     x, y, r = stick(im, lerp(250, 120, u), 1640, 1.1, "calm", (-1, 0), walk=0.5); tagtext(im, x, y - r - 70, "18", 60, MINT)
 def s_tests(im, t, u):  # papers pile up; mom frozen mid-call in the doorway
     im.paste(cached("bd", L.bedroom_sunset, frozen=True)); d = D(im); rr = random.Random(5)
-    for k in range(int(10 + t * 25)): x, y = rr.uniform(100, 980), rr.uniform(1200, 1500); d.rectangle([P(x - 60), P(y - 40), P(x + 60), P(y + 40)], fill=(240, 240, 245))
+    d.rectangle([P(640), P(1420), P(1000), P(1460)], fill=(60, 44, 40))
+    for k in range(int(4 + t * 14)): d.rectangle([P(700 - (k % 2) * 6), P(1400 - k * 14), P(940 - (k % 2) * 6), P(1412 - k * 14)], fill=(240, 240, 245), outline=(180, 180, 190))
     x, y, r = stick(im, 540, 1560, 1.3, "calm", (0, 0.6), rim=ICE); tagtext(im, x, y - r - 80, str(ticking(t, 19, 22, 3)), 70, MINT)
 def s_sunset(im, t, u):  # a warm, frozen sunset; you sit and watch it for hours
     im.paste(cached("bd", L.bedroom_sunset)); x, y, r = stick(im, 400, 1300, 1.0, "calm", (1, -0.6), sit=True)
@@ -84,7 +85,9 @@ def s_keepsup(im, t, u):  # close-up: you smile; the number races up behind your
 def s_window(im, t, u):   # walking past a shop window
     im.paste(cached("st", L.street_dusk)); d = D(im)
     d.rectangle([P(140), P(820), P(940), P(1500)], fill=(30, 40, 60)); d.rectangle([P(160), P(840), P(920), P(1480)], fill=(60, 80, 110, 255))
-    add_light(im, 540, 1150, 400, (120, 160, 220), 0.4); stick(im, lerp(300, 540, ease(u)), 1700, 1.2, "calm", (1, -0.3), walk=0.5)
+    add_light(im, 540, 1150, 400, (120, 160, 220), 0.4); x = lerp(300, 540, ease(u))
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); stick(lay, x + 20, 1440, 1.1, "calm", (-1, 0)); im.alpha_composite(Image.blend(Image.new("RGBA", im.size, (0, 0, 0, 0)), lay, 0.35))
+    stick(im, x, 1700, 1.2, "calm", (1, -0.3), walk=0.5)
 def old_face(im, x, y, r, t):
     bigface(im, x, y, r, "shock", (0, 0), rim=LOW); d = D(im)
     for sg in (-1, 1): d.chord([P(x + sg * r * 0.55 - r * 0.45), P(y - r * 0.85), P(x + sg * r * 0.55 + r * 0.45), P(y + r * 0.1)], 180 if sg < 0 else 270, 270 if sg < 0 else 360, fill=(210, 210, 215))
@@ -105,7 +108,7 @@ def s_choice(im, t, u):
     stick(im, 290, 1260, 0.8, "calm", (0, 0), rim=ICE); stick(im, 790, 1260, 0.8, "worried", (0, 0))
     tagtext(im, 540, 380, "WOULD YOU STILL USE IT?", 66, CREAM); tagtext(im, 540, 1560, "COMMENT BELOW", 64, MINT)
 S = [
-    ("you just froze", s_hook, "push", 0.06, (540, 1200), {"shake": 8, "hit": 0.35}),
+    ("you just froze", s_hook, "push", 0.05, (540, 960), {"shake": 8, "hit": 0.35}),
     ("birds hang in", s_birds, "pan_r", 0.06, (540, 900), {}),
     ("a raindrop stops", s_raindrop, "push", 0.1, (700, 1100), {}),
     ("then you notice", s_number, "push", 0.08, (540, 1000), {}),
