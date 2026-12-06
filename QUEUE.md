@@ -1,7 +1,7 @@
 # Script queue (top = next). Only build scripts marked APPROVED by the owner.
 # Owner's picks for 6-12 Dec (5 Dec): 1 faster, 3 1000 years future, 4 IQ 1000, 5 never die, 6 1 inch tall, 7 invisible 24h, 8 fly 1000mph, 10 see 10s future, 11 talk to animals, 12 Moon for a year, 13 1000 lives, 14 breathe underwater.
 
-## TEST VIDEO 1/7 (lane "Impossible But True", format A true story, ~40s): Harrison Okene  [WAITING FOR OWNER OK]
+## TEST VIDEO 1/7 (lane "Impossible But True", format A true story, ~40s): Harrison Okene  [DONE 6 Dec, built as jobs/okene, do not build again]
 Title: He Survived 3 Days At The Bottom Of The Ocean 🌊
 On-screen hook text (first 2s): 3 DAYS AT THE BOTTOM OF THE OCEAN
 TikTok: He survived 3 days at the bottom of the ocean. Would you ever go back in the water? 👇 #truestory #survival #ocean #animation #fyp
