@@ -81,3 +81,5 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
 - Template for every new script: "What if [a hidden rule of life became visible as a number]?" -> discover -> everyone has one (someone you love is low) -> proof it's deadly real -> 3 experiments that fail -> the real rule (twist) -> cost -> open ending / choice.
 
 20. **Twist endings (owner, 5 Dec 2026):** 'See them again' was 'really good' but needed 'a twist or a better end'. Fix that landed: flip who the story is about in the last line (grandad: "I know. I can see them too." ...he's looking at YOUR number: 1). Every script ends on a twist that recontextualises the whole video, not a soft emotional fade.
+
+21. **LOOK LOCKED (owner, 6 Dec 2026): the dark battery-video look** used in "See Them Again" (engine/seeagain.py): moody navy/brown sets, glowing number motif, big face close-ups, full-screen UI cards, red/mint glow. A bright outlined "toon" test (engine/toon_test.py, copying a 3D-camera cartoon reference) was rejected as "nothing like it": our 2D code engine can't match 3D-camera productions, so don't chase that style. Revisit only with a Blender test after a usage reset.
