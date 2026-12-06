@@ -95,3 +95,5 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
 - Something changes every ~1-1.5s for the first 5s. One open question held until the last 2 seconds; the last line/frame flows straight back into the first (loop).
 - Series: when a video beats 65% viewed, make Part 2 / a sequel with a bigger number within 48h (Stickadox: IQ 1000 -> 1,000,000 -> 100M).
 - Measure: 48h after each post, pull engaged/views + avg % viewed (Windsor) and log it; drop formats under 55%, double down on 65%+.
+
+24. **VOICE LOCKED: Daniel 8GmsjNWRZ3Rk8VmRpvBZ** (owner, 6 Dec 2026, after hearing Brady vs Daniel on the same Bones script). Early TikTok signal: 1,000,000x Faster = 561 views, 44 likes (7.8% like rate, ~2x our usual) and a "cure" comment within 4h: the binary CHOICE ending gets people commenting their answer. Keep choice/twist endings.
