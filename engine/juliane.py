@@ -70,6 +70,23 @@ def head(p, x, y, r, face="calm", look=(0, 0), blink=False, hair="curly", hcol=I
     if hair in ("long", "up", "bun"):
         lo = 0.5 if hair == "bun" else 0.42
         p.poly(arcpts(x, y, r * 1.05, 192, 348) + [(x + r * 0.95, y - r * 0.05), (x + r * 0.75, y - r * lo), (x - r * 0.75, y - r * lo), (x - r * 0.95, y - r * 0.05)], hcol, w * 0.8)
+    if hair in ("ranger", "fire", "frizz", "short"):
+        if hair == "frizz":
+            for k in range(13):
+                a = math.radians(195 + k * 12.5); p.line([(x + math.cos(a) * r * 0.9, y + math.sin(a) * r * 0.9), (x + math.cos(a + 0.08 * math.sin(t * 20 + k)) * r * 1.45, y + math.sin(a) * r * 1.45)], w * 1.1)
+            if r < 200:   # smoke drifts up and off to the RIGHT, never over the face/hat
+                for k in range(3):
+                    u = (t * 0.8 + k / 3) % 1; p.circle(x + r * 1.1 + u * r * 1.2, y - r * 1.3 - u * r * 1.3, r * (0.15 + 0.2 * u), fill=(150, 150, 150), w=w * 0.5)
+        else: p.poly(arcpts(x, y, r * 1.03, 190, 350) + [(x + r * 0.9, y - r * 0.35), (x - r * 0.9, y - r * 0.35)], INK, w * 0.6)
+        if hair == "ranger":
+            HT = (160, 128, 74); p.poly(arcpts(x, y - r * 0.62, r * 1.55, 0, 360, 20) and [(x + math.cos(math.radians(a)) * r * 1.6, y - r * 0.62 + math.sin(math.radians(a)) * r * 0.22) for a in range(0, 360, 20)], HT, w)
+            p.poly([(x - r * 0.62, y - r * 0.66), (x - r * 0.52, y - r * 1.28), (x - r * 0.16, y - r * 1.12), (x, y - r * 1.38), (x + r * 0.16, y - r * 1.12), (x + r * 0.52, y - r * 1.28), (x + r * 0.62, y - r * 0.66)], HT, w)
+            p.line([(x - r * 0.6, y - r * 0.78), (x + r * 0.6, y - r * 0.78)], w * 1.5, (70, 50, 30))
+        if hair == "fire":
+            for k in range(5):
+                fx = x + (k - 2) * r * 0.4; fh = r * (0.9 + 0.35 * math.sin(t * 17 + k * 2)) * (1.25 if k == 2 else 1)
+                p.poly([(fx - r * 0.24, y - r * 0.7), (fx - r * 0.08 + math.sin(t * 13 + k) * r * 0.1, y - r * 0.7 - fh), (fx + r * 0.24, y - r * 0.7)], (250, 130, 30), w * 0.7)
+                p.poly([(fx - r * 0.11, y - r * 0.72), (fx, y - r * 0.72 - fh * 0.5), (fx + r * 0.11, y - r * 0.72)], (255, 225, 80), 0)
     if hair == "hat":
         p.poly(arcpts(x, y - r * 0.2, r * 1.04, 180, 360), (250, 200, 40), w); p.line([(x - r * 1.35, y - r * 0.2), (x + r * 1.35, y - r * 0.2)], w * 1.4)
     for sg in (-1, 1):
@@ -96,10 +113,11 @@ def person(p, x, fy, s, t, face="calm", pose="stand", look=(0, 0), ph=0, flip=1,
     blink = blinkok and ((t + ph) % 3.1) < 0.12 and face not in ("shock",)
     bob = 0; W8 = 8 * max(0.6, s) ** 0.3
     if pose == "walk": bob = -abs(math.sin(t * 7)) * 10 * s
+    if pose == "run": bob = -abs(math.sin(t * 13)) * 30 * s
     if pose == "jump": bob = -abs(math.sin(t * 6)) * 100 * s
     fy2 = fy + bob; hip = (x, fy2 - 260 * s); neck = (x, fy2 - 520 * s); sw = math.sin(t * 2 + ph) * 6 * s
     A = lambda ex, ey, hx, hy: ((x + ex * s * flip, fy2 - ey * s), (x + hx * s * flip, fy2 - hy * s))
-    ws = math.sin(t * 7)
+    fr = 13 if pose == "run" else 7; ws = math.sin(t * fr)
     arms = {"stand": [A(-60, 400 - sw, -70, 280), A(60, 400 + sw, 70, 280)],
             "walk": [A(-40 + 40 * ws, 400, -30 + 90 * ws, 290), A(40 - 40 * ws, 400, 30 - 90 * ws, 290)],
             "point": [A(-60, 400, -70, 280), A(150, 460, 290, 470 + sw)],
@@ -108,7 +126,10 @@ def person(p, x, fy, s, t, face="calm", pose="stand", look=(0, 0), ph=0, flip=1,
             "wave": [A(-60, 400, -70, 280), A(140, 520, 170 + 30 * math.sin(t * 9), 700)],
             "axe": [A(-60, 400 - sw, -70, 280), A(90, 430, 120, 560)],
             "push": [A(-130, 470, -170, 600 + sw), A(130, 470, 190, 620 - sw)],
-            "tired": [A(-50, 380, -60, 250), A(50, 380, 60, 250)]}[pose]
+            "tired": [A(-50, 380, -60, 250), A(50, 380, 60, 250)],
+            "run": [A(-60 + 70 * ws, 430, -20 + 140 * ws, 520 - 60 * abs(ws)), A(60 - 70 * ws, 430, 20 - 140 * ws, 520 - 60 * abs(ws))],
+            "fish": [A(50, 400, 150, 430), A(110, 420, 190, 450)],
+            "swing": [A(-60, 400, -70, 280), A(120 - 200 * math.sin(min(1, t * 4) * 1.6) * -0.4, 560, 160 + 120 * min(1, t * 4), 700 - 330 * min(1, t * 4))]}[pose]
     if dress: p.poly([(x - 45 * s, neck[1] + 12 * s), (x + 45 * s, neck[1] + 12 * s), (x + 100 * s, hip[1] + 70 * s), (x - 100 * s, hip[1] + 70 * s)], dress, W8 * 0.8)
     elif shirt: p.poly([(x - 55 * s, neck[1] + 5 * s), (x + 55 * s, neck[1] + 5 * s), (x + 55 * s, hip[1] + 10 * s), (x - 55 * s, hip[1] + 10 * s)], shirt, W8 * 0.8)
     else: p.line([neck, hip], W8)
@@ -117,8 +138,9 @@ def person(p, x, fy, s, t, face="calm", pose="stand", look=(0, 0), ph=0, flip=1,
         hx, hy = x + 120 * s * flip, fy2 - 560 * s; p.line([(hx - 40 * s * flip, hy + 90 * s), (hx + 60 * s * flip, hy - 160 * s)], W8 * 1.2, BROWN)
         p.poly([(hx + 40 * s * flip, hy - 150 * s), (hx + 120 * s * flip, hy - 190 * s), (hx + 120 * s * flip, hy - 90 * s), (hx + 50 * s * flip, hy - 110 * s)], (190, 195, 205), W8 * 0.6)
     feet = []
-    if pose == "walk":
-        for sg in (-1, 1): k = math.sin(t * 7 + (0 if sg > 0 else math.pi)); feet.append((x + 75 * k * s, fy2)); p.line([hip, (x + 30 * k * s, fy2 - 130 * s), feet[-1]], W8)
+    if pose in ("walk", "run"):
+        st = 120 if pose == "run" else 75
+        for sg in (-1, 1): k = math.sin(t * fr + (0 if sg > 0 else math.pi)); feet.append((x + st * k * s, fy2)); p.line([hip, (x + st * 0.45 * k * s + (25 * s if pose == "run" else 0), fy2 - 130 * s), feet[-1]], W8)
     else:
         for sg in (-1, 1): feet.append((x + sg * 75 * s, fy2)); p.line([hip, (x + sg * 55 * s, fy2 - 120 * s), feet[-1]], W8); p.line([feet[-1], (feet[-1][0] + sg * 30 * s, fy2)], W8)
     for k, (fx, fyy) in enumerate(feet):
