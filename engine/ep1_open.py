@@ -141,7 +141,7 @@ def chairs_low(c, t):
         c.line([(x - 90 * s, y - 180 * s), (x - 90 * s, y - 130 * s)], 8 * s, (90, 90, 96)); c.line([(x + 90 * s, y - 180 * s), (x + 90 * s, y - 130 * s)], 8 * s, (90, 90, 96))
     for k in range(4):   # dust in the window light
         x = (300 + k * 410 + t * 40) % W; y = 200 + 80 * math.sin(t + k); c.ell(x, y, 4, 4, (255, 250, 220), 0)
-def face_close(c, t, who_, expr="worried", blink_at=None, look=(0.3, -0.2), bg=(214, 224, 210)):
+def face_close(c, t, who_, expr="worried", blink_at=None, look=(0.3, -0.2), bg=(214, 224, 210), hand=None):
     """big head-and-shoulders of a character, built from the rig's face() so it matches the world look"""
     c.d.rectangle([0, 0, W * SS, H * SS], fill=bg)
     for k in range(3): c.d.rectangle([P(140 + k * 420, 260), P(420 + k * 420, 560)], fill=shade(bg, 0.94))   # soft room shapes behind
@@ -151,5 +151,9 @@ def face_close(c, t, who_, expr="worried", blink_at=None, look=(0.3, -0.2), bg=(
     if who_.get("scarf"): c.d.rounded_rectangle([P(cx - 260, cy + 250), P(cx + 260, cy + 360)], radius=40 * SS, fill=who_["scarf"], outline=INK, width=8 * SS)
     c.d.rectangle([P(cx - 70, cy + 200), P(cx + 70, cy + 300)], fill=(250, 245, 239), outline=INK, width=8 * SS)
     bl = blink_at is not None and blink_at[0] <= t <= blink_at[1]
+    if hand == "wave":
+        a = 0.35 * math.sin(t * 9); hx, hy = cx + 470 + 60 * a, cy + 60
+        c.limb([(cx + 380, cy + 700), (hx, hy + 120)], 120, who_["top"], 8); c.ell(hx, hy, 85, 95, (250, 245, 239), 8)
     S.face(c, cx, cy, 300, 9, look, expr, who_.get("hair", "short"), who_.get("hcol", (30, 28, 34)), blink=bl or ((t % 3.1) < 0.1 and blink_at is None))
+    if hand == "head": c.limb([(cx + 520, cy + 760), (cx + 360, cy + 40)], 120, who_["top"], 8); c.ell(cx + 330 + 10 * math.sin(t * 8), cy - 60, 90, 100, (250, 245, 239), 8)
 def earth_street(c, t): pass
