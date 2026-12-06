@@ -1,6 +1,6 @@
 # Days Later, Episode 1
 ## What If You and Your Crush Were the Last Two People on Earth? (Day 1 to Day 365)
-Draft 1 for the owner's OK. About 2,000 words, roughly 12-13 min at Daniel's pace. Chapter cards are on screen ("DAY 1 · THE CLASSROOM"); the narrator does NOT read the day numbers. Kept wholesome: a crush story, no romance beyond feelings.
+Draft 2 (owner: "no pt 2, all in one"): complete story, mystery paid off (Sam + Pepper + Morse + the bell).  Chapter cards are on screen ("DAY 1 · THE CLASSROOM"); the narrator does NOT read the day numbers. Kept wholesome: a crush story, no romance beyond feelings.
 Characters: YOU (teal hoodie, never named). MAYA (red scarf, curly dark hair, sits two seats in front of you in chemistry). A parrot from the pet store, PEPPER.
 
 ---
@@ -154,9 +154,52 @@ Maya looks at you.
 You look at the school, three streets away, where the classroom clock has said 8:14 for a whole year.
 And for the first time since everyone vanished, you hear a bell ring.
 
+### DAY 365 · THE CLASSROOM
+You run. Both of you. Through the snow, past the buried cars, up the school steps.
+The hallways are dark. But at the end of the corridor, one door is glowing.
+Room 14. Chemistry.
+The lights are on.
+And sitting at the teacher's desk, with a radio the size of a fridge humming beside him, is an old man in a thick wool coat.
+He looks up. He smiles.
+"You're late," he says. "Both of you."
+
+### DAY 365 · SAM
+His name is Sam. He's seventy-one. He used to fix ships' radios.
+He was alone in an apartment across the river when the world emptied. He thought he was the only one left.
+For nine months, he was.
+Then, one evening, a grey parrot landed on his balcony.
+She came back the next night. And the next. He fed her crackers. Every morning, she'd say "Hello?", and he'd say, "Morning, Sam," just to hear a voice say his name.
+"She always flew home east," he says. "Toward the library. So I followed her."
+
+### DAY 365 · THE TAPPING
+The tapping on your radio, Day 300? That was him.
+Morse code. He'd heard your static on the odd hours, and he answered the only way he knew how.
+You just didn't know how to listen.
+And the footprints in the snow?
+"I came to knock," Sam says. "Then I saw you through the window. Both of you, laughing at a parrot. And I thought… they've waited a year. One more night won't hurt."
+
+### DAY 366 · THE SIGNAL
+Sam spent the winter fixing the school's old generator. And the giant radio in the corner isn't just a radio.
+He flips a switch.
+And the room fills with voices.
+A woman in Lagos, counting her chickens. Two brothers in Lima arguing about a football score. A girl in Osaka, singing.
+Three hundred and twelve people, Sam says. Scattered across the whole planet. Every one of them thought they were alone.
+Maya grabs your hand. She doesn't let go.
+
+### DAY 400 · THE SHIP
+Thirty-four days later, a voice on the radio says a ship is sailing up the coast.
+It's collecting survivors. All of them. To start again, together, somewhere warm.
+It'll be at the harbour in six days.
+That night, on the library roof, with the strawberries finally growing, Maya asks you the question you've both been avoiding.
+"Do we go?"
+Below you, the city is silent. Your city. Your restaurant with the gold forks. Your mattress store. Your fountain with a car in it.
+Three hundred and twelve people are waiting out there.
+And up here, there's just you. And her. And a parrot who connected all of you without anyone noticing.
+
 ### END CARD
-Day 366 is where everything changes. Part 2 is on the channel.
-And tell me in the comments: if you were the last two people on Earth, would you tell your crush the truth?
+So tell me in the comments.
+If you and your crush were the last two people on Earth… would you get on that ship?
+Or would you stay?
 
 ---
 Notes for the build:
