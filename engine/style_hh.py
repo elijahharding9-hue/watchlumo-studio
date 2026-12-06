@@ -16,6 +16,8 @@ HY, F, CAMH, CAMX = 520, 1000, 1.6, -5.8
 ROAD, CURB, FACADE = 5.0, 5.25, 9.5
 SUN = (1090, 470)
 TT = 0.0   # animation time (s)
+LITP = 0.3  # share of lit windows (0 = power cut)
+LAMPON = True
 WARM = (255, 206, 140)
 def proj(X, Y, Z): return (960 + F * (X - CAMX) / Z, HY + F * (CAMH - Y) / Z)
 def ppm(Z): return F / Z
@@ -147,7 +149,7 @@ def buildings(c):
         for i in range(nz):
             za = Z0 + 1.2 + i * 3.0; zb = za + 1.3; y = 5.4
             while y + 1.8 < Hb - 1.2:
-                lit = r2.random() < 0.3; wc = (255, 208, 132) if lit else (66, 80, 112)
+                lit = r2.random() < LITP; wc = (255, 208, 132) if lit else (66, 80, 112)
                 q = [proj(X, y + 1.8, za), proj(X, y + 1.8, zb), proj(X, y, zb), proj(X, y, za)]
                 c.poly(q, fog(wc, za), w * 0.5)
                 if za < 110:
@@ -169,7 +171,7 @@ def lamp(c, X, Z):
     k = ppm(Z); w = lw(Z); col = fog((48, 54, 64), Z)
     top = proj(X, 6.0, Z); arm = proj(X - math.copysign(1.3, X), 6.2, Z)
     c.limb([proj(X, 0, Z), top], max(1.5, k * 0.13), col, w * 0.3); c.limb([top, arm], max(1.2, k * 0.09), col, w * 0.3)
-    r = max(2.5, k * 0.28); c.ell(arm[0], arm[1] + r * 0.4, r, r * 0.55, (255, 238, 186), w * 0.5)
+    r = max(2.5, k * 0.28); c.ell(arm[0], arm[1] + r * 0.4, r, r * 0.55, (255, 238, 186) if LAMPON else (90, 90, 100), w * 0.5)
 def traffic_light(c, X, Z):
     k = ppm(Z); w = lw(Z); col = fog((40, 44, 52), Z)
     c.limb([proj(X, 0, Z), proj(X, 3.2, Z)], max(1.5, k * 0.1), col, w * 0.3)
@@ -293,6 +295,8 @@ def figure(c, X, Z, spec, hero=False):
         c.poly([U(-0.12, 1.26), U(0.12, 1.26), U(0.08, 1.12), U(-0.08, 1.12)], fog(shade(top, 0.62), Z), w * 0.5)
         for sg in (-1, 1): c.line([U(sg * 0.06, 1.13), U(sg * 0.07, 0.98)], max(1, w * 0.5), (236, 236, 236))
         c.poly([U(-0.14, 0.98), U(0.14, 0.98), U(0.16, 0.86), U(-0.16, 0.86)], fog(shade(top, 0.85), Z), w * 0.4)
+    if spec.get("scarf"):
+        sc_ = fog(spec["scarf"], Z); c.poly([U(-0.2, 1.3), U(0.2, 1.3), U(0.18, 1.2), U(-0.18, 1.2)], sc_, w * 0.6); c.poly([U(0.06, 1.22), U(0.16, 1.22), U(0.15, 0.98), U(0.07, 0.98)], sc_, w * 0.6)
     if spec.get("bag"): c.line([U(-0.24, 1.25), U(0.2, 0.86)], max(1, k * 0.04), fog((90, 60, 40), Z))
     pname = spec.get("pose", "arms_down"); pose = list(POSES[pname])
     if pname == "head_hand": pose[3] = (0.26 + 0.035 * math.sin(TT * 13), 1.62 + 0.02 * math.cos(TT * 13))
@@ -323,6 +327,8 @@ def figure(c, X, Z, spec, hero=False):
     if spec.get("back"):
         r = 0.33 * k; c.ell(hc[0], hc[1], r, r, fog(spec.get("hcol", (30, 28, 34)), Z * 0.5), w * 0.9); return
     face(c, hc[0], hc[1], 0.33 * k, w * 0.9, spec.get("look", (0, 0.5)), spec.get("expr", "worried"), spec.get("hair", "short"), fog(spec.get("hcol", (30, 28, 34)), Z * 0.5), blink=((TT + sd * 0.37) % 2.6) < 0.12)
+    if spec.get("beard"):
+        r = 0.33 * k; c.d.chord([P(hc[0] - r * 0.9, hc[1] - r * 0.2), P(hc[0] + r * 0.9, hc[1] + r * 1.05)], 10, 170, fill=fog(spec.get("hcol", (190, 190, 195)), Z * 0.5)); c.d.ellipse([P(hc[0] - r * 0.1, hc[1] + r * 0.42), P(hc[0] + r * 0.14, hc[1] + r * 0.56)], fill=(110, 40, 50))
     if hero:
         r = 0.33 * k; c.d.polygon([P(hc[0] + r * 1.08, hc[1] - r * 0.25), P(hc[0] + r * 1.2, hc[1] + r * 0.05), P(hc[0] + r * 0.96, hc[1] + r * 0.05)], fill=(140, 200, 245))
 def grade(im):
