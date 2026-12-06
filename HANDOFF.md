@@ -84,3 +84,9 @@ Also read GAME_PLAN.md (the agreed long-video plan). Then read, in order: `WEEK_
   5. TikTok account `_000xekwwujRcF9FzYV6QGx029f8sXcCFRgN`: PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true (his own choices).
   6. Limit: 3 YouTube uploads a day through vidIQ.
 - **Commit trailer lines** go on every commit (see the system's attribution instructions).
+
+## UPDATE 6 Dec ~11:15pm: Days Later Ep1 PAUSED
+- Script approved + voice generated and aligned (jobs/dayslater-ep1, words.json). Do NOT regenerate voice.
+- 2D engine (engine/ep1.py) judged not good enough by owner: "too many mess ups, weird animations, no animations". Don't keep patching it.
+- Blender works here (pip bpy 5.3). Cycles ~6s/frame at 960x540 = ~24h render for 10 min; too heavy for now. Test: blender/classroom_test.py.
+- Owner is worried about credits/usage. Next chat: don't start big builds without agreeing scope first. Keep WatchLumo Shorts running (Okene goes live 7 Dec 1pm); check its stats ~9 Dec.
