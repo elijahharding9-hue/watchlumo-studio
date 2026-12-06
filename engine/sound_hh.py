@@ -1,4 +1,5 @@
-"""Sound design for the Days Later street scene (style_hh.py). Everything synced to the animation's own timings.
+"""MIX RULE: under narration, duck this whole bed ~8-10 dB (sidechain) so the voice always wins.
+Sound design for the Days Later street scene (style_hh.py). Everything synced to the animation's own timings.
 Usage: python3 sound_hh.py OUT.wav DURATION"""
 import sys, os, math, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
@@ -16,7 +17,7 @@ def engine_hum(dur, f=48):
     return s * 0.08
 def beep(f=2300, dur=0.08):   # crossing signal
     n = int(dur * SR); t = np.arange(n) / SR
-    return np.sign(np.sin(2 * np.pi * f * t)) * sfx.env_ar(n, 0.004, 0.02) * 0.06
+    return np.sin(2 * np.pi * f * t) * sfx.env_ar(n, 0.004, 0.03) * 0.012   # soft sine, barely there
 def error_tone():   # phone 'no connection' blip: two falling notes
     out = []
     for f in (880, 587):
@@ -38,7 +39,7 @@ def build(dur):
             ph = 7.5 * t + seed
             if math.sin(ph) * math.sin(ph + 7.5 / 30) < 0: sfx.place(buf, t, step(vol), 1.0); t += 0.2
             else: t += 1 / 60
-    for k in range(int(dur / 0.5)): sfx.place(buf, 0.1 + k * 0.5, beep(), 1.0)   # crossing ticking (red for cars)
+    for k in range(int(dur / 1.0)): sfx.place(buf, 0.1 + k * 1.0, beep(1600), 1.0)   # crossing ticking (red for cars)
     for i_, Z in enumerate((6.0, 6.6, 7.1, 7.6)):   # pigeons take off when the walker is ~2 m away
         t0 = (13.0 - (Z + 2.2)) / 1.3 + i_ * 0.12
         if t0 < dur: sfx.place(buf, t0, sfx.flaps(6, 13), 0.35)
