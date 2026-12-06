@@ -80,15 +80,16 @@ def diver(p, x, y, s, t, beam=True):   # swims RIGHT, horizontal
     for b in range(3): u = (t * 1.5 + b / 3) % 1; p.circle(x + 200 * s + 20 * math.sin(b + t * 4), y - 160 * s - u * 300 * s, (8 + 10 * u) * s, fill=(200, 235, 255), w=3)
 # ---------------------------------------------------------------- shots
 def s_hook(p, t):   # frame 1: upside-down boat on the seabed, cutaway, him breathing in a glowing pocket
-    underwater(p, t, ABYSS)
-    level = 1180 + 6 * math.sin(t * 2)
-    air_room(p, t, level, 140, 940, 640, 1560)
-    head(p, 520, level - 95, 120, "shock", (0, -0.6), False, "short", t=t)
+    underwater(p, t, ABYSS); seabed(p, 1640, t)
+    level = 1220 + 6 * math.sin(t * 2)
+    p.poly([(20, 560), (1060, 560), (980, 760), (100, 760)], HULL, 9); p.poly([(380, 560), (700, 560), (680, 600), (400, 600)], (60, 60, 65), 6)
+    air_room(p, t, level, 110, 970, 760, 1600)
+    head(p, 520, level - 130, 165, "shock", (0, -0.6), False, "short", t=t)
     for k in range(2): u = (t * 1.2 + k / 2) % 1; p.circle(650 + 40 * u, level - 160 - u * 120, 18 + 16 * u, fill=(220, 235, 245), w=4)
     bubbles(p, t, 0, 130, 5, 4); bubbles(p, t, 950, W, 5, 6)
     fish(p, (t * 160) % 1300 - 150, 1700, 0.8, t)
     hours_counter(p, min(60, t * 60))
-    label(p, "3 DAYS", 290, YEL, 200, 10); label(p, "AT THE BOTTOM OF THE OCEAN", 460, (255, 255, 255), 66, 8)
+    label(p, "3 DAYS", 290, YEL, 200, 10); label(p, "AT THE BOTTOM", 445, (255, 255, 255), 84, 8); label(p, "OF THE OCEAN", 525, (255, 255, 255), 84, 8)
 def s_lived(p, t):   # big face, eyes snap open, AND LIVED
     underwater(p, t, (20, 70, 110)); bubbles(p, t, n=16)
     head(p, 540, 1000, 400, "closed" if t < 0.35 else "shock", (0, -0.4), False, "short")
@@ -155,7 +156,7 @@ def s_smash(p, t):   # water smashes in through the door
     harrison(p, 540, 1650, 1.0, t, "shock", "jump", blinkok=False)
     p.poly(wl + [(W + 40, H + 40), (-40, H + 40)], (60, 140, 200), 7)
     for k in range(10): rr = random.Random(k); x = (rr.uniform(-100, 400) + t * 900) % 1300 - 100; y = rr.uniform(500, 1300); p.circle(x, y, rr.uniform(20, 45), fill=(170, 215, 245), w=5)
-    p.poly([(-40, 600), (260, 560 + 40 * math.sin(t * 9)), (420, 700), (260, 860), (-40, 900)], (90, 170, 230), 7)
+    p.poly([(-40, 560)] + [(lerp(0, 520, ease(t / 0.8)) * k / 10, 560 - 120 * math.sin(k / 10 * math.pi) + 15 * math.sin(t * 9 + k)) for k in range(11)] + [(lerp(0, 520, ease(t / 0.8)), 760), (-40, 1000)], (90, 170, 230), 7)
     label(p, "WATER SMASHES IN", 250, (255, 255, 255), 92, 8)
 def s_flip(p, t):   # exterior: the boat flips upside down
     bg(p, NIGHT); a = lerp(0.1, math.pi, ease(t / 1.4))
@@ -174,7 +175,7 @@ def s_seabed(p, t):   # lands on the seabed in a puff of sand; a fish swims past
     land = min(1, t * 2.5); tug(p, 560, lerp(1150, 1400, land), 1.1, math.pi, t)
     if t > 0.4:
         u = min(1, (t - 0.4) * 1.5)
-        for k in range(6): p.circle(560 + (k - 2.5) * 140 * (0.6 + u), 1460 - 60 * u * (k % 2 + 1), 50 + 60 * u, fill=(210, 190, 140), w=5)
+        for k in range(6): p.circle(560 + (k - 2.5) * 190 * (0.8 + u), 1530 - 30 * u * (k % 2 + 1), 30 + 30 * u, fill=(210, 190, 140), w=4)
     fish(p, -100 + t * 420, 700, 1.0, t); fish(p, -300 + t * 380, 850, 0.7, t, (240, 120, 160))
     label(p, "THE SEABED", 250, SAND, 130, 8)
 def s_dark(p, t):   # pitch dark: only his eyes
@@ -255,26 +256,30 @@ def s_hand(p, t):   # diver's POV: torch circle finds a hand in the murk
     bg(p, (4, 8, 16)); cx = 560 + 40 * math.sin(t * 1.5); cy = 980
     m = Image.new("L", p.im.size, 0); ImageDraw.Draw(m).ellipse([(cx - 420) * SS, (cy - 420) * SS, (cx + 420) * SS, (cy + 420) * SS], fill=255)
     lay = Image.new("RGB", p.im.size, (40, 90, 110)); lp = Pen(lay, 5)
-    lp.line([(900, 1060), (600, 1000)], 40); lp.line([(900, 1060), (600, 1000)], 26, (90, 70, 60))
-    for k, (dx, dy) in enumerate(((-90, -60), (-110, -20), (-110, 20), (-90, 55))): lp.line([(600, 1000), (600 + dx, 1000 + dy)], 22); lp.line([(600, 1000), (600 + dx, 1000 + dy)], 12, (90, 70, 60))
-    lp.circle(590, 1000, 50, fill=(90, 70, 60), w=7)
+    wig = 10 * math.sin(t * 6)
+    lp.line([(1100, 1150), (640, 1000)], 90); lp.line([(1100, 1150), (640, 1000)], 66, (90, 70, 60))
+    lp.circle(600, 990, 115, fill=(90, 70, 60), w=9)
+    for k, (dx, dy) in enumerate(((-150, -170), (-230, -80), (-235, 20), (-200, 110), (-30, -200))): lp.line([(560, 990), (560 + dx + wig * (k % 2), 990 + dy)], 50); lp.line([(560, 990), (560 + dx + wig * (k % 2), 990 + dy)], 30, (90, 70, 60))
     p.im.paste(lay, (0, 0), m); p.d = ImageDraw.Draw(p.im)
     label(p, "A HAND", 300, (255, 255, 255), 150, 8)
+def big_arms(p, t, gx, hx, sh=0, grab=False):
+    p.line([(-200, 1120 + sh), (gx, 1020 + sh)], 130); p.line([(-200, 1120 + sh), (gx, 1020 + sh)], 100, (40, 45, 55))
+    p.circle(gx + 60, 1010 + sh, 120, fill=(250, 200, 40), w=10)
+    p.line([(1300, 1100 + sh), (hx, 1000 + sh)], 80); p.line([(1300, 1100 + sh), (hx, 1000 + sh)], 56, (90, 70, 60)); p.circle(hx - 20, 1000 + sh, 85, fill=(90, 70, 60), w=9)
+    for k in range(4):
+        if grab: pts = [(hx - 40, 960 + k * 30 + sh), (gx + 60, 900 + k * 60 + sh), (gx - 10, 950 + k * 45 + sh)]
+        else: pts = [(hx - 60, 960 + k * 30 + sh), (hx - 160, 930 + k * 40 + sh)]
+        p.line(pts, 44); p.line(pts, 26, (90, 70, 60))
 def s_reach(p, t):   # the diver's glove reaches toward the hand (left to right)
     bg(p, (30, 70, 90)); bubbles(p, t, n=10)
-    gx = lerp(-100, 420, ease(t / 1.0))
-    p.line([(-200, 1100), (gx, 1020)], 80); p.line([(-200, 1100), (gx, 1020)], 60, (40, 45, 55))
-    p.circle(gx + 40, 1010, 75, fill=(250, 200, 40), w=8)
-    p.line([(1200, 1060), (760, 1000)], 44); p.line([(1200, 1060), (760, 1000)], 30, (90, 70, 60)); p.circle(720, 1000, 60, fill=(90, 70, 60), w=7)
-    label(p, "HE REACHES FOR IT...", 300, (255, 255, 255), 92, 8)
+    big_arms(p, t, lerp(-60, 300, ease(t / 1.0)), 820)
+    label(p, "HE REACHES...", 300, (255, 255, 255), 110, 8)
 def s_grab(p, t):   # the hand GRABS him back
     bg(p, (30, 70, 90)); bubbles(p, t, n=20, seed=9)
-    sh = 18 * math.sin(t * 50) * max(0, 1 - t)
-    p.line([(-200, 1100 + sh), (470, 1020 + sh)], 80); p.line([(-200, 1100 + sh), (470, 1020 + sh)], 60, (40, 45, 55)); p.circle(510, 1010 + sh, 75, fill=(250, 200, 40), w=8)
-    p.line([(1200, 1060 + sh), (620, 1000 + sh)], 44); p.line([(1200, 1060 + sh), (620, 1000 + sh)], 30, (90, 70, 60))
-    for k in range(4): p.line([(600, 1000 + sh), (540, 930 + k * 40 + sh), (480, 960 + k * 30 + sh)], 22); p.line([(600, 1000 + sh), (540, 930 + k * 40 + sh), (480, 960 + k * 30 + sh)], 12, (90, 70, 60))
+    sh = 22 * math.sin(t * 50) * max(0, 1 - t)
+    big_arms(p, t, 400, 680, sh, grab=True)
     flash(p, max(0, 0.7 - t * 2.5))
-    g = 1 + 0.4 * max(0, 1 - t * 4); label(p, "IT GRABS HIM", 330, YEL, 130 * g, 9); label(p, "BACK", 500, RED, 190 * g, 10)
+    g = 1 + 0.4 * max(0, 1 - t * 4); label(p, "IT GRABS HIM", 330, YEL, 120 * g, 9); label(p, "BACK", 500, RED, 190 * g, 10)
 def s_scream(p, t):   # diver's face behind the mask: pure shock
     bg(p, (30, 70, 90)); bubbles(p, t, n=24, seed=11)
     p.circle(540, 1000, 440, fill=(230, 200, 60), w=12); p.circle(540, 1000, 330, fill=(150, 210, 240), w=10)
@@ -291,7 +296,6 @@ def s_diverhim(p, t):   # Harrison in a dive suit holding his diver certificate,
     bg(p, SKY := (130, 205, 240)); waves(p, 1350, t, SEA, 120, 25)
     rect(p, -20, 1500, W + 20, H + 20, (150, 110, 70), 7)
     harrison(p, 400, 1760, 1.05, t, "smile", "wave", shirt=(40, 45, 55))
-    rect(p, 230, 1250 - 1.05 * 120, 290, 1250 + 60, (230, 200, 60), 5)
     rect(p, 600, 1100, 1000, 1400, (255, 250, 230), 8); p.text(800, 1170, "CERTIFIED", 52, INK); p.text(800, 1250, "DIVER", 80, RED); p.line([(660, 1340), (940, 1340)], 5)
     label(p, "HARRISON", 230, INK, 120); label(p, "BECAME A DIVER", 360, RED, 104)
 def s_end(p, t):   # would you ever go back in the water? (loops back to the ocean)
