@@ -267,9 +267,9 @@ def s_lived(p, t):   # eyes snap open: alive
         for k in range(8): a = k / 8 * 2 * math.pi; r0 = 470 + 30 * math.sin(t * 8); p.line([(540 + math.cos(a) * r0, 1020 + math.sin(a) * r0), (540 + math.cos(a) * (r0 + 70), 1020 + math.sin(a) * (r0 + 70))], 10, (255, 230, 90))
     label(p, "AND SHE LIVED", 320, (255, 230, 90), 104, 7)
 def s_xmas(p, t):   # plane over the Amazon, Christmas Eve 1971
-    bg(p, SKY); canopy(p, 1450, 0.9, [G1, G2], 1, -t * 30); canopy(p, 1600, 1.1, [G2, G3], 2, -t * 50); canopy(p, 1790, 1.4, [G1, G3, G4], 3, -t * 80)
+    bg(p, SKY); canopy(p, 1450, 0.9, [G1, G2], 1, t * 30); canopy(p, 1600, 1.1, [G2, G3], 2, t * 50); canopy(p, 1790, 1.4, [G1, G3, G4], 3, t * 80)
     for k in range(3): cloud(p, (k * 420 - t * 160) % 1500 - 200, 700 + k * 140, 0.8)
-    plane(p, lerp(250, 760, t / 2.6), 960, 0.95, t)
+    plane(p, lerp(820, 300, t / 2.6), 960, 0.95, t)  # nose points left, so it flies left
     p.d.rectangle([0, 0, W * SS, 420 * SS], fill=(130, 205, 240))
     label(p, "CHRISTMAS EVE", 210, (40, 120, 60), 104); label(p, "1971", 345, RED, 140)
     for k in range(10): sx = 120 + k * 95; sy = (k * 77 + t * 120) % 420; p.circle(sx, sy, 7, fill=(255, 255, 255), w=0)
