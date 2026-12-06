@@ -1,6 +1,6 @@
 # Days Later, Episode 1
 ## What If You and Your Crush Were the Last Two People on Earth? (Day 1 to Day 365)
-Draft 2 (owner: "no pt 2, all in one"): complete story, mystery paid off (Sam + Pepper + Morse + the bell).  Chapter cards are on screen ("DAY 1 · THE CLASSROOM"); the narrator does NOT read the day numbers. Kept wholesome: a crush story, no romance beyond feelings.
+APPROVED by owner 6 Dec 21:58. Draft 2 (owner: "no pt 2, all in one"): complete story, mystery paid off (Sam + Pepper + Morse + the bell).  Chapter cards are on screen ("DAY 1 · THE CLASSROOM"); the narrator does NOT read the day numbers. Kept wholesome: a crush story, no romance beyond feelings.
 Characters: YOU (teal hoodie, never named). MAYA (red scarf, curly dark hair, sits two seats in front of you in chemistry). A parrot from the pet store, PEPPER.
 
 ---
