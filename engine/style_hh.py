@@ -1,20 +1,29 @@
-"""Style test v2 (6 Dec 2026): richer illustrated look for long 'Day 1 to Day 365' videos.
-EVERYTHING sits on a real ground plane (world metres -> perspective projection), so people stay on pavements,
-cars stay in lanes, and sizes shrink correctly with distance (owner: 'humans in the back, cars on pavement... can't be happening').
-Our own character (white round head, black hair, TEAL hoodie) - not Hardy Humans' yellow-coat mascot."""
+"""Style test v3 (6 Dec 2026): illustrated look for long 'Day 1 to Day 365' videos.
+World-space street (metres -> perspective), camera standing on the LEFT pavement. Fixes from the owner's review of v2:
+full-body hero standing on the pavement, phone held in a real hand, clean face (no cut cheek, hair fits the head, eyes on the phone),
+one light source (sun at the end of the street = backlight + rim light, shadows fall toward camera),
+right-hand traffic (left lane oncoming = front views, right lane = rear views) + traffic lights at the crossing,
+varied trees, varied crowd (heights, hair, clothes, poses) with no overlaps, real shop fronts (riser, glass, mullions, door,
+awning, sign text in perspective), framed windows with curtains, a real skyline, street furniture, textured road, smooth sky, title separator."""
 import math, random, os
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H, SS = 1920, 1080, 2
 INK = (28, 24, 30)
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "fonts", "pm.woff")
-# ---------------- camera
-HY, F, CAMH = 560, 900, 1.6          # horizon y, focal (px), camera height (m)
-ROAD, CURB, FACADE = 5.0, 5.2, 9.5   # half-widths (m): road edge, kerb, building line
-def proj(X, Y, Z):                    # world metres -> screen px (Y up from ground)
-    return (960 + F * X / Z, HY + F * (CAMH - Y) / Z)
-def ppm(Z): return F / Z               # pixels per metre at depth Z
+HY, F, CAMH, CAMX = 520, 1000, 1.6, -5.8
+ROAD, CURB, FACADE = 5.0, 5.25, 9.5
+SUN = (1090, 470)
+WARM = (255, 206, 140)
+def proj(X, Y, Z): return (960 + F * (X - CAMX) / Z, HY + F * (CAMH - Y) / Z)
+def ppm(Z): return F / Z
 def P(x, y): return (x * SS, y * SS)
+def mix(a, b, u): u = max(0, min(1, u)); return tuple(int(a[i] + (b[i] - a[i]) * u) for i in range(3))
+def shade(c, k=0.75): return tuple(int(v * k) for v in c)
+HAZE = (236, 168, 150)
+def fog(col, Z): return mix(col, HAZE, min(0.8, max(0, (Z - 10) / 240)))
+def lw(Z): return max(1.0, min(5.0, 55 / Z))
 class C:
     def __init__(s): s.im = Image.new("RGB", (W * SS, H * SS)); s.d = ImageDraw.Draw(s.im, "RGBA")
     def poly(s, pts, fill, w=4, out=INK):
@@ -22,179 +31,342 @@ class C:
         if w: s.d.line([P(*q) for q in pts + [pts[0]]], fill=out, width=max(1, int(w * SS)), joint="curve")
     def ell(s, x, y, rx, ry, fill, w=4): s.d.ellipse([P(x - rx, y - ry), P(x + rx, y + ry)], fill=fill, outline=INK if w else None, width=max(1, int(w * SS)))
     def line(s, pts, w, col=INK): s.d.line([P(*q) for q in pts], fill=col, width=max(1, int(w * SS)), joint="curve")
-def mix(a, b, u): u = max(0, min(1, u)); return tuple(int(a[i] + (b[i] - a[i]) * u) for i in range(3))
-def shade(c, k=0.72): return tuple(int(v * k) for v in c)
-HAZE = (238, 170, 150)
-def fog(col, Z): return mix(col, HAZE, min(0.75, (Z - 8) / 260))   # aerial perspective: far things fade into the sunset
-def lw(Z): return max(1.2, min(5, 60 / Z))                          # outline width shrinks with distance
-# ---------------- layers
+    def limb(s, pts, w, col, ow):
+        s.line(pts, w + 2 * ow, INK); s.line(pts, w, col)
+        for q in (pts[0], pts[-1]): s.ell(q[0], q[1], w / 2, w / 2, col, 0)
+def find_coeffs(dst, src):
+    A = []
+    for (x, y), (X, Y) in zip(dst, src):
+        A.append([x, y, 1, 0, 0, 0, -X * x, -X * y]); A.append([0, 0, 0, x, y, 1, -Y * x, -Y * y])
+    return np.linalg.solve(np.array(A, float), np.array(src, float).reshape(8)).tolist()
+def persp_text(c, quad, txt, col, bg):
+    f = ImageFont.truetype(FONT, 90); tw = int(f.getlength(txt)) + 60
+    src = Image.new("RGBA", (tw, 130), bg + (255,)); ImageDraw.Draw(src).text((tw / 2, 65), txt, font=f, fill=col, anchor="mm")
+    q = [P(*p) for p in quad]; x0, y0 = min(p[0] for p in q), min(p[1] for p in q); x1, y1 = max(p[0] for p in q), max(p[1] for p in q)
+    bw, bh = int(x1 - x0) + 2, int(y1 - y0) + 2
+    if bw < 6 or bh < 4: return
+    co = find_coeffs([(p[0] - x0, p[1] - y0) for p in q], [(0, 0), (tw, 0), (tw, 130), (0, 130)])
+    out = src.transform((bw, bh), Image.PERSPECTIVE, co, Image.BICUBIC)
+    c.im.paste(out, (int(x0), int(y0)), out)
 def sky(c):
-    top, mid, bot = (64, 84, 156), (236, 138, 112), (255, 208, 146)
-    for y in range(0, HY + 40):
-        u = y / (HY + 40); col = mix(top, mid, u / 0.62) if u < 0.62 else mix(mid, bot, (u - 0.62) / 0.38)
-        c.d.line([P(0, y), P(W, y)], fill=col, width=SS + 1)
-    for k in range(9): r = 460 - k * 48; c.d.ellipse([P(960 - r, HY - 10 - r), P(960 + r, HY - 10 + r)], fill=(255, 228, 170, 16))
-    c.ell(960, HY - 30, 64, 64, (255, 244, 208), 0)
-    for cx, cy, s in ((380, 170, 1.3), (1520, 120, 1.0), (1210, 290, 0.65), (690, 330, 0.5)):
-        for dx, dy, r in ((-90, 10, 55), (-30, -15, 70), (45, -5, 60), (100, 15, 45)): c.ell(cx + dx * s, cy + dy * s, r * s, r * s * 0.72, (255, 214, 198), 0)
+    w, h = W * SS, (HY + 60) * SS
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    u = yy / h
+    top, mid, bot = np.array((60, 80, 152)), np.array((232, 134, 112)), np.array((255, 206, 150))
+    a = np.clip(u / 0.62, 0, 1)[..., None]; b = np.clip((u - 0.62) / 0.38, 0, 1)[..., None]
+    col = np.where(u[..., None] < 0.62, top + (mid - top) * a, mid + (bot - mid) * b)
+    d = np.sqrt((xx - SUN[0] * SS) ** 2 + ((yy - SUN[1] * SS) * 1.4) ** 2) / (SS * 520)
+    g = np.clip(1 - d, 0, 1)[..., None] ** 2
+    col = col + (np.array((255, 236, 190)) - col) * g * 0.85
+    c.im.paste(Image.fromarray(col.astype(np.uint8)), (0, 0))
+    c.ell(SUN[0], SUN[1], 58, 58, (255, 246, 214), 0)
+    for cx, cy, s in ((300, 150, 1.3), (1560, 110, 1.0), (1250, 260, 0.6), (620, 300, 0.5)):
+        for dx, dy, r in ((-90, 10, 55), (-30, -15, 70), (45, -5, 60), (100, 15, 45)): c.ell(cx + dx * s, cy + dy * s, r * s, r * s * 0.7, (255, 210, 196), 0)
+        c.d.ellipse([P(cx - 150 * s, cy + 5 * s), P(cx + 150 * s, cy + 40 * s)], fill=(214, 150, 160, 120))
+def skyline(c):
+    rr = random.Random(21)
+    for k in range(26):
+        Z = rr.uniform(330, 480); X = rr.uniform(-70, 60); wdt = rr.uniform(10, 26); Hb = rr.uniform(40, 150)
+        base = rr.choice([(150, 110, 130), (170, 120, 125), (130, 105, 130)])
+        col = fog(base, Z + 60)
+        c.poly([proj(X - wdt / 2, Hb, Z), proj(X + wdt / 2, Hb, Z), proj(X + wdt / 2, 0, Z), proj(X - wdt / 2, 0, Z)], col, 1)
+        if rr.random() < 0.4: c.line([proj(X, Hb, Z), proj(X, Hb + 18, Z)], 1.5, col)
+        if rr.random() < 0.5: c.poly([proj(X - wdt / 4, Hb + 10, Z), proj(X + wdt / 4, Hb + 10, Z), proj(X + wdt / 4, Hb, Z), proj(X - wdt / 4, Hb, Z)], col, 1)
+        for j in range(int(Hb / 8)):
+            if rr.random() < 0.4:
+                p = proj(X + rr.uniform(-wdt / 2.6, wdt / 2.6), 4 + j * 8, Z); c.d.rectangle([P(p[0] - 1, p[1] - 1), P(p[0] + 1, p[1] + 1)], fill=(255, 222, 160, 200))
 def ground(c):
-    Zn, Zf = 2.2, 400
+    Zn, Zf = 1.6, 420
     def quad(x0, x1, col): c.poly([proj(x0, 0, Zf), proj(x1, 0, Zf), proj(x1, 0, Zn), proj(x0, 0, Zn)], col, 0)
-    quad(-FACADE, -CURB, (176, 160, 152)); quad(CURB, FACADE, (168, 154, 150)); quad(-ROAD, ROAD, (112, 104, 116))
-    quad(-CURB, -ROAD, (205, 195, 185)); quad(ROAD, CURB, (205, 195, 185))
-    for Z in range(4, 200, 3):   # paving joints
-        for sg in (-1, 1): c.line([proj(sg * CURB, 0, Z), proj(sg * FACADE, 0, Z)], lw(Z) * 0.5, (150, 138, 132, 120))
-    for k in range(40):           # dashed centre line, true 3 m dashes every 9 m
-        Z0 = 3 + k * 9
-        if Z0 > 300: break
-        c.poly([proj(-0.08, 0, Z0), proj(0.08, 0, Z0), proj(0.08, 0, Z0 + 3), proj(-0.08, 0, Z0 + 3)], (250, 240, 205), 0)
-    for k in range(7):            # zebra crossing at 14 m
-        x0 = -ROAD + 0.5 + k * 1.4
-        c.poly([proj(x0, 0, 14), proj(x0 + 0.7, 0, 14), proj(x0 + 0.7, 0, 17), proj(x0, 0, 17)], (238, 232, 222), 0)
+    quad(-FACADE, -CURB, (178, 164, 156)); quad(CURB, FACADE, (170, 156, 150)); quad(-ROAD, ROAD, (104, 98, 110))
+    quad(-CURB, -ROAD, (206, 196, 186)); quad(ROAD, CURB, (206, 196, 186))
+    rr = random.Random(4)
+    for Z in np.arange(2.0, 150, 1.5):
+        for sg in (-1, 1): c.line([proj(sg * CURB, 0, Z), proj(sg * FACADE, 0, Z)], lw(Z) * 0.45, (148, 136, 130, 130))
+    for X in (-8.0, -6.6, 6.6, 8.0):
+        c.line([proj(X, 0, 2.0), proj(X, 0, 150)], 1.0, (148, 136, 130, 110))
+    for k in range(300):
+        Z = 2.5 + rr.random() ** 2 * 60; X = rr.uniform(-ROAD + 0.2, ROAD - 0.2); r = 0.08 * ppm(Z)
+        a = proj(X, 0, Z); c.d.ellipse([P(a[0] - r, a[1] - r * 0.4), P(a[0] + r, a[1] + r * 0.4)], fill=rr.choice([(88, 82, 94, 120), (130, 124, 134, 110)]))
+    for X0, Z0, L in ((1.2, 9, 3), (-3.0, 20, 4)):
+        c.poly([proj(X0, 0, Z0), proj(X0 + 1.6, 0, Z0), proj(X0 + 1.6, 0, Z0 + L), proj(X0, 0, Z0 + L)], (92, 88, 100), lw(Z0) * 0.4)
+    m = proj(2.2, 0, 12); c.ell(m[0], m[1], 0.35 * ppm(12), 0.35 * ppm(12) * 0.2, (74, 70, 80), 1.5)
+    for k in range(40):
+        Z0 = 2 + k * 9
+        if Z0 > 320: break
+        c.poly([proj(-0.08, 0, Z0), proj(0.08, 0, Z0), proj(0.08, 0, Z0 + 3), proj(-0.08, 0, Z0 + 3)], (250, 236, 196), 0)
+    for sg in (-1, 1): c.poly([proj(sg * (ROAD - 0.35), 0, 2), proj(sg * (ROAD - 0.25), 0, 2), proj(sg * (ROAD - 0.25), 0, 320), proj(sg * (ROAD - 0.35), 0, 320)], (226, 222, 214), 0)
+    for k in range(8):
+        x0 = -ROAD + 0.4 + k * 1.2
+        c.poly([proj(x0, 0, 16), proj(x0 + 0.6, 0, 16), proj(x0 + 0.6, 0, 19), proj(x0, 0, 19)], (238, 232, 222), 0)
+    for Z in np.arange(2, 150, 1.0):
+        for sg in (-1, 1): c.line([proj(sg * ROAD, 0, Z), proj(sg * CURB, 0, Z)], lw(Z) * 0.4, (170, 162, 154, 160))
+SIGNS = ["CAFE", "PHONES", "MARKET", "PIZZA", "BOOKS", "LAUNDRY", "DELI", "SHOES", "BAKERY", "PHARMACY"]
 def buildings(c):
-    rr = random.Random(5)
-    segs = []
+    rr = random.Random(5); segs = []
     for side in (-1, 1):
-        Z = 3.0
-        while Z < 260:
-            L = rr.uniform(14, 26); Hb = rr.uniform(16, 34); segs.append((side, Z, Z + L, Hb, rr.choice([(186, 104, 78), (160, 96, 92), (196, 150, 112), (150, 120, 128), (172, 128, 96)])))
+        Z = 2.0
+        while Z < 270:
+            L = rr.uniform(14, 24); Hb = rr.uniform(17, 34)
+            segs.append((side, Z, Z + L, Hb, rr.choice([(176, 98, 76), (150, 92, 90), (188, 144, 108), (140, 114, 124), (164, 122, 92), (120, 120, 136)]), rr.random()))
             Z += L
-    for side, Z0, Z1, Hb, col in sorted(segs, key=lambda s: -s[1]):   # far first
-        X = side * FACADE; lit = side < 0   # left facades catch the low sun
-        base = col if lit else shade(col, 0.8)
-        fz = fog(base, Z0); w = lw(Z0)
-        c.poly([proj(X, Hb, Z0), proj(X, Hb, Z1), proj(X, 0, Z1), proj(X, 0, Z0)], fz, w)
-        if Z0 < 140:
-            for yy in range(3, int(Hb), 2):   # brick courses
-                c.line([proj(X, yy, Z0), proj(X, yy, Z1)], w * 0.3, fog(shade(base, 0.9), Z0))
-        c.poly([proj(X, Hb, Z0), proj(X, Hb, Z1), proj(X, Hb - 0.8, Z1), proj(X, Hb - 0.8, Z0)], fog(shade(base, 0.6), Z0), w * 0.6)
-        c.poly([proj(X, 3.6, Z0 + 0.6), proj(X, 3.6, Z1 - 0.6), proj(X, 0, Z1 - 0.6), proj(X, 0, Z0 + 0.6)], fog((96, 120, 150), Z0), w * 0.7)
+    for side, Z0, Z1, Hb, base, seed in sorted(segs, key=lambda s: -s[1]):
+        r2 = random.Random(int(seed * 1e6)); X = side * FACADE; w = lw(Z0)
+        bc = shade(base, 0.86)
+        c.poly([proj(X, Hb, Z0), proj(X, Hb, Z1), proj(X, 0, Z1), proj(X, 0, Z0)], fog(bc, Z0), w)
+        c.d.polygon([P(*proj(X, Hb, Z0)), P(*proj(X, Hb, Z1)), P(*proj(X, Hb * 0.62, Z1)), P(*proj(X, Hb * 0.62, Z0))], fill=WARM + (40,))
+        if Z0 < 130:
+            for yy in np.arange(5.0, Hb - 1, 1.1): c.line([proj(X, yy, Z0), proj(X, yy, Z1)], max(0.6, w * 0.22), fog(shade(bc, 0.92), Z0) + (150,))
+        c.poly([proj(X, Hb + 0.4, Z0), proj(X, Hb + 0.4, Z1), proj(X, Hb - 0.7, Z1), proj(X, Hb - 0.7, Z0)], fog(shade(bc, 0.62), Z0), w * 0.6)
+        c.line([proj(X, 4.6, Z0), proj(X, 4.6, Z1)], w * 1.2, fog(shade(bc, 0.6), Z0))
+        zA, zB = Z0 + 0.8, Z1 - 0.8
+        c.poly([proj(X, 0.6, zA), proj(X, 0.6, zB), proj(X, 0, zB), proj(X, 0, zA)], fog(shade(bc, 0.55), Z0), w * 0.6)
+        glass = fog((84, 104, 130), Z0)
+        c.poly([proj(X, 3.3, zA), proj(X, 3.3, zB), proj(X, 0.6, zB), proj(X, 0.6, zA)], glass, w * 0.7)
         if Z0 < 120:
-            for zz in (Z0 + 0.6 + (Z1 - Z0) * 0.3, Z0 + 0.6 + (Z1 - Z0) * 0.65): c.line([proj(X, 3.5, zz), proj(X, 0, zz)], w * 0.6)   # window frames
-            c.poly([proj(X, 2.6, Z0 + 2.0), proj(X, 2.6, Z0 + 3.2), proj(X, 0, Z0 + 3.2), proj(X, 0, Z0 + 2.0)], fog((110, 74, 52), Z0), w * 0.6)   # door
-            c.line([proj(X, 3.2, Z0 + 4), proj(X, 1.6, Z0 + 6)], w * 1.5, (200, 220, 240, 110))   # glass glint
-        sc = rr.choice([(210, 70, 60), (60, 140, 100), (230, 180, 60), (70, 110, 190)])
-        c.poly([proj(X, 4.4, Z0 + 1.2), proj(X, 4.4, Z1 - 1.2), proj(X, 3.7, Z1 - 1.2), proj(X, 3.7, Z0 + 1.2)], fog(sc, Z0), w * 0.6)
-        nz = int((Z1 - Z0 - 1.5) / 3.2)
+            for k in range(3):
+                yy = 1.2 + k * 0.6; c.line([proj(X, yy, zA + 0.3), proj(X, yy, zB - 0.3)], w * 0.5, fog((66, 80, 102), Z0))
+            n = max(2, int((zB - zA) / 2.6))
+            for k in range(1, n): zz = zA + (zB - zA) * k / n; c.line([proj(X, 3.3, zz), proj(X, 0.6, zz)], w * 0.7)
+            dz = zA + 1.0; c.poly([proj(X, 2.5, dz), proj(X, 2.5, dz + 1.1), proj(X, 0, dz + 1.1), proj(X, 0, dz)], fog((112, 74, 50), Z0), w * 0.6)
+            c.d.polygon([P(*proj(X, 3.2, zA + 2.6)), P(*proj(X, 3.2, zA + 3.4)), P(*proj(X, 0.8, zA + 5.0)), P(*proj(X, 0.8, zA + 4.2))], fill=(220, 236, 250, 60))
+            ac = r2.choice([(200, 64, 56), (52, 120, 90), (60, 96, 170), (220, 170, 50)])
+            n = 8
+            for k in range(n):
+                za, zb = zA + (zB - zA) * k / n, zA + (zB - zA) * (k + 1) / n
+                col = fog(ac if k % 2 == 0 else (240, 232, 220), Z0)
+                c.poly([proj(X, 3.65, za), proj(X, 3.65, zb), proj(X - side * 1.3, 3.0, zb), proj(X - side * 1.3, 3.0, za)], col, 0)
+            c.poly([proj(X, 3.65, zA), proj(X, 3.65, zB), proj(X - side * 1.3, 3.0, zB), proj(X - side * 1.3, 3.0, zA)], None, w * 0.7)
+            sq = [proj(X, 4.45, zA + 0.5), proj(X, 4.45, zB - 0.5), proj(X, 3.75, zB - 0.5), proj(X, 3.75, zA + 0.5)]
+            c.poly(sq, fog((40, 40, 48), Z0), w * 0.6)
+            if Z0 < 70:
+                tq = sq if side > 0 else [sq[1], sq[0], sq[3], sq[2]]
+                persp_text(c, [tq[1], tq[0], tq[3], tq[2]] if side > 0 else sq, r2.choice(SIGNS), (255, 226, 150), fog((40, 40, 48), Z0))
+        nz = int((Z1 - Z0 - 1.6) / 3.0)
         for i in range(nz):
-            za = Z0 + 1.2 + i * 3.2; zb = za + 1.4
-            y = 6.0
+            za = Z0 + 1.2 + i * 3.0; zb = za + 1.3; y = 5.4
             while y + 1.8 < Hb - 1.2:
-                on = rr.random() < 0.33
-                wc = (255, 210, 130) if on else (64, 76, 108)
-                c.poly([proj(X, y + 1.8, za), proj(X, y + 1.8, zb), proj(X, y, zb), proj(X, y, za)], fog(wc, za), w * 0.45)
-                y += 3.4
-def shadow(c, X, Z, r):
-    a, b = proj(X - r, 0, Z), proj(X + r, 0, Z + r * 1.4)
-    c.d.ellipse([P(a[0], b[1] - 2), P(b[0], a[1] + 2)], fill=(40, 20, 40, 70))
+                lit = r2.random() < 0.3; wc = (255, 208, 132) if lit else (66, 80, 112)
+                q = [proj(X, y + 1.8, za), proj(X, y + 1.8, zb), proj(X, y, zb), proj(X, y, za)]
+                c.poly(q, fog(wc, za), w * 0.5)
+                if za < 110:
+                    zm = (za + zb) / 2; c.line([proj(X, y + 1.8, zm), proj(X, y, zm)], w * 0.35); c.line([proj(X, y + 0.9, za), proj(X, y + 0.9, zb)], w * 0.35)
+                    c.poly([proj(X, y, za - 0.15), proj(X, y, zb + 0.15), proj(X, y - 0.15, zb + 0.15), proj(X, y - 0.15, za - 0.15)], fog(shade(bc, 0.7), za), w * 0.3)
+                    rv = r2.random()
+                    if rv < 0.25: c.poly([proj(X, y + 1.8, za), proj(X, y + 1.8, za + 0.45), proj(X, y + 0.3, za + 0.3), proj(X, y + 0.3, za)], fog(r2.choice([(200, 90, 90), (110, 150, 200), (220, 200, 120)]), za), w * 0.3)
+                y += 3.2
+        if Z0 < 120 and r2.random() < 0.6:
+            ze = Z0 + (Z1 - Z0) * 0.55
+            for yy in np.arange(8.0, Hb - 3, 3.2): c.line([proj(X, yy, ze), proj(X, yy, ze + 2.8)], w * 0.8, (44, 42, 50))
+            c.line([proj(X, 8.0, ze + 0.2), proj(X, Hb - 4, ze + 2.6)], w * 0.5, (44, 42, 50))
+def shadow(c, X, Z, r, L=None):
+    L = L or r * 2.2
+    if Z - L < 0.8: L = max(0.2, Z - 0.8)
+    pts = [proj(X + r * math.cos(a), 0, Z - L / 2 + L / 2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16)]
+    c.d.polygon([P(*q) for q in pts], fill=(50, 26, 46, 55))
 def lamp(c, X, Z):
-    w = lw(Z); top = proj(X, 6.2, Z); bot = proj(X, 0, Z); arm = proj(X - math.copysign(1.4, X), 6.4, Z)
-    c.line([bot, top], max(2, ppm(Z) * 0.16), fog((50, 55, 66), Z)); c.line([top, arm], max(2, ppm(Z) * 0.12), fog((50, 55, 66), Z))
-    r = max(3, ppm(Z) * 0.32); c.ell(arm[0], arm[1] + r * 0.4, r, r * 0.6, (255, 236, 178), w * 0.6)
-    c.d.ellipse([P(arm[0] - r * 4, arm[1] - r * 3), P(arm[0] + r * 4, arm[1] + r * 5)], fill=(255, 220, 150, 28))
-def tree(c, X, Z):
-    w = lw(Z); k = ppm(Z); shadow(c, X, Z, 1.6)
-    c.line([proj(X, 0, Z), proj(X, 3.2, Z)], max(2, k * 0.32), fog((110, 76, 50), Z))
-    for dx, dy, r, col in ((-0.9, 4.2, 1.6, (86, 136, 78)), (0.9, 4.4, 1.7, (96, 146, 84)), (0, 5.4, 1.8, (112, 164, 92))):
-        cx, cy = proj(X + dx, dy, Z); c.ell(cx, cy, r * k, r * k * 0.9, fog(col, Z), w)
-def car(c, X, Z, col):
-    """rear view of a stopped car: 1.8 m wide, 1.45 m tall, standing on the road"""
-    w = lw(Z); shadow(c, X, Z, 1.1)
-    x0, x1 = X - 0.9, X + 0.9
-    c.poly([proj(x0, 0.35, Z), proj(x1, 0.35, Z), proj(x1, 0.95, Z), proj(x0, 0.95, Z)], fog(col, Z), w)
-    c.poly([proj(x0 + 0.15, 0.95, Z), proj(x1 - 0.15, 0.95, Z), proj(x1 - 0.32, 1.45, Z), proj(x0 + 0.32, 1.45, Z)], fog(col, Z), w)
-    c.poly([proj(x0 + 0.26, 1.0, Z), proj(x1 - 0.26, 1.0, Z), proj(x1 - 0.38, 1.38, Z), proj(x0 + 0.38, 1.38, Z)], fog((120, 170, 205), Z), w * 0.6)
-    for sx in (x0 + 0.12, x1 - 0.32): c.poly([proj(sx, 0.7, Z), proj(sx + 0.2, 0.7, Z), proj(sx + 0.2, 0.85, Z), proj(sx, 0.85, Z)], (240, 60, 50), 0)
-    for wx in (x0 + 0.1, x1 - 0.35): c.poly([proj(wx, 0, Z), proj(wx + 0.25, 0, Z), proj(wx + 0.25, 0.38, Z), proj(wx, 0.38, Z)], (40, 40, 46), w * 0.6)
-    if col == (246, 196, 50): c.poly([proj(X - 0.3, 1.45, Z), proj(X + 0.3, 1.45, Z), proj(X + 0.3, 1.62, Z), proj(X - 0.3, 1.62, Z)], (250, 250, 240), w * 0.5)
-def person(c, X, Z, shirt, hair, pose, seed):
-    """1.75 m figure standing ON the pavement at (X, Z). pose: 'phone' (staring down at a dead phone) or 'up' (holding it up for signal)"""
-    w = lw(Z); k = ppm(Z); shadow(c, X, Z, 0.35)
-    legc = fog((52, 58, 84), Z)
-    for sg in (-1, 1): c.line([proj(X + sg * 0.1, 0.85, Z), proj(X + sg * 0.12, 0.02, Z)], max(1.5, k * 0.13), legc)
-    for sg in (-1, 1): a = proj(X + sg * 0.12, 0.04, Z); c.ell(a[0] + sg * k * 0.04, a[1], k * 0.09, k * 0.05, fog((235, 235, 235), Z), w * 0.5)
-    c.poly([proj(X - 0.21, 1.42, Z), proj(X + 0.21, 1.42, Z), proj(X + 0.24, 0.82, Z), proj(X - 0.24, 0.82, Z)], fog(shirt, Z), w * 0.8)
-    c.poly([proj(X + 0.02, 1.42, Z), proj(X + 0.21, 1.42, Z), proj(X + 0.24, 0.82, Z), proj(X + 0.04, 0.82, Z)], fog(shade(shirt, 0.78), Z), 0)
-    hx, hy = proj(X, 1.6, Z); hr = 0.19 * k
-    if pose == "up":
-        hand = proj(X + 0.3, 2.0, Z); c.line([proj(X + 0.18, 1.38, Z), proj(X + 0.32, 1.65, Z), hand], max(1.5, k * 0.1), fog(shirt, Z))
-        c.poly([(hand[0] - k * 0.05, hand[1] - k * 0.16), (hand[0] + k * 0.05, hand[1] - k * 0.16), (hand[0] + k * 0.05, hand[1]), (hand[0] - k * 0.05, hand[1])], (30, 30, 40), w * 0.4)
-        c.line([proj(X - 0.18, 1.38, Z), proj(X - 0.26, 1.0, Z)], max(1.5, k * 0.1), fog(shirt, Z))
-        look = -0.3
+    k = ppm(Z); w = lw(Z); col = fog((48, 54, 64), Z)
+    top = proj(X, 6.0, Z); arm = proj(X - math.copysign(1.3, X), 6.2, Z)
+    c.limb([proj(X, 0, Z), top], max(1.5, k * 0.13), col, w * 0.3); c.limb([top, arm], max(1.2, k * 0.09), col, w * 0.3)
+    r = max(2.5, k * 0.28); c.ell(arm[0], arm[1] + r * 0.4, r, r * 0.55, (255, 238, 186), w * 0.5)
+def traffic_light(c, X, Z):
+    k = ppm(Z); w = lw(Z); col = fog((40, 44, 52), Z)
+    c.limb([proj(X, 0, Z), proj(X, 3.2, Z)], max(1.5, k * 0.1), col, w * 0.3)
+    q = [proj(X - 0.18, 4.0, Z), proj(X + 0.18, 4.0, Z), proj(X + 0.18, 3.0, Z), proj(X - 0.18, 3.0, Z)]; c.poly(q, col, w * 0.6)
+    for j, lc in enumerate(((235, 60, 50), (90, 70, 40), (40, 70, 50))):
+        p = proj(X, 3.82 - j * 0.32, Z); c.ell(p[0], p[1], 0.11 * k, 0.11 * k, lc, w * 0.3)
+    p = proj(X, 3.82, Z); c.d.ellipse([P(p[0] - 0.4 * k, p[1] - 0.4 * k), P(p[0] + 0.4 * k, p[1] + 0.4 * k)], fill=(255, 80, 60, 40))
+def tree(c, X, Z, s, cols):
+    k = ppm(Z); w = lw(Z); shadow(c, X, Z, 1.3 * s)
+    c.poly([proj(X - 0.6, 0.02, Z), proj(X + 0.6, 0.02, Z), proj(X + 0.6, 0.02, Z + 1.2), proj(X - 0.6, 0.02, Z + 1.2)], fog((120, 100, 80), Z), w * 0.3)
+    c.limb([proj(X, 0, Z), proj(X, 3.0 * s, Z)], max(1.5, k * 0.26 * s), fog((106, 74, 50), Z), w * 0.3)
+    c.limb([proj(X, 2.6 * s, Z), proj(X - 0.7 * s, 3.5 * s, Z)], max(1, k * 0.12 * s), fog((106, 74, 50), Z), w * 0.3)
+    rr = random.Random(int(Z * 100 + X * 7))
+    for j in range(rr.randint(4, 6)):
+        dx, dy, r = rr.uniform(-1.0, 1.0) * s, rr.uniform(3.6, 5.4) * s, rr.uniform(1.0, 1.6) * s
+        p = proj(X + dx, dy, Z); col = fog(cols[j % len(cols)], Z)
+        c.ell(p[0], p[1], r * k, r * k * 0.88, col, w * 0.8)
+        c.d.chord([P(p[0] - r * k * 0.9, p[1] - r * k * 0.8), P(p[0] + r * k * 0.9, p[1] + r * k * 0.8)], 200, 320, fill=WARM + (45,))
+def bench(c, X, Z):
+    k = ppm(Z); w = lw(Z); col = fog((120, 82, 52), Z); dark = fog((50, 50, 58), Z)
+    for zz in (Z, Z + 1.8): c.line([proj(X, 0, zz), proj(X, 0.45, zz)], max(1, ppm(zz) * 0.06), dark)
+    c.poly([proj(X - 0.25, 0.47, Z), proj(X - 0.25, 0.47, Z + 1.8), proj(X + 0.25, 0.42, Z + 1.8), proj(X + 0.25, 0.42, Z)], col, w * 0.5)
+    sb = math.copysign(0.28, X)
+    c.poly([proj(X + sb, 0.95, Z), proj(X + sb, 0.95, Z + 1.8), proj(X + sb, 0.6, Z + 1.8), proj(X + sb, 0.6, Z)], col, w * 0.5)
+def bin_(c, X, Z):
+    w = lw(Z); col = fog((60, 90, 70), Z); shadow(c, X, Z, 0.3)
+    c.poly([proj(X - 0.28, 0.95, Z), proj(X + 0.28, 0.95, Z), proj(X + 0.24, 0, Z), proj(X - 0.24, 0, Z)], col, w * 0.6)
+    c.poly([proj(X - 0.31, 1.02, Z), proj(X + 0.31, 1.02, Z), proj(X + 0.31, 0.92, Z), proj(X - 0.31, 0.92, Z)], shade(col, 0.7), w * 0.5)
+def hydrant(c, X, Z):
+    k = ppm(Z); w = lw(Z); col = fog((200, 56, 46), Z)
+    c.poly([proj(X - 0.13, 0.62, Z), proj(X + 0.13, 0.62, Z), proj(X + 0.15, 0, Z), proj(X - 0.15, 0, Z)], col, w * 0.5)
+    p = proj(X, 0.66, Z); c.ell(p[0], p[1], 0.15 * k, 0.09 * k, col, w * 0.5)
+    for sg in (-1, 1): q = proj(X + sg * 0.2, 0.42, Z); c.ell(q[0], q[1], 0.07 * k, 0.06 * k, col, w * 0.4)
+def bus_stop(c, X, Z):
+    w = lw(Z); frame = fog((60, 64, 72), Z); sb = math.copysign(1.0, X)
+    for zz in (Z, Z + 3.5): c.line([proj(X, 0, zz), proj(X, 2.5, zz)], max(1, ppm(zz) * 0.06), frame)
+    c.d.polygon([P(*proj(X, 2.4, Z)), P(*proj(X, 2.4, Z + 3.5)), P(*proj(X, 0.3, Z + 3.5)), P(*proj(X, 0.3, Z))], fill=(190, 220, 240, 70))
+    c.poly([proj(X - sb * 1.2, 2.6, Z), proj(X - sb * 1.2, 2.6, Z + 3.5), proj(X, 2.5, Z + 3.5), proj(X, 2.5, Z)], fog((70, 76, 86), Z), w * 0.6)
+    c.line([proj(X - sb * 1.4, 0, Z - 0.6), proj(X - sb * 1.4, 2.9, Z - 0.6)], max(1, ppm(Z) * 0.05), frame)
+    p = proj(X - sb * 1.4, 3.05, Z - 0.6); c.ell(p[0], p[1], 0.25 * ppm(Z), 0.25 * ppm(Z), fog((230, 60, 50), Z), w * 0.5)
+def car(c, X, Z, col, front):
+    w = lw(Z); x0, x1 = X - 0.9, X + 0.9; shadow(c, X, Z, 1.0, 3.0)
+    c.poly([proj(x0, 0.32, Z), proj(x1, 0.32, Z), proj(x1, 0.95, Z), proj(x0, 0.95, Z)], fog(col, Z), w)
+    c.poly([proj(x0 + 0.14, 0.95, Z), proj(x1 - 0.14, 0.95, Z), proj(x1 - 0.32, 1.45, Z), proj(x0 + 0.32, 1.45, Z)], fog(col, Z), w)
+    c.poly([proj(x0 + 0.25, 1.0, Z), proj(x1 - 0.25, 1.0, Z), proj(x1 - 0.38, 1.38, Z), proj(x0 + 0.38, 1.38, Z)], fog((128, 176, 210), Z), w * 0.6)
+    if front:
+        for sx in (x0 + 0.1, x1 - 0.36): c.poly([proj(sx, 0.62, Z), proj(sx + 0.26, 0.62, Z), proj(sx + 0.26, 0.8, Z), proj(sx, 0.8, Z)], (255, 246, 200), w * 0.4)
+        c.poly([proj(X - 0.35, 0.45, Z), proj(X + 0.35, 0.45, Z), proj(X + 0.35, 0.65, Z), proj(X - 0.35, 0.65, Z)], fog((60, 60, 66), Z), w * 0.4)
     else:
-        ph = proj(X, 1.2, Z)
-        for sg in (-1, 1): c.line([proj(X + sg * 0.18, 1.38, Z), proj(X + sg * 0.2, 1.12, Z), (ph[0] + sg * k * 0.04, ph[1])], max(1.5, k * 0.1), fog(shirt, Z))
-        c.poly([(ph[0] - k * 0.06, ph[1] - k * 0.1), (ph[0] + k * 0.06, ph[1] - k * 0.1), (ph[0] + k * 0.06, ph[1] + k * 0.02), (ph[0] - k * 0.06, ph[1] + k * 0.02)], (30, 30, 40), w * 0.4)
-        look = 0.5
-    c.ell(hx, hy, hr, hr, fog((250, 246, 240), Z * 0.6), w * 0.8)
-    c.d.chord([P(hx - hr, hy - hr), P(hx + hr, hy + hr)], 180, 360, fill=fog(hair, Z) + (255,))
-    if k > 25:
-        for sg in (-1, 1): c.ell(hx + sg * hr * 0.35, hy + hr * (0.1 + look * 0.3), hr * 0.12, hr * 0.12, INK, 0)
-def hero(c, x, y, s):
-    """our character close-up: white round head, black hair, TEAL hoodie, shocked at a NO INTERNET phone"""
-    TEAL = (40, 160, 160)
-    c.poly([(x - 240 * s, y + 470 * s), (x - 205 * s, y + 40 * s), (x + 205 * s, y + 40 * s), (x + 240 * s, y + 470 * s)], TEAL, 7)
-    c.poly([(x + 30 * s, y + 40 * s), (x + 205 * s, y + 40 * s), (x + 240 * s, y + 470 * s), (x + 50 * s, y + 470 * s)], shade(TEAL, 0.78), 0)
-    c.d.line([P(x - 205 * s, y + 40 * s), P(x - 240 * s, y + 470 * s)], fill=(255, 205, 140), width=int(8 * s * SS))
-    c.poly([(x - 95 * s, y + 40 * s), (x + 95 * s, y + 40 * s), (x + 62 * s, y + 125 * s), (x - 62 * s, y + 125 * s)], shade(TEAL, 0.6), 5)
-    for sg in (-1, 1): c.line([(x + sg * 40 * s, y + 125 * s), (x + sg * 48 * s, y + 235 * s)], 6, (235, 235, 235))
-    c.line([(x - 120 * s, y + 520 * s), (x - 150 * s, y + 330 * s)], 74 * s, INK); c.line([(x - 120 * s, y + 520 * s), (x - 150 * s, y + 330 * s)], 60 * s, TEAL)
-    px0, py0, px1, py1 = x - 250 * s, y + 90 * s, x - 70 * s, y + 360 * s
-    c.d.rounded_rectangle([P(px0, py0), P(px1, py1)], radius=24 * s * SS, fill=(30, 30, 40), outline=INK, width=6 * SS)
-    c.d.rounded_rectangle([P(px0 + 14 * s, py0 + 18 * s), P(px1 - 14 * s, py1 - 18 * s)], radius=14 * s * SS, fill=(245, 245, 250))
-    cx, cy = (px0 + px1) / 2, py0 + 100 * s
-    for r in (58, 38, 18): c.d.arc([P(cx - r * s, cy - r * s), P(cx + r * s, cy + r * s)], 220, 320, fill=(150, 150, 160), width=int(8 * s * SS))
-    c.ell(cx, cy + 4 * s, 7 * s, 7 * s, (150, 150, 160), 0); c.line([(cx - 52 * s, cy - 52 * s), (cx + 48 * s, cy + 24 * s)], 10 * s, (225, 50, 45))
-    f = ImageFont.truetype(FONT, int(19 * s * SS)); c.d.text(P(cx, cy + 82 * s), "NO", font=f, fill=(225, 50, 45), anchor="mm"); c.d.text(P(cx, cy + 112 * s), "INTERNET", font=f, fill=(225, 50, 45), anchor="mm")
-    c.ell(x - 150 * s, py1 - 5 * s, 52 * s, 40 * s, (250, 246, 240), 5)
-    c.ell(x, y - 120 * s, 176 * s, 170 * s, (252, 249, 244), 8)
-    c.d.chord([P(x - 30 * s, y - 285 * s), P(x + 176 * s, y + 48 * s)], 290, 70, fill=(234, 228, 224))
-    c.d.arc([P(x - 170 * s, y - 284 * s), P(x + 170 * s, y + 44 * s)], 150, 240, fill=(255, 210, 150), width=int(12 * s * SS))
-    hp = [(x + math.cos(math.radians(a)) * 180 * s, y - 120 * s + math.sin(math.radians(a)) * 176 * s) for a in range(172, 369, 8)]
-    hp += [(x + 150 * s, y - 172 * s), (x + 95 * s, y - 212 * s), (x + 60 * s, y - 188 * s), (x + 10 * s, y - 222 * s), (x - 40 * s, y - 192 * s), (x - 95 * s, y - 225 * s), (x - 150 * s, y - 172 * s)]
-    c.poly(hp, (30, 28, 34), 6)
+        for sx in (x0 + 0.1, x1 - 0.32): c.poly([proj(sx, 0.68, Z), proj(sx + 0.22, 0.68, Z), proj(sx + 0.22, 0.84, Z), proj(sx, 0.84, Z)], (236, 56, 46), w * 0.3)
+    for wx in (x0 + 0.08, x1 - 0.33): c.poly([proj(wx, 0, Z), proj(wx + 0.25, 0, Z), proj(wx + 0.25, 0.36, Z), proj(wx, 0.36, Z)], (38, 38, 44), w * 0.5)
+    if col == (246, 196, 50): c.poly([proj(X - 0.3, 1.45, Z), proj(X + 0.3, 1.45, Z), proj(X + 0.3, 1.62, Z), proj(X - 0.3, 1.62, Z)], (250, 250, 236), w * 0.5)
+TEAL = (38, 156, 158)
+def face(c, cx, cy, r, w, look=(0, 0), expr="calm", hair="short", hcol=(30, 28, 34)):
+    if hair == "long":
+        c.poly([(cx + math.cos(math.radians(a)) * r * 1.08, cy + math.sin(math.radians(a)) * r * 1.08) for a in range(180, 361, 10)] + [(cx + r * 1.12, cy + r * 1.05), (cx - r * 1.12, cy + r * 1.05)], hcol, w)
+    if hair == "bun": c.ell(cx, cy - r * 1.02, r * 0.38, r * 0.34, hcol, w)
+    c.ell(cx, cy, r, r, (250, 245, 239), w)
+    if r > 6:
+        m = Image.new("L", (int(2 * r * SS) + 4, int(2 * r * SS) + 4), 0); dm = ImageDraw.Draw(m)
+        dm.ellipse([2, 2, 2 + 2 * r * SS, 2 + 2 * r * SS], fill=170); dm.ellipse([2, 2 + r * 0.16 * SS, 2 + 2 * r * SS, 2 + 2 * r * SS + r * 0.16 * SS], fill=0)
+        c.im.paste(Image.new("RGB", m.size, (255, 214, 156)), (int((cx - r) * SS) - 2, int((cy - r) * SS) - 2), m)
+        c.d.ellipse([P(cx - r, cy - r), P(cx + r, cy + r)], outline=INK, width=max(1, int(w * SS)))
+    if hair in ("short", "long", "bun", "spiky"):
+        top = [(cx + math.cos(math.radians(a)) * r * 1.04, cy + math.sin(math.radians(a)) * r * 1.04) for a in range(186, 355, 6)]
+        fr = [(cx + r * 0.99, cy - r * 0.12)]
+        for j in range(7):
+            u = 1 - j / 6; xx = cx + (u * 2 - 1) * r * 0.9; yy = cy - r * (0.36 + 0.1 * math.cos((u * 2 - 1) * 1.4)) + (r * 0.12 if j % 2 else 0)
+            fr.append((xx, yy))
+        fr.append((cx - r * 0.99, cy - r * 0.12))
+        c.poly(top + fr, hcol, w)
+    elif hair == "cap":
+        c.poly([(cx + math.cos(math.radians(a)) * r * 1.05, cy + math.sin(math.radians(a)) * r * 1.05) for a in range(180, 361, 10)] + [(cx + r * 1.05, cy - r * 0.2), (cx - r * 1.05, cy - r * 0.2)], hcol, w)
+        c.poly([(cx - r * 0.2, cy - r * 0.28), (cx + r * 1.3, cy - r * 0.28), (cx + r * 1.2, cy - r * 0.12), (cx - r * 0.2, cy - r * 0.12)], shade(hcol, 0.8), w)
+    if r < 7: return
+    er = r * (0.2 if expr == "shock" else 0.16)
     for sg in (-1, 1):
-        ex = x + sg * 62 * s - 12 * s; c.ell(ex, y - 108 * s, 30 * s, 36 * s, (255, 255, 255), 5); c.ell(ex - 12 * s, y - 94 * s, 12 * s, 12 * s, INK, 0)
-        c.line([(ex - 32 * s, y - 172 * s - sg * 6 * s), (ex + 28 * s, y - 180 * s + sg * 6 * s)], 9 * s)
-    c.ell(x - 12 * s, y - 8 * s, 26 * s, 34 * s, (90, 30, 40), 6)
-    c.d.polygon([P(x + 148 * s, y - 160 * s), P(x + 164 * s, y - 122 * s), P(x + 132 * s, y - 122 * s)], fill=(140, 200, 245))
+        ex, ey = cx + sg * r * 0.34, cy + r * 0.06
+        c.ell(ex, ey, er, er * 1.18, (255, 255, 255), w * 0.7)
+        pr = er * (0.42 if expr == "shock" else 0.55); c.ell(ex + look[0] * er * 0.45, ey + look[1] * er * 0.5, pr, pr, INK, 0)
+        if r > 25: c.ell(ex + look[0] * er * 0.45 - pr * 0.35, ey + look[1] * er * 0.5 - pr * 0.35, pr * 0.3, pr * 0.3, (255, 255, 255), 0)
+        by = ey - er * 1.55 - (er * 0.3 if expr == "shock" else 0)
+        c.line([(ex - er * 1.0, by + sg * er * 0.15), (ex + er * 1.0, by - sg * er * 0.15)], max(1, w * 0.9))
+    mx, my = cx + look[0] * r * 0.05, cy + r * 0.5
+    if expr == "shock": c.ell(mx, my, r * 0.13, r * 0.17, (110, 40, 50), w * 0.7)
+    elif expr == "worried": c.d.arc([P(mx - r * 0.18, my), P(mx + r * 0.18, my + r * 0.2)], 200, 340, fill=INK, width=max(1, int(w * 0.8 * SS)))
+    else: c.line([(mx - r * 0.12, my), (mx + r * 0.12, my)], max(1, w * 0.8))
+POSES = {
+    "phone_down": ((-0.27, 0.95), (-0.07, 1.06), (0.27, 0.95), (0.07, 1.06), "both"),
+    "phone_up": ((-0.30, 0.95), (-0.31, 0.74), (0.40, 1.48), (0.44, 1.86), "R"),
+    "shrug": ((-0.40, 1.02), (-0.52, 1.20), (0.40, 1.02), (0.52, 1.20), None),
+    "head_hand": ((-0.32, 0.92), (-0.14, 1.12), (0.44, 1.40), (0.26, 1.62), "L"),
+    "point": ((-0.30, 0.95), (-0.31, 0.74), (0.45, 1.30), (0.62, 1.42), None),
+    "arms_down": ((-0.30, 0.98), (-0.31, 0.76), (0.30, 0.98), (0.31, 0.76), None),
+}
+def figure(c, X, Z, spec, hero=False):
+    s = spec.get("h", 1.0); k = ppm(Z) * s; w = lw(Z) * (1.6 if hero else 1.0)
+    U = lambda dx, y: proj(X + dx * s, y * s, Z)
+    shadow(c, X, Z, 0.3 * s, 0.5 * s)
+    top, pants, shoe = spec["top"], spec.get("pants", (54, 62, 90)), spec.get("shoe", (238, 238, 238))
+    for sg in (-1, 1):
+        c.poly([U(sg * 0.02, 0.82), U(sg * 0.19, 0.82), U(sg * 0.15, 0.06), U(sg * 0.05, 0.06)], fog(pants, Z), w * 0.7)
+        a = U(sg * 0.1, 0.04); c.ell(a[0] + sg * k * 0.03, a[1], 0.12 * k, 0.06 * k, fog(shoe, Z), w * 0.6)
+    if spec.get("skirt"): c.poly([U(-0.2, 0.86), U(0.2, 0.86), U(0.3, 0.5), U(-0.3, 0.5)], fog(spec["skirt"], Z), w * 0.7)
+    t = [U(-0.26, 1.26), U(0.26, 1.26), U(0.29, 1.12), U(0.22, 0.80), U(-0.22, 0.80), U(-0.29, 1.12)]
+    c.poly(t, fog(top, Z), w * 0.8)
+    c.line([U(-0.29, 1.12), U(-0.26, 1.26), U(0.26, 1.26), U(0.29, 1.12)], max(1, w * 0.7), fog(WARM, Z))
+    if spec.get("hood"):
+        c.poly([U(-0.12, 1.26), U(0.12, 1.26), U(0.08, 1.12), U(-0.08, 1.12)], fog(shade(top, 0.62), Z), w * 0.5)
+        for sg in (-1, 1): c.line([U(sg * 0.06, 1.13), U(sg * 0.07, 0.98)], max(1, w * 0.5), (236, 236, 236))
+        c.poly([U(-0.14, 0.98), U(0.14, 0.98), U(0.16, 0.86), U(-0.16, 0.86)], fog(shade(top, 0.85), Z), w * 0.4)
+    if spec.get("bag"): c.line([U(-0.24, 1.25), U(0.2, 0.86)], max(1, k * 0.04), fog((90, 60, 40), Z))
+    pose = POSES[spec.get("pose", "arms_down")]
+    for (el, ha, sh) in ((pose[0], pose[1], (-0.25, 1.2)), (pose[2], pose[3], (0.25, 1.2))):
+        c.limb([U(*sh), U(*el), U(*ha)], max(1.5, k * 0.09), fog(top, Z), max(0.5, w * 0.35))
+        p = U(*ha); c.ell(p[0], p[1], 0.055 * k, 0.055 * k, fog((250, 245, 239), Z), w * 0.5)
+    ph = pose[4]
+    if ph:
+        hx, hy = {"both": (0, 1.1), "R": pose[3], "L": pose[1]}[ph]
+        sc = 2.1 if hero else 1.0
+        p = U(hx, hy + 0.05); pw, phh = 0.05 * k * sc, 0.09 * k * sc
+        c.d.rounded_rectangle([P(p[0] - pw, p[1] - phh), P(p[0] + pw, p[1] + phh)], radius=max(1, pw * 0.3 * SS), fill=(30, 30, 40), outline=INK, width=max(1, int(w * 0.5 * SS)))
+        c.d.rectangle([P(p[0] - pw * 0.78, p[1] - phh * 0.84), P(p[0] + pw * 0.78, p[1] + phh * 0.84)], fill=(236, 240, 248))
+        if hero:
+            ix, iy = p[0], p[1] - phh * 0.15
+            for rr_ in (0.62, 0.42, 0.22): c.d.arc([P(ix - pw * rr_, iy - pw * rr_), P(ix + pw * rr_, iy + pw * rr_)], 220, 320, fill=(150, 150, 160), width=max(1, int(pw * 0.1 * SS)))
+            c.line([(ix - pw * 0.6, iy - pw * 0.6), (ix + pw * 0.55, iy + pw * 0.25)], max(1, pw * 0.12), (225, 50, 45))
+            ft = ImageFont.truetype(FONT, max(8, int(pw * 0.34 * SS))); c.d.text(P(ix, p[1] + phh * 0.55), "NO INTERNET", font=ft, fill=(225, 50, 45), anchor="mm")
+            c.ell(p[0] - pw * 1.0, p[1] + phh * 0.35, 0.06 * k, 0.07 * k, (250, 245, 239), w * 0.5)   # fingers wrapped round the phone's left edge
+        if ph == "both":
+            for q in (U(-0.07, 1.06), U(0.07, 1.06)): c.ell(q[0], q[1], 0.055 * k, 0.055 * k, fog((250, 245, 239), Z), w * 0.5)
+    hc = U(0, 1.6)
+    face(c, hc[0], hc[1], 0.33 * k, w * 0.9, spec.get("look", (0, 0.5)), spec.get("expr", "worried"), spec.get("hair", "short"), fog(spec.get("hcol", (30, 28, 34)), Z * 0.5))
+    if hero:
+        r = 0.33 * k; c.d.polygon([P(hc[0] + r * 1.08, hc[1] - r * 0.25), P(hc[0] + r * 1.2, hc[1] + r * 0.05), P(hc[0] + r * 0.96, hc[1] + r * 0.05)], fill=(140, 200, 245))
 def grade(im):
     im = im.resize((W, H), Image.LANCZOS)
     v = Image.new("L", (W, H), 0); dv = ImageDraw.Draw(v)
     for k in range(40): dv.ellipse([-300 + k * 12, -200 + k * 8, W + 300 - k * 12, H + 200 - k * 8], fill=int(k * 6.3))
-    im = Image.composite(im, Image.new("RGB", (W, H), (40, 20, 40)), v.filter(ImageFilter.GaussianBlur(60)).point(lambda p: min(255, p + 95)))
-    return Image.blend(im, Image.new("RGB", (W, H), (255, 170, 90)), 0.06)
+    im = Image.composite(im, Image.new("RGB", (W, H), (40, 20, 40)), v.filter(ImageFilter.GaussianBlur(70)).point(lambda p: min(255, p + 105)))
+    return Image.blend(im, Image.new("RGB", (W, H), (255, 170, 90)), 0.05)
 def title(im, t1, t2):
-    d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, 60); w1 = d.textlength(t1 + "  ", font=f); w2 = d.textlength(t2, font=f)
-    d.rounded_rectangle([60, 50, 120 + w1 + w2, 140], radius=20, fill=(20, 20, 30))
-    d.text((90, 95), t1, font=f, fill=(255, 226, 70), anchor="lm"); d.text((90 + w1, 95), t2, font=f, fill=(255, 255, 255), anchor="lm")
+    d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, 60); w1 = d.textlength(t1, font=f); w2 = d.textlength(t2, font=f)
+    d.rounded_rectangle([60, 50, 170 + w1 + w2, 140], radius=20, fill=(20, 20, 30))
+    d.text((90, 95), t1, font=f, fill=(255, 226, 70), anchor="lm"); d.ellipse([110 + w1, 89, 124 + w1, 103], fill=(255, 255, 255)); d.text((140 + w1, 95), t2, font=f, fill=(255, 255, 255), anchor="lm")
 def scene():
-    c = C(); sky(c)
-    for bx, bh in ((900, 120), (935, 170), (975, 140), (1010, 160), (1045, 110)):
-        c.poly([(bx - 16, HY - bh), (bx + 16, HY - bh), (bx + 16, HY + 2), (bx - 16, HY + 2)], (214, 156, 160), 0)
-    ground(c); buildings(c)
-    rr = random.Random(11); objs = []
-    for Z in range(10, 160, 16):
-        for sg in (-1, 1): objs.append((Z, "lamp", sg * (CURB + 0.4)))
-    TZ = list(range(18, 160, 16))
-    for Z in TZ:
-        for sg in (-1, 1): objs.append((Z, "tree", sg * (CURB + 1.4)))
-    for X, Z, col in ((2.5, 22, (246, 196, 50)), (-2.5, 34, (225, 225, 230)), (2.5, 55, (70, 110, 180)), (-2.5, 80, (246, 196, 50)), (2.5, 110, (190, 60, 50))):
-        objs.append((Z, "car", X, col))   # every car in a lane, never on the pavement
-    shirts = [(200, 80, 70), (70, 110, 190), (230, 180, 60), (120, 160, 90), (150, 90, 150), (235, 235, 235), (90, 90, 100)]
-    hairs = [(30, 28, 34), (120, 80, 50), (230, 200, 120), (170, 90, 50)]
-    placed = []
-    while len(placed) < 26:
-        sg = rr.choice((-1, 1)); X = sg * rr.uniform(CURB + 0.5, FACADE - 0.6); Z = rr.uniform(6.5, 45)
-        if abs(abs(X) - (CURB + 1.4)) < 0.8 and any(abs(Z - tz) < 1.2 for tz in TZ): continue   # not inside a tree
-        if any(abs(X - px) < 0.7 and abs(Z - pz) < 1.0 for px, pz in placed): continue        # no two people in one spot
-        placed.append((X, Z)); objs.append((Z, "person", X, rr.choice(shirts), rr.choice(hairs), rr.choice(["phone", "phone", "up"]), len(placed)))
+    c = C(); sky(c); skyline(c); ground(c); buildings(c)
+    rr = random.Random(11); objs = []; occ = []
+    def free(X, Z, r): return all((X - a) ** 2 + ((Z - b) * 0.8) ** 2 > (r + rb) ** 2 for a, b, rb in occ)
+    def take(X, Z, r): occ.append((X, Z, r))
+    take(-7.4, 2.9, 1.0)
+    for Z in np.arange(9, 170, 18.0):
+        for sg in (-1, 1): X = sg * (CURB + 0.35); objs.append((Z, "lamp", X)); take(X, Z, 0.3)
+    take(-(CURB + 0.35), 15.2, 0.3); take(CURB + 0.35, 15.4, 0.3)
+    objs += [(15.2, "tlight", -(CURB + 0.35)), (15.4, "tlight", CURB + 0.35)]
+    palettes = [[(80, 132, 74), (98, 150, 84), (116, 168, 92)], [(70, 120, 80), (90, 140, 70), (130, 170, 90)], [(96, 140, 70), (120, 160, 80), (84, 128, 76)]]
+    Z = 20.0
+    while Z < 170:
+        for sg in (-1, 1):
+            if rr.random() < 0.82:
+                zz = Z + rr.uniform(-3, 3); X = sg * (CURB + 1.5)
+                if free(X, zz, 1.0): objs.append((zz, "tree", X, rr.uniform(0.8, 1.2), rr.choice(palettes))); take(X, zz, 1.0)
+        Z += rr.uniform(11, 17)
+    for kind, X, Z in (("bench", -8.6, 11.0), ("bin", -(CURB + 0.5), 12.6), ("hydrant", CURB + 0.5, 10.5), ("bus", 8.7, 24.0), ("bin", CURB + 0.5, 30.0), ("bench", -8.6, 36.0), ("hydrant", -(CURB + 0.5), 42.0)):
+        objs.append((Z, kind, X)); take(X, Z + (1.5 if kind in ("bench", "bus") else 0), 1.8 if kind == "bus" else (1.0 if kind == "bench" else 0.4))
+    for X, Z, col, front in ((-2.5, 26, (225, 225, 230), True), (2.5, 21, (246, 196, 50), False), (2.5, 48, (70, 110, 180), False), (-2.5, 64, (246, 196, 50), True), (2.5, 95, (190, 60, 50), False), (-2.5, 130, (90, 90, 100), True)):
+        objs.append((Z, "car", X, col, front))
+    tops = [(200, 80, 70), (70, 110, 190), (230, 180, 60), (120, 160, 90), (150, 90, 150), (236, 236, 236), (86, 86, 96), (210, 120, 60), (60, 140, 140)]
+    pants = [(54, 62, 90), (40, 40, 48), (120, 100, 80), (80, 90, 110)]
+    hairs = ["short", "short", "long", "bun", "cap", "spiky"]; hcols = [(30, 28, 34), (110, 72, 44), (226, 196, 120), (170, 86, 48), (90, 90, 96)]
+    poses = ["phone_down", "phone_down", "phone_up", "shrug", "point", "head_hand", "arms_down"]
+    n = 0; tries = 0
+    while n < 30 and tries < 4000:
+        tries += 1; sg = rr.choice((-1, 1)); X = sg * rr.uniform(CURB + 0.5, FACADE - 0.5); Z = rr.uniform(5.5, 60) if rr.random() < 0.8 else rr.uniform(60, 110)
+        if not free(X, Z, 0.45): continue
+        take(X, Z, 0.45); n += 1
+        hair = rr.choice(hairs)
+        spec = dict(top=rr.choice(tops), pants=rr.choice(pants), hair=hair, hcol=rr.choice(hcols), pose=rr.choice(poses), h=rr.uniform(0.9, 1.06),
+                    hood=rr.random() < 0.4, bag=rr.random() < 0.3, expr=rr.choice(["worried", "shock", "calm"]))
+        if hair in ("long", "bun") and rr.random() < 0.5: spec["skirt"] = rr.choice([(60, 60, 80), (150, 60, 80), (90, 120, 160)])
+        if spec["pose"] in ("phone_down", "head_hand"): spec["look"] = (0, 0.7)
+        elif spec["pose"] == "phone_up": spec["look"] = (0.5, -0.7)
+        else: spec["look"] = (rr.choice((-0.6, 0.6)), 0)
+        objs.append((Z, "person", X, spec))
+    hero_spec = dict(top=TEAL, pants=(48, 58, 92), hair="short", pose="head_hand", h=1.0, hood=True, expr="shock", look=(-0.55, 0.6))
+    objs.append((2.9, "hero", -7.4, hero_spec))
     for o in sorted(objs, key=lambda o: -o[0]):
-        if o[1] == "lamp": lamp(c, o[2], o[0])
-        elif o[1] == "tree": tree(c, o[2], o[0])
-        elif o[1] == "car": car(c, o[2], o[0], o[3])
-        else: person(c, o[2], o[0], o[3], o[4], o[5], o[6])
-    hero(c, 430, 640, 1.22)
+        k = o[1]
+        if k == "lamp": lamp(c, o[2], o[0])
+        elif k == "tlight": traffic_light(c, o[2], o[0])
+        elif k == "tree": tree(c, o[2], o[0], o[3], o[4])
+        elif k == "bench": bench(c, o[2], o[0])
+        elif k == "bin": bin_(c, o[2], o[0])
+        elif k == "hydrant": hydrant(c, o[2], o[0])
+        elif k == "bus": bus_stop(c, o[2], o[0])
+        elif k == "car": car(c, o[2], o[0], o[3], o[4])
+        elif k == "person": figure(c, o[2], o[0], o[3])
+        elif k == "hero": figure(c, o[2], o[0], o[3], hero=True)
     im = grade(c.im); title(im, "DAY 1", "NO SIGNAL"); return im
 if __name__ == "__main__":
     out = os.environ.get("OUT", "/home/claude/style_hh.png"); scene().save(out); print(out)
