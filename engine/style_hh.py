@@ -266,17 +266,21 @@ POSES = {
     "head_hand": ((-0.32, 0.92), (-0.14, 1.12), (0.44, 1.40), (0.26, 1.62), "L"),
     "point": ((-0.30, 0.95), (-0.31, 0.74), (0.45, 1.30), (0.62, 1.42), None),
     "arms_down": ((-0.30, 0.98), (-0.31, 0.76), (0.30, 0.98), (0.31, 0.76), None),
+    "walk": ((-0.30, 0.98), (-0.31, 0.76), (0.30, 0.98), (0.31, 0.76), None),
 }
 def figure(c, X, Z, spec, hero=False):
     s = spec.get("h", 1.0); k = ppm(Z) * s; w = lw(Z) * (1.6 if hero else 1.0)
     sd = spec.get('seed', 0); bob = 0.008 * math.sin(TT * 3 + sd)
+    walking = spec.get("pose") == "walk"; ph = TT * 7.5 + sd
+    if walking: bob = 0.025 * abs(math.sin(ph))
     fy = lambda y: (y - 0.12 + bob) if y >= 0.8 else y * 0.85
     U = lambda dx, y: proj(X + dx * s, fy(y) * s, Z)
     shadow(c, X, Z, 0.3 * s, 0.5 * s)
     top, pants, shoe = spec["top"], spec.get("pants", (54, 62, 90)), spec.get("shoe", (238, 238, 238))
     for sg in (-1, 1):
-        c.poly([U(sg * 0.02, 0.82), U(sg * 0.19, 0.82), U(sg * 0.15, 0.06), U(sg * 0.05, 0.06)], fog(pants, Z), w * 0.7)
-        a = U(sg * 0.1, 0.04); c.ell(a[0] + sg * k * 0.03, a[1], 0.12 * k, 0.06 * k, fog(shoe, Z), w * 0.6)
+        lift = 0.09 * max(0, math.sin(ph + (0 if sg > 0 else math.pi))) if walking else 0
+        c.poly([U(sg * 0.02, 0.82), U(sg * 0.19, 0.82), U(sg * 0.15, 0.06 + lift), U(sg * 0.05, 0.06 + lift)], fog(pants, Z), w * 0.7)
+        a = U(sg * 0.1, 0.04 + lift); c.ell(a[0] + sg * k * 0.03, a[1], 0.12 * k, 0.06 * k, fog(shoe, Z), w * 0.6)
     if spec.get("skirt"): c.poly([U(-0.2, 0.86), U(0.2, 0.86), U(0.3, 0.5), U(-0.3, 0.5)], fog(spec["skirt"], Z), w * 0.7)
     t = [U(-0.26, 1.26), U(0.26, 1.26), U(0.29, 1.12), U(0.22, 0.80), U(-0.22, 0.80), U(-0.29, 1.12)]
     c.poly(t, fog(top, Z), w * 0.8)
@@ -290,6 +294,8 @@ def figure(c, X, Z, spec, hero=False):
     if pname == "head_hand": pose[3] = (0.26 + 0.035 * math.sin(TT * 13), 1.62 + 0.02 * math.cos(TT * 13))
     elif pname == "phone_up": pose[3] = (0.44 + 0.04 * math.sin(TT * 2.5 + sd), 1.86 + 0.06 * math.sin(TT * 5 + sd)); pose[2] = (0.40, 1.48 + 0.03 * math.sin(TT * 5 + sd))
     elif pname == "shrug": u = 0.05 * abs(math.sin(TT * 2 + sd)); pose[1] = (-0.52, 1.2 + u); pose[3] = (0.52, 1.2 + u)
+    elif pname == "walk":
+        for i_, sg in ((1, -1), (3, 1)): pose[i_] = (sg * 0.31, 0.76 + 0.07 * math.sin(ph + (math.pi if sg > 0 else 0)))
     elif pname == "point": pose[3] = (0.62 + 0.03 * math.sin(TT * 3 + sd), 1.42 + 0.03 * math.sin(TT * 6 + sd))
     for (el, ha, sh) in ((pose[0], pose[1], (-0.25, 1.2)), (pose[2], pose[3], (0.25, 1.2))):
         c.limb([U(*sh), U(*el), U(*ha)], max(1.5, k * 0.09), fog(top, Z), max(0.5, w * 0.35))
@@ -310,6 +316,8 @@ def figure(c, X, Z, spec, hero=False):
         if ph == "both":
             for q in (U(-0.07, 1.06), U(0.07, 1.06)): c.ell(q[0], q[1], 0.055 * k, 0.055 * k, fog((250, 245, 239), Z), w * 0.5)
     hc = U(0, 1.6)
+    if spec.get("back"):
+        r = 0.33 * k; c.ell(hc[0], hc[1], r, r, fog(spec.get("hcol", (30, 28, 34)), Z * 0.5), w * 0.9); return
     face(c, hc[0], hc[1], 0.33 * k, w * 0.9, spec.get("look", (0, 0.5)), spec.get("expr", "worried"), spec.get("hair", "short"), fog(spec.get("hcol", (30, 28, 34)), Z * 0.5), blink=((TT + sd * 0.37) % 2.6) < 0.12)
     if hero:
         r = 0.33 * k; c.d.polygon([P(hc[0] + r * 1.08, hc[1] - r * 0.25), P(hc[0] + r * 1.2, hc[1] + r * 0.05), P(hc[0] + r * 0.96, hc[1] + r * 0.05)], fill=(140, 200, 245))
@@ -324,6 +332,42 @@ def title(im, t1, t2):
     d.rounded_rectangle([60, 50, 170 + w1 + w2, 140], radius=20, fill=(20, 20, 30))
     d.text((90, 95), t1, font=f, fill=(255, 226, 70), anchor="lm"); d.ellipse([110 + w1, 89, 124 + w1, 103], fill=(255, 255, 255)); d.text((140 + w1, 95), t2, font=f, fill=(255, 255, 255), anchor="lm")
 _BASE = None
+def side_walker(c, X, Z, spec):
+    """crossing the road, side view, facing and moving RIGHT (owner rule)"""
+    k = ppm(Z); w = lw(Z); sd = spec.get("seed", 0); ph = TT * 7.5 + sd
+    U = lambda dx, y: proj(X + dx, y, Z)
+    shadow(c, X, Z, 0.3, 0.5)
+    hip = 0.70 + 0.02 * abs(math.sin(ph)); top, pants = spec["top"], spec.get("pants", (54, 62, 90))
+    for sg in (1, -1):   # far leg first
+        a = 0.45 * math.sin(ph + (0 if sg > 0 else math.pi)); kx = math.sin(a) * 0.36; ky = hip - math.cos(a) * 0.36
+        fx = kx + math.sin(a - 0.25 * max(0, -math.sin(ph + (0 if sg > 0 else math.pi)))) * 0.34; fy_ = max(0.04, ky - 0.33)
+        c.limb([U(0, hip), U(kx, ky), U(fx, fy_)], max(1.5, k * 0.11), fog(shade(pants, 0.85 if sg > 0 else 1.0), Z), w * 0.35)
+        p = U(fx + 0.06, fy_); c.ell(p[0], p[1], 0.11 * k, 0.05 * k, fog((236, 236, 236), Z), w * 0.5)
+    c.poly([U(-0.13, hip + 0.56), U(0.13, hip + 0.56), U(0.14, hip - 0.02), U(-0.14, hip - 0.02)], fog(top, Z), w * 0.7)
+    c.line([U(-0.13, hip + 0.56), U(-0.14, hip - 0.02)], max(1, w * 0.7), fog(WARM, Z))
+    sw = 0.32 * math.sin(ph + math.pi)
+    c.limb([U(0, hip + 0.5), U(math.sin(sw) * 0.3, hip + 0.5 - math.cos(sw) * 0.3), U(math.sin(sw) * 0.3 + 0.12, hip + 0.5 - math.cos(sw) * 0.3 - 0.22)], max(1.5, k * 0.09), fog(top, Z), w * 0.35)
+    hc = U(0.02, hip + 0.84); r = 0.31 * k
+    c.ell(hc[0], hc[1], r, r, fog((250, 245, 239), Z * 0.6), w * 0.9)
+    c.d.chord([P(hc[0] - r * 1.04, hc[1] - r * 1.04), P(hc[0] + r * 1.04, hc[1] + r * 1.04)], 160, 330, fill=fog(spec.get("hcol", (30, 28, 34)), Z * 0.5) + (255,))
+    if r > 7: c.ell(hc[0] + r * 0.55, hc[1] + r * 0.05, r * 0.15, r * 0.18, (255, 255, 255), w * 0.5); c.ell(hc[0] + r * 0.6, hc[1] + r * 0.07, r * 0.07, r * 0.07, INK, 0)
+def pigeon(c, X, Z, t0, flies):
+    k = ppm(Z); w = lw(Z)
+    if flies and TT > t0:   # takes off to the right and up
+        u = TT - t0; X = X + 2.6 * u; Y = 0.15 + 1.6 * u + 0.6 * u * u; f = 0.12 * math.sin(TT * 26)
+        p = proj(X, Y, Z); c.line([(p[0] - 0.2 * k, p[1] - f * k), (p[0], p[1]), (p[0] + 0.2 * k, p[1] - f * k)], max(1.5, k * 0.04), (120, 120, 130)); return
+    peck = max(0, math.sin(TT * 5 + X * 3)) * 0.06
+    b = proj(X, 0.12, Z); c.ell(b[0], b[1], 0.16 * k, 0.09 * k, (140, 140, 152), w * 0.4)
+    h = proj(X + 0.13, 0.2 - peck, Z); c.ell(h[0], h[1], 0.06 * k, 0.06 * k, (110, 110, 124), w * 0.4)
+    c.line([(h[0] + 0.05 * k, h[1]), (h[0] + 0.1 * k, h[1] + 0.01 * k)], max(1, k * 0.015), (230, 170, 80))
+    for sg in (-0.03, 0.03): q = proj(X + sg, 0.03, Z); c.line([q, proj(X + sg, 0.0, Z)], max(1, k * 0.012), (230, 120, 90))
+def litter(c, X0, Z):
+    k = ppm(Z); u = (TT * 1.6) % 6.0; X = X0 + u * 1.0; Y = 0.05 + 0.25 * abs(math.sin(TT * 4))   # blows left to right
+    if X > -5.0: return
+    f = rot_pts = [(-0.18, -0.12), (0.18, -0.1), (0.16, 0.12), (-0.17, 0.1)]
+    a = TT * 6; ca, sa = math.cos(a), math.sin(a)
+    pts = [proj(X + px * ca, Y + py * 0.6 + px * sa * 0.3, Z) for px, py in f]
+    c.poly(pts, (236, 232, 218), lw(Z) * 0.5)
 def birds(c):
     for k in range(5):   # left to right (owner rule)
         x = (TT * 140 + k * 90) % (W + 300) - 150 + k * 40; y = 210 + k * 22 + 8 * math.sin(TT * 3 + k); f = 10 * math.sin(TT * 14 + k)
@@ -351,8 +395,20 @@ def scene():
         Z += rr.uniform(11, 17)
     for kind, X, Z in (("bench", -8.6, 11.0), ("bin", -(CURB + 0.5), 12.6), ("hydrant", CURB + 0.5, 10.5), ("bus", 8.7, 24.0), ("bin", CURB + 0.5, 30.0), ("bench", -8.6, 36.0), ("hydrant", -(CURB + 0.5), 42.0)):
         objs.append((Z, kind, X)); take(X, Z + (1.5 if kind in ("bench", "bus") else 0), 1.8 if kind == "bus" else (1.0 if kind == "bench" else 0.4))
-    for X, Z, col, front in ((-2.5, 26, (225, 225, 230), True), (2.5, 21, (246, 196, 50), False), (2.5, 48, (70, 110, 180), False), (-2.5, 64, (246, 196, 50), True), (2.5, 95, (190, 60, 50), False), (-2.5, 130, (90, 90, 100), True)):
-        objs.append((Z, "car", X, col, front))
+    cars = [(-2.5, 21.0, (225, 225, 230), True), (-2.5, 27.5, (246, 196, 50), True), (-2.5, max(34.0, 70 - 11 * TT), (90, 90, 100), True),   # oncoming: queued at the red light / slowing to join
+            (2.5, 22 + 7.5 * TT, (246, 196, 50), False), (2.5, 46 + 7.5 * TT, (70, 110, 180), False), (2.5, 92 + 7 * TT, (190, 60, 50), False)]   # far lane drives away
+    for X, Z, col, front in cars: objs.append((Z, "car", X, col, front))
+    for i_, (Z0, sp) in enumerate(((13.0, 1.3), (24.0, 1.4), (37.0, 1.2))):   # walkers coming toward camera on the left pavement
+        Z = Z0 - sp * TT
+        objs.append((Z, "person", -6.5, dict(top=[(200, 80, 70), (90, 120, 170), (230, 180, 60)][i_], pants=(54, 62, 90), hair=["short", "long", "cap"][i_], hcol=[(110, 72, 44), (30, 28, 34), (60, 60, 70)][i_], pose="walk", h=[1.0, 0.95, 1.03][i_], expr="worried", look=(0, 0.7), seed=i_ * 2.1)))
+    for i_, (Z0, sp, back) in enumerate(((9.0, 1.3, True), (20.0, -1.2, False), (31.0, 1.35, True))):   # right pavement: some walk away (backs), some toward
+        Z = Z0 + sp * TT
+        objs.append((Z, "person", 7.0, dict(top=[(120, 160, 90), (150, 90, 150), (236, 236, 236)][i_], pants=(40, 40, 48), hair="short", hcol=[(30, 28, 34), (170, 86, 48), (226, 196, 120)][i_], pose="walk", h=[0.98, 1.02, 0.94][i_], expr="calm", look=(0, 0.5), seed=5 + i_, back=back)))
+    for i_, off in enumerate((0.0, 1.6, 3.3)):   # crossing the road on the zebra, LEFT to RIGHT
+        X = -5.3 + 1.35 * (TT + off * 1.4)
+        if X < 5.4: objs.append((17.5 + i_ * 0.6, "side", X, dict(top=[(210, 120, 60), (60, 140, 140), (86, 86, 96)][i_], hcol=[(30, 28, 34), (226, 196, 120), (110, 72, 44)][i_], seed=i_ * 1.3)))
+    for i_, (X, Z, t0) in enumerate(((-6.1, 6.0, 9), (-5.9, 6.6, 1.4), (-6.3, 7.1, 9), (-5.7, 7.6, 2.0))): objs.append((Z, "pigeon", X, t0, t0 < 5))
+    objs.append((4.6, "litter", -9.0))
     tops = [(200, 80, 70), (70, 110, 190), (230, 180, 60), (120, 160, 90), (150, 90, 150), (236, 236, 236), (86, 86, 96), (210, 120, 60), (60, 140, 140)]
     pants = [(54, 62, 90), (40, 40, 48), (120, 100, 80), (80, 90, 110)]
     hairs = ["short", "short", "long", "bun", "cap", "spiky"]; hcols = [(30, 28, 34), (110, 72, 44), (226, 196, 120), (170, 86, 48), (90, 90, 96)]
@@ -361,6 +417,8 @@ def scene():
     while n < 30 and tries < 4000:
         tries += 1; sg = rr.choice((-1, 1)); X = sg * rr.uniform(CURB + 0.5, FACADE - 0.5); Z = rr.uniform(5.5, 60) if rr.random() < 0.8 else rr.uniform(60, 110)
         if not free(X, Z, 0.45): continue
+        if (abs(X + 6.5) < 0.7 or abs(X - 7.0) < 0.7) and Z < 60: continue   # keep the walking lanes clear
+        if Z < 9 and X < 0 and X > -6.4: continue                             # keep the pigeons' patch clear
         take(X, Z, 0.45); n += 1; sd = n * 1.7
         hair = rr.choice(hairs)
         spec = dict(top=rr.choice(tops), pants=rr.choice(pants), hair=hair, hcol=rr.choice(hcols), pose=rr.choice(poses), h=rr.uniform(0.9, 1.06),
@@ -384,8 +442,11 @@ def scene():
         elif k == "car": car(c, o[2], o[0], o[3], o[4])
         elif k == "person": figure(c, o[2], o[0], o[3])
         elif k == "hero": figure(c, o[2], o[0], o[3], hero=True)
+        elif k == "side": side_walker(c, o[2], o[0], o[3])
+        elif k == "pigeon": pigeon(c, o[2], o[0], o[3], o[4])
+        elif k == "litter": litter(c, o[2], o[0])
     return c.im
-def frame(t, dur=3.0):
+def frame(t, dur=5.0):
     global TT
     TT = t; big = scene()
     u = t / dur; u = u * u * (3 - 2 * u); z = 1.0 + 0.07 * u   # slow push-in toward the hero
