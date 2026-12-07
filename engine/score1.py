@@ -121,11 +121,19 @@ def cash(c, t):
     for k in range(n): x = 960 + (k % 4 - 1.5) * 40; y = 640 - k * 16; c.d.rounded_rectangle([P(x - 150, y - 40), P(x + 150, y + 40)], radius=8 * SS, fill=(90, 170, 100), outline=(30, 90, 50), width=3 * SS); ctext(c, x, y, "$100", 28, (30, 90, 50))
     ctext(c, 960, 790, f"${min(2000, n * 100):,}", 90, (110, 220, 140))
 def packages(c, t):
-    bg(c)
-    for k in range(3):
-        s = min(1, max(0, t - k * 0.3) * 4); x = 780 + k * 180
-        if s > 0: c.d.rectangle([P(x - 70 * s, 540 - 70 * s), P(x + 70 * s, 540 + 70 * s)], fill=(160, 120, 80), outline=INK, width=4 * SS); c.line([(x - 70 * s, 540), (x + 70 * s, 540)], 6, (200, 170, 120))
-    ctext(c, 960, 760, "JUST 3 PACKAGES", 50)
+    """the same black bag from the corner shop man, unzipping to show the packages are inside it"""
+    bg(c, (10, 10, 16)); c.d.ellipse([P(560, 200), P(1360, 900)], fill=(60, 50, 90, 60))
+    op = min(1, t * 1.6)   # how far the zip is open
+    c.d.rounded_rectangle([P(740, 420), P(1180, 760)], radius=60 * SS, fill=(22, 22, 26), outline=(90, 90, 100), width=5 * SS)
+    c.d.arc([P(860, 300), P(1060, 500)], 180, 360, fill=(40, 40, 46), width=24 * SS)
+    gx0, gx1 = 960 - 190 * op, 960 + 190 * op   # the gap opening along the zip
+    if op > 0.05:
+        c.d.ellipse([P(gx0, 440), P(gx1, 530)], fill=(6, 6, 10))
+        for k in range(3):   # three taped packages inside the bag
+            x = 960 + (k - 1) * 120 * op; y = 470 - 40 * op + (k % 2) * 10
+            c.d.rectangle([P(x - 55, y - 45), P(x + 55, y + 35)], fill=(160, 120, 80), outline=INK, width=4 * SS); c.line([(x - 55, y - 5), (x + 55, y - 5)], 6, (200, 170, 120))
+    c.line([(gx0 - 20, 470), (gx0, 470)], 8, (140, 140, 150)); c.line([(gx1, 470), (gx1 + 20, 470)], 8, (140, 140, 150))
+    ctext(c, 960, 820, "3 PACKAGES INSIDE", 50)
 def comments(c, t):
     bg(c); ctext(c, 960, 150, "COMMENTS", 44)
     rr = random.Random(3); names = ["jayden", "mia_x", "kofi", "lil_tom", "ava", "deshawn", "sami", "zara"]
