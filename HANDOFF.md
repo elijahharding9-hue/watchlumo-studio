@@ -13,6 +13,7 @@ Also read GAME_PLAN.md (the agreed long-video plan). Then read, in order: `WEEK_
 - **Usage:** weekly limit resets **Saturday 9pm UK**. He was at **27% on Sunday 6 Dec**, already past the Sunday brake (20%), so keep sessions lean and make 1 video a day max until the reset unless he says otherwise.
 
 ## Current style (LOCKED, newest decisions)
+- **RULE 43 (7 Dec): CLEAN + SIMPLE visuals only, ideas that need few on-screen things (see LEARNINGS 43).**
 - **LOOK: the stickman marker style** (owner: "this style is better than the other style"). It replaces Look 2.0.
   - Shared engine: `engine/juliane.py`, which has Pen (wobbly boiling marker lines), `head()` with hair types (curly / long / bun / short / hat / ranger / fire / frizz / up), `person()` with poses (stand / walk / run / jump / point / hands_head / call / wave / axe / push / tired / fish / swing / hold), plus cloud, bolt, tree, canopy, water and hut.
   - Examples:

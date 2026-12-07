@@ -251,3 +251,10 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
 - UPDATE 7 Dec 8pm: Bones (dark navy x-ray stickman, glowing skeleton + timer frame 1) = 1,980 TikTok views / 28 likes / 5 comments in ~2h, best TikTok start. YouTube Bones score was only 8 viewers (too small). Owner PREFERS the darker stickman vibe. The Score's problem = its frame 1 (still dark face), not the dark look itself. Next: test stickman story in the Bones dark/glow look.
 - UPDATE 7 Dec 10:50pm: Bones TikTok 3,176 / 46 likes / 10 comments; Bones YT recovered 31 -> 702 (slow starter, don't judge a Short at 1h). Falling Baby YT 757 in 3h, TikTok 429. Score YT 59 (dead). Bones' "206 -> 207" twist drives comments ("207???"). RULE: every video needs one deliberate "wait, what?" detail that makes people comment.
 - 7 Dec 11pm: Black Hole Short REJECTED by owner ("visuals pretty poop, script not the best"). Why: too many different quick-drawn sets (room, scale, cutaway, space) instead of ONE strong visual idea carried through (Bones = one x-ray skeleton the whole way). Script told events instead of making you feel them. Don't build at the end of a long day; one visual concept per video, polished. Not posted.
+
+## 43. LOCKED STYLE RULE: CLEAN + SIMPLE (owner, 7 Dec 11:24pm)
+Owner: "our style and visuals need to look clean... try not to make vids where loads of things need to be going on, you legit can't make anything look visually good when it comes to details."
+- Only pick ideas that can be SHOWN SIMPLY: one character, one object or one body part (Bones skeleton, Falling Baby stickman). No rooms full of props, flying furniture, crowds, detailed sets.
+- Clean frames: big simple shapes, flat colours, plain/dark background, 2-3 things on screen max.
+- Vary the pace: calm holds + big hits (snap/zoom on the key moment), never the same speed all the way.
+- Script gate: before pitching, check every line can be shown cleanly with almost nothing on screen. If not, don't pitch it.
