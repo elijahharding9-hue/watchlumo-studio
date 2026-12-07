@@ -248,3 +248,4 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
 - Frame 1 of a still, dark character face loses the swipe. Hits open on full-screen motion + an impossible fact. Under ~55% stayed = YouTube stops the push.
 - Freeze Time + IQ 1000 (same look) held, not posted. Next: 30-45s space/"you" fact, frame 1 full of motion.
 - UPDATE: Lightning 7 Times (stickman marker, true story) = 67.7% stayed, best ever (1.2K, flat after ~3h). Winning lane = stickman marker + true story that sounds impossible (the 6 Dec lock). Go back to it; slightly calmer pace.
+- UPDATE 7 Dec 8pm: Bones (dark navy x-ray stickman, glowing skeleton + timer frame 1) = 1,980 TikTok views / 28 likes / 5 comments in ~2h, best TikTok start. YouTube Bones score was only 8 viewers (too small). Owner PREFERS the darker stickman vibe. The Score's problem = its frame 1 (still dark face), not the dark look itself. Next: test stickman story in the Bones dark/glow look.
