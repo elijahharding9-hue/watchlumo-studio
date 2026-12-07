@@ -242,3 +242,8 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
    - **Facts for later:** Claude can't make raster images itself; the ElevenLabs connector in Claude is voice/SFX only (re-adding it doesn't unlock images); ElevenLabs web app images cost ~23-26 credits each (GPT Image 2 / 2.5 Flare), Nano Banana ~190-250; vidIQ images 12-28 credits with 150/month.
    - **What still stands:** WatchLumo stickman style (owner "legit perfect"); style_hh street look as a 5s scene ("that's our style"); Glass Planet rule (frame 1 full of motion, something new every 1-1.5s, no flat middle) for Shorts.
 41. **NEXT: let viewers pick the look (plan agreed 6 Dec).** Make the SAME Short twice (stickman vs style_hh street look), post both on WatchLumo, compare "stayed to watch" in YouTube Studio after 48h. The winner becomes the Days Later style. Days Later Ep1 script + voice (jobs/dayslater-ep1, words.json) are kept and reused once the look is proven.
+
+## 42. Dark minimal look kills the first second (7 Dec 2026, Studio data)
+- Stayed to watch: Never Touched ~60%, Glass Planet ~59%, Neptune ~56% (all 2K+ views) vs THE SCORE 48% (56 views/7h), Bones 37.5% (31 views/80min).
+- Frame 1 of a still, dark character face loses the swipe. Hits open on full-screen motion + an impossible fact. Under ~55% stayed = YouTube stops the push.
+- Freeze Time + IQ 1000 (same look) held, not posted. Next: 30-45s space/"you" fact, frame 1 full of motion.
