@@ -51,3 +51,4 @@
 - 2026-12-07 05:15 | THE SCORE – Part 1 (interactive series, viewers vote A resell / B the drop, or comment own idea). 63s, Look-2 minimal dark skin on style B world (engine/score1.py), Brady J. FINAL ready; owner posts manually. Pack: title "Your Mom's About to Lose the House… What Would You Do? 💸", pinned "A or B? 👇 Or drop your own way to make the money…"
 - 2026-12-07 08:06 | THE SCORE Pt1 SCHEDULED 12:30 UK: YouTube S_KbzRJocK0 (private until 12:30), TikTok post 9c403779. Owner pins the A/B comment himself.
 - 2026-12-07 Bones (What If Your Bones Disappeared) SCHEDULED 18:00 UK: YouTube GPM0Wr_qWiI, TikTok post fee5b8e5
+- 2026-12-07 | He Got Hit By A Falling Baby... Twice (Joseph Figlock, true story) | stickman marker, Daniel, 40.8s, 24 shots, loop ending, engine/baby.py | made, draft for owner
