@@ -258,3 +258,4 @@ Owner: "our style and visuals need to look clean... try not to make vids where l
 - Clean frames: big simple shapes, flat colours, plain/dark background, 2-3 things on screen max.
 - Vary the pace: calm holds + big hits (snap/zoom on the key moment), never the same speed all the way.
 - Script gate: before pitching, check every line can be shown cleanly with almost nothing on screen. If not, don't pitch it.
+- Owner add (7 Dec 11:29pm): "do more chill calm easy stuff, the script and topic carry it." Priority order = TOPIC (must pass "no way that's real" alone) > SCRIPT (hook, build, twist, comment line) > VISUALS (calm, clean, simple, just show the line). Pitch 5 topics first, pick only ones strong enough to carry a simple video.
