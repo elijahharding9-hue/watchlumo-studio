@@ -123,7 +123,7 @@ def cash(c, t):
 def packages(c, t):
     """the same black bag from the corner shop man, unzipping to show the packages are inside it"""
     bg(c, (10, 10, 16)); c.d.ellipse([P(560, 200), P(1360, 900)], fill=(60, 50, 90, 60))
-    op = min(1, t * 1.6)   # how far the zip is open
+    op = min(1, max(0, (t - 1.4) * 1.5))   # unzips as the voice says "three packages inside"
     c.d.rounded_rectangle([P(740, 420), P(1180, 760)], radius=60 * SS, fill=(22, 22, 26), outline=(90, 90, 100), width=5 * SS)
     c.d.arc([P(860, 300), P(1060, 500)], 180, 360, fill=(40, 40, 46), width=24 * SS)
     gx0, gx1 = 960 - 190 * op, 960 + 190 * op   # the gap opening along the zip
@@ -133,7 +133,7 @@ def packages(c, t):
             x = 960 + (k - 1) * 120 * op; y = 470 - 40 * op + (k % 2) * 10
             c.d.rectangle([P(x - 55, y - 45), P(x + 55, y + 35)], fill=(160, 120, 80), outline=INK, width=4 * SS); c.line([(x - 55, y - 5), (x + 55, y - 5)], 6, (200, 170, 120))
     c.line([(gx0 - 20, 470), (gx0, 470)], 8, (140, 140, 150)); c.line([(gx1, 470), (gx1 + 20, 470)], 8, (140, 140, 150))
-    ctext(c, 960, 820, "3 PACKAGES INSIDE", 50)
+    ctext(c, 960, 820, "1 BAG" if op < 0.3 else "3 PACKAGES INSIDE", 50)
 def comments(c, t):
     bg(c); ctext(c, 960, 150, "COMMENTS", 44)
     rr = random.Random(3); names = ["jayden", "mia_x", "kofi", "lil_tom", "ava", "deshawn", "sami", "zara"]
@@ -213,7 +213,7 @@ def SH():
     add("you don't know what's", C, bag_close, (1.0, 1.12, 0, 0, 0, 0))
     add("it could be anything", night_street(lit=0.3), lambda c, t: (cars_by(c, t), figure(c, -6.0, 2.9, who(YOU_D, pose="point", prop=bag_prop, expr="worried", look=(0.4, 0.4)))), (1.15, 1.25, -100, -100, 50, 50))
     add("but it pays two", C, cash, (1.0, 1.06, 0, 0, 0, 0))
-    add("for just a few", C, packages, (1.0, 1.06, 0, 0, 0, 0))
+    add("for just one bag", C, packages, (1.0, 1.06, 0, 0, 0, 0))
     add("so what would you", C, lambda c, t: ab_split(c, t, True), (1.05, 1.0, 0, 0, 0, 0))
     add("comment a or b", C, comments, (1.0, 1.05, 0, 0, 0, 0))
     add("that's what happens next", C, end_card, (1.0, 1.06, 0, 0, 0, 0))
