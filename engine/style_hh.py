@@ -225,7 +225,30 @@ def car(c, X, Z, col, front):
     for wx in (x0 + 0.08, x1 - 0.33): c.poly([proj(wx, 0, Z), proj(wx + 0.25, 0, Z), proj(wx + 0.25, 0.36, Z), proj(wx, 0.36, Z)], (38, 38, 44), w * 0.5)
     if col == (246, 196, 50): c.poly([proj(X - 0.3, 1.45, Z), proj(X + 0.3, 1.45, Z), proj(X + 0.3, 1.62, Z), proj(X - 0.3, 1.62, Z)], (250, 250, 236), w * 0.5)
 TEAL = (38, 156, 158)
+SIL = False   # Look-2 'minimal dark' heads: black head, warm rim, white eyes (owner ref: Freeze Time / Woke Up Earlier)
+RIM = (226, 170, 110)
+def sil_face(c, cx, cy, r, w, look=(0, 0), expr="calm", hair="short", blink=False):
+    if hair == "bun": c.ell(cx, cy - r * 1.02, r * 0.38, r * 0.34, (14, 14, 18), w)
+    if hair == "long": c.poly([(cx + math.cos(math.radians(a)) * r * 1.1, cy + math.sin(math.radians(a)) * r * 1.1) for a in range(180, 361, 10)] + [(cx + r * 1.12, cy + r * 1.1), (cx - r * 1.12, cy + r * 1.1)], (14, 14, 18), 0)
+    c.ell(cx, cy, r * 1.06, r * 1.06, RIM, 0); c.ell(cx, cy, r, r, (14, 14, 18), 0)
+    if r < 5: return
+    er = r * (0.2 if expr == "shock" else 0.17)
+    for sg in (-1, 1):
+        ex, ey = cx + sg * r * 0.3, cy - r * 0.02
+        if blink: c.line([(ex - er, ey), (ex + er, ey)], max(1, r * 0.06), (255, 255, 255)); continue
+        c.ell(ex, ey, er, er * 1.15, (255, 255, 255), 0); pr = er * 0.5; c.ell(ex + look[0] * er * 0.4, ey + look[1] * er * 0.45, pr, pr, (14, 14, 18), 0)
+        if r > 14:
+            by = ey - er * 1.7 - (er * 0.3 if expr in ("shock", "worried") else 0); tilt = (er * 0.35 * sg) if expr == "worried" else 0
+            c.d.arc([P(ex - er * 1.1, by - er * 0.4 - tilt), P(ex + er * 1.1, by + er * 0.6 - tilt)], 200, 340, fill=(255, 255, 255), width=max(1, int(r * 0.05 * SS)))
+    mx, my = cx, cy + r * 0.45
+    if expr == "shock": c.ell(mx, my, r * 0.1, r * 0.13, (255, 255, 255), 0)
+    elif expr == "happy": c.d.chord([P(mx - r * 0.2, my - r * 0.1), P(mx + r * 0.2, my + r * 0.2)], 0, 180, fill=(255, 255, 255))
+    elif expr in ("worried", "cry"): c.d.arc([P(mx - r * 0.14, my), P(mx + r * 0.14, my + r * 0.16)], 200, 340, fill=(255, 255, 255), width=max(1, int(r * 0.05 * SS)))
+    else: c.line([(mx - r * 0.1, my), (mx + r * 0.1, my)], max(1, r * 0.05), (255, 255, 255))
+    if expr == "cry":
+        for sg in (-1, 1): c.ell(cx + sg * r * 0.32, cy + r * (0.3 + 0.25 * ((TT * 0.8 + (sg > 0) * 0.5) % 1)), r * 0.05, r * 0.08, (120, 190, 240), 0)
 def face(c, cx, cy, r, w, look=(0, 0), expr="calm", hair="short", hcol=(30, 28, 34), blink=False):
+    if SIL: return sil_face(c, cx, cy, r, w, look, expr, hair, blink)
     if hair == "long":
         c.poly([(cx + math.cos(math.radians(a)) * r * 1.08, cy + math.sin(math.radians(a)) * r * 1.08) for a in range(180, 361, 10)] + [(cx + r * 1.12, cy + r * 1.05), (cx - r * 1.12, cy + r * 1.05)], hcol, w)
     if hair == "bun": c.ell(cx, cy - r * 1.02, r * 0.38, r * 0.34, hcol, w)
@@ -338,7 +361,9 @@ def figure(c, X, Z, spec, hero=False):
             for q in (U(-0.07, 1.06), U(0.07, 1.06)): c.ell(q[0], q[1], 0.055 * k, 0.055 * k, fog((250, 245, 239), Z), w * 0.5)
     hc = U(0, 1.6)
     if spec.get("back"):
-        r = 0.33 * k; c.ell(hc[0], hc[1], r, r, fog(spec.get("hcol", (30, 28, 34)), Z * 0.5), w * 0.9); return
+        r = 0.33 * k
+        if SIL: c.ell(hc[0], hc[1], r * 1.06, r * 1.06, RIM, 0); c.ell(hc[0], hc[1], r, r, (14, 14, 18), 0); return
+        c.ell(hc[0], hc[1], r, r, fog(spec.get("hcol", (30, 28, 34)), Z * 0.5), w * 0.9); return
     face(c, hc[0], hc[1], 0.33 * k, w * 0.9, spec.get("look", (0, 0.5)), spec.get("expr", "worried"), spec.get("hair", "short"), fog(spec.get("hcol", (30, 28, 34)), Z * 0.5), blink=bool(spec.get("blink")) or ((TT + sd * 0.37) % 2.6) < 0.12)
     if spec.get("beard"):
         r = 0.33 * k; c.d.chord([P(hc[0] - r * 0.9, hc[1] - r * 0.2), P(hc[0] + r * 0.9, hc[1] + r * 1.05)], 10, 170, fill=fog(spec.get("hcol", (190, 190, 195)), Z * 0.5)); c.d.ellipse([P(hc[0] - r * 0.1, hc[1] + r * 0.42), P(hc[0] + r * 0.14, hc[1] + r * 0.56)], fill=(110, 40, 50))
@@ -371,6 +396,10 @@ def side_walker(c, X, Z, spec):
     sw = 0.32 * math.sin(ph + math.pi)
     c.limb([U(0, hip + 0.5), U(math.sin(sw) * 0.3, hip + 0.5 - math.cos(sw) * 0.3), U(math.sin(sw) * 0.3 + 0.12, hip + 0.5 - math.cos(sw) * 0.3 - 0.22)], max(1.5, k * 0.09), fog(top, Z), w * 0.35)
     hc = U(0.02, hip + 0.84); r = 0.31 * k
+    if SIL:
+        c.ell(hc[0], hc[1], r * 1.06, r * 1.06, RIM, 0); c.ell(hc[0], hc[1], r, r, (14, 14, 18), 0)
+        if r > 7: c.ell(hc[0] + r * 0.45, hc[1] - r * 0.05, r * 0.16, r * 0.19, (255, 255, 255), 0); c.ell(hc[0] + r * 0.5, hc[1] - r * 0.03, r * 0.07, r * 0.07, (14, 14, 18), 0)
+        return
     c.ell(hc[0], hc[1], r, r, fog((250, 245, 239), Z * 0.6), w * 0.9)
     c.d.chord([P(hc[0] - r * 1.04, hc[1] - r * 1.04), P(hc[0] + r * 1.04, hc[1] + r * 1.04)], 160, 330, fill=fog(spec.get("hcol", (30, 28, 34)), Z * 0.5) + (255,))
     if r > 7: c.ell(hc[0] + r * 0.55, hc[1] + r * 0.05, r * 0.15, r * 0.18, (255, 255, 255), w * 0.5); c.ell(hc[0] + r * 0.6, hc[1] + r * 0.07, r * 0.07, r * 0.07, INK, 0)
