@@ -133,6 +133,17 @@ def comments(c, t):
         y = 260 + j * 92; ab = rr.choice("AABBB")
         c.d.rounded_rectangle([P(760, y), P(1160, y + 76)], radius=16 * SS, fill=(30, 32, 60))
         ctext(c, 860, y + 38, "@" + names[j], 26, (170, 176, 210), False); ctext(c, 1100, y + 38, ab, 46, (80, 210, 140) if ab == "A" else (236, 84, 72))
+def letter_slam(c, t):
+    """frame 1: the bank letter slams down, FORECLOSURE stamp hits"""
+    bg(c, (14, 14, 30)); c.d.rectangle([P(0, 700), P(W, H)], fill=(60, 44, 36))   # table
+    u = min(1, t / 0.12); y = -600 + u * 720; a = (1 - u) * 0.3
+    c.poly([(720, y + 0), (1200, y + 20), (1200, y + 840), (720, y + 820)], (244, 240, 228), 0)
+    ctext(c, 960, y + 90, "CITY BANK", 44, (30, 50, 110)); ctext(c, 960, y + 190, "FINAL NOTICE", 50, (40, 40, 60))
+    for j in range(5): c.line([(780, y + 270 + j * 46), (1140 - (j % 3) * 60, y + 270 + j * 46)], 8, (180, 180, 190))
+    if t > 0.25:
+        s_ = max(1.0, 2.2 - (t - 0.25) * 10); cx, cy = 960, y + 610
+        c.d.rounded_rectangle([P(cx - 210 * s_, cy - 60 * s_), P(cx + 210 * s_, cy + 60 * s_)], radius=10 * SS, outline=(220, 50, 50), width=int(9 * SS))
+        c.d.text(P(cx, cy), "FORECLOSURE", font=F(52 * s_ * SS), fill=(220, 50, 50), anchor="mm")
 def money_drop(c, t):
     bg(c); glowbox(c, 700, 260, 1220, 780, (80, 210, 140))
     ctext(c, 960, 360, "WORST CASE", 40, (180, 184, 210), False)
@@ -165,8 +176,11 @@ def SH():
     def add(phrase, base, anim=NOANIM, cam=(1.0, 1.05, 0, 0, 0, 0), n=0, lab=None):
         sh.append(dict(p=phrase, n=n, base=base, anim=anim, cam=cam, lab=lab))
     fig = lambda X, Zc, spec: (lambda c, t: figure(c, X, Zc, spec))
-    add("your mom's about", B(Z.lounge), lambda c, t: (Z.tv_anim(c, t), figure(c, 0.0, 2.6, who(MOM, sit=True, pose="head_hand", expr="cry", look=(0, 0.5)))), (1.15, 1.3, 0, 0, 40, 60), lab=("MOM'S LOSING THE HOUSE", True))
+    add("your mom's about", C, letter_slam, (1.08, 1.0, 0, 0, 0, 0), lab=("MOM'S LOSING THE HOUSE", True))
+    add("lose the house", B(Z.lounge), lambda c, t: (Z.tv_anim(c, t), figure(c, 0.0, 2.6, who(MOM, sit=True, pose="head_hand", expr="cry", look=(0, 0.5)))), (1.15, 1.3, 0, 0, 40, 60), lab=("MOM'S LOSING THE HOUSE", True))
     add("are you willing", night_street(), lambda c, t: (cars_by(c, t), figure(c, -6.9, 5.0, who(SHOP, pose="point", look=(0.6, 0))), figure(c, -5.4, 3.6, who(YOU_D, back=True))), (1.2, 1.3, -55, -55, 60, 60), lab=("HOW FAR WOULD YOU GO?", True))
+    add("the extreme", C, lambda c, t: ab_split(c, t + 1), (1.12, 1.0, 0, 0, 0, 0))
+    add("to help her", night_street(), lambda c, t: (cars_by(c, t), figure(c, -6.9, 5.0, who(SHOP, pose="point", prop=bag_prop, look=(0.6, 0))), figure(c, -5.4, 3.6, who(YOU_D, back=True))), (1.3, 1.4, -55, -55, 60, 60))
     add("so imagine you're", night_street(), lambda c, t: (walkers(c, t), cars_by(c, t), figure(c, -6.2, 2.7, who(YOU_D, expr="calm", look=(0.3 * math.sin(t), 0)))), (1.25, 1.15, -100, -100, 40, 40), lab=("YOU'RE 18", False))
     add("it's monday and", B(ep1.hallway, dark=True), lambda c, t: figure(c, 0.0, 6.0 - 0.6 * t, who(YOU_D, pose="walk", expr="worried")), (1.3, 1.45, 0, 0, 60, 60), lab=("EXPELLED", True))
     add("for bad behaviour", C, grades, (1.0, 1.06, 0, 0, 0, 0))
@@ -229,6 +243,8 @@ def caption(im, T):
         d.text((x, y), w, font=f, fill=col, anchor="lm", stroke_width=5, stroke_fill=(10, 10, 20)); x += d.textlength(w + " ", font=f)
 def frame(T):
     im = _frame(min(T, END - 0.01)); im = grade(im)
+    if 0.1 < T < 0.55:
+        a = int(26 * (0.55 - T) / 0.45); im = im.transform(im.size, Image.AFFINE, (1, 0, random.Random(int(T * 60)).randint(-a, a), 0, 1, random.Random(int(T * 60) + 7).randint(-a, a)), fillcolor=(8, 8, 20))
     i = max(j for j, s in enumerate(SHOTS) if s["t"] <= T); s = SHOTS[i]
     if s["lab"]: V.label(im, s["lab"][0], T - s["t"], s["lab"][1])
     caption(im, T)
