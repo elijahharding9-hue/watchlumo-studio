@@ -339,7 +339,7 @@ def figure(c, X, Z, spec, hero=False):
     hc = U(0, 1.6)
     if spec.get("back"):
         r = 0.33 * k; c.ell(hc[0], hc[1], r, r, fog(spec.get("hcol", (30, 28, 34)), Z * 0.5), w * 0.9); return
-    face(c, hc[0], hc[1], 0.33 * k, w * 0.9, spec.get("look", (0, 0.5)), spec.get("expr", "worried"), spec.get("hair", "short"), fog(spec.get("hcol", (30, 28, 34)), Z * 0.5), blink=((TT + sd * 0.37) % 2.6) < 0.12)
+    face(c, hc[0], hc[1], 0.33 * k, w * 0.9, spec.get("look", (0, 0.5)), spec.get("expr", "worried"), spec.get("hair", "short"), fog(spec.get("hcol", (30, 28, 34)), Z * 0.5), blink=bool(spec.get("blink")) or ((TT + sd * 0.37) % 2.6) < 0.12)
     if spec.get("beard"):
         r = 0.33 * k; c.d.chord([P(hc[0] - r * 0.9, hc[1] - r * 0.2), P(hc[0] + r * 0.9, hc[1] + r * 1.05)], 10, 170, fill=fog(spec.get("hcol", (190, 190, 195)), Z * 0.5)); c.d.ellipse([P(hc[0] - r * 0.1, hc[1] + r * 0.42), P(hc[0] + r * 0.14, hc[1] + r * 0.56)], fill=(110, 40, 50))
     if hero:
