@@ -247,3 +247,4 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
 - Stayed to watch: Never Touched ~60%, Glass Planet ~59%, Neptune ~56% (all 2K+ views) vs THE SCORE 48% (56 views/7h), Bones 37.5% (31 views/80min).
 - Frame 1 of a still, dark character face loses the swipe. Hits open on full-screen motion + an impossible fact. Under ~55% stayed = YouTube stops the push.
 - Freeze Time + IQ 1000 (same look) held, not posted. Next: 30-45s space/"you" fact, frame 1 full of motion.
+- UPDATE: Lightning 7 Times (stickman marker, true story) = 67.7% stayed, best ever (1.2K, flat after ~3h). Winning lane = stickman marker + true story that sounds impossible (the 6 Dec lock). Go back to it; slightly calmer pace.
