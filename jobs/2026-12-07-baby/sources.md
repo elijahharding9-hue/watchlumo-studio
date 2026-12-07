@@ -1,0 +1,3 @@
+# Sources: Joseph Figlock (falling babies, Detroit)
+- TIME, "Miscellany, Oct. 17, 1938": in Detroit a year earlier (1937), street sweeper Joseph Figlock was cleaning an alley when a baby fell from a fourth-story window onto his head and shoulders; both injured, neither killed. "Last fortnight", sweeping another alley, two-year-old David Thomas fell from a fourth-story window onto him, same result. https://time.com/archive/6892188/miscellany-oct-17-1938 / https://content.time.com/time/subscriber/article/0,33009,848363,00.html
+- Note: two DIFFERENT babies, two different alleys (some retellings wrongly say the same baby).
