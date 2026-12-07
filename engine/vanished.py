@@ -18,7 +18,9 @@ END = WORDS[-1][2] + 0.75   # loop: no tail, cut straight back to frame 1
 def label(im, txt, t, key=None):
     """kinetic label: navy box, red keyword, pops in"""
     d = ImageDraw.Draw(im, "RGBA"); s = min(1.0, 0.6 + t * 4); f = FONTB(int(86 * s))
-    w = d.textlength(txt, font=f); x0, y0 = OW / 2 - w / 2 - 34, 200
+    w = d.textlength(txt, font=f)
+    if w > OW - 140: f = FONTB(int(86 * s * (OW - 140) / w)); w = d.textlength(txt, font=f)
+    x0, y0 = OW / 2 - w / 2 - 34, 200
     d.rounded_rectangle([x0, y0, x0 + w + 68, y0 + 130 * s], radius=26, fill=(20, 28, 64, 235))
     d.text((OW / 2, y0 + 65 * s), txt, font=f, fill=(255, 70, 60) if key else (255, 255, 255), anchor="mm")
 def litter_blow(c, t):
