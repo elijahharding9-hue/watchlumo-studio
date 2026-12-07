@@ -297,7 +297,43 @@ POSES = {
     "arms_down": ((-0.30, 0.98), (-0.31, 0.76), (0.30, 0.98), (0.31, 0.76), None),
     "walk": ((-0.30, 0.98), (-0.31, 0.76), (0.30, 0.98), (0.31, 0.76), None),
 }
+def sil_figure(c, X, Z, spec, hero=False):
+    """Look-2 build (owner ref): flat rounded torso, black stick arms and legs, black head with rim. No clothes detail."""
+    s = spec.get("h", 1.0); k = ppm(Z) * s; sd = spec.get("seed", 0)
+    walking = spec.get("pose") == "walk"; ph = TT * 7.5 + sd
+    bob = 0.025 * abs(math.sin(ph)) if walking else 0.008 * math.sin(TT * 3 + sd)
+    SIT = 0.4 if spec.get("sit") else 0.0; back = spec.get("back")
+    fy = lambda y: (y - 0.12 + bob - SIT) if y >= 0.8 else y * 0.85
+    U = lambda dx, y: proj(X + dx * s, fy(y) * s, Z)
+    LW = max(1.5, k * 0.045); BLK = (14, 14, 18)
+    shadow(c, X, Z, 0.25 * s, 0.4 * s)
+    for sg in (-1, 1):   # legs
+        if SIT:
+            kn = proj(X + sg * 0.1 * s, 0.45 * s, Z - 0.25 * (-1 if back else 1)); ft = proj(X + sg * 0.11 * s, 0.03 * s, Z - 0.3 * (-1 if back else 1))
+            c.line([U(sg * 0.07, 0.82), kn, ft], LW, BLK); continue
+        pp = ph + (0 if sg > 0 else math.pi); lift = 0.1 * max(0, math.sin(pp)) if walking else 0
+        dz = -0.3 * math.cos(pp) if walking else 0; fz = Z + dz * (-1 if back else 1)
+        ft = proj(X + sg * 0.09 * s, (0.03 + lift) * s, fz); c.line([U(sg * 0.07, 0.82), ft], LW, BLK)
+        c.line([ft, (ft[0] + sg * 0.05 * k, ft[1])], LW, BLK)
+    pname = spec.get("pose", "arms_down"); pose = list(POSES.get(pname, POSES["arms_down"]))
+    if pname == "head_hand": pose[3] = (0.26 + 0.035 * math.sin(TT * 13), 1.62)
+    elif pname == "shrug": u = 0.05 * abs(math.sin(TT * 2 + sd)); pose[1] = (-0.52, 1.2 + u); pose[3] = (0.52, 1.2 + u)
+    elif pname == "walk":
+        for i_, sg in ((1, -1), (3, 1)): pose[i_] = (sg * 0.31, 0.76 + 0.07 * math.sin(ph + (math.pi if sg > 0 else 0)))
+    elif pname == "point": pose[3] = (0.62 + 0.03 * math.sin(TT * 3 + sd), 1.42 + 0.03 * math.sin(TT * 6 + sd))
+    if spec.get("arms"): pose = list(spec["arms"])
+    top = spec["top"]; x0, y0 = U(-0.19, 1.3); x1, y1 = U(0.19, 0.8)
+    c.d.rounded_rectangle([P(min(x0, x1), min(y0, y1)), P(max(x0, x1), max(y0, y1))], radius=max(1, int(abs(x1 - x0) * 0.35 * SS)), fill=top)
+    for (el, ha, sh) in ((pose[0], pose[1], (-0.17, 1.24)), (pose[2], pose[3], (0.17, 1.24))):
+        c.line([U(*sh), U(*el), U(*ha)], max(1.2, k * 0.035), BLK)
+    if pose[4] in ("R", "L", "both"):
+        hx, hy = {"both": (0, 1.1), "R": pose[3], "L": pose[1]}[pose[4]]; p = U(hx, hy); c.d.rounded_rectangle([P(p[0] - 0.04 * k, p[1] - 0.07 * k), P(p[0] + 0.04 * k, p[1] + 0.07 * k)], radius=2, fill=(30, 30, 40))
+    if spec.get("prop"): spec["prop"](c, U(*pose[3]), k)
+    hc = U(0, 1.58); r = 0.3 * k
+    if back: c.ell(hc[0], hc[1], r * 1.06, r * 1.06, RIM, 0); c.ell(hc[0], hc[1], r, r, BLK, 0); return
+    sil_face(c, hc[0], hc[1], r, 1, spec.get("look", (0, 0.5)), spec.get("expr", "calm"), spec.get("hair", "short"), bool(spec.get("blink")) or ((TT + sd * 0.37) % 2.6) < 0.12)
 def figure(c, X, Z, spec, hero=False):
+    if SIL: return sil_figure(c, X, Z, spec, hero)
     s = spec.get("h", 1.0); k = ppm(Z) * s; w = lw(Z) * (1.6 if hero else 1.0)
     sd = spec.get('seed', 0); bob = 0.008 * math.sin(TT * 3 + sd)
     walking = spec.get("pose") == "walk"; ph = TT * 7.5 + sd
@@ -382,6 +418,17 @@ def title(im, t1, t2):
 _BASE = None
 def side_walker(c, X, Z, spec):
     """crossing the road, side view, facing and moving RIGHT (owner rule)"""
+    if SIL:
+        k = ppm(Z); sd = spec.get("seed", 0); ph = TT * 7.5 + sd; U = lambda dx, y: proj(X + dx, y, Z); BLK = (14, 14, 18); LW = max(1.2, k * 0.04)
+        shadow(c, X, Z, 0.25, 0.4); hip = 0.7 + 0.02 * abs(math.sin(ph))
+        for sg in (1, -1):
+            a = 0.45 * math.sin(ph + (0 if sg > 0 else math.pi)); kx = math.sin(a) * 0.36; ky = hip - math.cos(a) * 0.36
+            c.line([U(0, hip), U(kx, ky), U(kx + math.sin(a) * 0.3, max(0.04, ky - 0.33))], LW, BLK)
+        x0, y0 = U(-0.12, hip + 0.56); x1, y1 = U(0.12, hip); c.d.rounded_rectangle([P(x0, y0), P(x1, y1)], radius=max(1, int(abs(x1 - x0) * 0.35 * SS)), fill=spec["top"])
+        sw = 0.32 * math.sin(ph + math.pi); c.line([U(0, hip + 0.5), U(math.sin(sw) * 0.3, hip + 0.5 - math.cos(sw) * 0.3), U(math.sin(sw) * 0.3 + 0.12, hip + 0.28 - math.cos(sw) * 0.3)], LW * 0.8, BLK)
+        hc = U(0.02, hip + 0.82); r = 0.28 * k; c.ell(hc[0], hc[1], r * 1.06, r * 1.06, RIM, 0); c.ell(hc[0], hc[1], r, r, BLK, 0)
+        if r > 7: c.ell(hc[0] + r * 0.45, hc[1] - r * 0.05, r * 0.16, r * 0.19, (255, 255, 255), 0); c.ell(hc[0] + r * 0.5, hc[1] - r * 0.03, r * 0.07, r * 0.07, BLK, 0)
+        return
     k = ppm(Z); w = lw(Z); sd = spec.get("seed", 0); ph = TT * 7.5 + sd
     U = lambda dx, y: proj(X + dx, y, Z)
     shadow(c, X, Z, 0.3, 0.5)
