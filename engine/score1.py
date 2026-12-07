@@ -162,7 +162,7 @@ def bag_prop(c, p, k):
     c.d.arc([P(p[0] - 0.08 * k, p[1] - 0.08 * k), P(p[0] + 0.08 * k, p[1] + 0.06 * k)], 180, 360, fill=(40, 40, 46), width=max(2, int(0.03 * k * SS)))
 def end_card(c, t):
     bg(c); glowbox(c, 700, 300, 1220, 760, (236, 84, 72))
-    ctext(c, 960, 420, "YOU DECIDE", 70); ctext(c, 960, 540, "A  or  B", 90, (236, 84, 72)); ctext(c, 960, 660, "PART 2 SOON", 44, (200, 200, 220), False)
+    ctext(c, 960, 400, "YOU DECIDE", 70); ctext(c, 960, 510, "A  or  B", 90, (236, 84, 72)); ctext(c, 960, 610, "…or comment your own idea", 32, (255, 214, 90), False); ctext(c, 960, 655, "best one might make it into the story", 24, (200, 200, 220), False); ctext(c, 960, 720, "PART 2 SOON", 36, (200, 200, 220), False)
 # ---------------------------------------------------------------- world scenes (Look-2 skin on the style B sets)
 def night_street(**k):
     def f():

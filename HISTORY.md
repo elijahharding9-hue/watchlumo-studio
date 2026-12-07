@@ -48,3 +48,4 @@
 - 2026-12-06 | The Girl Who Fell 2 Miles And Lived (Juliane Koepcke, true story) | stickman marker style (last_person look), Daniel voice, 51s, 32 shots
 - 2026-12-06 | Struck By Lightning 7 Times (Roy Sullivan, true story) | stickman marker style, Daniel voice, 57s, 31 shots, everything moves right
 - 2026-12-06 | LONG: What If You Were The Last Person On Earth? (Full Version) | stickman 16:9, Daniel voice (3 parts), 5:36, 99 shots, ISS twist
+- 2026-12-07 05:15 | THE SCORE – Part 1 (interactive series, viewers vote A resell / B the drop, or comment own idea). 63s, Look-2 minimal dark skin on style B world (engine/score1.py), Brady J. FINAL ready; owner posts manually. Pack: title "Your Mom's About to Lose the House… What Would You Do? 💸", pinned "A or B? 👇 Or drop your own way to make the money…"
