@@ -49,3 +49,4 @@
 - 2026-12-06 | Struck By Lightning 7 Times (Roy Sullivan, true story) | stickman marker style, Daniel voice, 57s, 31 shots, everything moves right
 - 2026-12-06 | LONG: What If You Were The Last Person On Earth? (Full Version) | stickman 16:9, Daniel voice (3 parts), 5:36, 99 shots, ISS twist
 - 2026-12-07 05:15 | THE SCORE – Part 1 (interactive series, viewers vote A resell / B the drop, or comment own idea). 63s, Look-2 minimal dark skin on style B world (engine/score1.py), Brady J. FINAL ready; owner posts manually. Pack: title "Your Mom's About to Lose the House… What Would You Do? 💸", pinned "A or B? 👇 Or drop your own way to make the money…"
+- 2026-12-07 08:06 | THE SCORE Pt1 SCHEDULED 12:30 UK: YouTube S_KbzRJocK0 (private until 12:30), TikTok post 9c403779. Owner pins the A/B comment himself.
