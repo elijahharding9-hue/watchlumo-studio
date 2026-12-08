@@ -14,17 +14,23 @@ def at(phrase, n=0):
     p = phrase.lower().split(); hits = [i for i in range(len(WS)) if WS[i:i + len(p)] == p]; return WORDS[hits[n]][1] - 0.06
 END = WORDS[-1][2] + 2.0
 GOLD, ORANGE, CREAM, ICE, PINK = (255, 205, 90), (255, 150, 70), (240, 225, 200), (150, 210, 255), (255, 140, 190)
-def kid(im, x, fy, s, t, mood="smile", look=(0, 0), rim=GOLD, arms="wave"): return actor(im, x, fy, s * 0.7, t, mood, look, rim, arms=arms)
-def polaroid(im, x, y, w, t, fade=0.0, tilt=0):
-    d = D(im); h = w * 1.15; d.rectangle([P(x - w / 2), P(y - h / 2), P(x + w / 2), P(y + h / 2)], fill=(245, 240, 230))
-    d.rectangle([P(x - w / 2 + 20), P(y - h / 2 + 20), P(x + w / 2 - 20), P(y + h / 2 - 90)], fill=(60, 70, 110))
-    if fade < 1: kid(im, x, y + h / 2 - 110, w / 260, t, "smile", (0, 0), GOLD)
-    if fade > 0: D(im).rectangle([P(x - w / 2 + 20), P(y - h / 2 + 20), P(x + w / 2 - 20), P(y + h / 2 - 90)], fill=(int(lerp(60, 235, fade)), int(lerp(70, 232, fade)), int(lerp(110, 225, fade))))
+def kid(im, x, fy, s, t, mood="smile", look=(0, 0), rim=GOLD, arms="down"): return actor(im, x, fy, s * 0.7, t, mood, look, rim, arms=arms)
+def polaroid(im, x, y, w, t, fade=0.0, who="kid"):
+    d = D(im); h = w * 1.15; x0, y0, x1, y1 = x - w / 2 + 20, y - h / 2 + 20, x + w / 2 - 20, y + h / 2 - 90
+    d.rectangle([P(x - w / 2), P(y - h / 2), P(x + w / 2), P(y + h / 2)], fill=(245, 240, 230))
+    d.rectangle([P(x0), P(y0), P(x1), P(y1)], fill=(60, 70, 110))
+    if fade < 1:
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ph = y1 - y0
+        if who == "kid": kid(lay, x, y1 + ph * 0.62, ph / 160, t, "smile", (0, 0), GOLD, arms="down")
+        else: actor(lay, x, y1 + ph * 0.62, ph / 215, t, "calm", (0, 0), ICE)
+        m = Image.new("L", im.size, 0); D(m).rectangle([P(x0), P(y0), P(x1), P(y1)], fill=255)
+        im.paste(lay, (0, 0), Image.composite(lay.getchannel("A"), m, m))
+    if fade > 0: D(im).rectangle([P(x0), P(y0), P(x1), P(y1)], fill=(int(lerp(60, 235, fade)), int(lerp(70, 232, fade)), int(lerp(110, 225, fade))))
 def s_hook(im, t, u):   # frame 1: 5-year-old you vs you now, a big ? between
     im.paste(card_bg((10, 12, 26))); add_light(im, 260, 1300, 360, GOLD, 0.35); add_light(im, 800, 1300, 420, ICE, 0.35)
-    kid(im, 260, 1620, 1.5, t, "smile", (0.6, 0), GOLD); actor(im, 800, 1660, 1.6, t, "worried", (-0.6, 0), ICE)
-    tagtext(im, 260, 1720, "AGE 5", 60, GOLD); tagtext(im, 800, 1740, "NOW", 60, ICE)
-    s = 1 + 0.1 * math.sin(t * 4); tagtext(im, 540, 1150, "?", int(220 * s), CREAM)
+    kid(im, 280, 1640, 2.6, t, "smile", (0.6, 0), GOLD, arms="wave"); actor(im, 790, 1660, 2.5, t, "worried", (-0.6, 0), ICE, arms="shrug")
+    tagtext(im, 280, 1740, "AGE 5", 64, GOLD); tagtext(im, 790, 1760, "NOW", 64, ICE)
+    s = 1 + 0.1 * math.sin(t * 4); tagtext(im, 540, 1000, "?", int(240 * s), CREAM)
     title(im, [("ARE YOU EVEN", 90, CREAM), ("THE SAME PERSON?", 96, MINT)], 1.0, 320)
 def s_photo(im, t, u):   # look at a photo of five-year-old you
     im.paste(card_bg((14, 12, 20))); add_light(im, 540, 960, 500, (255, 230, 180), 0.4); polaroid(im, 540, 960, 560, t)
@@ -65,12 +71,15 @@ def s_memory(im, t, u):   # you don't even remember: polaroids fading to white
 def s_food(im, t, u):   # different food... not scared of the same things (monster under the bed fades)
     scared = t >= at("you're not scared") - SH["food"]
     if not scared:
-        im.paste(card_bg((12, 10, 18))); tagtext(im, 300, 700, "THEN", 80, GOLD); tagtext(im, 780, 700, "NOW", 80, ICE)
-        tagtext(im, 300, 960, "NUGGETS", 74, GOLD); tagtext(im, 780, 960, "???", 110, ICE); d = D(im); d.line([(P(180), P(1000)), (P(420), P(920))], fill=(255, 60, 60), width=P(10))
-        kid(im, 300, 1640, 1.3, t, "smile", (0, 0)); actor(im, 780, 1680, 1.4, t, "calm", (0, 0), ICE, arms="shrug")
+        im.paste(card_bg((12, 10, 18))); tagtext(im, 290, 520, "THEN", 80, GOLD); tagtext(im, 790, 520, "NOW", 80, ICE)
+        for px, ok in ((290, False), (790, True)):
+            d = D(im); d.ellipse([P(px - 170), P(1380), P(px + 170), P(1470)], fill=(235, 235, 240))
+            for k, (bx, by) in enumerate(((-60, 1395), (0, 1380), (60, 1398))): d.ellipse([P(px + bx - 42), P(by - 42), P(px + bx + 42), P(by + 30)], fill=(70, 170, 80)); d.rectangle([P(px + bx - 10), P(by + 10), P(px + bx + 10), P(by + 50)], fill=(120, 190, 110))
+            tagtext(im, px, 1560, "LOVE IT" if ok else "GROSS", 70, ICE if ok else (255, 90, 90))
+        kid(im, 290, 1330, 1.9, t, "worried", (0, 0.4), GOLD, arms="down"); actor(im, 790, 1330, 1.7, t, "smile", (0, 0.4), ICE, arms="shrug")
     else:
         im.paste(room(False)); d = D(im); d.rectangle([P(140), P(1260), P(900), P(1400)], fill=(26, 18, 20)); d.rounded_rectangle([P(250), P(1235), P(900), P(1290)], radius=P(14), fill=(80, 100, 150))
-        a = max(0, 1 - (t - (at("you're not scared") - SH["food"])) / 1.6)
+        a = max(0, min(1, 1 - (t - (at("you're not scared") - SH["food"]) - 0.9) / 0.9))
         if a > 0: d.ellipse([P(420), P(1340), P(700), P(1420)], fill=(120, 60, 160, int(255 * a))); [d.ellipse([P(500 + k * 80 - 14), P(1360), P(500 + k * 80 + 14), P(1388)], fill=(255, 240, 80, int(255 * a))) for k in range(2)]
         actor(im, 560, 1240, 1.2, t, "calm", (0, 0.6), ICE)
         tagtext(im, 540, 420, "NOT SCARED", 100, CREAM); tagtext(im, 540, 530, "ANYMORE", 90, ICE)
@@ -83,14 +92,13 @@ def s_left(im, t, u):   # so what's actually left? an empty outline... a name ta
     tagtext(im, 540, 380, "WHAT'S LEFT?", 110, CREAM)
 def s_future(im, t, u):   # in ten years, someone looks back at you right now
     im.paste(card_bg((10, 8, 20))); tagtext(im, 540, 380, "10 YEARS LATER", 100, MINT)
-    a = actor(im, 330, 1720, 1.9, t, "calm", (1, 0.3), MINT, arms="point"); polaroid(im, 760, 1100, 380, t)
-    D(im).rectangle([P(590), P(910), P(930), P(1235)], fill=(60, 70, 110)); actor(im, 760, 1230, 0.75, t, "calm", (0, 0), ICE)
-    if t >= at("the exact same") - SH["future"]: tagtext(im, 540, 1540, "\"WHO IS THAT?\"", 70, CREAM)
+    actor(im, 300, 1720, 2.3, t, "calm", (1, 0.3), MINT, arms="point", grey=0.4); polaroid(im, 760, 1080, 420, t, who="now")
+    if t >= at("the exact same") - SH["future"]: tagtext(im, 760, 1420, "\"WHO IS THAT?\"", 64, CREAM)
 def s_choice(im, t, u):
     im.paste(card_bg()); d = D(im)
     d.rounded_rectangle([P(60), P(560), P(520), P(1340)], radius=P(36), outline=GOLD, width=P(6)); d.rounded_rectangle([P(560), P(560), P(1020), P(1340)], radius=P(36), outline=ICE, width=P(6))
     tagtext(im, 290, 760, "YES", 120, GOLD); tagtext(im, 290, 880, "STILL ME", 64, GOLD); tagtext(im, 790, 760, "NO", 120, ICE); tagtext(im, 790, 880, "SOMEONE ELSE", 52, ICE)
-    kid(im, 290, 1260, 0.9, t, "smile", (0, 0)); actor(im, 790, 1260, 0.8, t, "calm", (0, 0), ICE, arms="shrug")
+    kid(im, 290, 1300, 1.7, t, "smile", (0, 0), GOLD, arms="down"); actor(im, 790, 1300, 1.25, t, "calm", (0, 0), ICE, arms="shrug")
     tagtext(im, 540, 380, "IS 5-YEAR-OLD YOU", 66, CREAM); tagtext(im, 540, 460, "STILL YOU?", 80, CREAM); tagtext(im, 540, 1560, "COMMENT BELOW", 64, MINT)
 S = [("are you even", s_hook, "push", 0.05, (540, 1100), {}),
      ("look at a", s_photo, "push", 0.1, (540, 960), {}),
