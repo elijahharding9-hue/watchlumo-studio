@@ -262,3 +262,5 @@ Owner: "our style and visuals need to look clean... try not to make vids where l
 
 ## 44. THUMBNAILS = ChatGPT (owner, 8 Dec)
 Owner made the plane thumbnail in ChatGPT ("this is class"): flat 2D stickman, thick black outlines, big bold white text with black outline at top, huge expression, one clear action, plain bright background. Every posting pack now includes a ready-to-paste ChatGPT thumbnail prompt in this style. Videos stay in our own engine (owner: AI stills aren't real motion; keep what we've got).
+
+## 45. SUBTITLES HIGH (owner, 8 Dec): bottom captions are hidden under TikTok/Shorts UI (username + caption cover ~bottom 25%). Burned-in subtitles now at y≈1330 of 1920 (~70%). Hide them on shots whose key image sits there (e.g. the 3AM crawl reveal).

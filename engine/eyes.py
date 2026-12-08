@@ -135,7 +135,7 @@ def subtitle(o, T):
     g = next((g for g in GROUPS if WORDS[g[0]][1] - 0.08 <= T <= WORDS[g[-1]][2] + 0.25), None)
     if not g: return
     txt = " ".join(WORDS[i][0] for i in g if WORDS[i][1] - 0.08 <= T)
-    ImageDraw.Draw(o).text((W / 2, 1840), txt, font=SUBF, fill=(255, 255, 255), anchor="mm", stroke_width=7, stroke_fill=INK)
+    ImageDraw.Draw(o).text((W / 2, 1330), txt, font=SUBF, fill=(255, 255, 255), anchor="mm", stroke_width=7, stroke_fill=INK)
 def frame(T):
     i = max(j for j, s in enumerate(SHOTS) if s[0] <= T); st = SHOTS[i]; nxt = SHOTS[i + 1][0] if i + 1 < len(SHOTS) else END
     t = T - st[0]; u = t / max(0.1, nxt - st[0])
@@ -147,7 +147,7 @@ def frame(T):
     cx, cy = W * SS / 2 + shk * math.sin(T * 63) * SS, H * SS / 2 + shk * math.cos(T * 47) * SS; hw, hh = W * SS / 2 / z, H * SS / 2 / z
     cx = min(max(cx, hw), W * SS - hw); cy = min(max(cy, hh), H * SS - hh)
     o = im.resize((W, H), Image.LANCZOS, box=(cx - hw, cy - hh, cx + hw, cy + hh))
-    if not test: subtitle(o, T)
+    if not test and st[1] is not s_work: subtitle(o, T)
     return o
 if __name__ == "__main__":
     if sys.argv[1] == "stills":
