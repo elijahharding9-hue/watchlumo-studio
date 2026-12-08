@@ -264,3 +264,7 @@ Owner: "our style and visuals need to look clean... try not to make vids where l
 Owner made the plane thumbnail in ChatGPT ("this is class"): flat 2D stickman, thick black outlines, big bold white text with black outline at top, huge expression, one clear action, plain bright background. Every posting pack now includes a ready-to-paste ChatGPT thumbnail prompt in this style. Videos stay in our own engine (owner: AI stills aren't real motion; keep what we've got).
 
 ## 45. SUBTITLES HIGH (owner, 8 Dec): bottom captions are hidden under TikTok/Shorts UI (username + caption cover ~bottom 25%). Burned-in subtitles now at y≈1330 of 1920 (~70%). Hide them on shots whose key image sits there (e.g. the 3AM crawl reveal).
+
+## 46. LENGTH IS THE LEVER (8 Dec 10pm, Studio)
+IQ 1000 (41s, Look 2.0 dark, "what if you had a power", ends on keep-or-give-back question) = 92.5% avg viewed, 1.1K/25 likes/1 comment in 4h20, best retention ever. Same topic family, longer: Faster 59s = 60%, Stronger 1:51 = 56.5%. Plane (true story) 9 views at 1h20 (slow starter like Bones; re-check next day).
+RULE: "What if you had [power]" at ~40s with an arguable ending question is the YouTube winner. Keep 35-45s. Next 3 (Thu/Fri/Sat) in this format.
