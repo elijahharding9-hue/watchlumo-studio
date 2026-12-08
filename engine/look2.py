@@ -46,6 +46,7 @@ def eyes(d, x, y, r, mood="calm", look=(0, 0)):
         by = ey - ew - r * 0.12; d.arc([P(ex - ew * 1.1), P(by - ew * 0.6), P(ex + ew * 1.1), P(by + ew * 0.9)], 200, 340, fill=WHITE, width=max(1, P(r * 0.05)))
     my = y + r * 0.45
     if mood == "shock": d.ellipse([P(x - r * 0.07), P(my - r * 0.1), P(x + r * 0.07), P(my + r * 0.1)], fill=WHITE)
+    elif mood == "smile": d.arc([P(x - r * 0.16), P(my - r * 0.16), P(x + r * 0.16), P(my + r * 0.08)], 20, 160, fill=WHITE, width=max(1, P(r * 0.05)))
     elif mood == "worried": d.line([(P(x - r * 0.14), P(my)), (P(x - r * 0.04), P(my - r * 0.05)), (P(x + r * 0.05), P(my + r * 0.02)), (P(x + r * 0.14), P(my - r * 0.03))], fill=WHITE, width=max(1, P(r * 0.05)), joint="curve")
     else: d.line([(P(x - r * 0.1), P(my)), (P(x + r * 0.1), P(my))], fill=WHITE, width=max(1, P(r * 0.05)))
 def bigface(im, x, y, r, mood, look=(0, 0), rim=RIM):
