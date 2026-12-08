@@ -64,3 +64,4 @@
 - 2026-12-08 21:05 | 3AM SCHEDULED Wed 9 Dec 22:00 UK: YouTube eDOKbFnd97s, TikTok post d372a1c6 (subtitles high v2)
 - 2026-12-08 ~20:50 | Plane POSTED by owner (YT + TikTok, ChatGPT thumbnail)
 - 2026-12-08 23:00 | What If Every Lie Glowed Red? (IQ format, rule 46) | dark Look 2.0, no subtitles (like IQ), Daniel, 33s, 9 shots, mirror 'I'm fine' twist, keep-or-give-back, engine/lie.py | made, sent to owner
+- 2026-12-08 23:15 | What If You Could See How Many Days Everyone Has Left? (owner twist: you have 1 day) | IQ format dark Look 2.0, no subs, Daniel, 35.8s, 11 shots, engine/days.py | made, sent to owner. NOTE: Rewind voice generated 22:37 then owner stopped it (not wanted).
