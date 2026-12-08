@@ -58,3 +58,4 @@
 - 2026-12-07 23:20 | A Black Hole The Size Of A Coin Just Appeared In Your Room (owner-edited script) | dark Look-2 glow style, Daniel, 37.9s, 18 shots, loop ending, comment trigger 'what would you grab', engine/blackhole.py | made, sent to owner
 - 2026-12-07 23:15 | Black Hole: owner rejected visuals + script. NOT posted.
 - 2026-12-07 23:55 | He Ate An Entire Airplane (Michel Lotito, true story) | RULE 43 clean+simple stickman, Daniel, 39.2s, 19 shots, loop, comment 'weirdest thing you've eaten', engine/plane.py | made, sent to owner
+- 2026-12-08 00:20 | 3AM: My Girlfriend Let The Dog Out (owner's story, first person horror) | RULE 43 dark minimal, one light per shot, Daniel, 38s, 15 shots, engine/am3.py | made, sent to owner
