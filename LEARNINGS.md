@@ -259,3 +259,6 @@ Owner: "our style and visuals need to look clean... try not to make vids where l
 - Vary the pace: calm holds + big hits (snap/zoom on the key moment), never the same speed all the way.
 - Script gate: before pitching, check every line can be shown cleanly with almost nothing on screen. If not, don't pitch it.
 - Owner add (7 Dec 11:29pm): "do more chill calm easy stuff, the script and topic carry it." Priority order = TOPIC (must pass "no way that's real" alone) > SCRIPT (hook, build, twist, comment line) > VISUALS (calm, clean, simple, just show the line). Pitch 5 topics first, pick only ones strong enough to carry a simple video.
+
+## 44. THUMBNAILS = ChatGPT (owner, 8 Dec)
+Owner made the plane thumbnail in ChatGPT ("this is class"): flat 2D stickman, thick black outlines, big bold white text with black outline at top, huge expression, one clear action, plain bright background. Every posting pack now includes a ready-to-paste ChatGPT thumbnail prompt in this style. Videos stay in our own engine (owner: AI stills aren't real motion; keep what we've got).
