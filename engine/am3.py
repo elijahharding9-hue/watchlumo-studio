@@ -130,7 +130,7 @@ for i, x in enumerate(WORDS):
     cur.append(i)
     if len(cur) >= 4 or x[0][-1:] in '.,?!":': GROUPS.append(cur); cur = []
 if cur: GROUPS.append(cur)
-SUBF = ImageFont.truetype(MARK, 56)
+SUBF = ImageFont.truetype(MARK, 68)
 def subtitle(o, T):
     g = next((g for g in GROUPS if WORDS[g[0]][1] - 0.08 <= T <= WORDS[g[-1]][2] + 0.25), None)
     if not g: return
