@@ -63,3 +63,4 @@
 - 2026-12-08 21:05 | Eyes SCHEDULED Wed 9 Dec 12:30 UK: YouTube RZecRL--EFQ, TikTok post 35da0a77 (subtitles high v2)
 - 2026-12-08 21:05 | 3AM SCHEDULED Wed 9 Dec 22:00 UK: YouTube eDOKbFnd97s, TikTok post d372a1c6 (subtitles high v2)
 - 2026-12-08 ~20:50 | Plane POSTED by owner (YT + TikTok, ChatGPT thumbnail)
+- 2026-12-08 23:00 | What If Every Lie Glowed Red? (IQ format, rule 46) | dark Look 2.0, no subtitles (like IQ), Daniel, 33s, 9 shots, mirror 'I'm fine' twist, keep-or-give-back, engine/lie.py | made, sent to owner
