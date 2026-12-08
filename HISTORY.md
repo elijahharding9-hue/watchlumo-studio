@@ -60,3 +60,6 @@
 - 2026-12-07 23:55 | He Ate An Entire Airplane (Michel Lotito, true story) | RULE 43 clean+simple stickman, Daniel, 39.2s, 19 shots, loop, comment 'weirdest thing you've eaten', engine/plane.py | made, sent to owner
 - 2026-12-08 00:20 | 3AM: My Girlfriend Let The Dog Out (owner's story, first person horror) | RULE 43 dark minimal, one light per shot, Daniel, 38s, 15 shots, engine/am3.py | made, sent to owner
 - 2026-12-08 15:00 | You've Never Seen Anything With Your Eyes (perception + live blind-spot test) | RULE 43 clean dark navy, Daniel, 43.5s, 17 shots, 4s silent still test, loop, comment 'did it work', engine/eyes.py | made, sent to owner
+- 2026-12-08 21:05 | Eyes SCHEDULED Wed 9 Dec 12:30 UK: YouTube RZecRL--EFQ, TikTok post 35da0a77 (subtitles high v2)
+- 2026-12-08 21:05 | 3AM SCHEDULED Wed 9 Dec 22:00 UK: YouTube eDOKbFnd97s, TikTok post d372a1c6 (subtitles high v2)
+- 2026-12-08 ~20:50 | Plane POSTED by owner (YT + TikTok, ChatGPT thumbnail)
