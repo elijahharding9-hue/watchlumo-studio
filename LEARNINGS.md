@@ -274,3 +274,6 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 - Look: warm saturated interiors, tight framing, chunky-headed flat characters with thick ink, 2-tone shading, floor shadows, varied builds and costumes, real actions (drink, point, turn, react).
 - TODO next: owner says "the arms still bugging". Fix arms first: proper bent elbows (no straight sticks crossing the body), arms that start behind the torso edge, hands that grip props, no arm lines crossing faces or other characters.
 - Topic lane for this style: absurd true history (reference channel's Pig War, Molasses Flood, Cadaver Synod).
+
+## 48. Posting times (owner, 9 Dec 2026)
+- Default slots are 12:30 and 18:30 UK. Never pick another time myself; ask first.
