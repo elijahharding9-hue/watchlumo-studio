@@ -66,3 +66,4 @@
 - 2026-12-08 23:00 | What If Every Lie Glowed Red? (IQ format, rule 46) | dark Look 2.0, no subtitles (like IQ), Daniel, 33s, 9 shots, mirror 'I'm fine' twist, keep-or-give-back, engine/lie.py | made, sent to owner
 - 2026-12-08 23:15 | What If You Could See How Many Days Everyone Has Left? (owner twist: you have 1 day) | IQ format dark Look 2.0, no subs, Daniel, 35.8s, 11 shots, engine/days.py | made, sent to owner. NOTE: Rewind voice generated 22:37 then owner stopped it (not wanted).
 - 2026-12-08 Are You Even The Same Person You Were At 5? (philosophical, IQ dark look, 30.6s) - made, planned Fri
+- 2026-12-09 What If You Could Swap Lives With Anyone For 24 Hours? (IQ format, owner-shaped simple script, ends 'comment 1-5', 35.2s) - made, not scheduled
