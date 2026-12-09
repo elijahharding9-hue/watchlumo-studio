@@ -277,3 +277,4 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 
 ## 48. Posting times (owner, 9 Dec 2026)
 - Default slots are 12:30 and 18:30 UK. Never pick another time myself; ask first.
+- IQ update (9 Dec, 27h): 2.0K views (72% above channel norm), avg view 0:43 = 106.4%, retention above 100% the WHOLE video (rewatches), shared more than usual, +3 subs. Best retention ever. "What if you had [power]" + dark Look 2.0 + loop ending = make more.
