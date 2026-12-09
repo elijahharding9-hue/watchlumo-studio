@@ -268,3 +268,9 @@ Owner made the plane thumbnail in ChatGPT ("this is class"): flat 2D stickman, t
 ## 46. LENGTH IS THE LEVER (8 Dec 10pm, Studio)
 IQ 1000 (41s, Look 2.0 dark, "what if you had a power", ends on keep-or-give-back question) = 92.5% avg viewed, 1.1K/25 likes/1 comment in 4h20, best retention ever. Same topic family, longer: Faster 59s = 60%, Stronger 1:51 = 56.5%. Plane (true story) 9 views at 1h20 (slow starter like Bones; re-check next day).
 RULE: "What if you had [power]" at ~40s with an arguable ending question is the YouTube winner. Keep 35-45s. Next 3 (Thu/Fri/Sat) in this format.
+
+## 47. New style in progress: "Pub 3D" (9 Dec 2026, owner: "starting to look good... definitely going somewhere")
+- Method: render each 3D set ONCE in Blender as a sharp plate (+ foreground layer), then draw 2D cartoon cast on top per frame (engine/pub3d: plate.py, cast.py, comp.py). ~5 min per set, ~15s per 6s of animation. Full 3D per-frame rendering was rejected (3h per 30s, and looked like cardboard cut-outs).
+- Look: warm saturated interiors, tight framing, chunky-headed flat characters with thick ink, 2-tone shading, floor shadows, varied builds and costumes, real actions (drink, point, turn, react).
+- TODO next: owner says "the arms still bugging". Fix arms first: proper bent elbows (no straight sticks crossing the body), arms that start behind the torso edge, hands that grip props, no arm lines crossing faces or other characters.
+- Topic lane for this style: absurd true history (reference channel's Pig War, Molasses Flood, Cadaver Synod).
