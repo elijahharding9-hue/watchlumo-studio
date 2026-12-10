@@ -297,3 +297,5 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 ## 52. Nightmare POV lesson (owner, 10 Dec: "good enough, not the best, script ruins it")
 - Our script repeated one pattern 3x (alert -> check camera -> nothing): predictable, viewers check out. The threat was never shown until the end.
 - Fix: every beat must ESCALATE and change location/stakes (reference: phone -> map -> gas station -> car follows -> eyes). Show the threat early (a shape, a car, eyes) and bring it closer each beat. Never repeat a beat.
+
+53. Shadow Rule v1 (10 Dec): owner said the 2D cast looked pasted ON TOP of the 3D sets, not inside them, and the grade, booms and drones made it feel horror instead of the warm 'in my town' vibe. Next time either go fully 3D (blocky cast built in Blender, same light) or fully flat 2D, and keep stories like this bright and cosy: daylight, saturated colour, soft music, no horror stings.
