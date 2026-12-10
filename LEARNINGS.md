@@ -292,3 +292,4 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 - Remotion = make videos with React code (github.com/remotion-dev/remotion, + remotion skills: best-practices, captions, render). Smoother motion (springs, easing, camera moves) than our per-frame PIL drawing.
 - First test it installs here: npm is allowed, but its headless Chrome download may be blocked by the network allowlist. Free licence for individuals.
 - Plan: re-cut the dire wolf video (REDO_PLAN.md) in Remotion using the existing rendered sets as backgrounds.
+- Also from owner (10 Dec): "Blender Skills" (github arjun988/blender-skills, skill packs for Blender + Claude Code). Read its guidance before trying; do not install unknown third-party code blindly. Real-looking 3D needs downloaded assets/HDRIs (blocked from this workspace) and long renders.
