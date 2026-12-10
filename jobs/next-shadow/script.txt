@@ -1,4 +1,4 @@
-(WORKING DRAFT - owner editing line by line, 10 Dec 2026. Visual style: Motion Detected v2 look (engine/pub3d/house.py + nmcomp.py), warm golden-hour version. Keep his wording.)
+(LOCKED by owner 10 Dec 2026, 23:13. Build next: voice once (Daniel, eleven_v4), then storyboard -> owner OK -> render. Visual style: Motion Detected v2 look, warm golden-hour. Show every line literally; escalate.)
 In my town, when your shadow disappears... it means you've only got one day left.
 And there's one rule.
 If you see someone without a shadow... you never, ever tell them.
