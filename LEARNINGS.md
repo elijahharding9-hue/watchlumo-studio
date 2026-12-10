@@ -282,3 +282,8 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 ## 49. Interactive = winner (10 Dec 2026)
 - TikTok: Eyes (blind-spot test, "close your left eye") 3,232 views / 56 likes / 10 comments / 5 saves, 5x the others (Plane 655, 3AM 623, Swap 593, Days Left 576, Same Person 331). YouTube: Days Left 1K in 8h; Swap 188 in 21h; Same Person 61 in 3h.
 - Rule: put a "try this right now" moment in the video (the viewer DOES something), it drives comments + saves. Philosophy/vote-only endings underperform.
+
+## 50. Open loops (owner reference, 10 Dec 2026): 1K views with 7 likes is NOT good enough (like rate under 1%; aim 3-5%)
+- Every line must open a new question before the last one is answered ("wait, what, again?"), so viewers cannot leave. Hold the payoff to the end.
+- Leave one thing unexplained for them to wonder about: that is what drives comments and likes.
+- Our weak videos list facts and answer too early (Swap, Same Person). Write scripts as a chain of open loops.
