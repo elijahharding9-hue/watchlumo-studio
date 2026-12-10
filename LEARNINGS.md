@@ -293,3 +293,7 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 - First test it installs here: npm is allowed, but its headless Chrome download may be blocked by the network allowlist. Free licence for individuals.
 - Plan: re-cut the dire wolf video (REDO_PLAN.md) in Remotion using the existing rendered sets as backgrounds.
 - Also from owner (10 Dec): "Blender Skills" (github arjun988/blender-skills, skill packs for Blender + Claude Code). Read its guidance before trying; do not install unknown third-party code blindly. Real-looking 3D needs downloaded assets/HDRIs (blocked from this workspace) and long renders.
+
+## 52. Nightmare POV lesson (owner, 10 Dec: "good enough, not the best, script ruins it")
+- Our script repeated one pattern 3x (alert -> check camera -> nothing): predictable, viewers check out. The threat was never shown until the end.
+- Fix: every beat must ESCALATE and change location/stakes (reference: phone -> map -> gas station -> car follows -> eyes). Show the threat early (a shape, a car, eyes) and bring it closer each beat. Never repeat a beat.
