@@ -9,6 +9,10 @@ ALF = dict(h=1.62, head=(150, 140), body=(250, 330), leg=300, coat=(122, 74, 40)
            hat="cap", hatc=(72, 92, 140), tache="walrus", tachec=(96, 56, 28), hair=None, skin=(252, 212, 176), brows=(70, 40, 20), apron=False)
 PERCY = dict(h=1.98, head=(118, 150), body=(180, 400), leg=430, coat=(36, 88, 60), shirt=(240, 236, 222), tie=(30, 28, 36), scarf=None, vest=(176, 48, 40),
              hat="top", hatc=(30, 26, 30), tache="handlebar", tachec=(60, 40, 30), hair=None, skin=(250, 220, 190), brows=(60, 40, 30), apron=False)
+SCI1 = dict(h=1.82, head=(130, 140), body=(230, 380), leg=360, coat=(240, 244, 248), sleeve=(240, 244, 248), shirt=(120, 170, 220), tie=(40, 60, 110), scarf=None, vest=None,
+            hat=None, hatc=None, tache=None, tachec=None, hair="short", hairc=(50, 34, 26), glasses=True, skin=(240, 196, 160), brows=(50, 34, 26), apron=False)
+SCI2 = dict(h=1.70, head=(130, 138), body=(220, 360), leg=330, coat=(240, 244, 248), sleeve=(240, 244, 248), shirt=(200, 90, 120), tie=None, scarf=None, vest=None,
+            hat=None, hatc=None, tache=None, tachec=None, hair="bun", hairc=(150, 70, 40), glasses=False, skin=(170, 112, 80), brows=(60, 30, 20), apron=False)
 BERT = dict(h=1.76, head=(140, 140), body=(320, 360), leg=300, coat=(236, 230, 214), shirt=(236, 230, 214), tie=None, scarf=None, vest=(70, 44, 30),
             hat=None, hatc=None, tache=None, tachec=None, hair="bald", hairc=(60, 40, 28), skin=(246, 196, 160), brows=(60, 40, 28), apron=True)
 def draw(spec, pose, px_h, ss=2):
@@ -25,22 +29,37 @@ def draw(spec, pose, px_h, ss=2):
         fx = sx * bw * 0.16 + pose.get("step", 0) * sx * 20
         d.line([P(sx * bw * 0.16 + cx * 0.5, hip - 10), P(fx, -18)], fill=INK, width=lw(13)); ell(fx + sx * 14, -12, 40, 22, fill=INK)
     # arms behind? (arms drawn after torso so actions read)
+    def limb(pts, col):   # sleeve tube: ink outline + coloured fill, rounded joints and ends
+        for w, c in ((34, INK), (22, col)):
+            d.line([P(*q) for q in pts], fill=c, width=lw(w), joint="curve")
+            for q in (pts[0], pts[1]): ell(q[0], q[1], w / 2 - 0.5, w / 2 - 0.5, fill=c)
+    def hand(x, y, sx, ang=0):
+        ell(x, y, 26, 24, fill=spec["skin"], outline=INK, width=lw(5)); ell(x - sx * 20, y - 10, 11, 9, fill=spec["skin"], outline=INK, width=lw(4))
     def arm(sx, a_sh, a_el, item=None):
-        shx, shy = cx + sx * (bw / 2 - 18), top + 60; L1, L2 = 150 * bh / 360 + 30, 140 * bh / 360 + 30
+        shx, shy = cx + sx * (bw / 2 - 30), top + 70; sleeve = spec.get("sleeve", spec["coat"]); L1, L2 = 150 * bh / 360 + 30, 140 * bh / 360 + 30
         if isinstance(a_sh, str):   # IK: a_el is the hand target (x, y) in units relative to the head-top frame
             tx, ty = a_el; tx = cx + tx; ty = top + ty; dx, dy = (tx - shx) * sx, ty - shy; D = min(math.hypot(dx, dy), L1 + L2 - 1)
             base = math.atan2(dx, dy); c1 = math.acos(max(-1, min(1, (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D))))
             a1 = base + c1; ex, ey = shx + sx * math.sin(a1) * L1, shy + math.cos(a1) * L1
             hx2, hy2 = shx + sx * math.sin(base) * D, shy + math.cos(base) * D
-            d.line([P(shx, shy), P(ex, ey), P(hx2, hy2)], fill=INK, width=lw(13), joint="curve")
+            limb([(shx, shy), (ex, ey), (hx2, hy2)], sleeve)
             if item == "pint": pint(hx2, hy2, pose.get("tilt", 0) * sx)
-            ell(hx2, hy2, 22, 22, fill=spec["skin"], outline=INK, width=lw(5)); return
+            if item: props(item, hx2, hy2, sx)
+            hand(hx2, hy2, sx); return
         a1 = math.radians(a_sh); ex, ey = shx + sx * math.sin(a1) * L1, shy + math.cos(a1) * L1
         a2 = math.radians(a_sh + a_el); hx2, hy2 = ex + sx * math.sin(a2) * L2, ey + math.cos(a2) * L2
-        d.line([P(shx, shy), P(ex, ey), P(hx2, hy2)], fill=INK, width=lw(13), joint="curve")
+        limb([(shx, shy), (ex, ey), (hx2, hy2)], sleeve)
         if item == "pint": pint(hx2, hy2, pose.get("tilt", 0) * sx)
         if item == "rag": ell(hx2, hy2 + 10, 34, 22, fill=(240, 240, 235), outline=INK, width=lw(5))
-        ell(hx2, hy2, 22, 22, fill=spec["skin"], outline=INK, width=lw(5))
+        if item: props(item, hx2, hy2, sx)
+        hand(hx2, hy2, sx)
+    def props(item, x, y, sx):
+        if item == "clip":   # clipboard held in front
+            d.rounded_rectangle([P(x - 60, y - 150), P(x + 60, y + 10)], radius=lw(8), fill=(150, 100, 60), outline=INK, width=lw(5))
+            d.rectangle([P(x - 46, y - 130), P(x + 46, y - 4)], fill=(250, 250, 245))
+            for k in range(4): d.line([P(x - 36, y - 110 + k * 26), P(x + 30, y - 110 + k * 26)], fill=(120, 140, 180), width=lw(4))
+        if item == "tube":   # glowing test tube
+            d.rounded_rectangle([P(x - 14, y - 130), P(x + 14, y + 6)], radius=lw(14), fill=(140, 255, 200), outline=INK, width=lw(5))
     def pint(x, y, tilt):
         a = math.radians(tilt); c, s = math.cos(a), math.sin(a)
         def R(px, py): return P(x + px * c - py * s, y + px * s + py * c)
@@ -59,7 +78,7 @@ def draw(spec, pose, px_h, ss=2):
     for j in range(3):
         if not spec["apron"]: ell(cx + (bw * 0.12 if spec["vest"] else 0), top + 190 + j * 55, 9, 9, fill=(225, 190, 90), outline=INK, width=lw(3))
     d.rounded_rectangle(body, radius=lw(46), outline=INK, width=lw(8))
-    for sx, (a_sh, a_el, item) in ((-1, pose.get("L", (8, 0, None))), (1, pose.get("R", (8, 0, None)))):
+    for sx, (a_sh, a_el, item) in ((-1, pose.get("L", (10, -14, None))), (1, pose.get("R", (10, -14, None)))):
         if not (sx == 1 and pose.get("arm_front")): arm(sx, a_sh, a_el, item)
     # head
     look = pose.get("look", 0); hy = top - hr * 0.86 + pose.get("nod", 0); hxc = cx + look * 10
@@ -73,6 +92,9 @@ def draw(spec, pose, px_h, ss=2):
     if spec.get("hair") == "bald":
         for sx in (-1, 1): d.chord([P(hxc + sx * rx * 0.55 - 40, hy - 60), P(hxc + sx * rx * 0.55 + 40 + sx * 30, hy + 70)], 90 if sx < 0 else -90, 270 if sx < 0 else 90, fill=spec["hairc"])
         d.arc([P(hxc - 40, hy - ry * 0.85), P(hxc + 40, hy - ry * 0.55)], 200, 340, fill=shade(spec["skin"], 0.75), width=lw(5))
+    if spec.get("hair") in ("short", "bun"):
+        hc = spec["hairc"]; d.chord([P(hxc - rx * 1.02, hy - ry * 1.04), P(hxc + rx * 1.02, hy + ry * 0.25)], 180, 360, fill=hc, outline=INK, width=lw(7))
+        if spec["hair"] == "bun": ell(hxc + 10, hy - ry * 1.08, rx * 0.42, ry * 0.32, fill=hc, outline=INK, width=lw(7))
     fx = hxc + look * rx * 0.28; ey = hy - ry * 0.08; eyes = pose.get("eyes", "dot"); mood = pose.get("mood", "flat"); brow = pose.get("brow", 0)
     for sx in (-1, 1):
         ex = fx + sx * rx * 0.36
@@ -81,6 +103,9 @@ def draw(spec, pose, px_h, ss=2):
         else: ell(ex, ey, 13, 17, fill=INK); ell(ex + 4, ey - 6, 4, 4, fill=(255, 255, 255))
         by = ey - 44 - (14 if eyes == "wide" else 0); tilt = brow * sx * 12
         d.line([P(ex - 24, by - tilt), P(ex + 24, by + tilt)], fill=spec["brows"], width=lw(11))
+    if spec.get("glasses"):
+        for sx in (-1, 1): ell(fx + sx * rx * 0.36, ey, 34, 30, outline=INK, width=lw(7))
+        d.line([P(fx - rx * 0.36 + 34, ey), P(fx + rx * 0.36 - 34, ey)], fill=INK, width=lw(6))
     ell(fx + 2, hy + ry * 0.2, 16, 22, fill=shade(spec["skin"], 0.85), outline=INK, width=lw(5))
     my = hy + ry * 0.55
     if mood == "o": ell(fx, my, 16, 22, fill=(90, 20, 20), outline=INK, width=lw(5))
