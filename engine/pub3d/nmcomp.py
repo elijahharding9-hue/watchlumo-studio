@@ -11,7 +11,8 @@ def at(ph, n=0):
     p = ph.split(); hits = [i for i in range(len(WS)) if WS[i:i + len(p)] == p]; return WORDS[hits[n]][1] - 0.06
 END = WORDS[-1][2] + 2.6
 def load(n): return Image.open(f"{PL}/{n}.png").convert("RGB")
-P = {n: load(n) for n in ("street", "bedroom", "cam_front_on", "cam_front_off", "cam_back", "cam_stairs")}
+from PIL import ImageEnhance
+P = {n: load(n) for n in ("street", "bedroom", "cam_front_on", "cam_front_off", "cam_back", "cam_stairs", "house_wide", "gate_close", "cam_sofa", "shelf_cam", "bedroom_door")}
 YOU = dict(h=1.75, head=(150, 150), body=(250, 360), leg=340, coat=(38, 42, 58), sleeve=(38, 42, 58), shirt=(38, 42, 58), tie=None, scarf=None, vest=None,
            hat="beanie", hatc=(30, 30, 38), hoodie=True, tache=None, tachec=None, hair=None, skin=(214, 160, 112), brows=(40, 28, 20), apron=False)
 YELLOW = (255, 214, 0)
@@ -56,7 +57,7 @@ def hand_phone(bg, screen, t, tilt=0.0, zoom=1.0):
     d.rounded_rectangle([x0 - 70, cy + ph * 0.05, x0 + 40, cy + ph * 0.42], radius=50, fill=skin, outline=ink, width=8)   # thumb
     for k in range(3): d.rounded_rectangle([x0 + pw + 10, cy + ph * (0.12 + k * 0.1), x0 + pw + 110, cy + ph * (0.2 + k * 0.1)], radius=40, fill=skin, outline=ink, width=8)
     return o.convert("RGB")
-def screen_lock(time_s, notif=None, nt=1.0, wall=(14, 18, 34)):
+def screen_lock(time_s, notif=None, nt=1.0, wall=(14, 18, 34), app="HOME CAMERAS", sub="Someone may be there."):
     s = Image.new("RGB", (900, 1950), wall); d = ImageDraw.Draw(s)
     g = Image.new("RGB", s.size); ImageDraw.Draw(g).ellipse([-300, 900, 1200, 2400], fill=(50, 40, 110)); s = Image.blend(s, g.filter(ImageFilter.GaussianBlur(160)), 0.6); d = ImageDraw.Draw(s)
     d.text((450, 260), "Saturday, December 12", font=F(44, "Medium"), fill=(220, 225, 240), anchor="mm"); d.text((450, 430), time_s, font=F(250, "Medium"), fill=(240, 242, 250), anchor="mm")
@@ -64,8 +65,8 @@ def screen_lock(time_s, notif=None, nt=1.0, wall=(14, 18, 34)):
         y = 760 - 60 * (1 - ease(min(1, nt / 0.3))); a = int(255 * ease(min(1, nt / 0.3)))
         card = Image.new("RGBA", (820, 230)); cd = ImageDraw.Draw(card); cd.rounded_rectangle([0, 0, 820, 230], radius=50, fill=(235, 236, 242, a))
         cd.rounded_rectangle([34, 40, 124, 130], radius=24, fill=(30, 30, 36, a)); cd.ellipse([58, 64, 100, 106], outline=(255, 255, 255, a), width=8)
-        cd.text((150, 70), "HOME CAMERAS", font=F(34, "Bold"), fill=(60, 60, 70, a), anchor="lm"); cd.text((786, 70), "now", font=F(32, "Regular"), fill=(110, 110, 120, a), anchor="rm")
-        cd.text((150, 130), notif, font=F(44, "Bold"), fill=(15, 15, 20, a), anchor="lm"); cd.text((150, 184), "Someone may be there.", font=F(36, "Regular"), fill=(60, 60, 70, a), anchor="lm")
+        cd.text((150, 70), app, font=F(34, "Bold"), fill=(60, 60, 70, a), anchor="lm"); cd.text((786, 70), "now", font=F(32, "Regular"), fill=(110, 110, 120, a), anchor="rm")
+        cd.text((150, 130), notif, font=F(44, "Bold"), fill=(15, 15, 20, a), anchor="lm"); cd.text((150, 184), sub, font=F(36, "Regular"), fill=(60, 60, 70, a), anchor="lm")
         s.paste(card, (40, int(y)), card)
     return s
 def screen_cam(feed, t, label, stamp, dark=0.0, zoom=1.0):
@@ -108,6 +109,17 @@ def closeup(t, mood="worried", eyes="dot", look=0.0, brow=1, tilt_cam=0.0, zoom=
     o = base.convert("RGB")
     if tilt_cam: o = o.rotate(tilt_cam, resample=Image.BICUBIC)
     return o
+def stairs_feed(t):
+    f = P["cam_stairs"].copy(); d = ImageDraw.Draw(f); k = 0.5 + 0.5 * math.sin(t * 6)
+    d.rounded_rectangle([600, 40, 940, 110], radius=14, fill=(230, 40, 40)); d.text((770, 75), "YOUR ROOM", font=F(40), fill=(255, 255, 255), anchor="mm")
+    d.polygon([(750, 112), (790, 112), (770, 150 + 10 * k)], fill=(230, 40, 40)); return f
+def door_plate(t, feet=False):   # your bedroom door with hall light under it (+ shadows of two feet)
+    o = P["bedroom_door"].convert("RGBA"); gl = Image.new("RGBA", o.size); g = ImageDraw.Draw(gl); y = 1306
+    g.polygon([(512, y), (806, y - 6), (806, y + 6), (512, y + 12)], fill=(255, 220, 160, 255)); o.alpha_composite(gl.filter(ImageFilter.GaussianBlur(10))); o.alpha_composite(gl)
+    if feet:
+        d = ImageDraw.Draw(o); sh = 25 * math.sin(t * 0.8)
+        for x in (600 + sh, 720 + sh): d.polygon([(x - 34, y - 2), (x + 34, y - 4), (x + 34, y + 9), (x - 34, y + 11)], fill=(8, 6, 6))
+    return o.convert("RGB")
 def eyes_dark(t):
     o = Image.new("RGB", (OW, OH), (6, 4, 4)); d = ImageDraw.Draw(o)
     d.polygon([(120, 760), (960, 760), (1040, 820), (40, 820)], fill=(18, 14, 14)); d.rectangle([300, 560, 780, 770], fill=(14, 10, 10))   # hat brim + crown
@@ -140,7 +152,7 @@ def overlays(o, T):
     d.rounded_rectangle([700, 60, 1040, 150], radius=12, fill=(10, 6, 6), outline=(230, 50, 50) if not flash else YELLOW, width=5)
     d.ellipse([722, 82, 740, 100], fill=(230, 50, 50)); d.text((750, 91), "MOTION ALERTS", font=F(24, "Bold"), fill=(230, 80, 80), anchor="lm"); d.text((870, 126), f"{n} / 3", font=F(40), fill=(255, 255, 255), anchor="mm")
 def ending(T, t0):
-    t = T - t0; o = eyes_dark(t); d = ImageDraw.Draw(o)
+    t = T - t0; o = crop(door_plate(t, True), 650, 1280, 0.85); o = Image.blend(o, Image.new("RGB", o.size, (0, 0, 0)), 0.35); d = ImageDraw.Draw(o)
     d.text((540, 300), "WHAT DO YOU DO?", font=F(92), fill=(255, 255, 255), anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0))
     d.text((540, 380), "MOST VOTED CHOICE HAPPENS IN PART 2", font=F(34, "Bold"), fill=(230, 230, 230), anchor="mm")
     d.rounded_rectangle([330, 1290, 750, 1360], radius=35, fill=YELLOW); d.text((540, 1325), "COMMENT A OR B", font=F(40), fill=(0, 0, 0), anchor="mm")
@@ -152,7 +164,7 @@ def ending(T, t0):
         d.text((230, y + 62), l1, font=F(42 if len(l1) < 22 else 34), fill=(255, 255, 255), anchor="lm"); d.text((230, y + 120), l2, font=F(26, "Medium"), fill=(170, 170, 170), anchor="lm")
     return o
 def outro(T, t0):
-    o = Image.new("RGB", (OW, OH), (0, 0, 0)); d = ImageDraw.Draw(o)
+    o = Image.blend(crop(door_plate(T, True), 650, 1280, 0.85), Image.new("RGB", (OW, OH), (0, 0, 0)), 0.6); d = ImageDraw.Draw(o)
     d.text((540, 860), "FOLLOW", font=F(120), fill=(255, 255, 255), anchor="mm"); d.text((540, 990), "FOR MORE", font=F(110), fill=YELLOW, anchor="mm")
     d.rounded_rectangle([330, 1120, 750, 1190], radius=35, fill=YELLOW); d.text((540, 1155), "PART 2 COMING", font=F(40), fill=(0, 0, 0), anchor="mm"); d.text((540, 1250), "@watchlumo", font=F(40, "Bold"), fill=(255, 255, 255), anchor="mm")
     return o
@@ -161,25 +173,29 @@ def ph(sf): return lambda T, t, u: hand_phone(room_bg(t), sf(T, t), t, tilt=-2 +
 SH = [
  ("it's two forty", ph(lambda T, t: screen_lock("2:47", "Motion detected: Front Door", 1.0))),
  ("motion detected front", lambda T, t, u: crop(hand_phone(room_bg(t), screen_lock("2:47", "Motion detected: Front Door"), t), 540, 820, lerp(0.75, 0.6, ease(u)), t)),
- ("you're home alone", lambda T, t, u: you_in_room(t, dict(look=0.6, mood="worried", R=("ik", (60.0, 40.0), None)), *mv(u, (560, 1000, 0.62), (560, 980, 0.52)))),
- ("your parents won't", lambda T, t, u: closeup(t, "worried", look=-0.4)),
+ ("you're home alone", lambda T, t, u: crop(P["house_wide"], *mv(u, (540, 1000, 1.0), (560, 900, 0.75)), t)),
+ ("your parents won't", ph(lambda T, t: screen_lock("2:47", "Back Sunday! Lock up x", 1.0, app="MOM", sub="Sent 6:12 PM"))),
  ("you open the", ph(lambda T, t: screen_cam(P["cam_front_on"], t, "FRONT DOOR", "02:47:31"))),
- ("just the porch", lambda T, t, u: crop(cctv(P["cam_front_on"], t, "FRONT DOOR", "02:47:40"), *mv(u, (640, 360, 0.56), (700, 300, 0.4)))),
+ ("just the porch", lambda T, t, u: crop(cctv(P["cam_front_on"], t, "FRONT DOOR", "02:47:40"), *mv(u, (500, 360, 0.56), (420, 300, 0.36)))),
  ("probably a cat", lambda T, t, u: closeup(t, "flat", look=0.6, brow=0)),
- ("you put your", lambda T, t, u: crop(P["street"], *mv(u, (540, 1000, 0.95), (560, 980, 0.8)), t)),
+ ("you put your", lambda T, t, u: you_in_room(t, dict(look=-0.3, mood="flat", eyes="blink" if t > 1.0 else "dot"), *mv(u, (560, 1000, 0.75), (560, 1000, 0.6)), phone_glow=False)),
  ("two fifty one", ph(lambda T, t: screen_lock("2:51", "Motion detected: Back Door", t))),
  ("your back door", lambda T, t, u: crop(cctv(P["cam_back"], t, "BACK GATE", "02:51:08"), *mv(u, (560, 360, 0.56), (560, 380, 0.48)))),
- ("you locked it", lambda T, t, u: closeup(t, "frown", look=0.0, brow=1, tilt_cam=4)),
+ ("and that gate", lambda T, t, u: crop(P["gate_close"], *mv(u, (540, 1000, 0.9), (420, 1020, 0.6)), t)),
+ ("you locked it", lambda T, t, u: crop(P["gate_close"], *mv(u, (400, 1000, 0.5), (380, 1000, 0.36)), t, 3)),
  ("you check the", ph(lambda T, t: screen_cam(P["cam_back"], t, "BACK GATE", "02:51:30"))),
- ("but the porch", lambda T, t, u: crop(cctv(P["cam_front_off"], t, "FRONT DOOR", "02:52:02", 0.15), *mv(u, (640, 360, 0.6), (430, 300, 0.34)))),
+ ("but the porch", lambda T, t, u: crop(cctv(P["cam_front_on" if t < 0.7 else "cam_front_off"], t, "FRONT DOOR", "02:52:02"), 500, 340, 0.45)),
  ("you didn't turn", lambda T, t, u: closeup(t, "o", eyes="wide", look=0.3, brow=-1)),
  ("you text your", ph(lambda T, t: screen_msgs(t, sent=t > 0.8))),
  ("delivered no reply", lambda T, t, u: crop(hand_phone(room_bg(t), screen_msgs(t, True, True), t), 540, 900, lerp(0.8, 0.62, ease(u)), t)),
  ("two fifty eight", ph(lambda T, t: screen_lock("2:58", "Motion detected: Living Room", t))),
- ("you open it", ph(lambda T, t: screen_cam(P["cam_stairs"], t, "LIVING ROOM", "02:58:12"))),
- ("the camera's been", lambda T, t, u: crop(cctv(P["cam_stairs"], t, "LIVING ROOM", "02:58:20"), *mv(u, (760, 360, 0.9), (820, 200, 0.5)))),
- ("at your bedroom", lambda T, t, u: closeup(t, "o", eyes="wide", look=0.9, brow=-1, tilt_cam=-5)),
+ ("you open it", ph(lambda T, t: screen_cam(stairs_feed(t), t, "LIVING ROOM", "02:58:12"))),
+ ("the camera's been", lambda T, t, u: crop(P["shelf_cam"].rotate(-6 * ease(u), resample=Image.BICUBIC, center=(560, 900)), *mv(u, (560, 900, 0.8), (560, 920, 0.55)), t)),
+ ("it's not pointing", lambda T, t, u: crop(cctv(P["cam_sofa"], t, "LIVING ROOM", "EARLIER"), *mv(u, (360, 420, 0.56), (330, 440, 0.5)))),
+ ("it's pointing up", lambda T, t, u: crop(cctv(stairs_feed(t), t, "LIVING ROOM", "02:58:20"), *mv(u, (760, 360, 0.9), (770, 200, 0.5)))),
+ ("at your bedroom", lambda T, t, u: crop(door_plate(t), *mv(u, (600, 1000, 1.0), (650, 1050, 0.7)), t)),
  ("then your mom", ph(lambda T, t: screen_msgs(t, True, True, reply=t > 1.3, rt=t - 1.3, typing=t < 1.3))),
+ ("we don't have", lambda T, t, u: crop(P["shelf_cam"], *mv(u, (560, 950, 0.5), (580, 960, 0.32)), t, 2)),
  ("what do you", "END"),
 ]
 STARTS = [(0.0 if i == 0 else at(p), f) for i, (p, f) in enumerate(SH)]
@@ -208,3 +224,5 @@ if __name__ == "__main__":
         p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", out + "_tmp.mp4"], stdin=subprocess.PIPE)
         for k in range(int(round(a * FPS)), int(round(min(b, END) * FPS))): p.stdin.write(frame(k / FPS).tobytes())
         p.stdin.close(); p.wait(); os.rename(out + "_tmp.mp4", out); print("ok", out)
+
+P["gate_close"] = ImageEnhance.Brightness(P["gate_close"]).enhance(2.6)

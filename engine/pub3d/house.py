@@ -65,6 +65,49 @@ for k in range(9): box((IX + 3.0, -2.6 + k * 0.45, 0.17 + k * 0.32), (1.6, 0.45,
 box((IX + 3.0, 2.0, 2.9), (1.8, 2.0, 0.1), M["wood"]); box((IX + 3.0, 2.98, 2.0), (1.0, 0.06, 2.0) , M["door"])   # landing + bedroom door at top
 box((IX + 5.2, -2.5, 0.45), (2.2, 0.9, 0.9), M["sofa"]); box((IX + 5.2, -2.9, 1.0), (2.2, 0.2, 0.6), M["sofa"])
 light("POINT", (IX + 3.0, 2.2, 3.1), 90, (1.0, 0.85, 0.6)); light("AREA", (IX + 4.5, -1.0, 3.2), 120, (0.6, 0.7, 1.0), 2.0, (0, 0, 0))
+
+# ---------------- DETAIL PASS (owner: "0 details, all plain")
+M.update({k: mat(k, *v) for k, v in {"leaf": ((0.03, 0.1, 0.05),), "leaf2": ((0.05, 0.14, 0.07),), "bark": ((0.12, 0.08, 0.05),), "bin": ((0.1, 0.2, 0.12), 0.5), "curtain": ((0.45, 0.2, 0.18),),
+     "pot": ((0.5, 0.25, 0.15),), "mail": ((0.15, 0.2, 0.4), 0.4), "white": ((0.8, 0.8, 0.82),), "poster1": ((0.9, 0.3, 0.2),), "poster2": ((0.2, 0.5, 0.9),), "poster3": ((0.95, 0.8, 0.2),),
+     "pc": ((0.3, 0.9, 1.0), 0.4, 4), "red": ((1.0, 0.05, 0.05), 0.3, 25), "tv": ((0.02, 0.02, 0.03), 0.2), "carpet": ((0.35, 0.12, 0.12),), "cushion": ((0.6, 0.5, 0.3),), "lampshade": ((1.0, 0.85, 0.6), 0.5, 3)}.items()})
+def tree(x, y, s=1.0):
+    cyl((x, y, 1.2 * s), 0.18 * s, 2.4 * s, M["bark"])
+    for k, (r, z) in enumerate(((1.6, 2.8), (1.3, 3.7), (0.9, 4.5))): bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=r * s, location=(x + 0.2 * k, y, z * s)); o = bpy.context.object; o.data.materials.append(M["leaf" if k % 2 else "leaf2"])
+def bush(x, y, r=0.6): bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=r, location=(x, y, r * 0.6)); o = bpy.context.object; o.scale = (1.3, 1, 0.8); o.data.materials.append(M["leaf2"])
+for x, y, sc_ in ((-6, 9, 1.0), (-19, 8.5, 1.2), (18, 9, 1.1), (-5, -9, 0.9), (19, -9, 1.0), (4.0, 15, 1.2)): tree(x, y, sc_)
+for x in (-3.5, -2.3, 2.6, 3.6): bush(x, fy - 0.6, 0.55)
+for x, y in ((6.2, 6.6), (6.9, 6.6)): box((x, y, 0.55), (0.6, 0.6, 1.1), M["bin"]); box((x, y, 1.13), (0.66, 0.66, 0.08), M["bin"])
+cyl((-3.2, 4.6, 0.6), 0.05, 1.2, M["metal"]); box((-3.2, 4.6, 1.3), (0.5, 0.3, 0.32), M["mail"])
+for x in (-0.6, 1.4): box((x, fy - 1.3, 0.5), (0.08, 0.08, 0.8), M["white"])
+box((0.4, fy - 1.3, 0.9), (2.2, 0.08, 0.06), M["white"]); box((-1.1, fy - 0.9, 0.25), (0.4, 0.4, 0.5), M["pot"]); bush(-1.1, fy - 0.9, 0.3)
+box((0, 3.6, 0.07), (3.2, 7.0, 0.02), M["pave"])   # empty driveway (parents' car gone)
+box((-3.0, fy - 0.03, 1.0), (2.6, 0.05, 2.0), M["dark"]); [box((-3.0, fy - 0.05, 0.25 + k * 0.4), (2.5, 0.02, 0.03), M["metal"]) for k in range(5)]   # garage door
+for k in range(4):   # window frames + curtains on our house
+    wx, wz = ((-2.7, 1.4), (2.7, 1.4), (-2.7, 4.0), (2.7, 4.0))[k]
+    box((wx, fy - 0.06, wz), (1.35, 0.04, 1.45), M["white"]); box((wx, fy - 0.08, wz), (1.2, 0.03, 1.3), M["win"] if k == 3 else M["dark"])
+    box((wx - 0.45, fy - 0.1, wz), (0.3, 0.03, 1.3), M["curtain"]); box((wx + 0.45, fy - 0.1, wz), (0.3, 0.03, 1.3), M["curtain"])
+# padlocked gate close-up detail
+box((5.12, 7.2, 1.0), (0.14, 0.3, 0.12), M["metal"]); bpy.ops.mesh.primitive_torus_add(major_radius=0.09, minor_radius=0.025, location=(5.04, 7.2, 1.13), rotation=(0, math.pi / 2, 0)); bpy.context.object.data.materials.append(M["metal"])
+box((5.04, 7.2, 0.96), (0.06, 0.2, 0.18), mat("lock", (0.75, 0.6, 0.2), 0.3))
+for k in range(5): box((5.16, 6.7 + k * 0.25, 0.9), (0.04, 0.2, 1.75), M["fence"])
+# bedroom detail
+box((IX - 6.6, -1.2, 0.75), (0.7, 1.6, 0.06), M["wood"]); box((IX - 6.6, -1.2, 0.38), (0.6, 1.5, 0.74), M["wood"]); box((IX - 6.82, -1.2, 1.25), (0.05, 0.9, 0.55), M["pc"])
+box((IX - 6.0, -1.0, 0.5), (0.5, 0.5, 0.06), M["wood"]); box((IX - 6.0, -1.0, 0.9), (0.5, 0.08, 0.8), M["wood"]); box((IX - 6.0, -1.0, 0.62), (0.45, 0.4, 0.15), M["curtain"])   # chair + clothes
+for k, m in enumerate(("poster1", "poster2", "poster3")): box((IX - 6.88, 2.4 - k * 0.9, 2.1 + 0.1 * (k % 2)), (0.03, 0.6, 0.85), M[m])
+box((IX - 5.0, 4.85, 2.65), (2.2, 0.06, 0.12), M["metal"]); box((IX - 6.0, 4.82, 1.9), (0.45, 0.04, 1.8), M["curtain"]); box((IX - 4.0, 4.82, 1.9), (0.45, 0.04, 1.8), M["curtain"])
+box((IX - 2.3, 3.6, 0.35), (0.6, 0.6, 0.7), M["wood"]); cyl((IX - 2.3, 3.6, 0.95), 0.18, 0.5, M["lampshade"]); light("POINT", (IX - 2.3, 3.6, 1.0), 6, (1.0, 0.8, 0.5))
+for k in range(3): box((IX - 1.0, 4.85, 1.0 + k * 0.5), (1.2, 0.25, 0.04), M["wood"]); box((IX - 1.2 + 0.25 * k, 4.8, 1.15 + k * 0.5), (0.15, 0.15, 0.25), M["poster" + str(k + 1)])
+box((IX - 0.6, 1.5, 0.03), (0.02, 0.9, 0.02), M["lampshade"])   # light strip under the bedroom door (from the hall)
+# living room detail: TV, cushions, shelf with the little camera (red light), picture frames, carpet + banister on stairs
+box((IX + 6.85, -0.5, 1.4), (0.05, 1.8, 1.0), M["tv"]); box((IX + 5.2, -2.3, 0.95), (0.5, 0.25, 0.4), M["cushion"]); box((IX + 4.6, -2.3, 0.95), (0.5, 0.25, 0.4), M["cushion"])
+box((IX + 6.7, 2.0, 1.6), (0.5, 1.2, 0.05), M["wood"]); CAM_BODY = box((IX + 6.65, 2.0, 1.72), (0.16, 0.16, 0.18), M["white"]); box((IX + 6.56, 2.0, 1.74), (0.02, 0.08, 0.08), M["tv"])
+box((IX + 6.56, 2.06, 1.8), (0.02, 0.025, 0.025), M["red"]); light("POINT", (IX + 6.4, 2.06, 1.8), 2, (1, 0.1, 0.1))
+for k in range(9): box((IX + 3.0, -2.6 + k * 0.45, 0.35 + k * 0.32 + 0.01), (1.2, 0.47, 0.02), M["carpet"])
+for k in range(10): box((IX + 2.15, -2.6 + k * 0.45, 0.8 + k * 0.32), (0.05, 0.05, 0.9), M["white"])
+box((IX + 2.15, -0.6, 2.2), (0.08, 4.5, 0.08), M["wood"]).rotation_euler = (math.atan2(0.32, 0.45), 0, 0)
+bpy.ops.object.text_add(location=(IX + 3.0, 2.94, 2.5), rotation=(math.pi / 2, 0, 0)); t = bpy.context.object; t.data.body = "KEEP OUT"; t.data.align_x = "CENTER"; t.data.size = 0.16; t.data.materials.append(M["white"])
+for k in range(3): box((IX + 6.88, -2.2 + k * 1.1, 2.2), (0.03, 0.5, 0.4), M["poster" + str(k + 1)])
+
 # ---------------- world, cameras, render
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (0.02, 0.03, 0.07, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 0.6
 SUN = light("SUN", (0, 0, 10), 0.25, (0.5, 0.6, 1.0), rot=(math.radians(55), 0, math.radians(30)))
@@ -82,4 +125,9 @@ shot("cam_front_on", (-0.6, fy - 0.2, 2.2), (68, 0, 180 + 12), 12, (1280, 720))
 shot("cam_back", (6.4, 13.5, 2.6), (60, 0, 168), 14, (1280, 720))
 shot("cam_front_off", (-0.6, fy - 0.2, 2.2), (68, 0, 180 + 12), 12, (1280, 720), porch_off)
 shot("bedroom", (IX - 1.2, -3.8, 1.5), (82, 0, 25), 20, (1080, 1920))
+shot("house_wide", (0.6, -6.0, 1.5), (86, 0, 3), 30, (1080, 1920))
+shot("gate_close", (4.3, 5.9, 1.25), (85, 0, -40), 28, (1080, 1920))
+shot("cam_sofa", (IX + 6.55, 2.0, 1.75), (75, 0, 125), 13, (1280, 720))
+shot("shelf_cam", (IX + 5.4, 1.4, 1.75), (88, 0, -65), 35, (1080, 1920))
+shot("bedroom_door", (IX - 3.6, 3.3, 1.1), (88, 0, -115), 22, (1080, 1920))
 shot("cam_stairs", (IX + 5.8, -4.4, 2.4), (78, 0, 24), 14, (1280, 720))
