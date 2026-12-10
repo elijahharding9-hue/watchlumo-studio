@@ -287,3 +287,8 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 - Every line must open a new question before the last one is answered ("wait, what, again?"), so viewers cannot leave. Hold the payoff to the end.
 - Leave one thing unexplained for them to wonder about: that is what drives comments and likes.
 - Our weak videos list facts and answer too early (Swap, Same Person). Write scripts as a chain of open loops.
+
+## 51. TODO next week: try Remotion (owner sent a reference, 10 Dec 2026)
+- Remotion = make videos with React code (github.com/remotion-dev/remotion, + remotion skills: best-practices, captions, render). Smoother motion (springs, easing, camera moves) than our per-frame PIL drawing.
+- First test it installs here: npm is allowed, but its headless Chrome download may be blocked by the network allowlist. Free licence for individuals.
+- Plan: re-cut the dire wolf video (REDO_PLAN.md) in Remotion using the existing rendered sets as backgrounds.
