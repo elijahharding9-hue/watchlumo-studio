@@ -278,3 +278,7 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 ## 48. Posting times (owner, 9 Dec 2026)
 - Default slots are 12:30 and 18:30 UK. Never pick another time myself; ask first.
 - IQ update (9 Dec, 27h): 2.0K views (72% above channel norm), avg view 0:43 = 106.4%, retention above 100% the WHOLE video (rewatches), shared more than usual, +3 subs. Best retention ever. "What if you had [power]" + dark Look 2.0 + loop ending = make more.
+
+## 49. Interactive = winner (10 Dec 2026)
+- TikTok: Eyes (blind-spot test, "close your left eye") 3,232 views / 56 likes / 10 comments / 5 saves, 5x the others (Plane 655, 3AM 623, Swap 593, Days Left 576, Same Person 331). YouTube: Days Left 1K in 8h; Swap 188 in 21h; Same Person 61 in 3h.
+- Rule: put a "try this right now" moment in the video (the viewer DOES something), it drives comments + saves. Philosophy/vote-only endings underperform.
