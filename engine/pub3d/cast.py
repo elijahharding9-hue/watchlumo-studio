@@ -76,8 +76,11 @@ def draw(spec, pose, px_h, ss=2):
     if spec["tie"]: d.polygon([P(cx - 14, top + 34), P(cx + 14, top + 34), P(cx + 20, top + 150), P(cx, top + 178), P(cx - 20, top + 150)], fill=spec["tie"], outline=INK, width=lw(4))
     if spec["scarf"]: d.polygon([P(cx - 60, top + 30), P(cx + 60, top + 30), P(cx + 18, top + 110), P(cx + 40, top + 160), P(cx, top + 165), P(cx - 18, top + 110)], fill=spec["scarf"], outline=INK, width=lw(4))
     for j in range(3):
-        if not spec["apron"]: ell(cx + (bw * 0.12 if spec["vest"] else 0), top + 190 + j * 55, 9, 9, fill=(225, 190, 90), outline=INK, width=lw(3))
+        if not spec["apron"] and not spec.get("hoodie"): ell(cx + (bw * 0.12 if spec["vest"] else 0), top + 190 + j * 55, 9, 9, fill=(225, 190, 90), outline=INK, width=lw(3))
     d.rounded_rectangle(body, radius=lw(46), outline=INK, width=lw(8))
+    if spec.get("hoodie"):   # hood + strings
+        d.line([P(cx - 34, top + 40), P(cx - 40, top + 170)], fill=(230, 230, 235), width=lw(8)); d.line([P(cx + 34, top + 40), P(cx + 40, top + 170)], fill=(230, 230, 235), width=lw(8))
+        d.rounded_rectangle([P(cx - bw * 0.3, hip - 130), P(cx + bw * 0.3, hip - 40)], radius=lw(20), outline=INK, width=lw(5))
     for sx, (a_sh, a_el, item) in ((-1, pose.get("L", (10, -14, None))), (1, pose.get("R", (10, -14, None)))):
         if not (sx == 1 and pose.get("arm_front")): arm(sx, a_sh, a_el, item)
     # head
@@ -121,6 +124,9 @@ def draw(spec, pose, px_h, ss=2):
         d.chord([P(hxc - rx * 1.02, hy - ry * 1.12), P(hxc + rx * 1.02, hy - ry * 0.05)], 180, 360, fill=spec["hatc"], outline=INK, width=lw(7))
         for j in range(-2, 3): d.line([P(hxc + j * rx * 0.3, hy - ry * 0.98 + abs(j) * 14), P(hxc + j * rx * 0.33, hy - ry * 0.6)], fill=(225, 215, 185), width=lw(5))
         d.rounded_rectangle([P(hxc - rx * 0.45 + look * 30, hy - ry * 0.66), P(hxc + rx * 1.1 + look * 30, hy - ry * 0.5)], radius=lw(16), fill=shade(spec["hatc"]), outline=INK, width=lw(6))
+    if spec["hat"] == "beanie":
+        d.chord([P(hxc - rx * 1.04, hy - ry * 1.18), P(hxc + rx * 1.04, hy + ry * 0.2)], 180, 360, fill=spec["hatc"], outline=INK, width=lw(7))
+        d.rounded_rectangle([P(hxc - rx * 1.06, hy - ry * 0.5), P(hxc + rx * 1.06, hy - ry * 0.28)], radius=lw(18), fill=tuple(min(255, c + 14) for c in spec["hatc"]), outline=INK, width=lw(6))
     if spec["hat"] == "top":
         d.rounded_rectangle([P(hxc - rx * 0.78, hy - ry * 2.05), P(hxc + rx * 0.78, hy - ry * 0.74)], radius=lw(8), fill=spec["hatc"], outline=INK, width=lw(7))
         d.rectangle([P(hxc - rx * 0.78 + 6, hy - ry * 0.98), P(hxc + rx * 0.78 - 6, hy - ry * 0.84)], fill=(150, 36, 36))

@@ -68,3 +68,4 @@
 - 2026-12-08 Are You Even The Same Person You Were At 5? (philosophical, IQ dark look, 30.6s) - made, planned Fri
 - 2026-12-09 What If You Could Swap Lives With Anyone For 24 Hours? (IQ format, owner-shaped simple script, ends 'comment 1-5', 35.2s) - made, not scheduled
 - 2026-12-10 They Brought Back An Extinct Animal (dire wolves, trending; FIRST video in the new 3D-sets + 2D-cast look, engine/pub3d/dw.py; 38.9s) - made, not scheduled
+- 2026-12-10 Motion Detected Part 1 (Nightmare-POV style test: phone POV, CCTV, A/B choice; engine/pub3d/nmcomp.py + house.py; 70s) - made, not scheduled
