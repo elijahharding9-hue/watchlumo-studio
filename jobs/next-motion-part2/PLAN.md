@@ -6,7 +6,7 @@ BUILD RULES (owner, 12 Dec 01:44):
 - Open with a recap: "You guys picked A" plus quick shots of what happened in Part 1, then go straight into Part 2.
 - LOCK FIRST: script, character/set test stills, shot flow, length. Owner says "locked", then build. Start when his usage resets.
 
-DRAFT SCRIPT v2:
+OLD DRAFT (replaced by script.txt, LOCKED 13 Dec):
 Last time… you were home alone at 2:47am. Your cameras kept detecting motion. Then your mom texted… "We don't have a camera in the living room." And you guys picked A. Hide under the bed… and call 911.
 You slide under the bed and dial. "911, what's your emergency?" You whisper, "Someone's in my house." "Stay on the line. Officers are four minutes away. Is the person still in the living room?"
 You open the camera. The living room's empty.
