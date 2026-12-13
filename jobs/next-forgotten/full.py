@@ -61,15 +61,19 @@ def photo(t, mode, w=760, h=560):
     """mode 'family': mom, brother, dad - and a fading dotted outline of you closing up.  mode 'gran': her two kids with a sticky note."""
     p = Image.new("RGBA", (w, h), (170, 215, 240, 255)); d = ImageDraw.Draw(p); d.rectangle([0, h * 0.62, w, h], fill=(110, 180, 90))
     d.ellipse([w - 170, 40, w - 70, 140], fill=(255, 225, 120))
-    if mode == "family":
-        gap = 1 - ease((t - 0.6) / 1.1) if t > 0.6 else 1.0
+    if mode in ("family", "erase"):
+        gap = 1 - ease((t - 0.6) / 1.1) if (t > 0.6 and mode == "family") else 1.0
         xs = [w * 0.2 + (1 - gap) * w * 0.08, w * 0.5, w * 0.8 - (1 - gap) * w * 0.08]; who = ["mom", "bro", "dad"]
+        if mode == "erase":
+            gap = 1.0; fade = ease(t / 1.2)
+            im, ax, ay = fig("kid", dict(L=DOWN, R=DOWN, mood="o", eyes="wide", brow=1), 300); solid = im.copy(); solid.putalpha(im.getchannel("A").point(lambda v: int(v * (1 - fade))))
+            p.alpha_composite(solid, (int(w * 0.36 - ax), int(h * 0.95 - ay)))
         if gap > 0.02:   # dotted outline where you used to stand
             im, ax, ay = fig("kid", dict(L=DOWN, R=DOWN, mood="smile"), 300); sil = im.getchannel("A").filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 60 else 0).filter(ImageFilter.MaxFilter(5))
             ghost = Image.new("RGBA", im.size, (255, 255, 255, 0)); ghost.putalpha(sil.point(lambda v: int(v * 0.9 * gap)))
             p.alpha_composite(ghost, (int(w * 0.36 - ax), int(h * 0.95 - ay)))
         xs = [w * 0.17 + (1 - gap) * w * 0.12, w * 0.55 - (1 - gap) * w * 0.07, w * 0.82 - (1 - gap) * w * 0.1]
-    else:
+    if mode == "gran":
         xs = [w * 0.33, w * 0.67]; who = ["mom", "uncle"]
     for x, wh in zip(xs, who):
         im, ax, ay = fig(wh, dict(L=DOWN, R=DOWN, mood="smile"), 300 if wh != "bro" else 300); p.alpha_composite(im, (int(x - ax), int(h * 0.95 - ay)))
@@ -105,8 +109,8 @@ def sE(t, dur):   # 'Get out of my house' - you, terrified
     return grade(o, 0.0)
 def sF(t, dur):   # little brother looks straight through you
     b = KIT.copy(); w = math.sin(t * 14)
-    place(b, "bro", dict(L=DOWN, R=("ik", (70.0, 150.0), "mug"), mood="flat", look=0.8, eyes="dot"), 660, 1400, 640)
-    place(b, "kid", dict(L=DOWN, R=("ik", (300.0 + 30 * w, 20.0 + 20 * w), None), mood="o", brow=1, look=0.6), 380, 1440, 640)
+    place(b, "bro", dict(L=DOWN, R=("ik", (70.0, 150.0), "mug"), mood="flat", look=0.8, eyes="dot"), 680, 1400, 640)
+    place(b, "kid", dict(L=DOWN, R=("ik", (190.0 + 25 * w, 30.0 + 15 * w), None), mood="o", brow=1, look=0.6), 470, 1440, 640)
     o = crop(b.convert("RGB"), lerp(500, 540, ease(t / dur)), 1080, lerp(0.62, 0.55, ease(t / dur)), t); d = ImageDraw.Draw(o)
     return grade(o, 0.0)
 def sG(t, dur): return grade(N.hand_phone(PHONE_BG, scr_chats(6, t), t, tilt=-2), 0.0)
@@ -120,12 +124,31 @@ WALL = ImageEnhance.Brightness(blur_of(KIT, 600, 700, 0.5, 10)).enhance(0.95)
 def wallphoto(t, mode, z0, z1, dur, cx=540, cy=820):
     o = WALL.copy().convert("RGBA"); fr = photo(t, mode); o.alpha_composite(fr, (int(540 - fr.width / 2), int(820 - fr.height / 2)))
     return crop(o.convert("RGB"), cx, cy, 1 / lerp(z0, z1, ease(t / dur)), t)
+def hookA(t, dur):   # HOOK: you being erased from your own family photo
+    o = wallphoto(t, "erase", lerp(3.0, 2.3, ease(t / 0.35)), 2.3, 1, cx=440, cy=880); d = ImageDraw.Draw(o)
+    d.rounded_rectangle([110, 150, 970, 300], radius=26, fill=(0, 0, 0)); d.text((540, 225), "NOBODY REMEMBERS YOU", font=F(64), fill=YELLOW, anchor="mm")
+    return grade(o, 0.0)
+def hookB(t, dur):   # HOOK alt: mom screaming at you
+    o = sC(t + 0.3, 1.28); d = ImageDraw.Draw(o); d.rounded_rectangle([110, 150, 970, 300], radius=26, fill=(0, 0, 0)); d.text((540, 225), "NOBODY REMEMBERS YOU", font=F(64), fill=YELLOW, anchor="mm"); return o
+def hookC(t, dur):   # HOOK: mom screaming at you while you glitch out of existence in the foreground
+    o = close(BED, "mom", dict(L=DOWN, R=DOWN, mood="o", eyes="wide", brow=1, look=0.3), t, 0.95, 1.05, dur, x=760, face_y=640).convert("RGBA")
+    im, ax, ay = fig("kid", dict(L=DOWN, R=DOWN, mood="o", eyes="wide", brow=1, look=-0.3), 2600)
+    fade = ease((t - 0.15) / 0.45) if t > 0.15 else 0.0; flick = 0.2 if (t > 0.1 and int(t * 16) % 3 == 0 and fade < 0.95) else 1.0
+    a = im.getchannel("A").point(lambda v: int(v * (1 - fade) * flick)); edge = im.getchannel("A").filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(7)).point(lambda v: 255 if v > 60 else 0)
+    kid = im.copy(); kid.putalpha(a); ol = Image.new("RGBA", im.size, (255, 255, 255, 0)); ol.putalpha(edge.point(lambda v: int(v * min(1, fade * 1.5))))
+    dx = int(12 * math.sin(t * 50)) if int(t * 14) % 3 == 0 else 0
+    for layer in (kid, ol): o.alpha_composite(layer, (int(260 - ax) + dx, int(2900 - ay)))
+    o = o.convert("RGB"); d = ImageDraw.Draw(o)
+    for k in range(8): ang = k * math.pi / 4 + 0.2; d.line([(760 + 380 * math.cos(ang), 520 + 380 * math.sin(ang)), (760 + 470 * math.cos(ang), 520 + 470 * math.sin(ang))], fill=(255, 255, 255), width=14)
+    o = o.transform(o.size, Image.AFFINE, (1, 0, 14 * math.sin(t * 61), 0, 1, 10 * math.cos(t * 57)), Image.BICUBIC)
+    d = ImageDraw.Draw(o); d.rounded_rectangle([110, 150, 970, 300], radius=26, fill=(0, 0, 0)); d.text((540, 225), "NOBODY REMEMBERS YOU", font=F(64), fill=YELLOW, anchor="mm")
+    return grade(o, 0.0)
 def sK(t, dur): return grade(wallphoto(0, "family", 1.2, 1.4, dur), 0.05)
 def sL(t, dur): return grade(wallphoto(0, "family", 1.45, 1.6, dur), 0.05)
 def sM(t, dur): return grade(wallphoto(t, "family", 1.6, 1.75, dur, cx=520, cy=840), 0.05)
 def sN(t, dur):   # you walk to the one place you've got left (towards camera, grade warms)
     b = TOWN.copy(); u = ease(t / dur)
-    place(b, "kid", S.walkp(t, dict(look=0.0, mood="frown", brow=1)), 540, lerp(1500, 1700, u), lerp(430, 600, u))
+    sw = math.sin(t * 9); place(b, "kid", dict(step=sw * 1.2, bob=abs(sw) * -14, L=(12 + 8 * sw, -12, None), R=(12 - 8 * sw, -12, None), look=0.0, mood="frown", brow=1), 540, lerp(1500, 1700, u), lerp(430, 600, u))
     return grade(crop(b.convert("RGB"), 540, lerp(1250, 1350, u), lerp(0.75, 0.6, u), t), lerp(0.2, 0.8, u))
 def sO(t, dur): return grade(crop(DC.convert("RGB"), 540, lerp(1100, 1000, ease(t / dur)), lerp(1.0, 0.85, ease(t / dur)), t), 1.0)
 def sP(t, dur):   # the grandma who forgets everyone
@@ -148,7 +171,7 @@ def door_scene(t, open_amt, gran_pose=None, kid=False, kid_pose=None):
     if kid: place(b, "kid", kid_pose, 180, 1900, 1000, light=(255, 236, 205))
     return b
 def sS(t, dur):   # she opens the door
-    o = door_scene(t, ease((t - 0.2) / 0.8), dict(L=("ik", (-160.0, 80.0), None), R=DOWN, mood="flat", look=-0.2, brow=1))
+    o = door_scene(t, ease((t - 0.2) / 0.8), dict(L=DOWN, R=DOWN, mood="flat", look=-0.2, brow=1))
     return grade(crop(o.convert("RGB"), 560, lerp(1080, 1040, ease(t / dur)), lerp(0.95, 0.85, ease(t / dur)), t), 1.0)
 def sT(t, dur):   # looks at you for a long time
     eyes = "blink" if 1.2 < t < 1.32 else "dot"
@@ -190,8 +213,8 @@ def planet(t, glow, zoom=1.0):
 def sW(t, dur): return planet(t, ease((t - 0.8) / 0.8), lerp(1.0, 1.15, ease(t / dur)))
 def hug(t, s0, s1, dur):
     b = DO.copy()
-    place(b, "gran", dict(L=("ik", (180.0, 200.0), None), R=("ik", (-40.0, 230.0), None), mood="smile", eyes="blink", look=-0.3), 600, 1600, 820, light=(255, 236, 205))
-    place(b, "kid", dict(L=("ik", (-150.0, 120.0), None), R=("ik", (170.0, 120.0), None), mood="smile", eyes="blink", look=0.4), 470, 1640, 700, light=(255, 236, 205))
+    place(b, "gran", dict(L=("ik", (-120.0, 110.0), None), R=DOWN, mood="smile", eyes="blink", look=-0.3), 620, 1600, 820, light=(255, 236, 205))
+    place(b, "kid", dict(L=DOWN, R=("ik", (115.0, 175.0), None), mood="smile", eyes="blink", look=0.4), 500, 1640, 700, light=(255, 236, 205))
     return crop(b.convert("RGB"), 540, 1150, lerp(s0, s1, ease(t / dur)), t)
 def sX(t, dur):
     if t < 0.45: k = t / 0.45; o = planet(t, 1.0, lerp(1.15, 6.0, ease(k))); return Image.blend(o, Image.new("RGB", o.size, (255, 230, 170)), max(0, (k - 0.6) / 0.4))
@@ -222,15 +245,16 @@ KEY = {"wake", "tomorrow", "nobody", "earth", "exist", "mom", "screams", "who", 
 CAP_TOP = {sB, sD, sF, sN, sX, sV2}
 CAP_LOW = {sK, sL, sM, sQ}
 def caption(o, T, fn=None):
-    if T >= T_Z or T > W[-1][2] + 0.3: return
+    if T >= T_Z or T > W[-1][2] + 0.3 or fn is hookC: return
     i = max([k for k, w in enumerate(W) if w[1] <= T + 0.02] or [0]); g = GOF[i]
     if T > W[g[-1]][2] + 0.1 and (i + 1 >= len(W) or T < W[i + 1][1]): return
     d = ImageDraw.Draw(o); f = F(88); txt = [W[k][0].upper().strip('".,?!').replace("...", "") for k in g]
     while sum(d.textlength(x + " ", font=f) for x in txt) > 960 and f.size > 50: f = F(f.size - 4)
     ws = [d.textlength(x + " ", font=f) for x in txt]; x = OW / 2 - (sum(ws) - d.textlength(" ", font=f)) / 2
     for w_, wd in zip(txt, ws):
-        d.text((x, 300 if fn in CAP_TOP else 1640 if fn in CAP_LOW else 1230), w_, font=f, fill=YELLOW if w_.lower() in KEY else (255, 255, 255), anchor="lm", stroke_width=9, stroke_fill=(0, 0, 0)); x += wd
+        d.text((x, 400 if fn is hookC else 300 if fn in CAP_TOP else 1640 if fn in CAP_LOW else 1230), w_, font=f, fill=YELLOW if w_.lower() in KEY else (255, 255, 255), anchor="lm", stroke_width=9, stroke_fill=(0, 0, 0)); x += wd
 def frame(T):
+    if T < D.T1: o = hookC(T, D.T1).convert("RGB"); return o
     if T < STARTS[1]: return D.frame(T)
     i = max(k for k, s0 in enumerate(STARTS) if s0 <= T); s0 = STARTS[i]; s1 = STARTS[i + 1] if i + 1 < len(STARTS) else END; fn = SHOTS[i][1]
     o = fn(T - s0, s1 - s0).convert("RGB")
