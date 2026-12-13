@@ -72,3 +72,4 @@
 - 2026-12-10 | The Shadow Rule (story, warm low-poly + 2D cast, 99s) | built, not posted yet
 - 2026-12-13 | Motion Detected Part 2 (first full 3D blocky build, 46s, A/B ending -> Part 3) | posted by owner 13 Dec ~19:45
 - 2026-12-13 | Nobody Remembers You (owner-locked script, Nightmare-style engine, cold->warm, 49.7s) | v4 sent; owner will post; visuals judged weak
+- 2026-12-13 | Motion Detected Part 3 FINAL (series ends; copy of you, camera hub, 'we never bought any cameras'; 88.7s, hook scored 6/10 then tweaked) | built, sent to owner
