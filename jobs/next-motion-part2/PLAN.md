@@ -1,3 +1,9 @@
+# LOCKED LOOK for Motion Detected (owner, 13 Dec 19:52): the NIGHTMARE POV style (jobs/next-nightmare/BRIEF.md)
+Low-poly 3D night sets (Blender) + a SIMPLE 2D CARTOON character (round tan head, beanie, dark hoodie, dot eyes; shock = big round eyes + open mouth),
+phone POV shots with real-looking UI, glowing eyes as the threat, yellow PART badge, 2-3 word captions with the keyword in yellow, slow creeping camera.
+NOT blocky Roblox-style 3D characters (Part 2 used those by mistake; the owner rejected them).
+Part 3 = this look. Part 1's engine (engine/pub3d nmcomp.py + house.py) is the starting point, upgraded with Part 2's camera movement and shot-per-line rules.
+
 # Motion Detected Part 2 (DRAFT, not locked)
 Part 1 stats (12 Dec, 5h47m after posting): 884 views, 68.2% average viewed, 19 likes, 15 comments. The A/B ending drives comments. Viewers voted A (hide under the bed + call 911).
 

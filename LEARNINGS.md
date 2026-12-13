@@ -301,3 +301,5 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 53. Shadow Rule v1 (10 Dec): owner said the 2D cast looked pasted ON TOP of the 3D sets, not inside them, and the grade, booms and drones made it feel horror instead of the warm 'in my town' vibe. Next time either go fully 3D (blocky cast built in Blender, same light) or fully flat 2D, and keep stories like this bright and cosy: daylight, saturated colour, soft music, no horror stings.
 
 54. Motion Detected Part 2 (13 Dec): first full 3D blocky build (Blender boxes, dark night lighting, under-bed). Owner: 'not that good, the visual style isn't what I wanted'. It took about 6 hours of renders. Lesson: lock the LOOK against his reference with a side-by-side BEFORE building anything long. Don't assume 'blocky 3D' = what he means.
+
+55. LOCKED (13 Dec): the Motion Detected series = Nightmare POV look (low-poly 3D sets + simple 2D round-head cartoon kid). NEVER blocky Roblox cubes unless the owner asks by name. When he says 'like the vid', ask WHICH vid before building.
