@@ -180,6 +180,8 @@ def face(ctx, A, hx, hy, hr, st, exp, hc):
             A.ell(ex, ey, er * 1.25, er * 1.55, (1, 1, 1))
             A.ell(ex, ey + er * 0.1, er * pupil, er * pupil * 1.15, INKF, ol=False)
             A.ell(ex + er * pupil * 0.35, ey - er * pupil * 0.3, er * 0.16, er * 0.16, (1, 1, 1), ol=False)
+            if st.get("lashes"):
+                stroke(lambda: (ctx.move_to(ex + sgn * er * 0.95, ey - er * 1.1), ctx.line_to(ex + sgn * er * 1.45, ey - er * 1.45)), 5, INKF)
     def stroke(fn, w=5, col=MOUTH):
         ctx.set_source_rgb(*col); ctx.set_line_width(w); ctx.set_line_cap(cairo.LINE_CAP_ROUND); fn(); ctx.stroke()
     my = hy + hr * 0.5
@@ -211,7 +213,7 @@ def face(ctx, A, hx, hy, hr, st, exp, hc):
         A.shape(lambda c: (c.move_to(dx, dy - hr * 0.2), c.curve_to(dx + hr * 0.13, dy, dx + hr * 0.12, dy + hr * 0.14, dx, dy + hr * 0.14),
                            c.curve_to(dx - hr * 0.12, dy + hr * 0.14, dx - hr * 0.13, dy, dx, dy - hr * 0.2), c.close_path()), hexc("#8fd8ff"))
     elif exp == "shocked":
-        wide_eyes(0.3); brows(-22, -18)
+        wide_eyes(0.3); brows(*((-10, -8) if st.get("lashes") else (-22, -18)))
         A.ell(hx, my + hr * 0.06, hr * 0.14, hr * 0.2, MOUTH)
     elif exp == "sad":
         for sgn in (-1, 1):   # droopy lids: inner end high, outer end low
