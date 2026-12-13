@@ -319,3 +319,5 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 - Done so far: main kid, mom. Kid variety (hair: messy/curly/long/buzz/spiky/bun; outfits: hoodie/tee/jacket) exists for background kids.
 - NO fixed main characters (owner, 13 Dec 2026). The kit is a world/cast pool: any kid, woman or man can lead a video depending on the story. "Main kid" and "mom" are just the first builds, not stars.
 - Bodies so far: kid, woman, man (each with hair/outfit/skin variety). Every body type must end up with front faces, side faces, walk and run for ALL its looks.
+- Old people never run (they hurry: faster shuffle + lean + cane). Babies crawl. Kids/adults run. (owner, 13 Dec 2026)
+- Cast done: kids (6 looks), young kids 5-10 (4), women (6), men (6), grandma/grandad, babies (4, sit + crawl), pets (dog, cat). All have the shared 5 expressions; everyone walks/runs (side.py).

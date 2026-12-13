@@ -116,7 +116,7 @@ def side_head(ctx, A, hx, hy, st, exp="idle"):
     def stroke(fn, w=5, col=MOUTH):
         ctx.set_source_rgb(*col); ctx.set_line_width(w); ctx.set_line_cap(cairo.LINE_CAP_ROUND); fn(); ctx.stroke()
     def brow(back_dy, front_dy):     # + = down; front end is the inner (nose) end
-        if st.get("lashes"):
+        if st.get("lashes") or st.get("softbrow"):
             o_ = A.ol; A.ol = 0
             A.limb([(hx + hr * 0.3, hy - hr * 0.18 + back_dy), (hx + hr * 0.5, hy - hr * 0.27 + (back_dy + front_dy) / 2), (hx + hr * 0.7, hy - hr * 0.22 + front_dy)], 7, dark(bc, 0.8))
             A.ol = o_

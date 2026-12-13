@@ -66,3 +66,46 @@ if __name__ == "__main__":
         c.set_source_rgb(0.1, 0.1, 0.15); c.select_font_face("Poppins", 0, 1); c.set_font_size(26)
         e = c.text_extents(lab); c.move_to(i * 300 + 150 - e[2] / 2, 540); c.show_text(lab)
     out.write_to_png("/home/claude/Babies.png")
+
+# ---------------- crawling (side view, facing right) ----------------
+def baby_crawl(ctx, st, x, gy, t, exp="happy", per=0.9):
+    """Hands-and-knees crawl. Diagonal gait: near arm moves with the far leg."""
+    from side_face import side_head
+    A = Art(ctx, st["ol"], st["olc"]); sk, top = st["skin"], st["top"]
+    ph = 2 * math.pi * t / per
+    bob = 4 * math.cos(2 * ph)
+    sh = (x + 40, gy - 96 - bob); hip = (x - 52, gy - 84 - bob)
+    def arm(p, near):
+        s_ = math.sin(ph + p); lift = 14 * max(0.0, math.cos(ph + p))
+        hand = (sh[0] + 26 * s_ + 6, gy - 10 - lift)
+        el = ((sh[0] + hand[0]) / 2 + 8, (sh[1] + hand[1]) / 2)
+        col = top if near else dark(top, 0.85)
+        A.limb([sh, el, hand], 26, col); A.ell(hand[0] + 6, hand[1] + 2, 15, 12, sk if near else dark(sk, 0.9))
+    def leg(p, near):
+        s_ = math.sin(ph + p); lift = 10 * max(0.0, math.cos(ph + p))
+        knee = (hip[0] + 22 * s_ + 4, gy - 14 - lift)
+        foot = (knee[0] - 56, gy - 22 - lift * 0.5)
+        col = top if near else dark(top, 0.85)
+        A.limb([hip, knee, foot], 32, col)
+        A.ell(foot[0] - 8, foot[1], 16, 12, col if st.get("footed", True) else (sk if near else dark(sk, 0.9)))
+    arm(math.pi, False); leg(0.0, False)
+    A.ell(x - 6, gy - 96 - bob, 76, 46, top)                              # body (horizontal)
+    A.ell(x - 70, gy - 86 - bob, 34, 30, top)                             # nappy bump
+    leg(math.pi, True)
+    hr = st["head"] * 0.72
+    hs = dict(st); hs["head"] = hr; hs["side_hair"] = "none"
+    hx, hy = x + 108, gy - 160 - bob
+    side_head(ctx, A, hx, hy, hs, exp)
+    bh = st.get("bhair", "curl")
+    if bh == "tuft":
+        A.poly([(hx - hr * 0.4, hy - hr * 0.85), (hx - hr * 0.2, hy - hr * 1.25), (hx, hy - hr * 0.95), (hx + hr * 0.2, hy - hr * 1.2), (hx + hr * 0.35, hy - hr * 0.9)], st["hair"], smooth=True)
+    elif bh == "curl":
+        ctx.set_source_rgb(*st["olc"]); ctx.set_line_width(st["ol"] + 4); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        def path(): ctx.move_to(hx, hy - hr * 0.95); ctx.curve_to(hx - 6, hy - hr * 1.35, hx + 26, hy - hr * 1.35, hx + 18, hy - hr * 1.12); ctx.curve_to(hx + 12, hy - hr * 1.02, hx + 2, hy - hr * 1.1, hx + 6, hy - hr * 1.18)
+        path(); ctx.stroke(); ctx.set_source_rgb(*st["hair"]); ctx.set_line_width(8); path(); ctx.stroke()
+    elif bh == "bow":
+        bc = hexc(st.get("bow", "#ff6fb0"))
+        for sg in (-1, 1):
+            A.poly([(hx, hy - hr * 0.95), (hx + sg * hr * 0.35, hy - hr * 1.15), (hx + sg * hr * 0.35, hy - hr * 0.75)], bc)
+        A.ell(hx, hy - hr * 0.95, hr * 0.12, hr * 0.12, bc)
+    arm(0.0, True)
