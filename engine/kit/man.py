@@ -67,7 +67,7 @@ def man(ctx, st, exp="idle"):
         for sg in (-1, 1):
             A.poly([T(sg * 46, 2), T(sg * 20, 4), T(sg * 24, 50)], dark(top, 0.85))
     # head
-    hx, hy = cx + 2, bt - hr * 0.88
+    hx, hy = cx + 2, bt - hr * 0.88 + (hr * 0.2 if st.get("old") else 0)
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
     A.ell(hx - hr * 0.97, hy + 8, hr * 0.16, hr * 0.21, sk); A.ell(hx + hr * 0.97, hy + 8, hr * 0.16, hr * 0.21, sk)
     A.ell(hx, hy, hr, hr * st["hsq"], sk)
@@ -101,6 +101,10 @@ def man(ctx, st, exp="idle"):
     elif bd == "tache":
         A.poly([P(-0.36, 0.48), P(-0.1, 0.38), P(0, 0.42), P(0.1, 0.38), P(0.36, 0.48), P(0.2, 0.52), P(0, 0.48), P(-0.2, 0.52)], hc, smooth=True)
     face(ctx, A, hx, hy + hr * (0.04 if bd != "tache" else 0.12), hr, st, exp, hc)
+    if st.get("old"):
+        from old import wrinkles; wrinkles(ctx, hx, hy, hr, st)
+    if st.get("cap"):
+        from old import flat_cap; flat_cap(A, hx, hy, hr, hexc(st["cap"]))
     if st.get("glasses"):
         er = hr * st["eye"]
         for sg in (-1, 1):
@@ -108,6 +112,8 @@ def man(ctx, st, exp="idle"):
             ctx.set_source_rgb(*hexc(st.get("glasses_col", "#1d1b33"))); ctx.set_line_width(6); ctx.stroke()
         ctx.move_to(hx - hr * 0.36 + er * 1.9, hy + hr * 0.1); ctx.line_to(hx + hr * 0.36 - er * 1.9, hy + hr * 0.1); ctx.stroke()
     ctx.restore()
+    if st.get("cane"):
+        from old import cane; cane(A, (cx + 100, hip_y + 70), g + 6, sk, lw)
 
 if __name__ == "__main__":
     out = cairo.ImageSurface(cairo.FORMAT_RGB24, 600, 1000); c = cairo.Context(out)

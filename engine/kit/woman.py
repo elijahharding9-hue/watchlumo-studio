@@ -19,7 +19,7 @@ def mom(ctx, st, exp="idle"):
     A = Art(ctx, st["ol"], st["olc"]); g = 960; cx = 300
     hr = st["head"]; lw = st["limb"]; sk = st["skin"]; top = st["top"]; pants = st["pants"]; hc = st["hair"]
     hip_y = g - st["leg"]; bt = hip_y - st["torso"]
-    hx, hy = cx + 2, bt - hr * 0.9
+    hx, hy = cx + 2, bt - hr * 0.9 + (hr * 0.2 if st.get("old") else 0)
     P = lambda a, b: (hx + hr * a, hy + hr * b)
     hs = st.get("whair", "shoulder"); outfit = st.get("woutfit", "jumper")
     if hs == "shoulder":
@@ -98,7 +98,17 @@ def mom(ctx, st, exp="idle"):
                 P(0.8, -0.4), P(0.3, -0.42), P(-0.1, -0.22), P(-0.5, -0.4), P(-0.86, -0.3)], hc, smooth=True)
     A.ell(hx + hr * 0.3, hy - hr * 0.82, hr * 0.3, hr * 0.08, tuple(min(1, v * 1.35) for v in hc), ol=False)
     face(ctx, A, hx, hy + hr * 0.04, hr, st, exp, hc)
+    if st.get("old"):
+        from old import wrinkles; wrinkles(ctx, hx, hy, hr, st)
+    if st.get("glasses"):
+        er = hr * st["eye"]
+        for sg in (-1, 1):
+            ctx.save(); ctx.translate(hx + sg * hr * 0.36, hy + hr * 0.12); ctx.scale(er * 1.9, er * 1.7); ctx.arc(0, 0, 1, 0, 6.3); ctx.restore()
+            ctx.set_source_rgb(*hexc(st.get("glasses_col", "#1d1b33"))); ctx.set_line_width(6); ctx.stroke()
+        ctx.move_to(hx - hr * 0.36 + er * 1.9, hy + hr * 0.1); ctx.line_to(hx + hr * 0.36 - er * 1.9, hy + hr * 0.1); ctx.stroke()
     ctx.restore()
+    if st.get("cane"):
+        from old import cane; cane(A, (cx + 84, hip_y + 74), g + 4, sk, lw)
 
 if __name__ == "__main__":
     from styles import kid
