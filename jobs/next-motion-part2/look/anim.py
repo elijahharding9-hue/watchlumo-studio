@@ -21,17 +21,21 @@ def pose_B(t):
         u = t / 0.25; YOU.location = (x0, y0, 0.62); YOU.rotation_euler = (0, 0, R(90)); PY["neck"].rotation_euler = (0, 0, R(-25 * u))
         for nm, s in (("L", 1), ("R", -1)): PY["arm" + nm].rotation_euler = (R(-20 * u), R(s * 10), 0)
         for nm in ("L", "R"): PY["leg" + nm].rotation_euler = (0, 0, 0)
-    elif t < 0.7:     # drop to the floor, falling forward onto hands
-        u = ease((t - 0.25) / 0.45); YOU.location = (x0 + 0.15 * u, y0, lerp(0.62, 0.14, u)); YOU.rotation_euler = (R(90 * u), 0, R(90))
-        PY["neck"].rotation_euler = (R(-40 * u), 0, R(-25 * (1 - u)))
-        for nm in ("L", "R"): PY["arm" + nm].rotation_euler = (R(lerp(-20, -150, u)), 0, 0)
-        for nm, s in (("L", 1), ("R", -1)): PY["leg" + nm].rotation_euler = (R(-30 * math.sin(u * math.pi)), 0, 0)
-    else:             # slide backwards under the bed with a little wiggle
-        u = ease((t - 0.7) / 1.0); w = math.sin(t * 18) * (1 - u)
-        YOU.location = (lerp(x0 + 0.15, BX - 0.45, u), y0 + 0.03 * w, 0.14); YOU.rotation_euler = (R(90), R(4 * w), R(90))
-        PY["neck"].rotation_euler = (R(-40 - 10 * u), 0, R(6 * w))
-        for nm, s in (("L", 1), ("R", -1)): PY["arm" + nm].rotation_euler = (R(-150 + 12 * s * w), 0, 0)
-        for nm, s in (("L", 1), ("R", -1)): PY["leg" + nm].rotation_euler = (R(10 * s * w), 0, 0)
+    elif t < 0.7:     # quick drop: knees first, arms reach out to catch the floor, then belly down
+        u = ease((t - 0.25) / 0.45); k = math.sin(min(1, u * 1.6) * math.pi / 2)
+        YOU.location = (x0 + 0.18 * u, y0, lerp(0.62, 0.14, u ** 0.7)); YOU.rotation_euler = (R(90 * u ** 1.4), 0, R(90))
+        PY["neck"].rotation_euler = (R(-45 * u), 0, R(-25 * (1 - u)))
+        for nm in ("L", "R"): PY["arm" + nm].rotation_euler = (R(lerp(-20, -95, k) if u < 0.8 else lerp(-95, -60, (u - 0.8) / 0.2)), 0, 0)
+        for nm in ("L", "R"): PY["leg" + nm].rotation_euler = (R(-90 * u ** 1.4 * (1 - u) * 1.3), 0, 0)
+    else:             # army-crawl backwards under the bed: 4 pushes, alternating arms and legs, body rocks
+        tt = t - 0.7; steps = 4; dur = 1.1; ph = min(steps, tt / dur * steps); i = int(ph); f = ph - i
+        prog = (i + ease(min(1, f * 1.6))) / steps if ph < steps else 1.0; side = 1 if i % 2 == 0 else -1; push = math.sin(min(1, f) * math.pi) if ph < steps else 0
+        YOU.location = (lerp(x0 + 0.18, BX - 0.45, prog), y0, 0.14 + 0.025 * push); YOU.rotation_euler = (R(90), R(7 * side * push), R(90))
+        PY["neck"].rotation_euler = (R(-45 - 5 * push), 0, R(4 * side * push))
+        PY["armL"].rotation_euler = (R(-60 - 50 * push * (side > 0) - 15 * (side < 0) * push), 0, R(-10)); PY["armR"].rotation_euler = (R(-60 - 50 * push * (side < 0) - 15 * (side > 0) * push), 0, R(10))
+        PY["legL"].rotation_euler = (R(25 * push * (side > 0)), 0, 0); PY["legR"].rotation_euler = (R(25 * push * (side < 0)), 0, 0)
+        if ph >= steps:
+            for nm in ("L", "R"): PY["arm" + nm].rotation_euler = (R(-150), 0, 0)
     set_face(FS); place_phone(0.0 if t > 0.7 else -5)
 def cam_set(loc, rot, lens):
     sc.camera.location = loc; sc.camera.rotation_euler = tuple(R(a) for a in rot); sc.camera.data.lens = lens
@@ -43,6 +47,7 @@ if "B" in SHOTS:
     N = int(1.8 * FPS)
     for f in range(N):
         if FR and str(f) not in FR.split(","): continue
+        if os.path.exists(f"{D}/fB/{f:04d}.png"): continue
         t = f / FPS; pose_B(t); u = ease(t / 1.8)
         cl = L3((3.9, 0.45, 1.3), (3.1, 0.9, 0.3), u); tx = YOU.location[0] + 0.3; ty = BY - 0.15
         yaw = math.degrees(math.atan2(-(tx - cl[0]), ty - cl[1])); cam_set(cl, (lerp(72, 87, u), 0, yaw), lerp(18, 22, u))
