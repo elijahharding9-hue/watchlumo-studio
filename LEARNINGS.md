@@ -317,3 +317,5 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 - Show only the thing being worked on. Don't show other characters next to it unless asked.
 - The face in any shot must match what's happening (scared when chased, etc).
 - Done so far: main kid, mom. Kid variety (hair: messy/curly/long/buzz/spiky/bun; outfits: hoodie/tee/jacket) exists for background kids.
+- NO fixed main characters (owner, 13 Dec 2026). The kit is a world/cast pool: any kid, woman or man can lead a video depending on the story. "Main kid" and "mom" are just the first builds, not stars.
+- Bodies so far: kid, woman, man (each with hair/outfit/skin variety). Every body type must end up with front faces, side faces, walk and run for ALL its looks.

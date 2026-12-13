@@ -31,9 +31,14 @@ def man(ctx, st, exp="idle"):
         A.poly([(fx - sg * 28, g - 34), (fx + sg * 14, g - 36), (fx + sg * 52, g - 8), (fx + sg * 52, g + 4), (fx - sg * 34, g + 4), (fx - sg * 34, g - 14)], st["shoe"], smooth=True)
         A.poly([(fx - sg * 36, g), (fx + sg * 54, g), (fx + sg * 54, g + 10), (fx - sg * 36, g + 10)], st["sole"])
     # arms
+    outfit = st.get("moutfit", "jumper")
     for sg, col in ((-1, top), (1, dark(top, 0.92))):
         sh = (cx + sg * 84, bt + 58); el = (cx + sg * 96, bt + st["torso"] * 0.6); hd = (cx + sg * 100, hip_y + 70)
-        A.limb([sh, el, hd], lw, col)
+        if outfit == "tee":
+            A.limb([sh, el, hd], lw * 0.9, sk if sg < 0 else dark(sk, 0.95))
+            A.limb([sh, (cx + sg * 92, bt + 112)], lw + 10, col)
+        else:
+            A.limb([sh, el, hd], lw, col)
         A.ell(hd[0], hd[1] + 6, lw * 0.62, lw * 0.72, sk)
     # torso: broad shoulders, straight sides, no waist
     T = lambda a, b: (cx + a, bt + b); tb = st["torso"]
@@ -43,25 +48,65 @@ def man(ctx, st, exp="idle"):
         c.set_source_rgb(*st["olc"]); c.set_line_width(4); c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.move_to(cx + sg * 66, bt + 18); c.curve_to(cx + sg * 58, bt + 44, cx + sg * 62, bt + 66, cx + sg * 72, bt + 80); c.stroke()
     A.poly([T(-64, tb - 12), T(64, tb - 12), T(66, tb + 6), T(-66, tb + 6)], dark(top, 0.85), smooth=True)
-    A.poly([T(-36, 0), T(36, 0), T(24, 28), T(-24, 28)], dark(top, 0.85), smooth=True)
-    A.poly([T(-28, 1), T(28, 1), T(16, 18), T(-16, 18)], sk, smooth=True)
+    if outfit in ("jumper", "tee"):
+        A.poly([T(-36, 0), T(36, 0), T(24, 28), T(-24, 28)], dark(top, 0.85), smooth=True)
+        A.poly([T(-28, 1), T(28, 1), T(16, 18), T(-16, 18)], sk, smooth=True)
+    elif outfit == "hoodie":
+        A.poly([T(-50, 2), T(50, 2), T(28, 30), T(-28, 30)], dark(top, 0.82), smooth=True)
+        A.poly([T(-38, tb * 0.55), T(38, tb * 0.55), T(46, tb * 0.82), T(-46, tb * 0.82)], dark(top, 0.82))
+        for dx in (-14, 14):
+            A.limb([T(dx, 24), T(dx + 2, 70)], 5, (1, 1, 1))
+    elif outfit == "shirt":
+        A.poly([T(-30, 0), T(30, 0), T(0, 36)], sk)
+        for sg in (-1, 1):
+            A.poly([T(sg * 34, -2), T(sg * 4, 30), T(sg * 30, 30)], st["top2"])        # collar points
+        A.poly([T(-9, 26), T(9, 26), T(14, tb * 0.7), T(0, tb * 0.8), T(-14, tb * 0.7)], hexc(st.get("tie", "#c0392b")))
+        c.set_source_rgb(*st["olc"]); c.set_line_width(3)
+    elif outfit == "jacket":
+        A.poly([T(-22, 2), T(22, 2), T(24, tb + 4), T(-24, tb + 4)], st["top2"])
+        for sg in (-1, 1):
+            A.poly([T(sg * 46, 2), T(sg * 20, 4), T(sg * 24, 50)], dark(top, 0.85))
     # head
     hx, hy = cx + 2, bt - hr * 0.88
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
     A.ell(hx - hr * 0.97, hy + 8, hr * 0.16, hr * 0.21, sk); A.ell(hx + hr * 0.97, hy + 8, hr * 0.16, hr * 0.21, sk)
     A.ell(hx, hy, hr, hr * st["hsq"], sk)
-    if st.get("stubble"):   # jaw shadow, clipped to the face
+    if st.get("stubble") and st.get("beard") in (None, "stubble"):   # jaw shadow, clipped to the face
         ctx.save()
         ctx.save(); ctx.translate(hx, hy); ctx.scale(hr, hr * st["hsq"]); ctx.arc(0, 0, 0.97, 0, 2 * math.pi); ctx.restore(); ctx.clip()
         from styles import curve
         pts = [(hx + hr * a, hy + hr * b) for a, b in ((-1.0, 0.1), (-0.62, 0.3), (-0.3, 0.34), (0, 0.4), (0.3, 0.34), (0.62, 0.3), (1.0, 0.1), (1.0, 1.2), (-1.0, 1.2))]
         curve(ctx, pts); ctx.close_path(); ctx.set_source_rgba(*dark(sk, 0.7), 0.42); ctx.fill()
         ctx.restore()
-    if st.get("hstyle") == "short":
-        man_hair(A, hx, hy, hr, st["hair"])
+    hs = st.get("hstyle", "short"); hc = st["hair"]; P = lambda a, b: (hx + hr * a, hy + hr * b)
+    if hs == "short":
+        man_hair(A, hx, hy, hr, hc)
+    elif hs == "bald":   # just a little hair at the sides
+        for sg in (-1, 1):
+            A.poly([P(sg * 1.0, 0.1), P(sg * 1.02, -0.45), P(sg * 0.8, -0.6), P(sg * 0.86, 0.1)], hc, smooth=True)
+        A.ell(hx - hr * 0.3, hy - hr * 0.7, hr * 0.26, hr * 0.08, (1, 1, 1), ol=False)
+    elif hs == "slick":
+        A.poly([P(-1.02, -0.05), P(-1.04, -0.62), P(-0.5, -1.08), P(0.2, -1.12), P(0.8, -0.95), P(1.04, -0.55), P(1.02, -0.05),
+                P(0.88, -0.4), P(0.4, -0.62), P(-0.4, -0.5), P(-0.88, -0.35)], hc, smooth=True)
+    elif hs == "manbun":
+        A.ell(hx + hr * 0.1, hy - hr * 1.12, hr * 0.32, hr * 0.26, hc)
+        draw_hair(A, hx, hy, hr, "buzz", hc)
     else:
-        draw_hair(A, hx, hy, hr, st["hstyle"], st["hair"])
-    face(ctx, A, hx, hy + hr * 0.04, hr, st, exp, st["hair"])
+        draw_hair(A, hx, hy, hr, hs, hc)
+    bd = st.get("beard")
+    if bd == "full":
+        A.poly([P(-0.98, 0.0), P(-0.94, 0.6), P(-0.55, 1.06), P(0, 1.2), P(0.55, 1.06), P(0.94, 0.6), P(0.98, 0.0),
+                P(0.74, 0.3), P(0.38, 0.36), P(0, 0.4), P(-0.38, 0.36), P(-0.74, 0.3)], hc, smooth=True)
+        A.ell(hx, hy + hr * 0.6, hr * 0.2, hr * 0.08, dark(sk, 0.62), ol=False)
+    elif bd == "tache":
+        A.poly([P(-0.36, 0.48), P(-0.1, 0.38), P(0, 0.42), P(0.1, 0.38), P(0.36, 0.48), P(0.2, 0.52), P(0, 0.48), P(-0.2, 0.52)], hc, smooth=True)
+    face(ctx, A, hx, hy + hr * (0.04 if bd != "tache" else 0.12), hr, st, exp, hc)
+    if st.get("glasses"):
+        er = hr * st["eye"]
+        for sg in (-1, 1):
+            ctx.save(); ctx.translate(hx + sg * hr * 0.36, hy + hr * 0.12); ctx.scale(er * 1.9, er * 1.7); ctx.arc(0, 0, 1, 0, 6.3); ctx.restore()
+            ctx.set_source_rgb(*hexc(st.get("glasses_col", "#1d1b33"))); ctx.set_line_width(6); ctx.stroke()
+        ctx.move_to(hx - hr * 0.36 + er * 1.9, hy + hr * 0.1); ctx.line_to(hx + hr * 0.36 - er * 1.9, hy + hr * 0.1); ctx.stroke()
     ctx.restore()
 
 if __name__ == "__main__":
