@@ -12,23 +12,40 @@ def drop(A, dx, dy, hr):
 
 def side_head(ctx, A, hx, hy, st, exp="idle"):
     hr = st["head"]; sk = st["skin"]; hc = st["hair"]; bc = dark(hc, 0.8)
-    A.ell(hx, hy, hr, hr, sk)
-    A.poly([(hx - hr * 1.02, hy + hr * 0.35), (hx - hr * 1.06, hy - hr * 0.4), (hx - hr * 0.6, hy - hr * 1.0), (hx + hr * 0.1, hy - hr * 1.12),
+    shoulder = st.get("side_hair") == "shoulder"
+    A.ell(hx, hy, hr, hr * st.get("hsq", 1.0), sk)
+    if shoulder:   # one hair shape: top of the head, the back, falling to the shoulders, fringe at the front
+        A.poly([(hx + hr * 1.04, hy - hr * 0.4), (hx + hr * 0.8, hy - hr * 0.88), (hx + hr * 0.15, hy - hr * 1.14), (hx - hr * 0.6, hy - hr * 1.02),
+                (hx - hr * 1.1, hy - hr * 0.4), (hx - hr * 1.16, hy + hr * 0.6), (hx - hr * 1.0, hy + hr * 1.45), (hx - hr * 0.35, hy + hr * 1.4),
+                (hx - hr * 0.36, hy + hr * 0.7), (hx - hr * 0.38, hy + hr * 0.1), (hx - hr * 0.2, hy - hr * 0.3), (hx + hr * 0.1, hy - hr * 0.42),
+                (hx + hr * 0.45, hy - hr * 0.56), (hx + hr * 0.8, hy - hr * 0.5)], hc, smooth=True)
+    else:
+      A.poly([(hx - hr * 1.02, hy + hr * 0.35), (hx - hr * 1.06, hy - hr * 0.4), (hx - hr * 0.6, hy - hr * 1.0), (hx + hr * 0.1, hy - hr * 1.12),
             (hx + hr * 0.75, hy - hr * 0.88), (hx + hr * 1.02, hy - hr * 0.42), (hx + hr * 0.82, hy - hr * 0.32), (hx + hr * 0.62, hy - hr * 0.18),
             (hx + hr * 0.42, hy - hr * 0.42), (hx + hr * 0.1, hy - hr * 0.3), (hx - hr * 0.3, hy - hr * 0.22), (hx - hr * 0.5, hy - hr * 0.05), (hx - hr * 0.56, hy + hr * 0.3),
             (hx - hr * 0.8, hy + hr * 0.55)], hc, smooth=True)
-    A.ell(hx - hr * 0.3, hy - hr * 0.8, hr * 0.26, hr * 0.07, tuple(min(1, v * 1.35) for v in hc), ol=False)
-    A.ell(hx - hr * 0.2, hy + hr * 0.16, hr * 0.16, hr * 0.21, sk)            # ear
+    A.ell(hx - hr * 0.3 + (hr * 0.4 if shoulder else 0), hy - hr * 0.8, hr * 0.26, hr * 0.07, tuple(min(1, v * 1.35) for v in hc), ol=False)
+    if not shoulder:
+        A.ell(hx - hr * 0.2, hy + hr * 0.16, hr * 0.16, hr * 0.21, sk)            # ear
     A.ell(hx + hr * 0.98, hy + hr * 0.24, hr * 0.1, hr * 0.09, sk)            # nose
     er = hr * st["eye"]; ex, ey = hx + hr * 0.5, hy + hr * 0.04
     def stroke(fn, w=5, col=MOUTH):
         ctx.set_source_rgb(*col); ctx.set_line_width(w); ctx.set_line_cap(cairo.LINE_CAP_ROUND); fn(); ctx.stroke()
     def brow(back_dy, front_dy):     # + = down; front end is the inner (nose) end
-        A.limb([(hx + hr * 0.32, hy - hr * 0.2 + back_dy), (hx + hr * 0.68, hy - hr * 0.24 + front_dy)], 8, bc)
+        if st.get("lashes"):
+            o_ = A.ol; A.ol = 0
+            A.limb([(hx + hr * 0.3, hy - hr * 0.18 + back_dy), (hx + hr * 0.5, hy - hr * 0.27 + (back_dy + front_dy) / 2), (hx + hr * 0.7, hy - hr * 0.22 + front_dy)], 7, dark(bc, 0.8))
+            A.ol = o_
+        else:
+            A.limb([(hx + hr * 0.32, hy - hr * 0.2 + back_dy), (hx + hr * 0.68, hy - hr * 0.24 + front_dy)], 8, bc)
     def big_eye(p):
         A.ell(ex, ey, er * 1.15, er * 1.5, (1, 1, 1))
         A.ell(ex + er * 0.3, ey + er * 0.08, er * p, er * p * 1.15, INKF, ol=False)
         A.ell(ex + er * 0.42, ey - er * 0.1, er * 0.13, er * 0.13, (1, 1, 1), ol=False)
+    if st.get("lashes") and exp in ("idle", "scared", "shocked"):
+        w_ = er * (1.15 if exp != "idle" else 0.7); h_ = er * (1.5 if exp != "idle" else 1.0)
+        stroke(lambda: (ctx.move_to(ex + w_ * 0.4, ey - h_ * 0.9), ctx.line_to(ex + w_ * 0.9, ey - h_ * 1.25)), 5, INKF)
+        stroke(lambda: (ctx.move_to(ex + w_ * 0.75, ey - h_ * 0.65), ctx.line_to(ex + w_ * 1.3, ey - h_ * 0.9)), 5, INKF)
     if exp == "idle":
         A.ell(ex, ey, er * 0.7, er, INKF, ol=False)
         A.ell(ex + er * 0.25, ey - er * 0.35, er * 0.2, er * 0.2, (1, 1, 1), ol=False)
