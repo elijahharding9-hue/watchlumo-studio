@@ -42,7 +42,7 @@ class Art:
             c.close_path()
         s.shape(f, col, ol)
 
-def kid(ctx, st):
+def kid(ctx, st, exp="idle"):
     """st: style dict. Stance: weight on viewer-left leg, right hand in pocket, left arm relaxed bent."""
     A = Art(ctx, st["ol"], st["olc"]); g = 850; cx = 300
     hr = st["head"]; body_top = g - st["leg"] - st["torso"]
@@ -102,20 +102,70 @@ def kid(ctx, st):
     A.poly(pts, hc, smooth=True)
     if st["shade"]:
         A.ell(hx - hr * 0.35, hy - hr * 0.78, hr * 0.28, hr * 0.08, tuple(min(1, v * 1.35) for v in hc), ol=False)
-    # face
-    er = hr * st["eye"]
-    for ex in (-0.36, 0.36):
-        A.ell(hx + hr * ex, hy + hr * 0.08, er * 0.8, er, (1, 1, 1) if st["white"] else hexc("#1c1830"), ol=st["white"])
-        if st["white"]:
-            A.ell(hx + hr * ex + er * 0.15, hy + hr * 0.1, er * 0.55, er * 0.7, hexc(st["iris"]), ol=False)
-            A.ell(hx + hr * ex + er * 0.15, hy + hr * 0.1, er * 0.3, er * 0.38, hexc("#141020"), ol=False)
-        A.ell(hx + hr * ex + er * 0.3, hy + hr * 0.08 - er * 0.35, er * 0.22, er * 0.22, (1, 1, 1), ol=False)
-        # brows
-        A.limb([(hx + hr * ex - er * 0.8, hy - hr * 0.22 - (6 if ex > 0 else 0)), (hx + hr * ex + er * 0.8, hy - hr * 0.26 - (10 if ex > 0 else 0))], 6, dark(hc, 0.8))
-    # smirk
-    ctx.set_source_rgb(*hexc("#3a1a1a")); ctx.set_line_width(5); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-    ctx.move_to(hx - hr * 0.22, hy + hr * 0.5); ctx.curve_to(hx - hr * 0.05, hy + hr * 0.62, hx + hr * 0.2, hy + hr * 0.6, hx + hr * 0.3, hy + hr * 0.42); ctx.stroke()
+    face(ctx, A, hx, hy, hr, st, exp, hc)
     ctx.restore()
+
+INKF = hexc("#1c1830"); MOUTH = hexc("#5a1620"); TONGUE = hexc("#ff7a8a")
+
+def face(ctx, A, hx, hy, hr, st, exp, hc):
+    er = hr * st["eye"]; ey = hy + hr * 0.08; bc = dark(hc, 0.8)
+    def brows(inner, outer):          # y offsets (px, + = down) for inner/outer brow ends
+        for sgn in (-1, 1):
+            ex = hx + sgn * hr * 0.36
+            A.limb([(ex - sgn * er * 0.9, hy - hr * 0.24 + inner), (ex + sgn * er * 0.9, hy - hr * 0.24 + outer)], 7, bc)
+    def dot_eyes(scale=1.0, look=(0, 0)):
+        for sgn in (-1, 1):
+            ex = hx + sgn * hr * 0.36
+            A.ell(ex + look[0], ey + look[1], er * 0.8 * scale, er * scale, INKF, ol=False)
+            A.ell(ex + look[0] + er * 0.3, ey + look[1] - er * 0.35, er * 0.22, er * 0.22, (1, 1, 1), ol=False)
+    def wide_eyes(pupil):
+        for sgn in (-1, 1):
+            ex = hx + sgn * hr * 0.36
+            A.ell(ex, ey, er * 1.25, er * 1.55, (1, 1, 1))
+            A.ell(ex, ey + er * 0.1, er * pupil, er * pupil * 1.15, INKF, ol=False)
+            A.ell(ex + er * pupil * 0.35, ey - er * pupil * 0.3, er * 0.16, er * 0.16, (1, 1, 1), ol=False)
+    def stroke(fn, w=5, col=MOUTH):
+        ctx.set_source_rgb(*col); ctx.set_line_width(w); ctx.set_line_cap(cairo.LINE_CAP_ROUND); fn(); ctx.stroke()
+    my = hy + hr * 0.5
+    if exp == "idle":
+        dot_eyes(); brows(0, -6)
+        stroke(lambda: (ctx.move_to(hx - hr * 0.22, my), ctx.curve_to(hx - hr * 0.05, my + hr * 0.12, hx + hr * 0.2, my + hr * 0.1, hx + hr * 0.3, my - hr * 0.08)))
+    elif exp == "happy":
+        for sgn in (-1, 1):   # closed happy arcs
+            ex = hx + sgn * hr * 0.36
+            stroke(lambda: (ctx.move_to(ex - er, ey + er * 0.3), ctx.curve_to(ex - er * 0.5, ey - er * 0.9, ex + er * 0.5, ey - er * 0.9, ex + er, ey + er * 0.3)), 7, INKF)
+        brows(-8, -4)
+        def m(c):
+            c.move_to(hx - hr * 0.34, my - hr * 0.06); c.line_to(hx + hr * 0.34, my - hr * 0.06)
+            c.curve_to(hx + hr * 0.3, my + hr * 0.36, hx - hr * 0.3, my + hr * 0.36, hx - hr * 0.34, my - hr * 0.06); c.close_path()
+        A.shape(m, MOUTH)
+        ctx.save(); m(ctx); ctx.clip(); A.ell(hx, my + hr * 0.26, hr * 0.2, hr * 0.12, TONGUE, ol=False)
+        ctx.rectangle(hx - hr * 0.3, my - hr * 0.06, hr * 0.6, hr * 0.08); ctx.set_source_rgb(1, 1, 1); ctx.fill(); ctx.restore()
+    elif exp == "scared":
+        wide_eyes(0.38); brows(-14, 6)
+        # wobbly mouth
+        stroke(lambda: (ctx.move_to(hx - hr * 0.26, my + hr * 0.06), ctx.curve_to(hx - hr * 0.13, my - hr * 0.06, hx - hr * 0.06, my + hr * 0.14, hx, my + hr * 0.04),
+                        ctx.curve_to(hx + hr * 0.06, my - hr * 0.06, hx + hr * 0.13, my + hr * 0.14, hx + hr * 0.26, my + hr * 0.04)), 5)
+        # sweat drop
+        dx, dy = hx + hr * 0.74, hy - hr * 0.02
+        A.shape(lambda c: (c.move_to(dx, dy - hr * 0.2), c.curve_to(dx + hr * 0.13, dy, dx + hr * 0.12, dy + hr * 0.14, dx, dy + hr * 0.14),
+                           c.curve_to(dx - hr * 0.12, dy + hr * 0.14, dx - hr * 0.13, dy, dx, dy - hr * 0.2), c.close_path()), hexc("#8fd8ff"))
+    elif exp == "shocked":
+        wide_eyes(0.3); brows(-22, -18)
+        A.ell(hx, my + hr * 0.06, hr * 0.14, hr * 0.2, MOUTH)
+    elif exp == "sad":
+        for sgn in (-1, 1):   # droopy lids: inner end high, outer end low
+            ex = hx + sgn * hr * 0.36
+            ix, ox = ex - sgn * er * 1.1, ex + sgn * er * 1.1
+            iy, oy = ey - er * 0.5, ey + er * 0.05
+            A.ell(ex, ey + er * 0.1, er * 0.8, er, INKF, ol=False)
+            A.poly([(ix, iy), (ox, oy), (ox, ey - er * 2), (ix, ey - er * 2)], st["skin"], ol=False)
+            stroke(lambda: (ctx.move_to(ix, iy), ctx.line_to(ox, oy)), 6, INKF)
+        brows(-12, 8)
+        stroke(lambda: (ctx.move_to(hx - hr * 0.2, my + hr * 0.12), ctx.curve_to(hx - hr * 0.08, my - hr * 0.04, hx + hr * 0.08, my - hr * 0.04, hx + hr * 0.2, my + hr * 0.12)), 5)
+        tx, ty = hx - hr * 0.5, ey + er * 1.9
+        A.shape(lambda c: (c.move_to(tx, ty - hr * 0.08), c.curve_to(tx + hr * 0.09, ty + hr * 0.06, tx + hr * 0.07, ty + hr * 0.16, tx, ty + hr * 0.16),
+                           c.curve_to(tx - hr * 0.07, ty + hr * 0.16, tx - hr * 0.09, ty + hr * 0.06, tx, ty - hr * 0.08), c.close_path()), hexc("#8fd8ff"))
 
 STYLES = {
     "A  Bold cartoon": dict(ol=6, olc=hexc("#1d1b33"), head=92, hsq=1.0, leg=300, torso=200, limb=40, tilt=-6, shade=True,
@@ -129,17 +179,19 @@ STYLES = {
         hair=hexc("#ff6b1f"), blush="#ff8fa3", eye=0.24, white=True, iris="#2a7fff", badge="#ffd23f", bg="#ffb3d1"),
 }
 
-STYLES = {"A": STYLES["A  Bold cartoon"]}
-surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
-ctx = cairo.Context(surf); ctx.set_source_rgb(1, 1, 1); ctx.paint()
-for i, (name, st) in enumerate(STYLES.items()):
-    ctx.save(); ctx.translate(i * W, 0)
-    ctx.rectangle(6, 6, W - 12, H - 12); ctx.set_source_rgb(*hexc(st["bg"])); ctx.fill()
-    ctx.save(); ctx.translate(W / 2, 852); ctx.scale(1, 0.12); ctx.arc(0, 0, 150, 0, 2 * math.pi); ctx.restore()
-    ctx.set_source_rgba(0, 0, 0, 0.12); ctx.fill()
-    kid(ctx, st); ctx.restore()
-    continue
-    ctx.set_source_rgb(0.1, 0.1, 0.15); ctx.select_font_face("Poppins", 0, 1); ctx.set_font_size(36)
-    ext = ctx.text_extents(name); ctx.move_to(W / 2 - ext[2] / 2, H + 46); ctx.show_text(name)
-    ctx.restore()
-surf.write_to_png("/home/claude/Kid Style A.png")
+if __name__ == "__main__":
+    st = STYLES["A  Bold cartoon"]
+    EXPS = [("happy", "Happy"), ("scared", "Scared"), ("shocked", "Shocked"), ("sad", "Sad")]
+    CW, CH = 520, 560
+    sheet = cairo.ImageSurface(cairo.FORMAT_RGB24, CW * 2, (CH + 60) * 2)
+    sc = cairo.Context(sheet); sc.set_source_rgb(1, 1, 1); sc.paint()
+    for i, (e, lab) in enumerate(EXPS):
+        one = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(one)
+        c.set_source_rgb(*hexc(st["bg"])); c.paint(); kid(c, st, e)
+        x, y = (i % 2) * CW, (i // 2) * (CH + 60)
+        sc.save(); sc.rectangle(x + 6, y + 6, CW - 12, CH - 12); sc.clip()
+        sc.translate(x + CW / 2, y + CH / 2); sc.scale(1.35, 1.35); sc.translate(-300, -330)
+        sc.set_source_surface(one, 0, 0); sc.paint(); sc.restore()
+        sc.set_source_rgb(0.1, 0.1, 0.15); sc.select_font_face("Poppins", 0, 1); sc.set_font_size(34)
+        ext = sc.text_extents(lab); sc.move_to(x + CW / 2 - ext[2] / 2, y + CH + 38); sc.show_text(lab)
+    sheet.write_to_png("/home/claude/Kid Expressions.png")
