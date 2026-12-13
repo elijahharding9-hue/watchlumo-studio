@@ -12,6 +12,7 @@ def at(i): return W[i][1] - 0.06
 S.SPECS["mom"] = S.base_spec(h=1.65, head=(145, 145), body=(260, 340), leg=300, coat=(70, 120, 170), sleeve=(70, 120, 170), shirt=(240, 236, 230), hair="bun", hairc=(110, 70, 40), skin=(240, 196, 160), brows=(90, 60, 40))
 S.SPECS["bro"] = S.base_spec(h=1.15, head=(150, 150), body=(200, 250), leg=200, coat=(60, 150, 90), sleeve=(60, 150, 90), shirt=(60, 150, 90), hoodie=True, hair="short", hairc=(92, 56, 30), skin=(240, 196, 160), brows=(80, 50, 30))
 S.SPECS["uncle"] = dict(S.DAD, coat=(90, 90, 140), sleeve=(90, 90, 140), hat=None, hair="short", tache=None)
+D.T2 = D.T3 = W[7][1] - 0.12   # drop the neighbour beat: mate holds longer, Earth gets 2s
 BED = D.BED; TOWN = D.TOWN; KIT = S.P["kitchen"].convert("RGBA")
 DC = Image.open("/home/claude/fg/door_closed.png").convert("RGBA"); DO = Image.open("/home/claude/fg/door_open.png").convert("RGBA")
 COLD, WARM = 0.0, 1.0
@@ -110,7 +111,7 @@ def sF(t, dur):   # little brother looks straight through you
     return grade(o, 0.0)
 def sG(t, dur): return grade(N.hand_phone(PHONE_BG, scr_chats(6, t), t, tilt=-2), 0.0)
 def sH(t, dur):
-    n = max(0, 6 - int(t / 0.7 * 6)); o = N.hand_phone(PHONE_BG, scr_chats(n, t), t, tilt=-2)
+    n = 6 if t < 0.9 else max(0, 6 - int((t - 0.9) / 0.6 * 6)); o = N.hand_phone(PHONE_BG, scr_chats(n, t), t, tilt=-2)
     return grade(crop(o, 540, 900, lerp(1.0, 0.85, ease(t / dur)), t), 0.0)
 def sI(t, dur): o = N.hand_phone(PHONE_BG, scr_mate(1, t), t, tilt=2); return grade(crop(o, 540, 760, lerp(0.8, 0.7, ease(t / dur)), t), 0.0)
 def sJ(t, dur):
@@ -156,7 +157,7 @@ def sT2(t, dur):   # you, nervous, waiting
     return grade(close(DO, "kid", dict(L=DOWN, R=DOWN, mood="flat", brow=1, look=0.2, eyes="dot"), t, 0.9, 1.05, dur, face_y=780, light=(255, 236, 205)), 1.0)
 def sV1(t, dur):  # 'I saved you a biscuit' - her hand holding it out to you
     o = close(DO, "gran", dict(L=DOWN, R=DOWN, mood="smile", look=0.0), t, 0.95, 1.0, dur, face_y=700, light=(255, 236, 205)); d = ImageDraw.Draw(o)
-    y = lerp(1900, 1380, ease(t / 0.5)); r = 190
+    y = lerp(1900, 1380, ease(t / 0.7)); r = 190
     d.ellipse([540 - 230, y + 60, 540 + 230, y + 330], fill=(236, 196, 160), outline=INK, width=8)
     d.ellipse([540 - r, y - r * 0.85, 540 + r, y + r * 0.85], fill=(214, 160, 82), outline=INK, width=9)
     for dx, dy in ((-70, -40), (50, -70), (10, 30), (90, 40), (-40, 70)): d.ellipse([540 + dx - 16, y + dy - 13, 540 + dx + 16, y + dy + 13], fill=(110, 66, 30))
@@ -207,8 +208,8 @@ def sZ(t, dur):
     if T_Z2 <= t + T_Z: k = t + T_Z - T_Z2; bob = 10 * math.sin(k * 5); sc_ = 1 + 0.25 * max(0, 1 - k / 0.2); d.rounded_rectangle([540 - 420 * sc_, 900 + bob, 540 + 420 * sc_, 1060 + bob], radius=80, fill=YELLOW, outline=(0, 0, 0), width=7); d.text((540, 980 + bob), "COMMENT THEIR NAME", font=F(int(64 * sc_)), fill=(0, 0, 0), anchor="mm")
     return o
 T_Z, T_Z2 = at(124), at(129)
-SHOTS = [(0, None), (11, sB), (17, sC), (19, sD), (22, sE), (27, sF), (34, sG), (36, sH), (40, sI), (44, sJ), (47, sK), (50, sL), (54, sM), (63, sN), (73, sO), (75, sP), (80, sQ),
-         (83, sR), (86, sS), (90, sT), (93, sT2), (97, sU), (102, sV1), (106, sV2), (107, sW), (112, sX), (118, sY), (124, sZ)]
+SHOTS = [(0, None), (11, sB), (17, sC), (19, sD), (22, sE), (27, sF), (34, sH), (40, sI), (44, sJ), (47, sK), (50, sL), (54, sM), (63, sN), (73, sO), (75, sP), (80, sQ),
+         (83, sR), (86, sS), (90, sT), (97, sU), (102, sV1), (107, sW), (112, sX), (118, sY), (124, sZ)]
 STARTS = [0.0 if i == 0 else at(i) for i, _ in SHOTS]
 GROUPS = []; _g = []
 for _k, _w in enumerate(W):
