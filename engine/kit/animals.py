@@ -6,13 +6,34 @@ from styles import Art, hexc, dark, STYLES, INKF, MOUTH, TONGUE
 
 OL, OLC = 6, STYLES["A  Bold cartoon"]["olc"]
 
+import math as _m
+GAIT = {"t": 0.0, "mode": "stand"}      # set by animate(); legs read it
+
 def legs4(A, x, gy, col, far, h, w, spread):
-    for dx, c in ((-spread + 10, far), (spread + 10, far), (-spread, col), (spread, col)):
-        A.limb([(x + dx, gy - h), (x + dx + 2, gy - 8)], w, c)
-        A.ell(x + dx + 8, gy - 6, w * 0.62, w * 0.4, c)
+    t, mode = GAIT["t"], GAIT["mode"]
+    per = 0.7 if mode == "walk" else 0.42
+    amp = _m.radians(24 if mode == "walk" else 34)
+    # walk = trot (diagonal pairs); run = bound (front pair, back pair)
+    ph = {"walk": (_m.pi, 0.0, 0.0, _m.pi), "run": (0.0, _m.pi, 0.3, _m.pi + 0.3)}.get(mode, (0, 0, 0, 0))
+    for (dx, c), p in zip(((-spread + 10, far), (spread + 10, far), (-spread, col), (spread, col)), ph):
+        hip = (x + dx, gy - h)
+        if mode == "stand":
+            A.limb([hip, (x + dx + 2, gy - 8)], w, c); A.ell(x + dx + 8, gy - 6, w * 0.62, w * 0.4, c); continue
+        s_ = _m.sin(2 * _m.pi * t / per + p); a = amp * s_
+        bend = _m.radians(50 if mode == "walk" else 45) * max(0.0, _m.cos(2 * _m.pi * t / per + p))
+        L1, L2 = (h - 8) * 0.52, (h - 8) * 0.5
+        knee = (hip[0] + L1 * _m.sin(a), hip[1] + L1 * _m.cos(a))
+        paw = (knee[0] + L2 * _m.sin(a - bend), knee[1] + L2 * _m.cos(a - bend))
+        A.limb([hip, knee, paw], w, c); A.ell(paw[0] + 8, paw[1] + 2, w * 0.62, w * 0.4, c)
+
+def body_bob():
+    t, mode = GAIT["t"], GAIT["mode"]
+    if mode == "stand": return 0.0
+    per = 0.7 if mode == "walk" else 0.42
+    return (5 if mode == "walk" else 16) * abs(_m.sin(2 * _m.pi * t / per))
 
 def dog(ctx, st, base=(300, 600), exp="idle"):
-    A = Art(ctx, OL, OLC); x, gy = base; c1 = hexc(st["coat"]); c2 = hexc(st.get("patch", st["coat"])); far = dark(c1, 0.82)
+    A = Art(ctx, OL, OLC); x, gy = base; gy = gy - body_bob(); c1 = hexc(st["coat"]); c2 = hexc(st.get("patch", st["coat"])); far = dark(c1, 0.82)
     s = st.get("size", 1.0)
     ctx.save(); ctx.translate(x, gy); ctx.scale(s, s); ctx.translate(-x, -gy)
     # tail (wagging up)
@@ -41,7 +62,7 @@ def dog(ctx, st, base=(300, 600), exp="idle"):
     ctx.restore()
 
 def cat(ctx, st, base=(300, 600), exp="idle"):
-    A = Art(ctx, OL, OLC); x, gy = base; c1 = hexc(st["coat"]); far = dark(c1, 0.82)
+    A = Art(ctx, OL, OLC); x, gy = base; gy = gy - body_bob(); c1 = hexc(st["coat"]); far = dark(c1, 0.82)
     s = st.get("size", 1.0)
     ctx.save(); ctx.translate(x, gy); ctx.scale(s, s); ctx.translate(-x, -gy)
     A.limb([(x - 80, gy - 110), (x - 130, gy - 150), (x - 120, gy - 230), (x - 90, gy - 250)], 16, c1)   # tail curling up
