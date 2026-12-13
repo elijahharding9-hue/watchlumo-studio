@@ -71,3 +71,4 @@
 - 2026-12-10 Motion Detected Part 1 (Nightmare-POV style test: phone POV, CCTV, A/B choice; engine/pub3d/nmcomp.py + house.py; 70s) - made, not scheduled
 - 2026-12-10 | The Shadow Rule (story, warm low-poly + 2D cast, 99s) | built, not posted yet
 - 2026-12-13 | Motion Detected Part 2 (first full 3D blocky build, 46s, A/B ending -> Part 3) | posted by owner 13 Dec ~19:45
+- 2026-12-13 | Nobody Remembers You (owner-locked script, Nightmare-style engine, cold->warm, 49.7s) | built, sent to owner
