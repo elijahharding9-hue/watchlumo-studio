@@ -16,3 +16,11 @@ Footsteps stop outside your door. The handle turns. Hall light spills across the
 Then your mom's voice says, "Sweetheart? You can come out now."
 But your mom's not home till Sunday.
 What do you do? A. Come out. B. Stay silent and don't move. Comment A or B. Most votes happens in Part 3.
+
+## "DO IT PROPER" CHECKLIST (owner, 13 Dec 03:30). Every step needs his OK before the next
+1. Read: script.txt, PLAN.md, LEARNINGS #47-53, jobs/next-shadow/V2_PLAN.md, jobs/next/BRIEF.md (Nightmare POV style).
+2. LOOK TEST: build the blocky 3D "you" (beanie + hoodie like Part 1) and the bedroom set in Blender. Render 3 stills: the bedroom wide, you under the bed lit by your phone, and the shelf camera's view of under the bed. Send them, then fix until he says the look is locked.
+3. MOTION TEST: a 3-5s clip of you sliding under the bed with the camera moving, to prove the movement flows (no standing still). He OKs it.
+4. SHOT FLOW: a table of every line (what the character is doing, the camera move/angle, any phone-screen inserts), with a continuous feel and few hard cuts. He OKs it.
+5. Then: voice once, render in chunks, PRE-SEND CHECK of stills from every shot, a fresh-eyes reviewer agent, fix, final render, send.
+Never skip a step to save time. If usage runs low, stop at a step boundary and save everything to the repo.
