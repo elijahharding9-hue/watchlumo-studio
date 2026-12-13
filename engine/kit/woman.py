@@ -21,10 +21,22 @@ def mom(ctx, st, exp="idle"):
     hip_y = g - st["leg"]; bt = hip_y - st["torso"]
     hx, hy = cx + 2, bt - hr * 0.9
     P = lambda a, b: (hx + hr * a, hy + hr * b)
-    # back hair: shoulder length, behind everything
-    A.poly([P(-1.12, -0.5), P(1.12, -0.5), P(1.26, 1.25), P(0.9, 1.42), P(-0.9, 1.42), P(-1.26, 1.25)], hc, smooth=True)
+    hs = st.get("whair", "shoulder"); outfit = st.get("woutfit", "jumper")
+    if hs == "shoulder":
+        A.poly([P(-1.12, -0.5), P(1.12, -0.5), P(1.26, 1.25), P(0.9, 1.42), P(-0.9, 1.42), P(-1.26, 1.25)], hc, smooth=True)
+    elif hs == "long":
+        A.poly([P(-1.12, -0.5), P(1.12, -0.5), P(1.3, 2.4), P(0.9, 2.6), P(-0.9, 2.6), P(-1.3, 2.4)], hc, smooth=True)
+    elif hs == "curly":
+        import math as _m
+        for k in range(16):
+            a_ = _m.radians(150 + k * 16); r_ = 1.15
+            A.ell(hx + hr * r_ * _m.cos(a_) * 1.05, hy + hr * (r_ * _m.sin(a_) * 0.95 + 0.3), hr * 0.36, hr * 0.36, hc)
+        A.ell(hx, hy + hr * 0.2, hr * 1.2, hr * 1.25, hc, ol=False)
+    elif hs == "ponytail":
+        A.poly([P(0.7, -0.6), P(1.25, -0.7), P(1.5, 0.2), P(1.35, 1.1), P(1.05, 0.4), P(0.85, -0.2)], hc, smooth=True)
     # legs (slight taper toward the ankle) + flats
-    for sg, col in ((1, dark(pants, 0.9)), (-1, pants)):
+    legc = (sk, dark(sk, 0.94)) if outfit == "dress" else (pants, dark(pants, 0.9))
+    for sg, col in ((1, legc[1]), (-1, legc[0])):
         A.limb([(cx + sg * 30, hip_y), (cx + sg * 32, hip_y + st["leg"] * 0.5), (cx + sg * 36, g - 16)], lw * 1.1, col)
     for sg in (1, -1):
         fx = cx + sg * 44
@@ -33,29 +45,57 @@ def mom(ctx, st, exp="idle"):
     # arms (behind the shoulder caps), slight elbow bend, hands at mid-thigh
     for sg, col in ((-1, top), (1, dark(top, 0.92))):
         sh = (cx + sg * 68, bt + 52); el = (cx + sg * 80, bt + st["torso"] * 0.62); hd = (cx + sg * 84, hip_y + 74)
-        A.limb([sh, el, hd], lw, col)
+        if outfit in ("tee", "dress"):
+            A.limb([sh, el, hd], lw * 0.9, sk if sg < 0 else dark(sk, 0.95))
+            A.limb([sh, (cx + sg * 76, bt + 104)], lw + 8, col)
+        else:
+            A.limb([sh, el, hd], lw, col)
         A.ell(hd[0], hd[1] + 6, lw * 0.58, lw * 0.68, sk)
     # torso: narrower shoulders than a man, defined waist, wider hips
     T = lambda a, b: (cx + a, bt + b)
     tor = [T(-30, 0), T(30, 0), T(62, 12), T(84, 40), T(60, 74), T(48, st["torso"] * 0.62), T(64, st["torso"] + 6),
            T(-64, st["torso"] + 6), T(-48, st["torso"] * 0.62), T(-60, 74), T(-84, 40), T(-62, 12)]
+    if outfit == "dress":
+        A.poly([T(-50, st["torso"] * 0.62), T(50, st["torso"] * 0.62), T(98, st["torso"] + 150), T(-98, st["torso"] + 150)], top, smooth=False)
     A.poly(tor, top, smooth=True)
     c = ctx
     for sg in (-1, 1):   # sleeve seams
         c.set_source_rgb(*st["olc"]); c.set_line_width(4); c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.move_to(cx + sg * 52, bt + 16); c.curve_to(cx + sg * 46, bt + 40, cx + sg * 50, bt + 58, cx + sg * 58, bt + 70); c.stroke()
-    # belt line at the hips so the jumper reads as tucked/finished
-    A.poly([T(-62, st["torso"] - 12), T(62, st["torso"] - 12), T(64, st["torso"] + 6), T(-64, st["torso"] + 6)], dark(top, 0.85), smooth=True)
-    # neckline (scoop) + necklace
-    A.poly([T(-28, 1), T(28, 1), T(16, 26), T(-16, 26)], sk, smooth=True)
-    A.ell(cx, bt + 34, 8, 8, hexc("#ffd23f"))
+    if outfit == "dress":
+        A.poly([T(-50, st["torso"] * 0.6), T(50, st["torso"] * 0.6), T(50, st["torso"] * 0.68), T(-50, st["torso"] * 0.68)], st["top2"])   # belt
+    else:
+        A.poly([T(-62, st["torso"] - 12), T(62, st["torso"] - 12), T(64, st["torso"] + 6), T(-64, st["torso"] + 6)], dark(top, 0.85), smooth=True)
+    if outfit == "jacket":
+        A.poly([T(-20, 2), T(20, 2), T(22, st["torso"] + 4), T(-22, st["torso"] + 4)], st["top2"])
+        for sg in (-1, 1):
+            A.poly([T(sg * 40, 2), T(sg * 18, 4), T(sg * 22, 44)], dark(top, 0.85))
+    else:
+        A.poly([T(-28, 1), T(28, 1), T(16, 26), T(-16, 26)], sk, smooth=True)
+        if st.get("necklace", True):
+            A.ell(cx, bt + 34, 8, 8, hexc("#ffd23f"))
     # head
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
     A.ell(hx - hr * 0.97, hy + 8, hr * 0.15, hr * 0.2, sk); A.ell(hx + hr * 0.97, hy + 8, hr * 0.15, hr * 0.2, sk)
     A.ell(hx, hy, hr, hr * st["hsq"], sk)
     # front hair: side part, fringe sweeping to one side, framing the face down to the jaw
-    A.poly([P(-1.1, 0.75), P(-1.14, -0.4), P(-0.7, -1.06), P(0, -1.16), P(0.72, -1.06), P(1.14, -0.4), P(1.1, 0.75),
-            P(0.9, 0.78), P(0.86, -0.05), P(0.7, -0.4), P(0.3, -0.62), P(-0.1, -0.5), P(-0.5, -0.32), P(-0.82, -0.02), P(-0.88, 0.78)], hc, smooth=True)
+    if hs in ("shoulder", "long"):
+        A.poly([P(-1.1, 0.75), P(-1.14, -0.4), P(-0.7, -1.06), P(0, -1.16), P(0.72, -1.06), P(1.14, -0.4), P(1.1, 0.75),
+                P(0.9, 0.78), P(0.86, -0.05), P(0.7, -0.4), P(0.3, -0.62), P(-0.1, -0.5), P(-0.5, -0.32), P(-0.82, -0.02), P(-0.88, 0.78)], hc, smooth=True)
+    elif hs in ("bun", "ponytail"):
+        if hs == "bun":
+            A.ell(hx, hy - hr * 1.12, hr * 0.36, hr * 0.3, hc)
+        A.poly([P(-1.04, 0.1), P(-1.08, -0.5), P(-0.6, -1.06), P(0, -1.14), P(0.62, -1.06), P(1.08, -0.5), P(1.04, 0.1),
+                P(0.9, -0.3), P(0.5, -0.6), P(0, -0.66), P(-0.5, -0.6), P(-0.9, -0.3)], hc, smooth=True)
+    elif hs == "curly":
+        import math as _m
+        for k in range(9):
+            a_ = _m.radians(200 + k * 17.5)
+            A.ell(hx + hr * 0.95 * _m.cos(a_), hy + hr * 0.95 * _m.sin(a_) - hr * 0.08, hr * 0.3, hr * 0.3, hc)
+        A.ell(hx, hy - hr * 0.66, hr * 0.8, hr * 0.38, hc, ol=False)
+    elif hs == "pixie":
+        A.poly([P(-1.04, 0.0), P(-1.08, -0.55), P(-0.6, -1.08), P(0.1, -1.16), P(0.7, -1.04), P(1.08, -0.5), P(1.02, -0.05),
+                P(0.8, -0.4), P(0.3, -0.42), P(-0.1, -0.22), P(-0.5, -0.4), P(-0.86, -0.3)], hc, smooth=True)
     A.ell(hx + hr * 0.3, hy - hr * 0.82, hr * 0.3, hr * 0.08, tuple(min(1, v * 1.35) for v in hc), ol=False)
     face(ctx, A, hx, hy + hr * 0.04, hr, st, exp, hc)
     ctx.restore()
