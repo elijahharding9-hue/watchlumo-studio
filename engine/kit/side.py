@@ -58,12 +58,16 @@ def draw(ctx, body, st, x, t, mode="walk", exp=None, ground=1250):
     _draw(ctx, body, st, x, t, mode, exp, ground)
 
 def _draw(ctx, body, st, x, t, mode, exp, ground):
+    hurry = False
+    if mode == "run" and st.get("old"):
+        mode, hurry = "walk", True
     b = dims(body, st); seg = b["seg"]; leg = 2 * seg
     A = Art(ctx, st["ol"], st["olc"])
     sk, top, pants = st["skin"], st["top"], st["pants"]
     lw = st["limb"] if body != "young" else st["limb"]
     outfit = st.get("outfit") or st.get("woutfit") or st.get("moutfit") or ("hoodie" if body in ("kid", "young") else "jumper")
     per, speed = gait(body, st, mode)
+    if hurry: per *= 0.72
     u = (t / per) % 1.0
     if mode == "walk":
         hip_h = 0.953 * leg
@@ -79,7 +83,7 @@ def _draw(ctx, body, st, x, t, mode, exp, ground):
         legs = {o: ik(hip, foot(o), seg) for o in (0.0, 0.5)}
         rel = {o: foot(o)[0] - x for o in (0.0, 0.5)}
         arm_a = {o: math.radians(20) * max(-1, min(1, rel[o] / max(off, 1))) for o in (0.0, 0.5)}
-        fore = math.radians(12); lean = 6 if st.get("old") else 0
+        fore = math.radians(12); lean = (12 if hurry else 6) if st.get("old") else 0
     else:
         la = {o: run_leg((u + o) % 1.0) for o in (0.0, 0.5)}
         def ank_dy(th, kn):
