@@ -65,7 +65,7 @@ box((4.18, 0.8, 1.0), (0.06, 0.9, 2.0), M["door"]); bpy.ops.mesh.primitive_uv_sp
 
 # wardrobe, books, fairy lights, posters, clutter
 box((3.9, 4.2, 1.0), (0.6, 0.8, 2.0), M["desk"]); box((3.59, 4.0, 1.0), (0.02, 0.02, 1.8), M["black"]); box((3.59, 4.4, 1.0), (0.02, 0.02, 1.8), M["black"])
-for k, c in enumerate(("poster1", "poster2", "poster3", "box2", "clothes", "poster1")): box((SH[0] - 0.05 + k * 0.07, SH[1], SH[2] + 0.1), (0.05, 0.18, 0.18 + 0.03 * (k % 3)), M[c])
+for k, c in enumerate(("poster1", "poster2", "poster3", "box2", "clothes", "poster1")): box((SH[0] - 0.62 + k * 0.07, SH[1], SH[2] + 0.1), (0.05, 0.18, 0.18 + 0.03 * (k % 3)), M[c])
 for k in range(14):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.025, location=(0.08, BY - 1.1 + k * 0.17, 1.95 + 0.08 * math.sin(k * 0.9))); bpy.context.object.data.materials.append(M["lampglow"])
 box((1.2, 4.58, 1.45), (0.5, 0.02, 0.7), M["poster3"]); box((0.6, 4.58, 1.2), (0.35, 0.02, 0.45), M["poster2"])
