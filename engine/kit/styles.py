@@ -42,6 +42,38 @@ class Art:
             c.close_path()
         s.shape(f, col, ol)
 
+def draw_hair(A, hx, hy, hr, style, hc, shade=True):
+    P = lambda a, b: (hx + hr * a, hy + hr * b)
+    if style in ("messy", "bun", "long"):
+        pts = [P(-1.02, 0.05), P(-1.05, -0.55), P(-0.6, -1.02), P(0, -1.12), P(0.6, -1.05), P(1.05, -0.6), P(1.02, 0.05),
+               P(0.78, -0.3), P(0.62, -0.16), P(0.3, -0.42), P(0.05, -0.2), P(-0.25, -0.45), P(-0.6, -0.2), P(-0.8, -0.35)]
+        if style == "bun":
+            A.ell(hx, hy - hr * 1.15, hr * 0.32, hr * 0.28, hc)
+        if style == "long":   # side curtains over the ears
+            for sg in (-1, 1):
+                A.poly([P(sg * 0.7, -0.6), P(sg * 1.1, -0.3), P(sg * 1.16, 0.9), P(sg * 0.86, 1.0), P(sg * 0.82, 0.1)], hc, smooth=True)
+        A.poly(pts, hc, smooth=True)
+    elif style == "bob":
+        A.poly([P(-1.12, 0.62), P(-1.16, -0.4), P(-0.7, -1.04), P(0, -1.14), P(0.7, -1.04), P(1.16, -0.4), P(1.12, 0.62),
+                P(0.86, 0.66), P(0.84, -0.1), P(0.6, -0.36), P(0.1, -0.44), P(-0.2, -0.3), P(-0.62, -0.38), P(-0.84, -0.1), P(-0.86, 0.66)], hc, smooth=True)
+    elif style == "buzz":
+        A.poly([P(-1.0, -0.15), P(-0.9, -0.7), P(-0.45, -1.0), P(0, -1.04), P(0.45, -1.0), P(0.9, -0.7), P(1.0, -0.15),
+                P(0.82, -0.36), P(0.4, -0.48), P(0, -0.5), P(-0.4, -0.48), P(-0.82, -0.36)], hc, smooth=True)
+    elif style == "curly":
+        for k in range(11):
+            ang = math.radians(195 + k * 15); r = 0.98
+            A.ell(hx + hr * r * math.cos(ang), hy + hr * 0.95 * math.sin(ang) - hr * 0.05, hr * 0.3, hr * 0.3, hc)
+        A.ell(hx, hy - hr * 0.62, hr * 0.85, hr * 0.42, hc, ol=False)
+        for k in range(5):
+            A.ell(hx + hr * (-0.5 + k * 0.25), hy - hr * 0.38, hr * 0.17, hr * 0.15, hc, ol=False)
+    elif style == "spiky":
+        pts = [P(-1.02, 0.0), P(-1.2, -0.5), P(-0.85, -0.6), P(-0.95, -1.05), P(-0.45, -0.9), P(-0.25, -1.35), P(0.1, -0.98),
+               P(0.45, -1.3), P(0.55, -0.88), P(1.05, -0.98), P(0.9, -0.55), P(1.2, -0.38), P(1.02, 0.0),
+               P(0.75, -0.3), P(0.45, -0.2), P(0.2, -0.38), P(-0.1, -0.22), P(-0.4, -0.38), P(-0.7, -0.2)]
+        A.poly(pts, hc)
+    if shade and style not in ("curly",):
+        A.ell(hx - hr * 0.35, hy - hr * 0.78, hr * 0.28, hr * 0.08, tuple(min(1, v * 1.35) for v in hc), ol=False)
+
 def kid(ctx, st, exp="idle"):
     """st: style dict. Stance: weight on viewer-left leg, right hand in pocket, left arm relaxed bent."""
     A = Art(ctx, st["ol"], st["olc"]); g = 850; cx = 300
@@ -60,11 +92,20 @@ def kid(ctx, st, exp="idle"):
         so_ = [(-42, -4), (48, -4), (48, 10), (-42, 10)]
         A.poly([(fx + f * x - (12 * f), g + y) for x, y in sh_], shoe, smooth=True)
         A.poly([(fx + f * x - (12 * f), g + y) for x, y in so_], sole)
+    if st.get("hstyle") == "long":      # back hair sits behind the body
+        bhx, bhy = cx + 4, body_top - hr * 0.86
+        A.poly([(bhx - hr * 1.1, bhy - hr * 0.4), (bhx + hr * 1.1, bhy - hr * 0.4), (bhx + hr * 1.08, bhy + hr * 1.3), (bhx - hr * 1.08, bhy + hr * 1.3)], st["hair"], smooth=True)
     # arms first (behind the shoulder caps)
     shL, shR = (cx - 78, body_top + 58), (cx + 78, body_top + 58)
-    hand = (cx - 88, body_top + st["torso"] + 40); handR = (cx + 88, body_top + st["torso"] + 40)
-    A.limb([shL, (cx - 86, body_top + st["torso"] * 0.55), hand], lw, hood)
-    A.limb([shR, (cx + 86, body_top + st["torso"] * 0.55), handR], lw, dark(hood, 0.92))
+    ax = st.get("arm_ext", 40); hand = (cx - 88, body_top + st["torso"] + ax); handR = (cx + 88, body_top + st["torso"] + ax)
+    outfit = st.get("outfit", "hoodie")
+    elL, elR = (cx - 86, body_top + st["torso"] * 0.55), (cx + 86, body_top + st["torso"] * 0.55)
+    if outfit == "tee":
+        A.limb([shL, elL, hand], lw * 0.9, sk); A.limb([shR, elR, handR], lw * 0.9, dark(sk, 0.95))
+        A.limb([shL, (cx - 82, body_top + 100)], lw + 8, hood); A.limb([shR, (cx + 82, body_top + 100)], lw + 8, dark(hood, 0.92))
+    else:
+        A.limb([shL, elL, hand], lw, hood)
+        A.limb([shR, elR, handR], lw, dark(hood, 0.92))
     A.ell(hand[0], hand[1] + 6, lw * 0.62, lw * 0.7, sk)
     A.ell(handR[0], handR[1] + 6, lw * 0.62, lw * 0.7, sk)
     # torso: neck base -> sloping shoulders -> rounded shoulder caps -> body -> hips
@@ -78,12 +119,29 @@ def kid(ctx, st, exp="idle"):
     for sgn in (-1, 1):
         c = ctx; c.set_source_rgb(*st["olc"]); c.set_line_width(4); c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.move_to(cx + sgn * 60, bt + 22); c.curve_to(cx + sgn * 52, bt + 46, cx + sgn * 56, bt + 64, cx + sgn * 64, bt + 76); c.stroke()
-    A.poly([(cx - 56, hipL[1] - 8), (cx + 56, hipR[1] - 8), (cx + 54, hipR[1] + 8), (cx - 54, hipL[1] + 8)], hood2, smooth=True)  # waistband
-    A.poly([(cx - 34, bt + st["torso"] * 0.55), (cx + 34, bt + st["torso"] * 0.55), (cx + 42, bt + st["torso"] * 0.8), (cx - 42, bt + st["torso"] * 0.8)], dark(hood, 0.8))  # pocket
-    # hood collar + strings
-    A.poly([(cx - 46, bt + 2), (cx + 46, bt + 2), (cx + 26, bt + 26), (cx - 26, bt + 26)], hood2, smooth=True)
-    for dx in (-14, 14):
-        A.limb([(cx + dx, bt + 22), (cx + dx + 2, bt + 62)], 5, hexc(st["string"]))
+    if outfit == "hoodie":
+        A.poly([(cx - 56, hipL[1] - 8), (cx + 56, hipR[1] - 8), (cx + 54, hipR[1] + 8), (cx - 54, hipL[1] + 8)], hood2, smooth=True)  # waistband
+        A.poly([(cx - 34, bt + st["torso"] * 0.55), (cx + 34, bt + st["torso"] * 0.55), (cx + 42, bt + st["torso"] * 0.8), (cx - 42, bt + st["torso"] * 0.8)], dark(hood, 0.8))  # pocket
+        A.poly([(cx - 46, bt + 2), (cx + 46, bt + 2), (cx + 26, bt + 26), (cx - 26, bt + 26)], hood2, smooth=True)
+        for dx in (-14, 14):
+            A.limb([(cx + dx, bt + 22), (cx + dx + 2, bt + 62)], 5, hexc(st["string"]))
+    elif outfit == "jumper":
+        A.poly([(cx - 56, hipL[1] - 8), (cx + 56, hipR[1] - 8), (cx + 54, hipR[1] + 8), (cx - 54, hipL[1] + 8)], dark(hood, 0.85), smooth=True)
+        A.poly([(cx - 36, bt), (cx + 36, bt), (cx + 22, bt + 26), (cx - 22, bt + 26)], dark(hood, 0.85), smooth=True)
+        A.poly([(cx - 26, bt + 1), (cx + 26, bt + 1), (cx + 14, bt + 16), (cx - 14, bt + 16)], sk, smooth=True)
+        if st.get("necklace"):
+            A.ell(cx, bt + 40, 9, 9, hexc(st["necklace"]))
+    elif outfit == "tee":
+        A.poly([(cx - 30, bt + 1), (cx + 30, bt + 1), (cx + 18, bt + 22), (cx - 18, bt + 22)], sk, smooth=True)   # round neck
+        if st.get("logo"):
+            A.ell(cx, bt + 90, 24, 24, hexc(st["logo"]))
+    elif outfit == "jacket":
+        A.poly([(cx - 20, bt + 2), (cx + 20, bt + 2), (cx + 22, hipR[1] + 6), (cx - 22, hipL[1] + 6)], hood2)     # shirt showing through
+        c = ctx; c.set_source_rgb(*st["olc"]); c.set_line_width(4)
+        for sgn in (-1, 1):
+            c.move_to(cx + sgn * 20, bt + 2); c.line_to(cx + sgn * 22, hipR[1] + 6); c.stroke()
+        A.poly([(cx - 46, bt + 2), (cx - 18, bt + 4), (cx - 22, bt + 40)], dark(hood, 0.85))                     # collar flaps
+        A.poly([(cx + 46, bt + 2), (cx + 18, bt + 4), (cx + 22, bt + 40)], dark(hood, 0.85))
     # neck + head (tilted)
     hx, hy = cx + 4, body_top - hr * 0.86
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
@@ -93,15 +151,8 @@ def kid(ctx, st, exp="idle"):
     if st["shade"] and st.get("blush"):
         A.ell(hx + hr * 0.55, hy + hr * 0.35, hr * 0.28, hr * 0.18, hexc(st["blush"]), ol=False)
         A.ell(hx - hr * 0.55, hy + hr * 0.35, hr * 0.28, hr * 0.18, hexc(st["blush"]), ol=False)
-    # hair: messy swoop
     hc = st["hair"]
-    pts = [(hx - hr * 1.02, hy + hr * 0.05), (hx - hr * 1.05, hy - hr * 0.55), (hx - hr * 0.6, hy - hr * 1.02), (hx, hy - hr * 1.12),
-           (hx + hr * 0.6, hy - hr * 1.05), (hx + hr * 1.05, hy - hr * 0.6), (hx + hr * 1.02, hy - hr * 0.05),
-           (hx + hr * 0.78, hy - hr * 0.3), (hx + hr * 0.62, hy - hr * 0.16), (hx + hr * 0.3, hy - hr * 0.42),
-           (hx + hr * 0.05, hy - hr * 0.2), (hx - hr * 0.25, hy - hr * 0.45), (hx - hr * 0.6, hy - hr * 0.2), (hx - hr * 0.8, hy - hr * 0.35)]
-    A.poly(pts, hc, smooth=True)
-    if st["shade"]:
-        A.ell(hx - hr * 0.35, hy - hr * 0.78, hr * 0.28, hr * 0.08, tuple(min(1, v * 1.35) for v in hc), ol=False)
+    draw_hair(A, hx, hy, hr, st.get("hstyle", "messy"), hc, st["shade"])
     face(ctx, A, hx, hy, hr, st, exp, hc)
     ctx.restore()
 
@@ -112,7 +163,12 @@ def face(ctx, A, hx, hy, hr, st, exp, hc):
     def brows(inner, outer):          # y offsets (px, + = down) for inner/outer brow ends
         for sgn in (-1, 1):
             ex = hx + sgn * hr * 0.36
-            A.limb([(ex - sgn * er * 0.9, hy - hr * 0.24 + inner), (ex + sgn * er * 0.9, hy - hr * 0.24 + outer)], 7, bc)
+            if st.get("lashes"):   # adults: thinner, arched brows
+                o_ = A.ol; A.ol = 0
+                A.limb([(ex - sgn * er * 1.0, hy - hr * 0.22 + inner + 2), (ex, hy - hr * 0.22 + (inner + outer) / 2 - 4), (ex + sgn * er * 1.2, hy - hr * 0.22 + outer + 5)], 7, dark(bc, 0.8))
+                A.ol = o_
+            else:
+                A.limb([(ex - sgn * er * 0.9, hy - hr * 0.24 + inner), (ex + sgn * er * 0.9, hy - hr * 0.24 + outer)], 7, bc)
     def dot_eyes(scale=1.0, look=(0, 0)):
         for sgn in (-1, 1):
             ex = hx + sgn * hr * 0.36
@@ -129,6 +185,10 @@ def face(ctx, A, hx, hy, hr, st, exp, hc):
     my = hy + hr * 0.5
     if exp == "idle":
         dot_eyes(); brows(0, -6)
+        if st.get("lashes"):
+            for sgn in (-1, 1):
+                ex = hx + sgn * hr * 0.36
+                stroke(lambda: (ctx.move_to(ex + sgn * er * 0.55, ey - er * 0.75), ctx.line_to(ex + sgn * er * 1.05, ey - er * 1.1)), 5, INKF)
         stroke(lambda: (ctx.move_to(hx - hr * 0.22, my), ctx.curve_to(hx - hr * 0.05, my + hr * 0.12, hx + hr * 0.2, my + hr * 0.1, hx + hr * 0.3, my - hr * 0.08)))
     elif exp == "happy":
         for sgn in (-1, 1):   # closed happy arcs
