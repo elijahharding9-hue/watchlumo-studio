@@ -310,3 +310,10 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 58. Arms: keep IK targets within reach, no straight rubber-tube arms; walking = small arm swing (+/-8 deg), not big swings.
 
 59. Owner verdict on Nobody Remembers You (13 Dec): 'script is good, visuals are just ass'. The 2D round-head cast on 3D plates has hit its ceiling (stiff arms, IK can't do hugs/touching without crossing faces). Next: a new character rig or style before the next big build, tested with a look-lock first.
+
+## World kit: character build process (owner, 13 Dec 2026)
+- Style A (bold cartoon, thick navy outline, bright colours, no cheek blush) is LOCKED. Code: engine/kit/ (styles.py kid, woman.py mom, side_face.py, walk.py, run.py, mom_walk.py, mom_run.py).
+- Every new character goes through the same steps, ONE AT A TIME, owner OKs each: 1) look (front idle, shown alone) 2) 5 front faces (idle, happy, scared, shocked, sad) 3) side walk (planted feet) 4) run (keyframed, camera follows) 5) 5 side faces matching the front ones.
+- Show only the thing being worked on. Don't show other characters next to it unless asked.
+- The face in any shot must match what's happening (scared when chased, etc).
+- Done so far: main kid, mom. Kid variety (hair: messy/curly/long/buzz/spiky/bun; outfits: hoodie/tee/jacket) exists for background kids.
