@@ -95,7 +95,7 @@ def sB(t, dur):   # mom walks into your room
     st = ease(min(1, t / 0.9)); place(b, "mom", dict(L=DOWN, R=("ik", (60.0, 160.0), "mug"), mood="smile", look=-0.5, bob=6 * math.sin(t * 8) * (1 - st)), lerp(1100, 800, st), 1560, 700, light=(255, 238, 215))
     return grade(crop(b.convert("RGB"), lerp(680, 660, ease(t / dur)), 1020, lerp(0.82, 0.76, ease(t / dur)), t), 0.15)
 def sC(t, dur):   # she screams
-    o = close(BED, "mom", dict(L=DOWN, R=DOWN, mood="o", eyes="wide", brow=1, look=-0.3), t, 0.82, 0.92, dur, x=540, face_y=760)
+    o = close(BED, "mom", dict(L=("ik", (-200.0, -20.0), None), R=("ik", (200.0, -20.0), None), mood="o", eyes="wide", brow=1, look=-0.3), t, 0.82, 0.92, dur, x=540, face_y=760)
     d = ImageDraw.Draw(o)
     for k in range(6): a = k * math.pi / 3 + 0.3; d.line([(540 + 360 * math.cos(a), 560 + 360 * math.sin(a)), (540 + 460 * math.cos(a), 560 + 460 * math.sin(a))], fill=(255, 255, 255), width=12)
     o = o.transform(o.size, Image.AFFINE, (1, 0, 9 * math.sin(t * 60), 0, 1, 7 * math.cos(t * 53)), Image.BICUBIC); return grade(o, 0.1)
@@ -104,13 +104,13 @@ def sD(t, dur):   # 'Who are you?' - she points at you
     place(b, "mom", dict(L=DOWN, R=("ik", (-230.0 + 8 * math.sin(t * 10), 40.0), None), mood="frown", brow=1, look=-0.6), 800, 1560, 700, light=(255, 238, 215))
     return grade(crop(b.convert("RGB"), 660, 1000, lerp(0.74, 0.68, ease(t / dur)), t, 3), 0.1)
 def sE(t, dur):   # 'Get out of my house' - you, terrified
-    o = close(BED, "kid", dict(L=DOWN, R=DOWN, mood="o", eyes="wide", brow=1, look=0.3), t, 0.85, 1.0, dur, x=520, face_y=760)
+    o = close(BED, "kid", dict(L=("ik", (-40.0, 150.0), None), R=("ik", (40.0, 150.0), None), mood="o", eyes="wide", brow=1, look=0.3), t, 0.85, 1.0, dur, x=520, face_y=760)
     d = ImageDraw.Draw(o); ty = 600 + 220 * ease(t / dur); d.ellipse([650, ty, 690, ty + 52], fill=(130, 190, 255), outline=INK, width=3)
     return grade(o, 0.0)
 def sF(t, dur):   # little brother looks straight through you
     b = KIT.copy(); w = math.sin(t * 14)
-    place(b, "bro", dict(L=DOWN, R=("ik", (70.0, 150.0), "mug"), mood="flat", look=0.8, eyes="dot"), 680, 1400, 640)
-    place(b, "kid", dict(L=DOWN, R=("ik", (190.0 + 25 * w, 30.0 + 15 * w), None), mood="o", brow=1, look=0.6), 470, 1440, 640)
+    place(b, "bro", dict(L=DOWN, R=("ik", (70.0, 150.0), "mug"), mood="flat", look=0.8, eyes="dot"), 730, 1400, 640)
+    place(b, "kid", dict(L=DOWN, R=("ik", (250.0 + 20 * w, 50.0 + 15 * w), None), mood="o", brow=1, look=0.6), 520, 1440, 640)
     o = crop(b.convert("RGB"), lerp(500, 540, ease(t / dur)), 1080, lerp(0.62, 0.55, ease(t / dur)), t); d = ImageDraw.Draw(o)
     return grade(o, 0.0)
 def sG(t, dur): return grade(N.hand_phone(PHONE_BG, scr_chats(6, t), t, tilt=-2), 0.0)
@@ -164,10 +164,8 @@ def sR(t, dur):   # her own name
     o = gran_kitchen(t).convert("RGB").filter(ImageFilter.GaussianBlur(9)).convert("RGBA"); n, pos = sticky(ImageDraw.Draw(o), 540, 900, "YOUR NAME IS ROSE", 54, -3); o.alpha_composite(n, pos)
     return grade(crop(o.convert("RGB"), 540, 900, 1 / lerp(1.15, 1.35, ease(t / dur)), t), 1.0)
 def door_scene(t, open_amt, gran_pose=None, kid=False, kid_pose=None):
-    b = DO.copy() if open_amt > 0 else DC.copy()
-    if gran_pose and open_amt > 0.3: place(b, "gran", gran_pose, 560, 1560, 860, light=(255, 236, 205))
-    if open_amt > 0 and open_amt < 1:   # door panel swinging inward
-        d = ImageDraw.Draw(b); w = (1 - open_amt) * 380; d.polygon([(375, 470), (375 + w, 470 + 40 * open_amt), (375 + w, 1600 - 40 * open_amt), (375, 1630)], fill=(96, 56, 36), outline=INK)
+    b = Image.blend(DC, DO, open_amt) if 0 < open_amt < 1 else (DO.copy() if open_amt >= 1 else DC.copy())
+    if gran_pose and open_amt > 0.6: place(b, "gran", gran_pose, 560, 1560, 860, light=(255, 236, 205))
     if kid: place(b, "kid", kid_pose, 180, 1900, 1000, light=(255, 236, 205))
     return b
 def sS(t, dur):   # she opens the door
@@ -175,7 +173,7 @@ def sS(t, dur):   # she opens the door
     return grade(crop(o.convert("RGB"), 560, lerp(1080, 1040, ease(t / dur)), lerp(0.95, 0.85, ease(t / dur)), t), 1.0)
 def sT(t, dur):   # looks at you for a long time
     eyes = "blink" if 1.2 < t < 1.32 else "dot"
-    return grade(close(DO, "gran", dict(L=DOWN, R=DOWN, mood="flat", brow=1 if t < 1.5 else 0, look=0.0, eyes=eyes), t, 0.85, 1.02, dur, face_y=780, light=(255, 236, 205)), 1.0)
+    return grade(close(DO, "gran", dict(L=("ik", (-35.0, 210.0), None), R=("ik", (35.0, 210.0), None), mood="flat", brow=1 if t < 1.5 else 0, look=0.0, eyes=eyes), t, 0.85, 1.02, dur, face_y=780, light=(255, 236, 205)), 1.0)
 def sT2(t, dur):   # you, nervous, waiting
     return grade(close(DO, "kid", dict(L=DOWN, R=DOWN, mood="flat", brow=1, look=0.2, eyes="dot"), t, 0.9, 1.05, dur, face_y=780, light=(255, 236, 205)), 1.0)
 def sV1(t, dur):  # 'I saved you a biscuit' - her hand holding it out to you
@@ -191,7 +189,7 @@ def sV2(t, dur):  # you: relief, happy tears
     return grade(o, 1.0)
 def sU(t, dur):   # 'There you are.'
     a = ease(t / 0.5)
-    return grade(close(DO, "gran", dict(L=DOWN, R=DOWN, mood="smile", look=0.0, nod=6 * math.sin(a * 3)), t, 1.02, 0.92, dur, face_y=780, light=(255, 236, 205)), 1.0)
+    return grade(close(DO, "gran", dict(L=("ik", (-35.0, 210.0), None), R=("ik", (35.0, 210.0), None), mood="smile", look=0.0, nod=6 * math.sin(a * 3)), t, 1.02, 0.92, dur, face_y=780, light=(255, 236, 205)), 1.0)
 def sV(t, dur):   # 'I saved you a biscuit.'
     b = DO.copy(); place(b, "gran", dict(R=DOWN, L=("ik", (-lerp(120, 250, ease(t / 0.6)), 210.0), "biscuit"), mood="smile", look=-0.4), 660, 1600, 820, light=(255, 236, 205))
     place(b, "kid", dict(L=DOWN, R=DOWN, mood="smile", look=0.5, brow=1), 300, 1700, 700, light=(255, 236, 205))
@@ -213,9 +211,11 @@ def planet(t, glow, zoom=1.0):
 def sW(t, dur): return planet(t, ease((t - 0.8) / 0.8), lerp(1.0, 1.15, ease(t / dur)))
 def hug(t, s0, s1, dur):
     b = DO.copy()
-    place(b, "gran", dict(L=("ik", (-120.0, 110.0), None), R=DOWN, mood="smile", eyes="blink", look=-0.3), 620, 1600, 820, light=(255, 236, 205))
-    place(b, "kid", dict(L=DOWN, R=("ik", (115.0, 175.0), None), mood="smile", eyes="blink", look=0.4), 500, 1640, 700, light=(255, 236, 205))
-    return crop(b.convert("RGB"), 540, 1150, lerp(s0, s1, ease(t / dur)), t)
+    place(b, "kid", dict(L=DOWN, R=DOWN, mood="smile", eyes="blink", look=0.4), 450, 1630, 700, light=(255, 236, 205))
+    place(b, "gran", dict(L=DOWN, R=DOWN, mood="smile", eyes="blink", look=-0.3), 640, 1600, 820, light=(255, 236, 205))
+    o = crop(b.convert("RGB"), 540, 1150, lerp(s0, s1, ease(t / dur)), t); d = ImageDraw.Draw(o); k = min(1, max(0, t / 0.4)); hx, hy, r = 470, 900 - 80 * k, 60 * k   # a little heart between you
+    if r > 2: d.ellipse([hx - r, hy - r, hx, hy], fill=(235, 70, 90), outline=INK, width=5); d.ellipse([hx, hy - r, hx + r, hy], fill=(235, 70, 90), outline=INK, width=5); d.polygon([(hx - r + 4, hy - r * 0.35), (hx + r - 4, hy - r * 0.35), (hx, hy + r * 0.9)], fill=(235, 70, 90))
+    return o
 def sX(t, dur):
     if t < 0.45: k = t / 0.45; o = planet(t, 1.0, lerp(1.15, 6.0, ease(k))); return Image.blend(o, Image.new("RGB", o.size, (255, 230, 170)), max(0, (k - 0.6) / 0.4))
     return grade(hug(t - 0.45, 0.55, 0.68, dur - 0.45), 1.0)
