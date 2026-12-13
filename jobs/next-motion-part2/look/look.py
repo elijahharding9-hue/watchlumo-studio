@@ -58,7 +58,7 @@ bpy.ops.mesh.primitive_uv_sphere_add(radius=0.012, location=(0.05, -0.065, 0.045
 # desk + chair + posters + door
 box((3.6, 3.2, 0.38), (1.1, 0.6, 0.06), M["desk"], rot=(0, 0, math.pi / 2)); [box((3.6 + dx, 3.2 + dy, 0.18), (0.05, 0.05, 0.36), M["desk"]) for dx in (-0.25, 0.25) for dy in (-0.5, 0.5)]
 box((3.55, 3.2, 0.46), (0.5, 0.35, 0.03), M["black"]); box((3.0, 3.2, 0.25), (0.4, 0.4, 0.05), M["shelf"]); box((2.82, 3.2, 0.5), (0.05, 0.4, 0.5), M["shelf"])
-box((3.3, 2.0, 0.08), (0.5, 0.4, 0.16), M["clothes"], rot=(0, 0, 0.4))
+box((3.5, 0.7, 0.08), (0.5, 0.4, 0.16), M["clothes"], rot=(0, 0, 0.4))
 for k, (y, c) in enumerate(((1.0, "poster1"), (2.0, "poster2"))): box((4.19, y, 1.6), (0.02, 0.6, 0.8), M[c])
 box((2.4, 4.58, 1.5), (0.6, 0.02, 0.8), M["poster1"])
 box((4.18, 0.8, 1.0), (0.06, 0.9, 2.0), M["door"]); bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(4.13, 1.12, 0.95)); bpy.context.object.data.materials.append(M["frame"])

@@ -31,30 +31,44 @@ def dial(t):
     d.ellipse([350, 1640, 550, 1840], fill=(52, 199, 89)); d.text((450, 1740), "CALL", font=F(44), fill=(255, 255, 255), anchor="mm")
     if call: d.text((450, 470), "calling…", font=F(56, "Medium"), fill=(150, 220, 160), anchor="mm")
     return s
-def shot(T):
-    if T < 0.55:   # recap flash: Part 1 living-room camera pointed at your room
-        t = T; f = N.cctv(N.stairs_feed(t), t, "LIVING ROOM", "02:58:41").resize((1280, 720)); bg = f.resize((int(1280 * 2.67), 1920)).crop((int(1280 * 2.67 / 2 - 540 - 60 * t), 0, int(1280 * 2.67 / 2 + 540 - 60 * t), 1920))
-        o = bg.copy(); d = ImageDraw.Draw(o); d.rounded_rectangle([300, 260, 780, 360], radius=18, fill=(0, 0, 0)); d.text((540, 310), "LAST TIME…", font=F(56), fill=YELLOW, anchor="mm"); return o
-    if T < T_SO:   # the A/B choice from Part 1, A gets picked
-        t = T - 0.55; o = N.ending(N.at("what do you") + 0.3, N.at("what do you")); z = 1 + 0.06 * ease(t / 1.2)
-        o = o.resize((int(OW * z), int(OH * z))).crop((int((OW * z - OW) / 2), int((OH * z - OH) * 0.7), int((OW * z - OW) / 2) + OW, int((OH * z - OH) * 0.7) + OH))
-        if T >= T_PICK:
-            d = ImageDraw.Draw(o); k = T - T_PICK; d.rounded_rectangle([86, 1396 - 4, 994, 1574], radius=28, outline=(80, 230, 120), width=12)
-            stamp(o, "YOU PICKED A", 760, k, (40, 170, 80))
-        return o
-    if T < T_AND:  # 3D: drop and slide under the bed
-        return fr("fB", T - T_SO, NB)
-    if T < T_YOU:  # POV: dial 911 under the bed
-        t = T - T_AND; bg = ImageEnhance.Brightness(DS["scared"].filter(ImageFilter.GaussianBlur(14))).enhance(0.6)
-        return N.hand_phone(bg, dial(t), t, tilt=-3 + 2 * math.sin(t * 2), zoom=1.0)
-    t = T - T_YOU; o = dshot(t, T > W[16][1] + 0.9 and T < W[20][2])   # whisper close-up
-    if T > W[17][1]:
-        d = ImageDraw.Draw(o); a = min(1, (T - W[17][1]) / 0.2)
+COLD = Image.open(f"{D}/h_cold.png").convert("RGB").resize((OW, OH), Image.LANCZOS)
+DIAL = {k: Image.open(f"{D}/h_dial_{k}.png").convert("RGB").resize((OW, OH), Image.LANCZOS) for k in ("s0", "s1", "s2", "s3", "s4")}
+BLURBG = ImageEnhance.Brightness(Image.open(f"{D}/fB/0000.png").convert("RGB").resize((OW, OH)).filter(ImageFilter.GaussianBlur(22))).enhance(0.45)
+NW = len([f for f in os.listdir(f"{D}/fW") if f.endswith(".png")]) if os.path.isdir(f"{D}/fW") else 0
+def push(im, t, z0, z1, dur, dx=0, dy=0):
+    z = lerp(z0, z1, ease(t / dur)); w, h = OW / z, OH / z; cx, cy = OW / 2 + dx * ease(t / dur), OH / 2 + dy * ease(t / dur)
+    return im.crop((int(cx - w / 2), int(cy - h / 2), int(cx + w / 2), int(cy + h / 2))).resize((OW, OH), Image.LANCZOS)
+def cctv_overlay(o, t):
+    g = o.convert("L").convert("RGB"); o = Image.blend(o, g, 0.35); o = Image.blend(o, Image.effect_noise(o.size, 70).convert("RGB"), 0.05); d = ImageDraw.Draw(o)
+    if int(t * 2.5) % 2 == 0: d.ellipse([60, 190, 100, 230], fill=(230, 40, 40))
+    d.text((115, 210), "LIVE  •  BEDROOM", font=F(46), fill=(255, 255, 255), anchor="lm", stroke_width=3, stroke_fill=(0, 0, 0))
+    d.text((1020, 1830), "03:02:14", font=F(46), fill=(255, 255, 255), anchor="rm", stroke_width=3, stroke_fill=(0, 0, 0))
+    for (x, y, sx, sy) in ((40, 160, 1, 1), (1040, 160, -1, 1), (40, 1880, 1, -1), (1040, 1880, -1, -1)): d.line([(x, y + sy * 90), (x, y), (x + sx * 90, y)], fill=(255, 255, 255), width=6)
     return o
+def choice_card(T):
+    o = BLURBG.copy(); d = ImageDraw.Draw(o); k = T - T_PICK
+    d.text((540, 600), "LAST TIME YOU VOTED", font=F(64), fill=(255, 255, 255), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
+    for i, (L, txt) in enumerate((("A", "HIDE UNDER THE BED + CALL 911"), ("B", "OPEN THE DOOR"))):
+        y = 820 + i * 200; win = i == 0 and k >= 0; d.rounded_rectangle([90, y, 990, y + 160], radius=30, fill=(40, 170, 80) if win else (25, 25, 30), outline=(255, 255, 255) if win else (80, 80, 90), width=8)
+        d.ellipse([120, y + 30, 220, y + 130], fill=YELLOW); d.text((170, y + 80), L, font=F(60), fill=(0, 0, 0), anchor="mm"); d.text((250, y + 80), txt, font=F(46), fill=(255, 255, 255) if (win or k < 0) else (130, 130, 140), anchor="lm")
+    if k >= 0: stamp(o, "YOU PICKED A", 1360, k, (40, 170, 80))
+    return o
+def shot(T):
+    if T < 0.75: return cctv_overlay(push(COLD, T, 1.0, 1.12, 0.75, 0, -40), T)   # cold open: you under the bed on the bedroom camera
+    if T < T_SO: return choice_card(T)
+    if T < T_AND: return fr("fB", T - T_SO, NB)
+    if T < T_YOU:
+        t = T - T_AND; tt = T_AND + t; k = "s0" if tt < at(12) else "s1" if tt < at(13) else "s2" if tt < at(14) else "s3" if tt < W[14][2] else "s4"
+        o = push(DIAL[k], t, 1.0, 1.1, T_YOU - T_AND, 0, -30)
+        if k != "s0" and tt - max(at(12) if k == "s1" else at(13) if k == "s2" else at(14), 0) < 0.06: o = push(o, 0, 1.02, 1.02, 1)
+        return o
+    t = T - T_YOU
+    if NW: return Image.open(f"{D}/fW/{min(NW - 1, int(t * 24)):04d}.png").convert("RGB").resize((OW, OH), Image.LANCZOS)
+    return dshot(t, True)
 GROUPS = [[0, 1, 2], [3], [4, 5, 6], [7, 8, 9], [10, 11], [12, 13, 14], [15, 16], [17, 18, 19], [20]]
 KEY = {"a", "slide", "bed", "nine", "one", "whisper", "someone's", "house"}
 def caption(o, T):
-    if T > W[-1][2] + 0.3 or T_AND <= T < T_YOU: return
+    if T > W[-1][2] + 0.3 or T_AND <= T < T_YOU or 0.75 <= T < T_SO: return
     i = max([k for k, w in enumerate(W) if w[1] <= T + 0.02] or [0]); g = next(g for g in GROUPS if i in g); d = ImageDraw.Draw(o); f = F(88)
     txt = [W[k][0].upper().strip('".,') for k in g]; txt = ["911" if x == "NINE" else x for x in txt]
     if g == [12, 13, 14]: txt = ["911"]
@@ -64,7 +78,7 @@ def caption(o, T):
         d.text((x, 1230), w, font=f, fill=c, anchor="lm", stroke_width=9, stroke_fill=(0, 0, 0)); x += wd
 def badge(o):
     d = ImageDraw.Draw(o); d.rounded_rectangle([40, 70, 210, 130], radius=14, fill=YELLOW, outline=(0, 0, 0), width=4); d.text((125, 100), "PART 2", font=F(36), fill=(0, 0, 0), anchor="mm")
-CUTS = [0.55, T_SO, T_AND, T_YOU]
+CUTS = [0.75, T_SO, T_AND, T_YOU]
 def frame(T):
     o = shot(T).convert("RGB")
     for c in CUTS:
