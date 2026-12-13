@@ -68,7 +68,7 @@ def side_head(ctx, A, hx, hy, st, exp="idle"):
         mx, my = hx + hr * 0.5, hy + hr * 0.55
         stroke(lambda: (ctx.move_to(mx, my), ctx.curve_to(mx + hr * 0.06, my - hr * 0.1, mx + hr * 0.11, my + hr * 0.1, mx + hr * 0.17, my),
                         ctx.curve_to(mx + hr * 0.22, my - hr * 0.1, mx + hr * 0.26, my + hr * 0.1, mx + hr * 0.34, my)))
-        drop(A, hx + hr * 0.14, hy - hr * 0.12, hr)
+        drop(A, hx + hr * (0.12 if st.get("side_hair") == "shoulder" else 0.14), hy + hr * (0.28 if st.get("side_hair") == "shoulder" else -0.12), hr)
     elif exp == "shocked":
         big_eye(0.3); brow(-20, -22)
         A.ell(hx + hr * 0.66, hy + hr * 0.56, hr * 0.12, hr * 0.17, MOUTH)
