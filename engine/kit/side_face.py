@@ -10,21 +10,105 @@ def drop(A, dx, dy, hr):
     A.shape(lambda c: (c.move_to(dx, dy - hr * 0.2), c.curve_to(dx + hr * 0.13, dy, dx + hr * 0.12, dy + hr * 0.14, dx, dy + hr * 0.14),
                        c.curve_to(dx - hr * 0.12, dy + hr * 0.14, dx - hr * 0.13, dy, dx, dy - hr * 0.2), c.close_path()), DROP)
 
+def side_style(st):
+    if st.get("side_hair"): return st["side_hair"]
+    if st.get("whair"): return {"curly": "bigcurly"}.get(st["whair"], st["whair"])
+    if "whair" not in st and st.get("lashes") and not st.get("hstyle"): return "shoulder"
+    return st.get("hstyle") or "messy"
+
+def side_hair_back(A, hx, hy, hr, style, hc):
+    P = lambda a, b: (hx + hr * a, hy + hr * b)
+    if style == "long":
+        A.poly([P(-0.6, -0.9), P(-1.12, -0.4), P(-1.2, 1.0), P(-1.05, 2.5), P(-0.4, 2.4), P(-0.3, 0.6)], hc, smooth=True)
+    elif style == "bigcurly":
+        import math as _m
+        for k in range(10):
+            a_ = _m.radians(110 + k * 22)
+            A.ell(hx - hr * 0.15 + hr * 1.05 * _m.cos(a_), hy + hr * 0.25 + hr * 1.1 * _m.sin(a_), hr * 0.36, hr * 0.36, hc)
+        A.ell(hx - hr * 0.3, hy + hr * 0.2, hr * 0.95, hr * 1.1, hc, ol=False)
+    elif style == "ponytail":
+        A.poly([P(-0.8, -0.6), P(-1.35, -0.4), P(-1.6, 0.4), P(-1.4, 1.3), P(-1.2, 0.5), P(-0.9, -0.1)], hc, smooth=True)
+
+def side_hair_front(A, hx, hy, hr, style, hc):
+    P = lambda a, b: (hx + hr * a, hy + hr * b)
+    hl = tuple(min(1, v * 1.35) for v in hc)
+    if style == "messy":
+        A.poly([P(-1.02, 0.35), P(-1.06, -0.4), P(-0.6, -1.0), P(0.1, -1.12), P(0.75, -0.88), P(1.02, -0.42), P(0.82, -0.32), P(0.62, -0.18),
+                P(0.42, -0.42), P(0.1, -0.3), P(-0.3, -0.22), P(-0.5, -0.05), P(-0.56, 0.3), P(-0.8, 0.55)], hc, smooth=True)
+        A.ell(hx - hr * 0.3, hy - hr * 0.8, hr * 0.26, hr * 0.07, hl, ol=False)
+    elif style in ("shoulder", "long", "bigcurly"):
+        if style == "bigcurly":
+            import math as _m
+            for k in range(6):
+                a_ = _m.radians(200 + k * 24)
+                A.ell(hx + hr * 0.95 * _m.cos(a_), hy + hr * 0.95 * _m.sin(a_), hr * 0.3, hr * 0.3, hc)
+            A.ell(hx - hr * 0.2, hy - hr * 0.5, hr * 0.8, hr * 0.45, hc, ol=False)
+            return
+        A.poly([P(1.04, -0.4), P(0.8, -0.88), P(0.15, -1.14), P(-0.6, -1.02), P(-1.1, -0.4), P(-1.16, 0.6), P(-1.0, 1.45), P(-0.35, 1.4),
+                P(-0.36, 0.7), P(-0.38, 0.1), P(-0.2, -0.3), P(0.1, -0.42), P(0.45, -0.56), P(0.8, -0.5)], hc, smooth=True)
+        A.ell(hx + hr * 0.1, hy - hr * 0.8, hr * 0.26, hr * 0.07, hl, ol=False)
+    elif style in ("buzz", "manbun"):
+        A.poly([P(-1.0, 0.2), P(-1.04, -0.5), P(-0.55, -1.0), P(0.15, -1.06), P(0.7, -0.86), P(0.94, -0.5), P(0.6, -0.56), P(0.1, -0.56), P(-0.4, -0.4), P(-0.6, 0.0)], hc, smooth=True)
+        if style == "manbun":
+            A.ell(hx - hr * 0.8, hy - hr * 0.85, hr * 0.3, hr * 0.25, hc)
+    elif style in ("short", "slick", "pixie"):
+        A.poly([P(-1.02, 0.25), P(-1.06, -0.5), P(-0.55, -1.04), P(0.2, -1.12), P(0.8, -0.86), P(1.0, -0.46), P(0.7, -0.44), P(0.3, -0.5),
+                P(-0.1, -0.4), P(-0.45, -0.25), P(-0.6, 0.1)], hc, smooth=True)
+        A.ell(hx - hr * 0.3, hy - hr * 0.82, hr * 0.26, hr * 0.07, hl, ol=False)
+    elif style == "curly":
+        import math as _m
+        for k in range(7):
+            a_ = _m.radians(170 + k * 26)
+            A.ell(hx + hr * 0.95 * _m.cos(a_), hy + hr * 0.92 * _m.sin(a_), hr * 0.3, hr * 0.3, hc)
+        A.ell(hx - hr * 0.1, hy - hr * 0.55, hr * 0.85, hr * 0.42, hc, ol=False)
+    elif style == "spiky":
+        A.poly([P(-1.0, 0.2), P(-1.3, -0.3), P(-0.95, -0.55), P(-1.1, -1.05), P(-0.5, -0.95), P(-0.3, -1.4), P(0.1, -1.0), P(0.5, -1.25),
+                P(0.6, -0.85), P(1.1, -0.7), P(0.8, -0.38), P(0.4, -0.4), P(0.0, -0.3), P(-0.5, -0.15)], hc)
+    elif style in ("bun", "ponytail"):
+        A.poly([P(-1.02, 0.2), P(-1.06, -0.5), P(-0.55, -1.04), P(0.2, -1.12), P(0.8, -0.86), P(1.0, -0.46), P(0.6, -0.56), P(0.1, -0.56), P(-0.4, -0.4), P(-0.6, 0.0)], hc, smooth=True)
+        if style == "bun":
+            A.ell(hx - hr * 0.55, hy - hr * 1.0, hr * 0.34, hr * 0.3, hc)
+    elif style == "bald":
+        A.poly([P(-1.0, 0.3), P(-1.04, -0.3), P(-0.7, -0.5), P(-0.5, 0.0), P(-0.6, 0.4)], hc, smooth=True)
+        A.ell(hx - hr * 0.1, hy - hr * 0.78, hr * 0.28, hr * 0.08, (1, 1, 1), ol=False)
+
+def side_extras(ctx, A, hx, hy, hr, st):
+    """Beard, moustache, glasses, flat cap, wrinkles in profile (drawn after the face)."""
+    P = lambda a, b: (hx + hr * a, hy + hr * b); hc = st["hair"]
+    bd = st.get("beard")
+    if bd == "full":
+        A.poly([P(-0.05, 0.1), P(0.3, 0.34), P(0.62, 0.38), P(0.98, 0.36), P(0.96, 0.7), P(0.6, 1.05), P(0.1, 1.0), P(-0.25, 0.6)], hc, smooth=True)
+        A.ell(hx + hr * 0.78, hy + hr * 0.55, hr * 0.14, hr * 0.07, dark(st["skin"], 0.62), ol=False)
+    elif bd == "tache":
+        A.poly([P(0.62, 0.42), P(0.9, 0.36), P(0.98, 0.44), P(0.72, 0.5)], hc, smooth=True)
+    if st.get("glasses"):
+        er = hr * st["eye"]; col = hexc(st.get("glasses_col", "#1d1b33")) if isinstance(st.get("glasses_col", "#1d1b33"), str) else st["glasses_col"]
+        ctx.save(); ctx.translate(hx + hr * 0.5, hy + hr * 0.06); ctx.scale(er * 1.5, er * 1.7); ctx.arc(0, 0, 1, 0, 6.3); ctx.restore()
+        ctx.set_source_rgb(*col); ctx.set_line_width(6); ctx.stroke()
+        ctx.move_to(hx + hr * 0.5 - er * 1.5, hy + hr * 0.04); ctx.line_to(hx - hr * 0.12, hy + hr * 0.08); ctx.stroke()
+    if st.get("old"):
+        ctx.set_source_rgb(*dark(st["skin"], 0.62)); ctx.set_line_width(3.5)
+        for k in (-1, 0, 1):
+            ctx.move_to(hx + hr * 0.28, hy + hr * 0.06 + k * 7); ctx.line_to(hx + hr * 0.16, hy + hr * 0.06 + k * 11); ctx.stroke()
+        ctx.move_to(hx + hr * 0.66, hy + hr * 0.36); ctx.curve_to(hx + hr * 0.6, hy + hr * 0.5, hx + hr * 0.62, hy + hr * 0.6, hx + hr * 0.68, hy + hr * 0.68); ctx.stroke()
+    if st.get("cap"):
+        col = hexc(st["cap"]) if isinstance(st["cap"], str) else st["cap"]
+        A.poly([P(-1.04, -0.2), P(-0.95, -0.85), P(-0.2, -1.12), P(0.6, -0.95), P(0.95, -0.55), P(1.0, -0.3)], col, smooth=True)
+        A.poly([P(0.5, -0.42), P(1.35, -0.4), P(1.3, -0.26), P(0.5, -0.26)], dark(col, 0.85), smooth=True)
+
 def side_head(ctx, A, hx, hy, st, exp="idle"):
     hr = st["head"]; sk = st["skin"]; hc = st["hair"]; bc = dark(hc, 0.8)
-    shoulder = st.get("side_hair") == "shoulder"
+    style = side_style(st)
+    shoulder = style in ("shoulder", "long", "bigcurly")
+    if style in ("long", "bigcurly", "ponytail"):
+        side_hair_back(A, hx, hy, hr, style, hc)
     A.ell(hx, hy, hr, hr * st.get("hsq", 1.0), sk)
-    if shoulder:   # one hair shape: top of the head, the back, falling to the shoulders, fringe at the front
-        A.poly([(hx + hr * 1.04, hy - hr * 0.4), (hx + hr * 0.8, hy - hr * 0.88), (hx + hr * 0.15, hy - hr * 1.14), (hx - hr * 0.6, hy - hr * 1.02),
-                (hx - hr * 1.1, hy - hr * 0.4), (hx - hr * 1.16, hy + hr * 0.6), (hx - hr * 1.0, hy + hr * 1.45), (hx - hr * 0.35, hy + hr * 1.4),
-                (hx - hr * 0.36, hy + hr * 0.7), (hx - hr * 0.38, hy + hr * 0.1), (hx - hr * 0.2, hy - hr * 0.3), (hx + hr * 0.1, hy - hr * 0.42),
-                (hx + hr * 0.45, hy - hr * 0.56), (hx + hr * 0.8, hy - hr * 0.5)], hc, smooth=True)
-    else:
-      A.poly([(hx - hr * 1.02, hy + hr * 0.35), (hx - hr * 1.06, hy - hr * 0.4), (hx - hr * 0.6, hy - hr * 1.0), (hx + hr * 0.1, hy - hr * 1.12),
-            (hx + hr * 0.75, hy - hr * 0.88), (hx + hr * 1.02, hy - hr * 0.42), (hx + hr * 0.82, hy - hr * 0.32), (hx + hr * 0.62, hy - hr * 0.18),
-            (hx + hr * 0.42, hy - hr * 0.42), (hx + hr * 0.1, hy - hr * 0.3), (hx - hr * 0.3, hy - hr * 0.22), (hx - hr * 0.5, hy - hr * 0.05), (hx - hr * 0.56, hy + hr * 0.3),
-            (hx - hr * 0.8, hy + hr * 0.55)], hc, smooth=True)
-    A.ell(hx - hr * 0.3 + (hr * 0.4 if shoulder else 0), hy - hr * 0.8, hr * 0.26, hr * 0.07, tuple(min(1, v * 1.35) for v in hc), ol=False)
+    if st.get("stubble") and st.get("beard") in (None, "stubble"):
+        ctx.save(); ctx.translate(hx, hy); ctx.scale(hr * 0.97, hr * 0.97); ctx.arc(0, 0, 1, 0, 6.3); ctx.restore(); ctx.save(); ctx.clip()
+        from styles import curve
+        curve(ctx, [(hx - hr * 1.0, hy + hr * 0.3), (hx - hr * 0.3, hy + hr * 0.3), (hx + hr * 0.5, hy + hr * 0.36), (hx + hr * 1.0, hy + hr * 0.4), (hx + hr * 1.0, hy + hr * 1.2), (hx - hr * 1.0, hy + hr * 1.2)])
+        ctx.close_path(); ctx.set_source_rgba(*dark(sk, 0.7), 0.42); ctx.fill(); ctx.restore()
+    side_hair_front(A, hx, hy, hr, style, hc)
     if not shoulder:
         A.ell(hx - hr * 0.2, hy + hr * 0.16, hr * 0.16, hr * 0.21, sk)            # ear
     A.ell(hx + hr * 0.98, hy + hr * 0.24, hr * 0.1, hr * 0.09, sk)            # nose
@@ -80,6 +164,7 @@ def side_head(ctx, A, hx, hy, st, exp="idle"):
         stroke(lambda: (ctx.move_to(hx + hr * 0.34, hy - hr * 0.1), ctx.curve_to(hx + hr * 0.44, hy - hr * 0.14, hx + hr * 0.56, hy - hr * 0.22, hx + hr * 0.62, hy - hr * 0.3)), 7, bc)
         stroke(lambda: (ctx.move_to(hx + hr * 0.56, hy + hr * 0.62), ctx.curve_to(hx + hr * 0.64, hy + hr * 0.5, hx + hr * 0.76, hy + hr * 0.5, hx + hr * 0.82, hy + hr * 0.6)))
         drop(A, ex - er * 0.2, ey + er * 2.2, hr * 0.6)
+    side_extras(ctx, A, hx, hy, hr, st)
 
 if __name__ == "__main__":
     from styles import kid
