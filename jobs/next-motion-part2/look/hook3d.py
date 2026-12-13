@@ -19,9 +19,13 @@ def hold_phone():
     hx, hy, hz = PY["neck"].matrix_world.translation; eye = Vector((hx + 0.46, hy, hz + 0.2)); p = Vector((hx + 0.8, hy, hz + 0.06))
     n = (eye - p).normalized(); up = Vector((0, 0, 1)).cross(n).cross(n) * -1; up.normalize(); rt = up.cross(n)
     m = Matrix((rt, up, n)).transposed().to_4x4(); m.translation = p; PH.matrix_world = m; PH.scale = (1.6, 1.6, 1.6); PHL.location = p + n * 0.1; PHL.data.energy = 5
-    if not getattr(PH, "_hands", False):
-        for sx in (-1, 1): box((sx * 0.052, -0.035, -0.012), (0.045, 0.09, 0.03), M["skin"], parent=PH); box((sx * 0.06, -0.075, -0.03), (0.05, 0.06, 0.05), M["hood"], parent=PH)
-        box((0.03, -0.055, 0.012), (0.016, 0.03, 0.01), M["skin"], parent=PH)
+    if "hands_done" not in PH:
+        PH["hands_done"] = 1
+        for sx in (-1, 1):
+            box((sx * 0.026, -0.025, -0.022), (0.05, 0.1, 0.022), M["skin"], parent=PH)                      # palm behind the phone
+            for j in range(3): box((sx * 0.044, -0.045 + j * 0.03, -0.004), (0.012, 0.024, 0.026), M["skin"], parent=PH)   # fingers wrapping the edge
+            box((sx * 0.035, -0.095, -0.035), (0.07, 0.05, 0.05), M["hood"], parent=PH)                       # sleeve cuff
+        th = box((0.02, -0.045, 0.011), (0.014, 0.036, 0.01), M["skin"], parent=PH); th.rotation_euler = (0, 0, 0.45)   # thumb on the screen
     return eye, p
 sc.render.resolution_x, sc.render.resolution_y = 720, 1280
 if "cold" in SH_:
@@ -34,16 +38,19 @@ if "dial" in SH_:
     for nm, sy in (("L", 1), ("R", -1)): PY["arm" + nm].rotation_euler = (R(-160), R(sy * 12), 0)
     for k in ("s0", "s1", "s2", "s3", "s4"):
         scr_plane.data.materials[0] = SCR[k]
-        sc.camera.location = eye; look_at(sc.camera, p + Vector((0, 0, 0.03))); sc.camera.data.lens = 22; sc.render.filepath = f"{D}/h_dial_{k}.png"; bpy.ops.render.render(write_still=True)
+        PHL.location = eye + Vector((0, 0.15, 0.05)); PHL.data.energy = 1.2
+        sc.camera.location = eye; look_at(sc.camera, p + Vector((0, 0, 0.02))); sc.camera.data.lens = 26; sc.render.filepath = f"{D}/h_dial_{k}.png"; bpy.ops.render.render(write_still=True)
 if "wh" in SH_:
     prone(); place_phone(); sc.cycles.samples = 12; sc.render.resolution_x, sc.render.resolution_y = 540, 960
+    PH.hide_render = True
+    for c in PH.children_recursive: c.hide_render = True
     os.makedirs(f"{D}/fW", exist_ok=True); N = int(3.2 * 24)
     for f in range(N):
         if os.path.exists(f"{D}/fW/{f:04d}.png"): continue
         t = f / 24; u = ease(t / 3.2)
         talk = 1.1 < t < 2.8 and int(t * 8) % 2 == 0; set_face(FS if talk else FT)
         look = ease((t - 2.4) / 0.6) if t > 2.4 else 0.0   # glance toward the door at the end
-        PY["neck"].rotation_euler = (R(-50), R(0), R(-28 * look)); PHL.data.energy = 14 * (0.9 + 0.1 * math.sin(t * 23))
+        PY["neck"].rotation_euler = (R(-50), R(0), R(-28 * look)); PHL.data.energy = 24 * (0.9 + 0.1 * math.sin(t * 23))
         a = lerp(-38, 8, u); rr = lerp(1.25, 0.8, u); fx, fy = BX + 0.2, BY - 0.15   # orbit around the face, pushing in
         cam_set((fx + rr * math.cos(R(a)), fy + rr * math.sin(R(a)), lerp(0.2, 0.12, u)), (lerp(84, 89, u), 0, 90 + a), lerp(22, 28, u))
         sc.render.filepath = f"{D}/fW/{f:04d}.png"; bpy.ops.render.render(write_still=True)

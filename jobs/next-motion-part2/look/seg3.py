@@ -21,9 +21,10 @@ if "pull" in WANT3:    # flashback: pull back from the floor to reveal a kid und
         sc.camera.location = Vector((lerp(2.3, 3.4, u), lerp(BY - 0.2, BY - 0.6, u), lerp(0.18, 0.55, u))); look_at(sc.camera, (1.4, BY - 0.15, 0.2)); sc.camera.data.lens = lerp(30, 22, u)
     frames("fP", 2.1, pull)
 if "shake" in WANT3:   # 'You didn't call anyone' - low angle, he shakes his head
-    bpy.context.view_layer.update(); hx, hy, hz = PY["neck"].matrix_world.translation; PH.location = (hx + 0.4, hy - 0.2, 0.01); PH.rotation_euler = (0, 0, R(-30))
+    bpy.context.view_layer.update(); hx, hy, hz = PY["neck"].matrix_world.translation; PH.location = (hx + 0.4, hy - 0.2, 0.01); PH.rotation_euler = (0, 0, R(-30)); PH.hide_render = True
+    for c in PH.children_recursive: c.hide_render = True
     def shake(t, u):
-        set_face(FS); PHL.data.energy = 14 * (0.9 + 0.1 * math.sin(t * 23)); PY["neck"].rotation_euler = (R(-50), 0, R(18 * math.sin(t * 11) * max(0, 1 - t / 1.4)))
+        set_face(FS); PHL.data.energy = 24 * (0.9 + 0.1 * math.sin(t * 23)); PY["neck"].rotation_euler = (R(-50), 0, R(18 * math.sin(t * 11) * max(0, 1 - t / 1.4)))
         sc.camera.location = Vector((lerp(2.3, 2.1, u), lerp(BY + 0.45, BY + 0.3, u), 0.12)); look_at(sc.camera, (1.6, BY - 0.12, 0.24)); sc.camera.data.lens = lerp(26, 32, u)
     frames("fK", 1.7, shake)
 if "shelf" in WANT3:   # the bedroom camera on the shelf, red light on

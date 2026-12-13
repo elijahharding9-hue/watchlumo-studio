@@ -61,8 +61,9 @@ def hand(im, t, amt=6):
     return im.transform(im.size, Image.AFFINE, (1, 0, amt * math.sin(t * 2.3), 0, 1, amt * math.cos(t * 1.7)), Image.BICUBIC)
 T_S6 = W[43][1] - 0.06; T_S7 = W[44][1] - 0.06; T_S8 = W[51][1] - 0.06; T_S9 = W[55][1] - 0.06; T_S10 = W[58][1] - 0.06; T_S11 = W[60][1] - 0.06
 S3 = {k: Image.open(f"{D}/{k}.png").convert("RGB").resize((OW, OH), Image.LANCZOS) for k in ("s3_notif", "s3_notif2", "s3_shelf") if os.path.exists(f"{D}/{k}.png")}
+GAM = [int(255 * ((v / 255) ** 0.55)) for v in range(256)] * 3
 def flashback(o, t):
-    g = o.convert("L").convert("RGB"); o = Image.blend(o, g, 0.7); o = Image.blend(o, Image.effect_noise(o.size, 80).convert("RGB"), 0.08)
+    o = o.point(GAM); g = o.convert("L").convert("RGB"); o = Image.blend(o, g, 0.7); o = Image.blend(o, Image.effect_noise(o.size, 80).convert("RGB"), 0.08)
     o = ImageEnhance.Contrast(o).enhance(1.2); d = ImageDraw.Draw(o)
     d.rounded_rectangle([300, 190, 780, 280], radius=16, fill=(170, 20, 20)); d.text((540, 235), "2 MINUTES AGO", font=F(50), fill=(255, 255, 255), anchor="mm")
     if int(t * 2.5) % 2 == 0: d.ellipse([60, 1800, 96, 1836], fill=(230, 40, 40))
@@ -70,12 +71,11 @@ def flashback(o, t):
 def buzz(im, t, amt):
     return im.transform(im.size, Image.AFFINE, (1, 0, amt * math.sin(t * 95), 0, 1, amt * 0.6 * math.cos(t * 83)), Image.BICUBIC)
 def seg3(T):
-    if T < T_S7: return flashback(push(seqf("fM", T - T_S6), T - T_S6, 1.25, 1.4, 1.0, 60, 150), T - T_S6)
-    if T < T_S8: return flashback(seqf("fP", T - T_S7), T - T_S7)
+    if T < T_S7: return flashback(seqf("fM2", T - T_S6), T - T_S6)
+    if T < T_S8: t = T - T_S7; return flashback(push(seqf("fP2", t), t, 1.25, 1.25, 1, 0, 230), t)
     if T < T_S9: return seqf("fK", (T - T_S8) * 0.6)
     if T < T_S10:
-        t = T - T_S9; base = S2["call10"] if T < W[57][1] + 0.15 else S3["s3_notif"]; on = (t % 0.5) < 0.32
-        return buzz(push(base, t, 1.15, 1.3, T_S10 - T_S9), t, 22 if on else 0)
+        t = T - T_S9; on = (t % 0.5) < 0.32; return buzz(seqf("fZ", t), t, 8 if on else 0)   # phone buzzing on the floor
     if T < T_S11: t = T - T_S10; return hand(push(S3["s3_notif"], t, 1.3, 2.0, T_S11 - T_S10, 0, -330), t, 4)
     t = T - T_S11
     if t < 0.3: return push(S3["s3_notif2"], t, 2.0, 2.1, 0.3, 0, -330)
@@ -87,15 +87,16 @@ def seg2(T):
         t = T - T_S1; k = f"call{min(8, 6 + int(t + 0.3))}"; return hand(push(S2.get(k, S2["call6"]), t, 2.3, 2.6, T_S2 - T_S1, 0, -60), t, 9)   # extreme close on the ticking timer
     if T < T_S3: return seqf("fS", T - T_S2)
     if T < T_S4:
-        t = T - T_S3
-        o = push(S2["recents"], t, 1.15, 2.1, T_S4 - T_S3, 0, 40); return hand(o, t, 4)   # straight to the call log
-    if T < T_S5: return push(seqf("fH", T - T_S4), T - T_S4, 1.6, 1.9, T_S5 - T_S4, 0, -180)   # extreme close on the eyes
-    if T < T_S6: return seqf("fC", min(T - T_S5, 0.8))
+        t = T - T_S3; T2 = W[36][1] - 0.06
+        if T < T2: return seqf("fA", t * 1.6 / (T2 - T_S3))                                  # wide: your house, your bed
+        t = T - T2; return hand(push(S2["recents"], t, 1.2, 2.3, T_S4 - T2, 0, 40), t, 4)  # fast zoom on '911 - 2 min ago' 
+    if T < T_S5: return seqf("fT", T - T_S4)   # seen from the dark corner under the bed
+    if T < T_S6: t = T - T_S5; return push(seqf("fC", t * 0.45), t, 1.0, 1.7, T_S6 - T_S5, 80, 110)   # hold and push in on the eyes
     return seg3(T)
 def shot(T):
     if T < 0.75: return cctv_overlay(push(COLD, T, 1.0, 1.12, 0.75, 0, -40), T)   # cold open: you under the bed on the bedroom camera
     if T < T_SO: return choice_card(T)
-    if T < T_AND: return fr("fB", T - T_SO, NB)
+    if T < T_AND: t = T - T_SO; return push(fr("fB", t + 0.4, NB), t, 1.15, 1.15, 1)
     if T < T_YOU:
         t = T - T_AND; tt = T_AND + t; k = "s0" if tt < at(12) else "s1" if tt < at(13) else "s2" if tt < at(14) else "s3" if tt < W[14][2] else "s4"
         o = push(DIAL[k], t, 1.0, 1.1, T_YOU - T_AND, 0, -30)
@@ -108,10 +109,12 @@ def shot(T):
 GROUPS = [[0, 1, 2], [3], [4, 5, 6], [7, 8, 9], [10, 11], [12, 13, 14], [15, 16], [17, 18, 19], [20], [21, 22], [23, 24], [25, 26, 27], [28, 29, 30], [31, 32], [33, 34, 35], [36, 37, 38], [39, 40], [41, 42], [43], [44, 45, 46], [47, 48, 49, 50], [51, 52], [53, 54], [55, 56, 57], [58, 59], [60]]
 KEY = {"a", "slide", "bed", "nine", "one", "whisper", "someone's", "house", "quiet", "already", "call", "address", "two", "minutes", "ago", "who", "kid", "whispering", "hiding", "bed", "didn't", "anyone", "buzzes", "motion", "detected", "bedroom"}
 def caption(o, T):
-    if T > W[-1][2] + 0.3 or T_AND <= T < T_YOU or 0.75 <= T < T_SO or T_S3 <= T < T_S4: return
+    if T > W[-1][2] + 0.3 or T_AND <= T < T_YOU or 0.75 <= T < T_SO or W[36][1] - 0.06 <= T < T_S4: return
     i = max([k for k, w in enumerate(W) if w[1] <= T + 0.02] or [0]); g = next(g for g in GROUPS if i in g); d = ImageDraw.Draw(o); f = F(88)
+    if T > W[g[-1]][2] + 0.1 and (i + 1 >= len(W) or T < W[i + 1][1]): return   # don't let a finished caption hang into the next shot
     txt = [W[k][0].upper().strip('".,') for k in g]; txt = ["911" if x == "NINE" else x for x in txt]
     if g == [12, 13, 14]: txt = ["911"]
+    while sum(d.textlength(x + " ", font=f) for x in txt) > 960 and f.size > 50: f = F(f.size - 4)
     ws = [d.textlength(x + " ", font=f) for x in txt]; x = OW / 2 - (sum(ws) - d.textlength(" ", font=f)) / 2
     for w, wd in zip(txt, ws):
         c = YELLOW if w.lower() in KEY or w == "911" else (255, 255, 255)
