@@ -303,3 +303,5 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 54. Motion Detected Part 2 (13 Dec): first full 3D blocky build (Blender boxes, dark night lighting, under-bed). Owner: 'not that good, the visual style isn't what I wanted'. It took about 6 hours of renders. Lesson: lock the LOOK against his reference with a side-by-side BEFORE building anything long. Don't assume 'blocky 3D' = what he means.
 
 55. LOCKED (13 Dec): the Motion Detected series = Nightmare POV look (low-poly 3D sets + simple 2D round-head cartoon kid). NEVER blocky Roblox cubes unless the owner asks by name. When he says 'like the vid', ask WHICH vid before building.
+
+56. Pacing (13 Dec): owner said some shots are 'just too fast'. Keep every shot at least ~1.0-1.2s, and never split a short line into two shots (merge instead). A shot that changes twice in under 1s (e.g. town rise + planet) needs at least 2s.
