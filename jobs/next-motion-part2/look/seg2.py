@@ -30,7 +30,10 @@ if "log" in WANT: pov(["call9", "recents"], "s2")
 if "c10" in WANT: pov(["call10"], "s2")
 if "side" in WANT or "who" in WANT or "creep" in WANT:
     prone(); place_phone()
-if "side" in WANT:     # 'Then she says...' side profile, slow dolly toward the face
+if "side" in WANT:
+    bpy.context.view_layer.update(); hx, hy, hz = PY["neck"].matrix_world.translation
+    PH.location = (hx + 0.42, hy + 0.12, 0.02); PH.rotation_euler = (0, 0, R(20)); PHL.location = (hx + 0.4, hy, 0.12)
+    light("POINT", (2.0, BY - 0.7, 0.2), 1.5, (0.7, 0.75, 1.0), 0.1)     # 'Then she says...' side profile, slow dolly toward the face
     def side(t, u):
         set_face(FT); PHL.data.energy = 14 * (0.9 + 0.1 * math.sin(t * 23)); PY["neck"].rotation_euler = (R(-50), 0, R(4 * math.sin(t * 2)))
         sc.camera.location = Vector((lerp(2.15, 1.95, u), lerp(BY - 0.85, BY - 0.6, u), 0.13)); look_at(sc.camera, (1.55, BY - 0.15, 0.24)); sc.camera.data.lens = lerp(26, 32, u)
@@ -41,6 +44,11 @@ if "who" in WANT:      # 'From who?' quick push-in, mouth moving
         cam_set((lerp(BX + 1.35, BX + 0.95, u), BY - 0.12, 0.12), (88, 0, 90), lerp(26, 32, u))
     frames("fH", 1.0, who)
 if "creep" in WANT:    # 'A kid...' the camera creeps along the floor beside him into the dark at the back
+    eyeM = mat("eyeglow", (0.9, 0.92, 1.0), 0.4, 3.0)
+    box((0.3, BY + 0.45, 0.16), (0.3, 0.32, 0.3), M["black"])
+    for dy in (-0.07, 0.07):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=(0.452, BY + 0.45 + dy, 0.18)); bpy.context.object.scale = (0.4, 1, 1.25); bpy.context.object.data.materials.append(eyeM)
+    light("AREA", (1.0, BY + 0.3, 0.38), 3, (0.45, 0.55, 0.9), 1.0, (math.pi, 0, 0)); sc.view_settings.exposure = 1.35
     def creep(t, u):
         set_face(FS); PY["neck"].rotation_euler = (R(-50), 0, 0)
         cam_set((lerp(1.55, 0.95, u), BY + 0.3, 0.13), (88, 0, lerp(85, 95, u)), 22)
