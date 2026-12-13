@@ -5,7 +5,7 @@ sys.path.insert(0, "/home/claude/v3d")
 import nmcomp as N
 from nmcomp import F, ease, lerp, OW, OH, YELLOW
 FPS = 30; D = "/home/claude/p2"
-W = json.load(open(f"{D}/hook_words.json")); END = 8.15
+W = json.load(open(f"{D}/p2_words.json")); END = float(os.environ.get("END", 16.15))
 def at(i): return W[i][1]
 T_PICK, T_SO, T_AND, T_YOU = at(3), at(4) - 0.08, at(10) - 0.05, at(15) - 0.12
 def fr(folder, t, n):
@@ -53,6 +53,22 @@ def choice_card(T):
         d.ellipse([120, y + 30, 220, y + 130], fill=YELLOW); d.text((170, y + 80), L, font=F(60), fill=(0, 0, 0), anchor="mm"); d.text((250, y + 80), txt, font=F(46), fill=(255, 255, 255) if (win or k < 0) else (130, 130, 140), anchor="lm")
     if k >= 0: stamp(o, "YOU PICKED A", 1360, k, (40, 170, 80))
     return o
+T_S1 = W[21][1] - 0.06; T_S2 = W[25][1] - 0.06; T_S3 = W[28][1] - 0.06; T_S4 = W[39][1] - 0.06; T_S5 = W[41][1] - 0.06
+S2 = {k: Image.open(f"{D}/s2_{k}.png").convert("RGB").resize((OW, OH), Image.LANCZOS) for k in ("call6", "call7", "call8", "call9", "call10", "recents") if os.path.exists(f"{D}/s2_{k}.png")}
+def seqf(folder, t):
+    n = len([f for f in os.listdir(f"{D}/{folder}") if f.endswith(".png")]); return Image.open(f"{D}/{folder}/{min(n - 1, int(t * 24)):04d}.png").convert("RGB").resize((OW, OH), Image.LANCZOS)
+def hand(im, t, amt=6):
+    return im.transform(im.size, Image.AFFINE, (1, 0, amt * math.sin(t * 2.3), 0, 1, amt * math.cos(t * 1.7)), Image.BICUBIC)
+def seg2(T):
+    if T < T_S2:
+        t = T - T_S1; k = f"call{min(8, 6 + int(t + 0.3))}"; return hand(push(S2.get(k, S2["call6"]), t, 1.05, 1.3, T_S2 - T_S1, 0, -120), t)
+    if T < T_S3: return seqf("fS", T - T_S2)
+    if T < T_S4:
+        t = T - T_S3
+        if T < W[35][1]: k = "call9" if t < 1.0 else "call10" if "call10" in S2 else "call9"; return hand(push(S2[k], t, 1.25, 1.35, 1.6, 0, -120), t)
+        t2 = T - W[35][1]; o = push(S2["recents"], t2, 1.3, 2.0, T_S4 - W[35][1], 0, 40); return hand(o, t2, 4)
+    if T < T_S5: return seqf("fH", T - T_S4)
+    return seqf("fC", T - T_S5)
 def shot(T):
     if T < 0.75: return cctv_overlay(push(COLD, T, 1.0, 1.12, 0.75, 0, -40), T)   # cold open: you under the bed on the bedroom camera
     if T < T_SO: return choice_card(T)
@@ -62,11 +78,12 @@ def shot(T):
         o = push(DIAL[k], t, 1.0, 1.1, T_YOU - T_AND, 0, -30)
         if k != "s0" and tt - max(at(12) if k == "s1" else at(13) if k == "s2" else at(14), 0) < 0.06: o = push(o, 0, 1.02, 1.02, 1)
         return o
+    if T >= T_S1: return seg2(T)
     t = T - T_YOU
     if NW: return Image.open(f"{D}/fW/{min(NW - 1, int(t * 24)):04d}.png").convert("RGB").resize((OW, OH), Image.LANCZOS)
     return dshot(t, True)
-GROUPS = [[0, 1, 2], [3], [4, 5, 6], [7, 8, 9], [10, 11], [12, 13, 14], [15, 16], [17, 18, 19], [20]]
-KEY = {"a", "slide", "bed", "nine", "one", "whisper", "someone's", "house"}
+GROUPS = [[0, 1, 2], [3], [4, 5, 6], [7, 8, 9], [10, 11], [12, 13, 14], [15, 16], [17, 18, 19], [20], [21, 22], [23, 24], [25, 26, 27], [28, 29, 30], [31, 32], [33, 34, 35], [36, 37, 38], [39, 40], [41, 42]]
+KEY = {"a", "slide", "bed", "nine", "one", "whisper", "someone's", "house", "quiet", "already", "call", "address", "two", "minutes", "ago", "who", "kid"}
 def caption(o, T):
     if T > W[-1][2] + 0.3 or T_AND <= T < T_YOU or 0.75 <= T < T_SO: return
     i = max([k for k, w in enumerate(W) if w[1] <= T + 0.02] or [0]); g = next(g for g in GROUPS if i in g); d = ImageDraw.Draw(o); f = F(88)
@@ -75,10 +92,10 @@ def caption(o, T):
     ws = [d.textlength(x + " ", font=f) for x in txt]; x = OW / 2 - (sum(ws) - d.textlength(" ", font=f)) / 2
     for w, wd in zip(txt, ws):
         c = YELLOW if w.lower() in KEY or w == "911" else (255, 255, 255)
-        d.text((x, 1230), w, font=f, fill=c, anchor="lm", stroke_width=9, stroke_fill=(0, 0, 0)); x += wd
+        d.text((x, 300 if (T_S1 <= T < T_S2 or T_S3 <= T < T_S4) else 1230), w, font=f, fill=c, anchor="lm", stroke_width=9, stroke_fill=(0, 0, 0)); x += wd
 def badge(o):
     d = ImageDraw.Draw(o); d.rounded_rectangle([40, 70, 210, 130], radius=14, fill=YELLOW, outline=(0, 0, 0), width=4); d.text((125, 100), "PART 2", font=F(36), fill=(0, 0, 0), anchor="mm")
-CUTS = [0.75, T_SO, T_AND, T_YOU]
+CUTS = [0.75, T_SO, T_AND, T_YOU, T_S1, T_S2, T_S3, T_S4, T_S5]
 def frame(T):
     o = shot(T).convert("RGB")
     for c in CUTS:
