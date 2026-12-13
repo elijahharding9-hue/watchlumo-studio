@@ -308,3 +308,5 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 
 57. HOOK FIRST (owner, 13 Dec): score frame 1 (reviewer agent, 1-10) BEFORE building the rest; aim 7+. Nobody Remembers You: kid-waking opener scored 3/10 -> rebuilt as mum's shocked face while you glitch out of existence + 'NOBODY REMEMBERS YOU' label (6/10 before the final tweak).
 58. Arms: keep IK targets within reach, no straight rubber-tube arms; walking = small arm swing (+/-8 deg), not big swings.
+
+59. Owner verdict on Nobody Remembers You (13 Dec): 'script is good, visuals are just ass'. The 2D round-head cast on 3D plates has hit its ceiling (stiff arms, IK can't do hugs/touching without crossing faces). Next: a new character rig or style before the next big build, tested with a look-lock first.
