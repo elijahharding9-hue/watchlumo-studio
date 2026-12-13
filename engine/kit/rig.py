@@ -79,10 +79,11 @@ def hair(pen, cx, cy, R, sp, view, facing, back=False):
     else:
         pen.d.chord([pen.P((cx - R * 1.04, cy - R * 1.08)), pen.P((cx + R * 1.02, cy + R * 0.6))], 180 if facing > 0 else 170, 370 if facing > 0 else 360, fill=c, outline=INK, width=pen.lw(7))
         pen.ell((cx - facing * R * 0.55, cy - R * 0.15), R * 0.5, R * 0.55, c, ol=0)
+        pen.poly([(cx + facing * R * 0.2, cy - R * 0.95), (cx + facing * R * 0.95, cy - R * 0.45), (cx + facing * R * 0.55, cy - R * 0.3), (cx + facing * R * 0.25, cy - R * 0.42)], c, ol=0)
     if sp["cap"]:
         pen.d.chord([pen.P((cx - R * 1.05, cy - R * 1.12)), pen.P((cx + R * 1.05, cy + R * 0.3))], 180, 360, fill=sp["cap"], outline=INK, width=pen.lw(7))
         bx = cx + (facing * R * 0.6 if view == "side" else 0); pen.ell((bx + (facing * R * 0.5 if view == "side" else 0), cy - R * 0.38), R * (0.6 if view == "side" else 0.9), R * 0.14, sp["cap"])
-def draw(spec, pose=None, view="front", px=600, facing=1):
+def draw(spec, pose=None, view="front", px=600, facing=1, parts="all"):
     sp = dict(DEFAULT); sp.update(spec or {}); po = dict(POSE); po.update(pose or {})
     H = 1000 * sp["height"]; R = 118 * sp["head"] * (1.0 if sp["age"] == "kid" else 0.92); bw = 150 * sp["build"] * (1.15 if sp["age"] == "adult" else 1.0)
     leg = H * (0.36 if sp["age"] == "kid" else 0.42); torso = H * (0.3 if sp["age"] == "kid" else 0.33)
@@ -110,8 +111,12 @@ def draw(spec, pose=None, view="front", px=600, facing=1):
         if item == "phone": pen.rrect(hd[0] - 22, hd[1] - 30, hd[0] + 22, hd[1] + 40, 8, (30, 30, 36), ol=5)
         if item == "mug": pen.rrect(hd[0] - 30, hd[1] - 20, hd[0] + 30, hd[1] + 44, 8, (245, 245, 240), ol=5)
         return hd
+    if view == "side" and parts == "arm":
+        f = facing; arm_at(1, f * 14, po["lsh"], po["lel"], top, po["hold"])
+        out = img.resize((W_ // ss, Hh // ss), Image.LANCZOS); return out, W_ // ss // 2, int(foot_y * k / ss)
     if view == "side":
         f = facing; back_sh = -f * 14; front_sh = f * 14
+        if parts == "body": po = dict(po)
         arm_at(-1, back_sh, po["rsh"], po["rel"], top_d)                     # far arm
         leg_at(-1, -f * 10, po["rhip"], po["rkn"], pants_d, True)             # far leg
         leg_at(1, f * 10, po["lhip"], po["lkn"], pants, False)                # near leg
@@ -121,7 +126,7 @@ def draw(spec, pose=None, view="front", px=600, facing=1):
         hx, hy = L((f * 10, sh_y - R * 0.95))
         hair(pen, hx, hy, R, sp, view, f, back=True); pen.ell((hx, hy), R, R * 1.0, sk); face(pen, hx, hy, R, sp, po, view, f); hair(pen, hx, hy, R, sp, view, f)
         pen.ell((hx - f * R * 0.15, hy + R * 0.05), R * 0.16, R * 0.22, shade(sk, 0.9), ol=5)              # ear
-        arm_at(1, front_sh, po["lsh"], po["lel"], top, po["hold"])           # near arm
+        if parts == "all": arm_at(1, front_sh, po["lsh"], po["lel"], top, po["hold"])           # near arm
     else:
         hair_back_pos = L((0, sh_y - R * 0.95))
         hair(pen, *hair_back_pos, R, sp, view, 1, back=True)
@@ -145,3 +150,10 @@ def walk(t, speed=1.0):
 def run(t):
     p = math.sin(t * 14); q = math.cos(t * 14)
     return dict(lhip=45 * p, lkn=max(0, -80 * q) + 15, rhip=-45 * p, rkn=max(0, 80 * q) + 15, lsh=-50 * p, lel=-80, rsh=50 * p, rel=-80, lean=12, mouth="o", eyes="wide")
+
+def chair(d, x, y, s, col=(150, 100, 60)):
+    """Simple side-view chair; (x, y) = seat front, s = scale (px per unit)."""
+    w = 2 * s
+    d.rectangle([x - 300 * s, y - 20 * s, x + 20 * s, y + 20 * s], fill=col, outline=INK, width=int(w * 3))
+    d.rectangle([x - 300 * s, y - 380 * s, x - 260 * s, y + 340 * s], fill=col, outline=INK, width=int(w * 3))
+    d.rectangle([x - 20 * s, y, x + 20 * s, y + 340 * s], fill=col, outline=INK, width=int(w * 3))
