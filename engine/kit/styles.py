@@ -1,0 +1,197 @@
+"""Three kid style options, same relaxed stance (weight on one leg, hand in pocket, head tilt)."""
+import cairocffi as cairo, math
+
+W, H = 600, 900
+
+def hexc(h):
+    h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+def dark(c, k=0.72): return tuple(v * k for v in c)
+
+def curve(ctx, pts):
+    """Smooth path through points (Catmull-Rom -> bezier)."""
+    ctx.move_to(*pts[0])
+    p = [pts[0]] + pts + [pts[-1]]
+    for i in range(1, len(p) - 2):
+        p0, p1, p2, p3 = p[i - 1], p[i], p[i + 1], p[i + 2]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        ctx.curve_to(*c1, *c2, *p2)
+
+class Art:
+    def __init__(s, ctx, ol, olc): s.c, s.ol, s.olc = ctx, ol, olc
+    def limb(s, pts, w, col):
+        c = s.c; c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
+        if s.ol:
+            curve(c, pts); c.set_source_rgb(*s.olc); c.set_line_width(w + 2 * s.ol); c.stroke()
+        curve(c, pts); c.set_source_rgb(*col); c.set_line_width(w); c.stroke()
+    def shape(s, fn, col, ol=True):
+        c = s.c; fn(c); c.set_source_rgb(*col)
+        if s.ol and ol:
+            c.fill_preserve(); c.set_source_rgb(*s.olc); c.set_line_width(s.ol); c.stroke()
+        else: c.fill()
+    def ell(s, x, y, rx, ry, col, ol=True):
+        def f(c):
+            c.save(); c.translate(x, y); c.scale(rx, ry); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+        s.shape(f, col, ol)
+    def poly(s, pts, col, ol=True, smooth=False):
+        def f(c):
+            if smooth: curve(c, pts + [pts[0]])
+            else:
+                c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]
+            c.close_path()
+        s.shape(f, col, ol)
+
+def kid(ctx, st, exp="idle"):
+    """st: style dict. Stance: weight on viewer-left leg, right hand in pocket, left arm relaxed bent."""
+    A = Art(ctx, st["ol"], st["olc"]); g = 850; cx = 300
+    hr = st["head"]; body_top = g - st["leg"] - st["torso"]
+    hipL, hipR = (cx - 30, g - st["leg"]), (cx + 30, g - st["leg"])   # level hips
+    shL, shR = (cx - 64, body_top + 34), (cx + 64, body_top + 34)
+    sk, hood, hood2, pants, shoe, sole = st["skin"], st["top"], st["top2"], st["pants"], st["shoe"], st["sole"]
+    lw = st["limb"]
+    # back leg (relaxed, knee in, foot out)
+    # relaxed leg: knee drifts in a little, foot steps out
+    A.limb([(cx + 30, hipR[1]), (cx + 42, g - 18)], lw * 1.0, dark(pants, 0.88))
+    # standing leg: straight, foot under the hip
+    A.limb([(cx - 30, hipL[1]), (cx - 42, g - 18)], lw * 1.0, pants)
+    for fx, f in ((cx + 58, 1), (cx - 58, -1)):
+        sh_ = [(-30, -34), (8, -36), (46, -10), (46, 4), (-40, 4), (-40, -16)]
+        so_ = [(-42, -4), (48, -4), (48, 10), (-42, 10)]
+        A.poly([(fx + f * x - (12 * f), g + y) for x, y in sh_], shoe, smooth=True)
+        A.poly([(fx + f * x - (12 * f), g + y) for x, y in so_], sole)
+    # arms first (behind the shoulder caps)
+    shL, shR = (cx - 78, body_top + 58), (cx + 78, body_top + 58)
+    hand = (cx - 88, body_top + st["torso"] + 40); handR = (cx + 88, body_top + st["torso"] + 40)
+    A.limb([shL, (cx - 86, body_top + st["torso"] * 0.55), hand], lw, hood)
+    A.limb([shR, (cx + 86, body_top + st["torso"] * 0.55), handR], lw, dark(hood, 0.92))
+    A.ell(hand[0], hand[1] + 6, lw * 0.62, lw * 0.7, sk)
+    A.ell(handR[0], handR[1] + 6, lw * 0.62, lw * 0.7, sk)
+    # torso: neck base -> sloping shoulders -> rounded shoulder caps -> body -> hips
+    bt = body_top
+    torso = [(cx - 34, bt), (cx + 34, bt), (cx + 70, bt + 14), (cx + 96, bt + 46), (cx + 66, bt + 74),
+             (cx + 60, hipR[1] + 8), (cx - 60, hipL[1] + 8), (cx - 66, bt + 74), (cx - 96, bt + 46), (cx - 70, bt + 14)]
+    A.poly(torso, hood, smooth=True)
+    if st["shade"]:
+        pass  # A.poly([(cx + 26, bt + 78), (cx + 58, bt + 80), (cx + 56, hipR[1] - 12), (cx + 28, hipR[1] - 12)], dark(hood, 0.86), ol=False)
+    # sleeve seams show the shoulder
+    for sgn in (-1, 1):
+        c = ctx; c.set_source_rgb(*st["olc"]); c.set_line_width(4); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.move_to(cx + sgn * 60, bt + 22); c.curve_to(cx + sgn * 52, bt + 46, cx + sgn * 56, bt + 64, cx + sgn * 64, bt + 76); c.stroke()
+    A.poly([(cx - 56, hipL[1] - 8), (cx + 56, hipR[1] - 8), (cx + 54, hipR[1] + 8), (cx - 54, hipL[1] + 8)], hood2, smooth=True)  # waistband
+    A.poly([(cx - 34, bt + st["torso"] * 0.55), (cx + 34, bt + st["torso"] * 0.55), (cx + 42, bt + st["torso"] * 0.8), (cx - 42, bt + st["torso"] * 0.8)], dark(hood, 0.8))  # pocket
+    # hood collar + strings
+    A.poly([(cx - 46, bt + 2), (cx + 46, bt + 2), (cx + 26, bt + 26), (cx - 26, bt + 26)], hood2, smooth=True)
+    for dx in (-14, 14):
+        A.limb([(cx + dx, bt + 22), (cx + dx + 2, bt + 62)], 5, hexc(st["string"]))
+    # neck + head (tilted)
+    hx, hy = cx + 4, body_top - hr * 0.86
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
+    A.ell(hx - hr * 0.95, hy + 6, hr * 0.17, hr * 0.22, sk)
+    A.ell(hx + hr * 0.95, hy + 6, hr * 0.17, hr * 0.22, sk)
+    A.ell(hx, hy, hr, hr * st["hsq"], sk)
+    if st["shade"] and st.get("blush"):
+        A.ell(hx + hr * 0.55, hy + hr * 0.35, hr * 0.28, hr * 0.18, hexc(st["blush"]), ol=False)
+        A.ell(hx - hr * 0.55, hy + hr * 0.35, hr * 0.28, hr * 0.18, hexc(st["blush"]), ol=False)
+    # hair: messy swoop
+    hc = st["hair"]
+    pts = [(hx - hr * 1.02, hy + hr * 0.05), (hx - hr * 1.05, hy - hr * 0.55), (hx - hr * 0.6, hy - hr * 1.02), (hx, hy - hr * 1.12),
+           (hx + hr * 0.6, hy - hr * 1.05), (hx + hr * 1.05, hy - hr * 0.6), (hx + hr * 1.02, hy - hr * 0.05),
+           (hx + hr * 0.78, hy - hr * 0.3), (hx + hr * 0.62, hy - hr * 0.16), (hx + hr * 0.3, hy - hr * 0.42),
+           (hx + hr * 0.05, hy - hr * 0.2), (hx - hr * 0.25, hy - hr * 0.45), (hx - hr * 0.6, hy - hr * 0.2), (hx - hr * 0.8, hy - hr * 0.35)]
+    A.poly(pts, hc, smooth=True)
+    if st["shade"]:
+        A.ell(hx - hr * 0.35, hy - hr * 0.78, hr * 0.28, hr * 0.08, tuple(min(1, v * 1.35) for v in hc), ol=False)
+    face(ctx, A, hx, hy, hr, st, exp, hc)
+    ctx.restore()
+
+INKF = hexc("#1c1830"); MOUTH = hexc("#5a1620"); TONGUE = hexc("#ff7a8a")
+
+def face(ctx, A, hx, hy, hr, st, exp, hc):
+    er = hr * st["eye"]; ey = hy + hr * 0.08; bc = dark(hc, 0.8)
+    def brows(inner, outer):          # y offsets (px, + = down) for inner/outer brow ends
+        for sgn in (-1, 1):
+            ex = hx + sgn * hr * 0.36
+            A.limb([(ex - sgn * er * 0.9, hy - hr * 0.24 + inner), (ex + sgn * er * 0.9, hy - hr * 0.24 + outer)], 7, bc)
+    def dot_eyes(scale=1.0, look=(0, 0)):
+        for sgn in (-1, 1):
+            ex = hx + sgn * hr * 0.36
+            A.ell(ex + look[0], ey + look[1], er * 0.8 * scale, er * scale, INKF, ol=False)
+            A.ell(ex + look[0] + er * 0.3, ey + look[1] - er * 0.35, er * 0.22, er * 0.22, (1, 1, 1), ol=False)
+    def wide_eyes(pupil):
+        for sgn in (-1, 1):
+            ex = hx + sgn * hr * 0.36
+            A.ell(ex, ey, er * 1.25, er * 1.55, (1, 1, 1))
+            A.ell(ex, ey + er * 0.1, er * pupil, er * pupil * 1.15, INKF, ol=False)
+            A.ell(ex + er * pupil * 0.35, ey - er * pupil * 0.3, er * 0.16, er * 0.16, (1, 1, 1), ol=False)
+    def stroke(fn, w=5, col=MOUTH):
+        ctx.set_source_rgb(*col); ctx.set_line_width(w); ctx.set_line_cap(cairo.LINE_CAP_ROUND); fn(); ctx.stroke()
+    my = hy + hr * 0.5
+    if exp == "idle":
+        dot_eyes(); brows(0, -6)
+        stroke(lambda: (ctx.move_to(hx - hr * 0.22, my), ctx.curve_to(hx - hr * 0.05, my + hr * 0.12, hx + hr * 0.2, my + hr * 0.1, hx + hr * 0.3, my - hr * 0.08)))
+    elif exp == "happy":
+        for sgn in (-1, 1):   # closed happy arcs
+            ex = hx + sgn * hr * 0.36
+            stroke(lambda: (ctx.move_to(ex - er, ey + er * 0.3), ctx.curve_to(ex - er * 0.5, ey - er * 0.9, ex + er * 0.5, ey - er * 0.9, ex + er, ey + er * 0.3)), 7, INKF)
+        brows(-8, -4)
+        def m(c):
+            c.move_to(hx - hr * 0.34, my - hr * 0.06); c.line_to(hx + hr * 0.34, my - hr * 0.06)
+            c.curve_to(hx + hr * 0.3, my + hr * 0.36, hx - hr * 0.3, my + hr * 0.36, hx - hr * 0.34, my - hr * 0.06); c.close_path()
+        A.shape(m, MOUTH)
+        ctx.save(); m(ctx); ctx.clip(); A.ell(hx, my + hr * 0.26, hr * 0.2, hr * 0.12, TONGUE, ol=False)
+        ctx.rectangle(hx - hr * 0.3, my - hr * 0.06, hr * 0.6, hr * 0.08); ctx.set_source_rgb(1, 1, 1); ctx.fill(); ctx.restore()
+    elif exp == "scared":
+        wide_eyes(0.38); brows(-14, 6)
+        # wobbly mouth
+        stroke(lambda: (ctx.move_to(hx - hr * 0.26, my + hr * 0.06), ctx.curve_to(hx - hr * 0.13, my - hr * 0.06, hx - hr * 0.06, my + hr * 0.14, hx, my + hr * 0.04),
+                        ctx.curve_to(hx + hr * 0.06, my - hr * 0.06, hx + hr * 0.13, my + hr * 0.14, hx + hr * 0.26, my + hr * 0.04)), 5)
+        # sweat drop
+        dx, dy = hx + hr * 0.74, hy - hr * 0.02
+        A.shape(lambda c: (c.move_to(dx, dy - hr * 0.2), c.curve_to(dx + hr * 0.13, dy, dx + hr * 0.12, dy + hr * 0.14, dx, dy + hr * 0.14),
+                           c.curve_to(dx - hr * 0.12, dy + hr * 0.14, dx - hr * 0.13, dy, dx, dy - hr * 0.2), c.close_path()), hexc("#8fd8ff"))
+    elif exp == "shocked":
+        wide_eyes(0.3); brows(-22, -18)
+        A.ell(hx, my + hr * 0.06, hr * 0.14, hr * 0.2, MOUTH)
+    elif exp == "sad":
+        for sgn in (-1, 1):   # droopy lids: inner end high, outer end low
+            ex = hx + sgn * hr * 0.36
+            ix, ox = ex - sgn * er * 1.1, ex + sgn * er * 1.1
+            iy, oy = ey - er * 0.5, ey + er * 0.05
+            A.ell(ex, ey + er * 0.1, er * 0.8, er, INKF, ol=False)
+            A.poly([(ix, iy), (ox, oy), (ox, ey - er * 2), (ix, ey - er * 2)], st["skin"], ol=False)
+            stroke(lambda: (ctx.move_to(ix, iy), ctx.line_to(ox, oy)), 6, INKF)
+        brows(-12, 8)
+        stroke(lambda: (ctx.move_to(hx - hr * 0.2, my + hr * 0.12), ctx.curve_to(hx - hr * 0.08, my - hr * 0.04, hx + hr * 0.08, my - hr * 0.04, hx + hr * 0.2, my + hr * 0.12)), 5)
+        tx, ty = hx - hr * 0.5, ey + er * 1.9
+        A.shape(lambda c: (c.move_to(tx, ty - hr * 0.08), c.curve_to(tx + hr * 0.09, ty + hr * 0.06, tx + hr * 0.07, ty + hr * 0.16, tx, ty + hr * 0.16),
+                           c.curve_to(tx - hr * 0.07, ty + hr * 0.16, tx - hr * 0.09, ty + hr * 0.06, tx, ty - hr * 0.08), c.close_path()), hexc("#8fd8ff"))
+
+STYLES = {
+    "A  Bold cartoon": dict(ol=6, olc=hexc("#1d1b33"), head=92, hsq=1.0, leg=300, torso=200, limb=40, tilt=-6, shade=True,
+        skin=hexc("#f6c9a0"), top=hexc("#ff7a1a"), top2=hexc("#ffd23f"), string="#ffffff", pants=hexc("#2e6fe0"), shoe=hexc("#ff3b5c"), sole=hexc("#ffffff"),
+        hair=hexc("#5a2e14"), blush=None, eye=0.17, white=False, iris="#2b6", badge="#2fd3a0", bg="#7fd3ff"),
+    "B  Flat modern": dict(ol=0, olc=(0, 0, 0), head=88, hsq=1.02, leg=300, torso=205, limb=42, tilt=-5, shade=True,
+        skin=hexc("#e9b48c"), top=hexc("#7b5cff"), top2=hexc("#43e0b2"), string="#ffe066", pants=hexc("#20305a"), shoe=hexc("#ffe066"), sole=hexc("#ffffff"),
+        hair=hexc("#24160f"), blush="#ff8f8f", eye=0.2, white=True, iris="#5a3a20", badge="#ff6b9a", bg="#ffcf6b"),
+    "C  Big-head chibi": dict(ol=5, olc=hexc("#3b2142"), head=128, hsq=0.95, leg=230, torso=170, limb=38, tilt=-7, shade=True,
+        skin=hexc("#ffd7b5"), top=hexc("#22c55e"), top2=hexc("#ffffff"), string="#ff4d6d", pants=hexc("#ff9f1c"), shoe=hexc("#3a86ff"), sole=hexc("#ffffff"),
+        hair=hexc("#ff6b1f"), blush="#ff8fa3", eye=0.24, white=True, iris="#2a7fff", badge="#ffd23f", bg="#ffb3d1"),
+}
+
+if __name__ == "__main__":
+    st = STYLES["A  Bold cartoon"]
+    EXPS = [("happy", "Happy"), ("scared", "Scared"), ("shocked", "Shocked"), ("sad", "Sad")]
+    CW, CH = 520, 560
+    sheet = cairo.ImageSurface(cairo.FORMAT_RGB24, CW * 2, (CH + 60) * 2)
+    sc = cairo.Context(sheet); sc.set_source_rgb(1, 1, 1); sc.paint()
+    for i, (e, lab) in enumerate(EXPS):
+        one = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(one)
+        c.set_source_rgb(*hexc(st["bg"])); c.paint(); kid(c, st, e)
+        x, y = (i % 2) * CW, (i // 2) * (CH + 60)
+        sc.save(); sc.rectangle(x + 6, y + 6, CW - 12, CH - 12); sc.clip()
+        sc.translate(x + CW / 2, y + CH / 2); sc.scale(1.35, 1.35); sc.translate(-300, -330)
+        sc.set_source_surface(one, 0, 0); sc.paint(); sc.restore()
+        sc.set_source_rgb(0.1, 0.1, 0.15); sc.select_font_face("Poppins", 0, 1); sc.set_font_size(34)
+        ext = sc.text_extents(lab); sc.move_to(x + CW / 2 - ext[2] / 2, y + CH + 38); sc.show_text(lab)
+    sheet.write_to_png("/home/claude/Kid Expressions.png")
