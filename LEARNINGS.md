@@ -305,3 +305,6 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 55. LOCKED (13 Dec): the Motion Detected series = Nightmare POV look (low-poly 3D sets + simple 2D round-head cartoon kid). NEVER blocky Roblox cubes unless the owner asks by name. When he says 'like the vid', ask WHICH vid before building.
 
 56. Pacing (13 Dec): owner said some shots are 'just too fast'. Keep every shot at least ~1.0-1.2s, and never split a short line into two shots (merge instead). A shot that changes twice in under 1s (e.g. town rise + planet) needs at least 2s.
+
+57. HOOK FIRST (owner, 13 Dec): score frame 1 (reviewer agent, 1-10) BEFORE building the rest; aim 7+. Nobody Remembers You: kid-waking opener scored 3/10 -> rebuilt as mum's shocked face while you glitch out of existence + 'NOBODY REMEMBERS YOU' label (6/10 before the final tweak).
+58. Arms: keep IK targets within reach, no straight rubber-tube arms; walking = small arm swing (+/-8 deg), not big swings.
