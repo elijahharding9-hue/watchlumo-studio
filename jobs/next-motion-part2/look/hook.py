@@ -5,7 +5,7 @@ sys.path.insert(0, "/home/claude/v3d")
 import nmcomp as N
 from nmcomp import F, ease, lerp, OW, OH, YELLOW
 FPS = 30; D = "/home/claude/p2"
-W = json.load(open(f"{D}/p2_words.json")); END = float(os.environ.get("END", 25.3))
+W = json.load(open(f"{D}/p2_words.json")); END = float(os.environ.get("END", 46.3))
 def at(i): return W[i][1]
 T_PICK, T_SO, T_AND, T_YOU = at(3), at(4) - 0.08, at(10) - 0.05, at(15) - 0.12
 def fr(folder, t, n):
@@ -70,6 +70,54 @@ def flashback(o, t):
     return o
 def buzz(im, t, amt):
     return im.transform(im.size, Image.AFFINE, (1, 0, amt * math.sin(t * 95), 0, 1, amt * 0.6 * math.cos(t * 83)), Image.BICUBIC)
+T_S12 = W[61][1] - 0.06; T_S13 = W[65][1] - 0.06; T_S14 = W[71][1] - 0.06; T_S15 = W[79][1] - 0.06; T_S16 = W[81][1] - 0.06
+T_S17 = W[92][1] - 0.06; T_S18 = W[94][1] - 0.06; T_S19 = W[98][1] - 0.06
+S5 = {k: Image.open(f"{D}/s5_{k}.png").convert("RGB") for k in ("feedA", "feedB", "feed", "face") if os.path.exists(f"{D}/s5_{k}.png")}
+S5V = {k: S5[k].resize((OW, OH), Image.LANCZOS) for k in ("feed", "face") if k in S5}
+def feedcrop(img, cx, cy, z):
+    W_, H_ = img.size; h = H_ / z; w = h * 9 / 16; x0 = min(max(cx * W_ - w / 2, 0), W_ - w); y0 = min(max(cy * H_ - h / 2, 0), H_ - h)
+    return img.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((OW, OH), Image.LANCZOS)
+def cctv2(o, t, noise=0.05):
+    g = o.convert("L").convert("RGB"); o = Image.blend(o, g, 0.3); o = Image.blend(o, Image.effect_noise(o.size, 70).convert("RGB"), noise); d = ImageDraw.Draw(o)
+    if int(t * 2.5) % 2 == 0: d.ellipse([60, 190, 100, 230], fill=(230, 40, 40))
+    d.text((115, 210), "LIVE  •  BEDROOM", font=F(46), fill=(255, 255, 255), anchor="lm", stroke_width=3, stroke_fill=(0, 0, 0))
+    d.text((1020, 1830), "03:04:" + f"{int(9 + t) % 60:02d}", font=F(46), fill=(255, 255, 255), anchor="rm", stroke_width=3, stroke_fill=(0, 0, 0))
+    for (x, y, sx, sy) in ((40, 160, 1, 1), (1040, 160, -1, 1), (40, 1880, 1, -1), (1040, 1880, -1, -1)): d.line([(x, y + sy * 90), (x, y), (x + sx * 90, y)], fill=(255, 255, 255), width=6)
+    return o
+FACEX, FACEY, THX, THY = 0.37, 0.5, 0.56, 0.53
+def card(T):
+    bg = ImageEnhance.Brightness(feedcrop(S5["feedB"], THX - 0.06, THY, 2.0 + 0.1 * ease((T - T_S19) / 9))).enhance(0.4).filter(ImageFilter.GaussianBlur(6)); d = ImageDraw.Draw(bg)
+    d.text((540, 470), "WHAT DO YOU DO?", font=F(86), fill=(255, 255, 255), anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
+    hiA = T < W[101][1] - 0.05; both = T >= W[109][1] - 0.05
+    for i, (L, txt, sub) in enumerate((("A", "TURN AROUND", "see what's behind you"), ("B", "ROLL OUT + RUN", "for the bedroom door"))):
+        y = 700 + i * 250; on = both or (hiA if i == 0 else not hiA); k = T - (W[98][1] if i == 0 else W[101][1]); sc_ = 1 + 0.06 * max(0, 1 - k / 0.15) if on and not both else 1
+        x0, x1 = 540 - 450 * sc_, 540 + 450 * sc_
+        d.rounded_rectangle([x0, y, x1, y + 200], radius=32, fill=(230, 40, 40) if (on and not both and i == 0) else (40, 110, 220) if (on and not both) else (25, 25, 30), outline=(255, 255, 255) if on else (90, 90, 100), width=8)
+        d.ellipse([x0 + 30, y + 45, x0 + 140, y + 155], fill=YELLOW); d.text((x0 + 85, y + 100), L, font=F(66), fill=(0, 0, 0), anchor="mm")
+        d.text((x0 + 170, y + 78), txt, font=F(58), fill=(255, 255, 255) if on else (150, 150, 160), anchor="lm"); d.text((x0 + 172, y + 138), sub, font=F(34, "Medium"), fill=(230, 230, 235) if on else (120, 120, 130), anchor="lm")
+    if both:
+        k = T - W[109][1]; bob = 10 * math.sin(k * 6)
+        d.rounded_rectangle([230, 1250 + bob, 850, 1370 + bob], radius=60, fill=YELLOW, outline=(0, 0, 0), width=6); d.text((540, 1310 + bob), "COMMENT A OR B", font=F(58), fill=(0, 0, 0), anchor="mm")
+    if T >= W[113][1] - 0.05:
+        k = T - W[113][1]; d.text((540, 1490), "MOST VOTES HAPPENS IN", font=F(46), fill=(255, 255, 255), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0)); stamp(bg, "PART 3", 1610, k, (230, 40, 40))
+    return bg
+def seg5(T):
+    if T < T_S13:   # tap the alert, dive into the feed
+        t = T - T_S12; o = push(S3["s3_notif2"], t, 2.0, 2.0 + 4.0 * ease(t / (T_S13 - T_S12)) ** 2, 1, 0, -330)
+        if t > 0.75: o = Image.blend(o, Image.new("RGB", o.size, (255, 255, 255)), min(1, (t - 0.75) / 0.35))
+        return o
+    if T < T_S14: t = T - T_S13; u = ease(t / (T_S14 - T_S13)); return cctv2(feedcrop(S5["feedA"], lerp(0.6, 0.42, u), 0.5, lerp(1.0, 1.15, u)), t)
+    if T < T_S15: t = T - T_S14; u = ease(t / (T_S15 - T_S14)); return cctv2(feedcrop(S5["feedA"], lerp(0.42, FACEX, u), FACEY, lerp(1.15, 1.9, u)), t)
+    if T < T_S16: t = T - T_S15; return hand(push(S5V["feed"], t, 1.0, 1.7, T_S16 - T_S15, 0, -60), t, 4)
+    if T < T_S17:   # creep past his shoulder into the dark
+        t = T - T_S16; u = ease(t / (T_S17 - T_S16)); o = feedcrop(S5["feedA"], lerp(FACEX, THX, u), lerp(FACEY, THY, u), lerp(1.9, 3.0, u))
+        o = ImageEnhance.Brightness(o).enhance(lerp(1.0, 0.5, u)); return cctv2(o, t + 2, lerp(0.05, 0.12, u))
+    if T < T_S18:   # it lights up
+        t = T - T_S17; o = cctv2(feedcrop(S5["feedB"], THX, THY, lerp(3.0, 2.6, ease(t / 0.7))), t + 5, 0.06)
+        if t < 0.08: o = Image.blend(o, Image.new("RGB", o.size, (255, 255, 255)), 0.6)
+        return o
+    if T < T_S19: t = T - T_S18; o = push(S5V["face"], t, 1.0, 1.18, T_S19 - T_S18); return ImageEnhance.Brightness(o).enhance(0.9 + 0.15 * (int(t * 9) % 2))
+    return card(T)
 def seg3(T):
     if T < T_S7: return flashback(seqf("fM2", T - T_S6), T - T_S6)
     if T < T_S8: t = T - T_S7; return flashback(push(seqf("fP2", t), t, 1.25, 1.25, 1, 0, 230), t)
@@ -77,6 +125,7 @@ def seg3(T):
     if T < T_S10:
         t = T - T_S9; on = (t % 0.5) < 0.32; return buzz(seqf("fZ", t), t, 8 if on else 0)   # phone buzzing on the floor
     if T < T_S11: t = T - T_S10; return hand(push(S3["s3_notif"], t, 1.3, 2.0, T_S11 - T_S10, 0, -330), t, 4)
+    if T >= T_S12: return seg5(T)
     t = T - T_S11
     if t < 0.3: return push(S3["s3_notif2"], t, 2.0, 2.1, 0.3, 0, -330)
     o = push(S3["s3_shelf"], t - 0.3, 1.0, 1.35, 1.2); 
@@ -106,10 +155,10 @@ def shot(T):
     t = T - T_YOU
     if NW: return Image.open(f"{D}/fW/{min(NW - 1, int(t * 24)):04d}.png").convert("RGB").resize((OW, OH), Image.LANCZOS)
     return dshot(t, True)
-GROUPS = [[0, 1, 2], [3], [4, 5, 6], [7, 8, 9], [10, 11], [12, 13, 14], [15, 16], [17, 18, 19], [20], [21, 22], [23, 24], [25, 26, 27], [28, 29, 30], [31, 32], [33, 34, 35], [36, 37, 38], [39, 40], [41, 42], [43], [44, 45, 46], [47, 48, 49, 50], [51, 52], [53, 54], [55, 56, 57], [58, 59], [60]]
-KEY = {"a", "slide", "bed", "nine", "one", "whisper", "someone's", "house", "quiet", "already", "call", "address", "two", "minutes", "ago", "who", "kid", "whispering", "hiding", "bed", "didn't", "anyone", "buzzes", "motion", "detected", "bedroom"}
+GROUPS = [[0, 1, 2], [3], [4, 5, 6], [7, 8, 9], [10, 11], [12, 13, 14], [15, 16], [17, 18, 19], [20], [21, 22], [23, 24], [25, 26, 27], [28, 29, 30], [31, 32], [33, 34, 35], [36, 37, 38], [39, 40], [41, 42], [43], [44, 45, 46], [47, 48, 49, 50], [51, 52], [53, 54], [55, 56, 57], [58, 59], [60], [61, 62, 63], [64], [65, 66, 67], [68, 69, 70], [71, 72, 73], [74], [75, 76, 77], [78], [79, 80], [81, 82, 83], [84], [85, 86, 87], [88, 89], [90, 91], [92, 93], [94, 95, 96, 97]]
+KEY = {"a", "slide", "bed", "nine", "one", "whisper", "someone's", "house", "quiet", "already", "call", "address", "two", "minutes", "ago", "who", "kid", "whispering", "hiding", "bed", "didn't", "anyone", "buzzes", "motion", "detected", "bedroom", "feed", "pointing", "bed", "yourself", "floor", "glowing", "behind", "dark", "second", "phone", "lights", "up", "do"}
 def caption(o, T):
-    if T > W[-1][2] + 0.3 or T_AND <= T < T_YOU or 0.75 <= T < T_SO or W[36][1] - 0.06 <= T < T_S4: return
+    if T >= T_S19 or T > W[-1][2] + 0.3 or T_AND <= T < T_YOU or 0.75 <= T < T_SO or W[36][1] - 0.06 <= T < T_S4: return
     i = max([k for k, w in enumerate(W) if w[1] <= T + 0.02] or [0]); g = next(g for g in GROUPS if i in g); d = ImageDraw.Draw(o); f = F(88)
     if T > W[g[-1]][2] + 0.1 and (i + 1 >= len(W) or T < W[i + 1][1]): return   # don't let a finished caption hang into the next shot
     txt = [W[k][0].upper().strip('".,') for k in g]; txt = ["911" if x == "NINE" else x for x in txt]
@@ -118,10 +167,10 @@ def caption(o, T):
     ws = [d.textlength(x + " ", font=f) for x in txt]; x = OW / 2 - (sum(ws) - d.textlength(" ", font=f)) / 2
     for w, wd in zip(txt, ws):
         c = YELLOW if w.lower() in KEY or w == "911" else (255, 255, 255)
-        d.text((x, 300 if (T_S2 <= T < T_S3 or T_S8 <= T < T_S9) else 1230), w, font=f, fill=c, anchor="lm", stroke_width=9, stroke_fill=(0, 0, 0)); x += wd
+        d.text((x, 300 if (T_S2 <= T < T_S3 or T_S8 <= T < T_S9 or T_S18 <= T < T_S19) else 1230), w, font=f, fill=c, anchor="lm", stroke_width=9, stroke_fill=(0, 0, 0)); x += wd
 def badge(o):
     d = ImageDraw.Draw(o); d.rounded_rectangle([40, 70, 210, 130], radius=14, fill=YELLOW, outline=(0, 0, 0), width=4); d.text((125, 100), "PART 2", font=F(36), fill=(0, 0, 0), anchor="mm")
-CUTS = [0.75, T_SO, T_AND, T_YOU, T_S1, T_S2, T_S3, T_S4, T_S5, T_S6, T_S7, T_S8, T_S9, T_S10, T_S11]
+CUTS = [0.75, T_SO, T_AND, T_YOU, T_S1, T_S2, T_S3, T_S4, T_S5, T_S6, T_S7, T_S8, T_S9, T_S10, T_S11, T_S12, T_S13, T_S14, T_S15, T_S16, T_S17, T_S18, T_S19]
 def frame(T):
     o = shot(T).convert("RGB")
     for c in CUTS:
