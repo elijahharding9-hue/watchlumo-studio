@@ -163,7 +163,7 @@ def face(ctx, A, hx, hy, hr, st, exp, hc):
     def brows(inner, outer):          # y offsets (px, + = down) for inner/outer brow ends
         for sgn in (-1, 1):
             ex = hx + sgn * hr * 0.36
-            if st.get("lashes"):   # adults: thinner, arched brows
+            if st.get("lashes") or st.get("softbrow"):   # adults + babies: thinner, arched brows
                 o_ = A.ol; A.ol = 0
                 A.limb([(ex - sgn * er * 1.0, hy - hr * 0.22 + inner + 2), (ex, hy - hr * 0.22 + (inner + outer) / 2 - 4), (ex + sgn * er * 1.2, hy - hr * 0.22 + outer + 5)], 7, dark(bc, 0.8))
                 A.ol = o_
