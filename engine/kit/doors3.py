@@ -370,6 +370,32 @@ def d3a_v3(c, L, t, k):   # "So the next morning, you try the bathroom door..." 
     L.append(lambda cc: react(cc, 330, 1050, "?", 0.5))
     return "THE NEXT MORNING...", "MORNING..."
 
+
+def d3b_v2(c, L, t, k):   # "...flying down Mount Everest on a snowboard, with snow spraying everywhere"
+    snow_slope(c, t)
+    A0 = Art(c, 6, OLC)
+    for (mx, my, mw) in ((200, 1560, 260), (760, 1700, 320), (400, 1880, 300)):      # snow drifts
+        A0.ell(mx + 20, my + 20, mw, 50, H_("#dceaf7"), ol=False); A0.ell(mx, my, mw, 50, H_("#ffffff"), ol=False)
+    for (px, py, ps) in ((90, 1760, 1.0), (980, 1900, 1.2)): P.tree(c, px, py, ps, "pine", "#2f7d4f")
+    A0.limb([(880, 1500), (880, 1330)], 7, H_("#7a7f8c")); A0.poly([(880, 1330), (960, 1355), (880, 1380)], H_("#e23b3b"))
+    x, y = 560, 1230
+    speedlines(c, W, H, t, x, y - 250, 0.16)
+    ang = 0.36
+    # carved track in the snow behind him
+    c.set_source_rgba(0.55, 0.7, 0.88, 0.7); c.set_line_width(26); c.set_line_cap(1)
+    c.move_to(-60, 900); c.curve_to(150, 960, 330, 1120, x - 120, y + 30); c.stroke()
+    L.append(lambda cc: (cc.save(), cc.translate(x, y), cc.rotate(ang * 0.6), cc.translate(-x, -y), snowboard(cc, x, y + 8, 0.0), cc.restore()))
+    L.append(lambda cc: (cc.save(), cc.translate(x, y), cc.rotate(ang * 0.6), cc.translate(-x, -y),
+                         actor(cc, "kid", SWIM, x, y, 0.9, [(0, dict(exp="happy", pose=dict(L=(78, 95, False), R=(78, 95, False), legs="surf")))], t), cc.restore()))
+    def spray(cc):
+        rnd = random.Random(int(t * 12))
+        for i in range(55):
+            px = x - 200 - rnd.uniform(0, 360); py = y - rnd.uniform(0, 300)
+            cc.arc(px, py, rnd.uniform(10, 24), 0, 6.3); cc.set_source_rgb(*H_("#eaf5ff")); cc.fill_preserve()
+            cc.set_source_rgb(*H_("#8fb8e0")); cc.set_line_width(3); cc.stroke()
+    L.append(spray)
+    return "SNOWBOARDING DOWN EVEREST", "EVEREST"
+
 BOARD = [
     ("1", d1, "Every door you open takes you somewhere random... and the first time, you're just trying to go to bed."),
     ("2a", d2a, "You open your bedroom door..."),
