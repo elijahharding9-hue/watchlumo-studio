@@ -317,6 +317,30 @@ def d2b_v2(c, L, t, k):   # "...suddenly you're in Hawaii, standing on a surfboa
     L.append(spray)
     return "SURFING IN HAWAII", "HAWAII"
 
+
+def d3a_v2(c, L, t, k):   # "So the next morning, you try the bathroom door..."
+    safe_zoom(c, 1.15, 560, 1250)
+    hallway_home(c, t)
+    soft_light(c, 150, 250, 800, (1, 0.95, 0.7), 0.45)                    # morning sun
+    A = Art(c, 6, OLC); A.shape(lambda cc: rrect(cc, 430, 465, 690, 545, 16), H_("#7fd3ff")); text(c, "BATHROOM", 560, 520, 34, OLC)
+    def icy(cc, tt):
+        from locations import grad
+        grad(cc, 0, 0 + H, "#7fbfff", "#e6f4ff")
+    portal_door(c, 560, GY, 1.0, icy, open_k=0.3, col="#2bb5a5", t=t, glow=False)
+    soft_light(c, 660, 1050, 500, (0.7, 0.85, 1.0), 0.55)                 # cold blue glow
+    rnd = random.Random(int(t * 6))
+    for i in range(26):    # snowflakes blowing out of the gap
+        ph = (t * 0.8 + i / 26) % 1
+        x = 500 + 600 * ph + 40 * math.sin(i * 2 + t * 3); y = 700 + rnd.uniform(0, 700) + 60 * math.sin(i)
+        c.arc(x, y, 9 + (i % 3) * 5, 0, 6.3); c.set_source_rgba(1, 1, 1, 0.95 * (1 - ph * 0.7)); c.fill_preserve(); c.set_source_rgba(0.5, 0.7, 0.9, 0.6 * (1 - ph)); c.set_line_width(2); c.stroke()
+    c.save(); c.set_operator(cairo.OPERATOR_ADD)
+    c.move_to(350, GY); c.line_to(770, GY); c.line_to(980, H); c.line_to(140, H); c.close_path(); c.set_source_rgba(0.15, 0.22, 0.3, 0.5); c.fill(); c.restore()
+    def kid_(cc):
+        shadow(cc, 740, 1640, 130)
+        actor(cc, "kid", PJ, 740, 1640, 0.88, [(0, dict(exp="idle", view="back", pose=dict(L=(112, 112, False), R=(8, 6, False))))], t)
+    L.append(kid_)
+    return "THE NEXT MORNING...", "MORNING..."
+
 BOARD = [
     ("1", d1, "Every door you open takes you somewhere random... and the first time, you're just trying to go to bed."),
     ("2a", d2a, "You open your bedroom door..."),
