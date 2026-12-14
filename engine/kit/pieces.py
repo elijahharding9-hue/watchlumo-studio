@@ -508,3 +508,168 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "stuff":
         c.set_source_rgb(0.1, 0.1, 0.15); c.select_font_face("Poppins", 0, 1); c.set_font_size(22)
         e = c.text_extents(lab); c.move_to(x0 + cw / 2 - e[2] / 2, y0 + 32); c.show_text(lab)
     out.write_to_png("/home/claude/Set Pieces 3 - Room Stuff.png")
+
+# ======================= Step 4: outside =======================
+def road(ctx, x0, x1, y, s=1.0, pavement="#c9c3b8", tarmac="#4a4f5a"):
+    """Pavement (with kerb) at y, road below it with dashed centre line."""
+    ctx.set_source_rgb(*H(pavement)); ctx.rectangle(x0, y, x1 - x0, 60 * s); ctx.fill()
+    ctx.set_source_rgb(*dark(H(pavement), 0.85)); ctx.set_line_width(3)
+    k = x0
+    while k < x1: ctx.move_to(k, y); ctx.line_to(k, y + 60 * s); k += 90 * s
+    ctx.stroke()
+    ctx.set_source_rgb(*H("#e9e4da")); ctx.rectangle(x0, y + 60 * s, x1 - x0, 12 * s); ctx.fill()                # kerb
+    ctx.set_source_rgb(*H(tarmac)); ctx.rectangle(x0, y + 72 * s, x1 - x0, 400 * s); ctx.fill()
+    ctx.set_source_rgb(1, 1, 1); k = x0 + 20 * s
+    while k < x1: ctx.rectangle(k, y + 150 * s, 70 * s, 10 * s); k += 130 * s
+    ctx.fill()
+    ctx.set_source_rgb(*OLC); ctx.set_line_width(4); ctx.move_to(x0, y); ctx.line_to(x1, y); ctx.move_to(x0, y + 72 * s); ctx.line_to(x1, y + 72 * s); ctx.stroke(); ctx.new_path()
+
+def house(ctx, x, gy, s=1.0, col="#e2734a", roof="#5a3a2a", door_col="#2e6fe0", night=False, lights=(True, False, True), storeys=2, width=420):
+    """House front. lights = which windows are lit at night (upstairs left, upstairs right, downstairs)."""
+    A = _A(ctx); w = width * s; fh = 200 * s; h = fh * storeys
+    A.poly([(x - w / 2 - 20 * s, gy - h), (x, gy - h - 170 * s), (x + w / 2 + 20 * s, gy - h)], H(roof))                # roof
+    _box(A, x + w / 4, gy - h - 150 * s, x + w / 4 + 40 * s, gy - h - 60 * s, dark(H(col), 0.8))                         # chimney
+    A.poly([(x - w / 2, gy - h), (x + w / 2, gy - h), (x + w / 2, gy), (x - w / 2, gy)], H(col))
+    lit = lambda on: H("#ffe27a") if (night and on) else (H("#2c3a6e") if night else H("#9fd8ff"))
+    def win(cx_, cy_, on):
+        A.poly([(cx_ - 50 * s, cy_ - 50 * s), (cx_ + 50 * s, cy_ - 50 * s), (cx_ + 50 * s, cy_ + 50 * s), (cx_ - 50 * s, cy_ + 50 * s)], lit(on))
+        ctx.set_source_rgb(*OLC); ctx.set_line_width(5); ctx.move_to(cx_, cy_ - 50 * s); ctx.line_to(cx_, cy_ + 50 * s); ctx.move_to(cx_ - 50 * s, cy_); ctx.line_to(cx_ + 50 * s, cy_); ctx.stroke(); ctx.new_path()
+        A.poly([(cx_ - 58 * s, cy_ + 50 * s), (cx_ + 58 * s, cy_ + 50 * s), (cx_ + 58 * s, cy_ + 62 * s), (cx_ - 58 * s, cy_ + 62 * s)], H("#ffffff"))
+    if storeys >= 2:
+        win(x - w / 4, gy - h + 100 * s, lights[0]); win(x + w / 4, gy - h + 100 * s, lights[1])
+    win(x - w / 4, gy - 100 * s, lights[2])
+    A.poly([(x + w / 4 - 50 * s, gy - 190 * s), (x + w / 4 + 50 * s, gy - 190 * s), (x + w / 4 + 50 * s, gy), (x + w / 4 - 50 * s, gy)], H(door_col))   # front door
+    A.ell(x + w / 4 + 30 * s, gy - 95 * s, 7 * s, 7 * s, H("#f2c94c"))
+    A.poly([(x + w / 4 - 30 * s, gy - 170 * s), (x + w / 4 + 30 * s, gy - 170 * s), (x + w / 4 + 30 * s, gy - 140 * s), (x + w / 4 - 30 * s, gy - 140 * s)], lit(True))
+    A.poly([(x + w / 4 - 66 * s, gy), (x + w / 4 + 66 * s, gy), (x + w / 4 + 66 * s, gy + 14 * s), (x + w / 4 - 66 * s, gy + 14 * s)], H("#c9c3b8"))   # step
+
+def tree(ctx, x, gy, s=1.0, kind="round", col="#3fa35a"):
+    """kind: round | pine | bare (spooky) | autumn."""
+    A = _A(ctx); trunk = H("#7a4a24")
+    if kind == "pine":
+        _box(A, x - 16 * s, gy - 90 * s, x + 16 * s, gy, trunk)
+        for k in range(3):
+            y = gy - 70 * s - k * 90 * s; wd = (150 - k * 36) * s
+            A.poly([(x - wd, y), (x + wd, y), (x, y - 160 * s)], H("#2f7d4f") if k % 2 else H("#3a9160"))
+    elif kind == "bare":
+        A.poly([(x - 22 * s, gy), (x + 22 * s, gy), (x + 12 * s, gy - 220 * s), (x - 12 * s, gy - 220 * s)], H("#4a3a32"))
+        for (ax, ay, bx, by, cx2, cy2) in ((0, -200, -90, -300, -140, -330), (0, -210, 80, -310, 130, -350), (0, -230, -10, -340, 20, -400), (-50, -270, -110, -260, -150, -280), (60, -280, 120, -250, 160, -270)):
+            A.limb([(x + ax * s, gy + ay * s), (x + bx * s, gy + by * s), (x + cx2 * s, gy + cy2 * s)], 12 * s, H("#4a3a32"))
+    else:
+        leaf = H("#e2734a") if kind == "autumn" else H(col)
+        _box(A, x - 20 * s, gy - 170 * s, x + 20 * s, gy, trunk)
+        for (dx, dy, r) in ((-70, -240, 90), (70, -240, 90), (0, -320, 110), (0, -210, 90)):
+            A.ell(x + dx * s, gy + dy * s, r * s, r * 0.9 * s, leaf if dy != -320 else tuple(min(1, v * 1.08) for v in leaf))
+        if kind == "autumn":
+            for k in range(5):
+                A.ell(x + (-120 + k * 60) * s, gy - 8 * s, 10 * s, 5 * s, H("#ffb020"), ol=False)
+
+def car(ctx, x, gy, s=1.0, col="#e23b3b", facing=1, lights=False):
+    """Side view car, bottom of the wheels on gy."""
+    A = _A(ctx); c = H(col); f = facing
+    body = [(x - 200 * s, gy - 40 * s), (x - 205 * s, gy - 110 * s), (x - 90 * s * f if f > 0 else x + 90 * s, gy - 118 * s),
+            (x + (-60 if f > 0 else 60) * s, gy - 190 * s), (x + (80 if f > 0 else -80) * s, gy - 190 * s), (x + (140 if f > 0 else -140) * s, gy - 118 * s),
+            (x + 205 * s, gy - 110 * s), (x + 200 * s, gy - 40 * s)]
+    body = [(x - (px - x), py) if f < 0 else (px, py) for px, py in body] if f < 0 else body
+    A.poly(body, c, smooth=True)
+    for (a, b) in ((-46, 22), (34, 120)):   # windows
+        xa, xb = (x + a * s * f, x + b * s * f)
+        A.poly([(xa, gy - 176 * s), (xb - (26 * s * f if b > 100 else 0), gy - 176 * s), (xb, gy - 124 * s), (xa, gy - 124 * s)], H("#bfe6ff"))
+    for wx in (x - 120 * s, x + 120 * s):
+        A.ell(wx, gy - 36 * s, 36 * s, 36 * s, H("#22232b")); A.ell(wx, gy - 36 * s, 15 * s, 15 * s, H("#cfd8df"))
+    A.ell(x + 196 * s * f, gy - 90 * s, 12 * s, 9 * s, H("#fff4b0"))
+    if lights:
+        g = cairo.LinearGradient(x + 200 * s * f, 0, x + 520 * s * f, 0); g.add_color_stop_rgba(0, 1, 0.97, 0.7, 0.6); g.add_color_stop_rgba(1, 1, 0.97, 0.7, 0)
+        ctx.set_source(g); ctx.move_to(x + 200 * s * f, gy - 96 * s); ctx.line_to(x + 520 * s * f, gy - 150 * s); ctx.line_to(x + 520 * s * f, gy - 10 * s); ctx.line_to(x + 200 * s * f, gy - 84 * s); ctx.fill()
+    A.ell(x - 200 * s * f, gy - 90 * s, 8 * s, 10 * s, H("#ff3b3b"))
+
+def street_light(ctx, x, gy, s=1.0, on=False):
+    A = _A(ctx)
+    if on:
+        g = cairo.RadialGradient(x + 50 * s, gy - 400 * s, 10, x + 50 * s, gy - 300 * s, 320 * s)
+        g.add_color_stop_rgba(0, 1, 0.9, 0.55, 0.55); g.add_color_stop_rgba(1, 1, 0.9, 0.55, 0)
+        ctx.set_source(g); ctx.move_to(x + 50 * s, gy - 400 * s); ctx.line_to(x + 240 * s, gy); ctx.line_to(x - 140 * s, gy); ctx.fill()
+    _box(A, x - 10 * s, gy - 420 * s, x + 10 * s, gy, H("#3a3f4a"))
+    A.limb([(x, gy - 410 * s), (x + 30 * s, gy - 440 * s), (x + 70 * s, gy - 430 * s)], 12 * s, H("#3a3f4a"))
+    A.poly([(x + 30 * s, gy - 430 * s), (x + 100 * s, gy - 430 * s), (x + 86 * s, gy - 404 * s), (x + 44 * s, gy - 404 * s)], H("#3a3f4a"))
+    A.ell(x + 65 * s, gy - 402 * s, 22 * s, 8 * s, H("#fff1a8") if on else H("#9aa0aa"))
+
+def fence(ctx, x0, x1, gy, s=1.0, col="#ffffff", kind="picket"):
+    A = _A(ctx); c = H(col)
+    A.poly([(x0, gy - 90 * s), (x1, gy - 90 * s), (x1, gy - 74 * s), (x0, gy - 74 * s)], dark(c, 0.92)); A.poly([(x0, gy - 40 * s), (x1, gy - 40 * s), (x1, gy - 24 * s), (x0, gy - 24 * s)], dark(c, 0.92))
+    k = x0 + 10 * s
+    while k < x1 - 20 * s:
+        if kind == "picket":
+            A.poly([(k, gy), (k + 26 * s, gy), (k + 26 * s, gy - 110 * s), (k + 13 * s, gy - 126 * s), (k, gy - 110 * s)], c)
+        else:
+            A.poly([(k, gy), (k + 40 * s, gy), (k + 40 * s, gy - 130 * s), (k, gy - 130 * s)], c)
+        k += (40 if kind == "picket" else 44) * s
+
+def bush(ctx, x, gy, s=1.0, col="#3a9160", flowers=None):
+    A = _A(ctx)
+    for (dx, dy, r) in ((-50, -50, 56), (50, -50, 56), (0, -80, 62)):
+        A.ell(x + dx * s, gy + dy * s, r * s, r * 0.85 * s, H(col))
+    if flowers:
+        for (dx, dy) in ((-40, -70), (10, -110), (50, -60), (-10, -40)):
+            A.ell(x + dx * s, gy + dy * s, 9 * s, 9 * s, H(flowers))
+
+def shop_front(ctx, x, gy, s=1.0, name="SHOP", col="#2bb5a5", awning=("#e23b3b", "#ffffff"), night=False):
+    A = _A(ctx); w, h = 460 * s, 420 * s
+    A.poly([(x - w / 2, gy - h), (x + w / 2, gy - h), (x + w / 2, gy), (x - w / 2, gy)], H(col))
+    A.poly([(x - w / 2 + 20 * s, gy - h + 20 * s), (x + w / 2 - 20 * s, gy - h + 20 * s), (x + w / 2 - 20 * s, gy - h + 90 * s), (x - w / 2 + 20 * s, gy - h + 90 * s)], H("#22232b"))
+    from wardrobe import _text
+    _text(ctx, name, x, gy - h + 55 * s, 44 * s, H("#ffd23f"), maxw=w - 70 * s)
+    n = 6; aw = (w + 20 * s) / n                                                                            # striped awning
+    for k in range(n):
+        A.poly([(x - w / 2 - 10 * s + k * aw, gy - h + 100 * s), (x - w / 2 - 10 * s + (k + 1) * aw, gy - h + 100 * s), (x - w / 2 - 10 * s + (k + 1) * aw, gy - h + 160 * s), (x - w / 2 - 10 * s + k * aw, gy - h + 160 * s)], H(awning[k % 2]))
+    win = H("#ffe9a0") if night else H("#bfe6ff")
+    A.poly([(x - w / 2 + 20 * s, gy - h + 180 * s), (x + 20 * s, gy - h + 180 * s), (x + 20 * s, gy - 30 * s), (x - w / 2 + 20 * s, gy - 30 * s)], win)
+    for k, cc in enumerate(("#e23b3b", "#ffd23f", "#2fbf71", "#3fa7ff")):                                  # things in the window
+        _box(A, x - w / 2 + 40 * s + k * 50 * s, gy - 110 * s, x - w / 2 + 80 * s + k * 50 * s, gy - 30 * s, H(cc))
+    A.poly([(x + 50 * s, gy - h + 180 * s), (x + w / 2 - 30 * s, gy - h + 180 * s), (x + w / 2 - 30 * s, gy), (x + 50 * s, gy)], dark(H(col), 0.8))   # door
+    A.poly([(x + 66 * s, gy - h + 196 * s), (x + w / 2 - 46 * s, gy - h + 196 * s), (x + w / 2 - 46 * s, gy - 120 * s), (x + 66 * s, gy - 120 * s)], win)
+    A.poly([(x + 80 * s, gy - 190 * s), (x + 150 * s, gy - 190 * s), (x + 150 * s, gy - 160 * s), (x + 80 * s, gy - 160 * s)], H("#ffffff"))
+    _text(ctx, "OPEN", x + 115 * s, gy - 175 * s, 18 * s, H("#2fbf71"))
+
+def bench(ctx, x, gy, s=1.0, col="#8a5a2b"):
+    A = _A(ctx); c = H(col)
+    for lx in (x - 90 * s, x + 90 * s): _box(A, lx - 8 * s, gy - 80 * s, lx + 8 * s, gy, H("#3a3f4a"))
+    _box(A, x - 130 * s, gy - 96 * s, x + 130 * s, gy - 78 * s, c, top=12 * s)
+    for y in (-170, -140): A.poly([(x - 130 * s, gy + (y) * s), (x + 130 * s, gy + y * s), (x + 130 * s, gy + (y + 20) * s), (x - 130 * s, gy + (y + 20) * s)], c)
+    for lx in (x - 90 * s, x + 90 * s): _box(A, lx - 7 * s, gy - 176 * s, lx + 7 * s, gy - 96 * s, H("#3a3f4a"))
+
+def wheelie_bin(ctx, x, gy, s=1.0, col="#2f7d4f"):
+    A = _A(ctx); c = H(col)
+    A.poly([(x - 60 * s, gy - 220 * s), (x + 60 * s, gy - 220 * s), (x + 52 * s, gy), (x - 52 * s, gy)], c)
+    A.poly([(x - 70 * s, gy - 240 * s), (x + 70 * s, gy - 240 * s), (x + 66 * s, gy - 218 * s), (x - 66 * s, gy - 218 * s)], dark(c, 0.85))
+    A.ell(x - 40 * s, gy - 4 * s, 18 * s, 18 * s, H("#22232b"))
+
+OUTSIDE = [
+    ("Houses: day / night", lambda c, x, y: (house(c, x - 120, y, 0.42), house(c, x + 110, y, 0.42, col="#7fb2e5", roof="#3a3f4a", door_col="#e23b3b", night=True))),
+    ("Trees: round / pine / autumn / spooky", lambda c, x, y: (tree(c, x - 135, y, 0.45), tree(c, x - 45, y, 0.45, "pine"), tree(c, x + 45, y, 0.45, "autumn"), tree(c, x + 135, y, 0.45, "bare"))),
+    ("Car (+ headlights)", lambda c, x, y: (car(c, x - 40, y - 120, 0.45), car(c, x - 40, y + 40, 0.45, "#3fa7ff", lights=True))),
+    ("Street lights: off / on", lambda c, x, y: (street_light(c, x - 120, y, 0.75), street_light(c, x + 60, y, 0.75, on=True))),
+    ("Fences + bushes", lambda c, x, y: (fence(c, x - 190, x + 10, y, 0.8), fence(c, x + 10, x + 190, y, 0.8, "#b07a45", "panel"), bush(c, x - 90, y, 0.7, flowers="#ff6fb0"), bush(c, x + 100, y, 0.7))),
+    ("Shop front", lambda c, x, y: shop_front(c, x, y, 0.7, "CORNER SHOP")),
+    ("Bench + bin", lambda c, x, y: (bench(c, x - 50, y, 0.9), wheelie_bin(c, x + 130, y, 0.7))),
+]
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "outside":
+    cols, cw, ch = 4, 440, 480
+    rows = (len(OUTSIDE) + 1 + cols - 1) // cols
+    out = cairo.ImageSurface(cairo.FORMAT_RGB24, cols * cw, rows * ch); c = cairo.Context(out); c.set_source_rgb(1, 1, 1); c.paint()
+    items = OUTSIDE + [("Pavement + road", None)]
+    for i, (lab, fn) in enumerate(items):
+        r, k = divmod(i, cols); x0, y0 = k * cw, r * ch
+        c.save(); c.rectangle(x0 + 4, y0 + 44, cw - 8, ch - 48); c.clip()
+        night = "night" in lab or "on" in lab.split(":")[-1] if ":" in lab else False
+        c.set_source_rgb(*H("#bfe9ff")); c.paint()
+        c.set_source_rgb(*H("#5fc46a")); c.rectangle(x0, y0 + ch - 110, cw, 110); c.fill()
+        if fn is None:
+            road(c, x0, x0 + cw, y0 + 200)
+        else:
+            fn(c, x0 + cw / 2, y0 + ch - 80)
+        c.restore()
+        c.set_source_rgb(0.1, 0.1, 0.15); c.select_font_face("Poppins", 0, 1); c.set_font_size(21)
+        e = c.text_extents(lab); c.move_to(x0 + cw / 2 - e[2] / 2, y0 + 32); c.show_text(lab)
+    out.write_to_png("/home/claude/Set Pieces 4 - Outside.png")
