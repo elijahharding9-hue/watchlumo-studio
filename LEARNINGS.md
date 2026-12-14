@@ -326,3 +326,9 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 - Owner wants references checked for tricky poses before building (hug took 5 tries).
 - NO fixed sets (owner, 14 Dec 2026): sets get built fresh per video so every one is different. Instead build a library of set PIECES/props (furniture, doors, windows, beds, sofas, TVs, kitchen bits, lamps, plants, posters, trees, cars, street lights, shop shelves, school desks...) that slot together. Lighting moods (day/night/cosy/scary) apply on top.
 - NEXT: set-piece library, one category at a time, then a test scene.
+- Set-piece build plan (owner wants fastest + least usage):
+  1. One file engine/kit/pieces.py; each piece is ONE parametric function (size, colour, open/closed, day/night) so one drawing gives many variations.
+  2. A whole category per step (e.g. all furniture), drawn in one go, checked by me on ONE small contact sheet, then sent as ONE sheet for the owner's OK. No piece-by-piece back-and-forth.
+  3. My own checks on small crops/low-res stills only; no repeated full-size re-reads; no reviewer agent unless something is hard.
+  4. Reuse Art/limb/poly helpers and the existing outline/colour style; no new systems.
+  5. Order: furniture -> room parts (doors/windows/walls/floors/stairs) -> room stuff (TV, lamps, kitchen, plants, posters) -> outside (houses, trees, cars, street) -> lighting moods. Then one short test scene.
