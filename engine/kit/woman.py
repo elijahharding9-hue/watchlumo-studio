@@ -39,7 +39,7 @@ def woman_back_hair(A, hx, hy, hr, hs, hc):
     A.ell(hx + hr * 0.2, hy - hr * 0.8, hr * 0.3, hr * 0.08, hl, ol=False)
 
 def mom(ctx, st, exp="idle", view="front"):
-    back = view == "back"
+    back = view == "back"; tq = view == "3q"
     A = Art(ctx, st["ol"], st["olc"]); g = 960; cx = 300
     hr = st["head"]; lw = st["limb"]; sk = st["skin"]; top = st["top"]; pants = st["pants"]; hc = st["hair"]
     hip_y = g - st["leg"]; bt = hip_y - st["torso"]
@@ -60,6 +60,9 @@ def mom(ctx, st, exp="idle", view="front"):
         A.ell(hx, hy + hr * 0.2, hr * 1.2, hr * 1.25, hc, ol=False)
     elif hs == "ponytail":
         A.poly([P(0.7, -0.6), P(1.25, -0.7), P(1.5, 0.2), P(1.35, 1.1), P(1.05, 0.4), P(0.85, -0.2)], hc, smooth=True)
+    ctx.save()
+    if tq:
+        ctx.translate(cx, 0); ctx.scale(0.82, 1); ctx.translate(-cx, 0)
     # legs (slight taper toward the ankle) + flats
     legc = (sk, dark(sk, 0.94)) if outfit == "dress" else (pants, dark(pants, 0.9))
     for sg, col in ((1, legc[1]), (-1, legc[0])):
@@ -67,13 +70,13 @@ def mom(ctx, st, exp="idle", view="front"):
     if back:
         from styles import back_shoe
         for sg in (1, -1): back_shoe(A, cx + sg * 36, g, st["shoe"], st["sole"], 0.9)
-    for sg in (() if back else (1, -1)):
-        fx = cx + sg * 44
+    for sg, fx in ((() if back else ((1, cx + 44 + 14), (1, cx - 44 + 14))) if tq else ((sg_, cx + sg_ * 44) for sg_ in (() if back else (1, -1)))):
         A.poly([(fx - sg * 24, g - 30), (fx + sg * 16, g - 30), (fx + sg * 46, g - 6), (fx + sg * 46, g + 4), (fx - sg * 30, g + 4), (fx - sg * 30, g - 12)], st["shoe"], smooth=True)
         A.poly([(fx - sg * 30, g), (fx + sg * 42, g), (fx + sg * 42, g + 8), (fx - sg * 30, g + 8)], st["sole"])
     # arms (behind the shoulder caps), slight elbow bend, hands at mid-thigh
     for sg, col in ((-1, top), (1, dark(top, 0.92))):
-        sh = (cx + sg * 68, bt + 52); el = (cx + sg * 80, bt + st["torso"] * 0.62); hd = (cx + sg * 84, hip_y + 74)
+        kx = -22 if (tq and sg == 1) else 0
+        sh = (cx + sg * 68 + kx, bt + 52); el = (cx + sg * 80 + kx, bt + st["torso"] * 0.62); hd = (cx + sg * 84 + kx, hip_y + 74)
         if outfit in ("tee", "dress"):
             A.limb([sh, el, hd], lw * 0.9, sk if sg < 0 else dark(sk, 0.95))
             A.limb([sh, (cx + sg * 76, bt + 104)], lw + 8, col)
@@ -112,9 +115,11 @@ def mom(ctx, st, exp="idle", view="front"):
         from wardrobe import back_torso; back_torso(ctx, A, st, cx, bt, st["torso"], hip_y, g)
     elif st.get("over_torso") and not back:
         st["over_torso"](ctx, A, st, cx, bt, st["torso"], hip_y, g)
+    ctx.restore()
     # head
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
-    A.ell(hx - hr * 0.97, hy + 8, hr * 0.15, hr * 0.2, sk); A.ell(hx + hr * 0.97, hy + 8, hr * 0.15, hr * 0.2, sk)
+    if not tq:
+        A.ell(hx - hr * 0.97, hy + 8, hr * 0.15, hr * 0.2, sk); A.ell(hx + hr * 0.97, hy + 8, hr * 0.15, hr * 0.2, sk)
     A.ell(hx, hy, hr, hr * st["hsq"], sk)
     if back:
         woman_back_hair(A, hx, hy, hr, hs, hc)
@@ -143,15 +148,28 @@ def mom(ctx, st, exp="idle", view="front"):
         A.poly([P(-1.04, 0.0), P(-1.08, -0.55), P(-0.6, -1.08), P(0.1, -1.16), P(0.7, -1.04), P(1.08, -0.5), P(1.02, -0.05),
                 P(0.8, -0.4), P(0.3, -0.42), P(-0.1, -0.22), P(-0.5, -0.4), P(-0.86, -0.3)], hc, smooth=True)
     A.ell(hx + hr * 0.3, hy - hr * 0.82, hr * 0.3, hr * 0.08, tuple(min(1, v * 1.35) for v in hc), ol=False)
+    if tq:
+        ctx.save(); ctx.translate(hx + hr * 0.3, 0); ctx.scale(0.78, 1); ctx.translate(-hx, 0)
     face(ctx, A, hx, hy + hr * 0.04, hr, st, exp, hc)
+    if tq:
+        ctx.restore()
+        ctx.set_source_rgb(*dark(sk, 0.7)); ctx.set_line_width(5); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(hx + hr * 0.36, hy + hr * 0.22); ctx.curve_to(hx + hr * 0.46, hy + hr * 0.3, hx + hr * 0.44, hy + hr * 0.4, hx + hr * 0.34, hy + hr * 0.4); ctx.stroke(); ctx.new_path()
+        if not st.get("whair") in ("shoulder", "long", "curly") and not (True and st.get("whair", "shoulder") in ("shoulder", "long", "curly")):
+            A.poly([(hx - hr * 1.0, hy - hr * 0.35), (hx - hr * 0.62, hy - hr * 0.42), (hx - hr * 0.66, hy + hr * 0.02), (hx - hr * 0.96, hy + hr * 0.28)], st["hair"], smooth=True) if st.get("hstyle") != "bald" else None
+            A.ell(hx - hr * 0.78, hy + hr * 0.14, hr * 0.14, hr * 0.2, sk)
     if st.get("old"):
         from old import wrinkles; wrinkles(ctx, hx, hy, hr, st)
+    if tq:
+        ctx.save(); ctx.translate(hx + hr * 0.3, 0); ctx.scale(0.78, 1); ctx.translate(-hx, 0)
     if st.get("glasses"):
         er = hr * st["eye"]
         for sg in (-1, 1):
             ctx.save(); ctx.translate(hx + sg * hr * 0.36, hy + hr * 0.12); ctx.scale(er * 1.9, er * 1.7); ctx.arc(0, 0, 1, 0, 6.3); ctx.restore()
             ctx.set_source_rgb(*hexc(st.get("glasses_col", "#1d1b33"))); ctx.set_line_width(6); ctx.stroke()
         ctx.move_to(hx - hr * 0.36 + er * 1.9, hy + hr * 0.1); ctx.line_to(hx + hr * 0.36 - er * 1.9, hy + hr * 0.1); ctx.stroke()
+    if tq:
+        ctx.restore()
     if st.get("over_head"):
         st["over_head"](ctx, A, st, hx, hy, hr)
     ctx.restore()
