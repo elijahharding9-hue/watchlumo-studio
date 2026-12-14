@@ -649,7 +649,7 @@ OUTSIDE = [
     ("Trees: round / pine / autumn / spooky", lambda c, x, y: (tree(c, x - 135, y, 0.45), tree(c, x - 45, y, 0.45, "pine"), tree(c, x + 45, y, 0.45, "autumn"), tree(c, x + 135, y, 0.45, "bare"))),
     ("Car (+ headlights)", lambda c, x, y: (car(c, x - 40, y - 120, 0.45), car(c, x - 40, y + 40, 0.45, "#3fa7ff", lights=True))),
     ("Street lights: off / on", lambda c, x, y: (street_light(c, x - 120, y, 0.75), street_light(c, x + 60, y, 0.75, on=True))),
-    ("Fences + bushes", lambda c, x, y: (fence(c, x - 190, x + 10, y, 0.8), fence(c, x + 10, x + 190, y, 0.8, "#b07a45", "panel"), bush(c, x - 90, y, 0.7, flowers="#ff6fb0"), bush(c, x + 100, y, 0.7))),
+    ("Fences + bushes", lambda c, x, y: (fence(c, x - 200, x - 60, y, 0.8), fence(c, x - 50, x + 50, y, 0.8, "#b07a45", "panel"), bush(c, x + 150, y, 0.55, flowers="#ff6fb0"))),
     ("Shop front", lambda c, x, y: shop_front(c, x, y, 0.7, "CORNER SHOP")),
     ("Bench + bin", lambda c, x, y: (bench(c, x - 50, y, 0.9), wheelie_bin(c, x + 130, y, 0.7))),
 ]
