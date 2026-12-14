@@ -370,6 +370,19 @@ def face(ctx, A, hx, hy, hr, st, exp, hc):
     elif exp == "shocked":
         wide_eyes(0.3); brows(*((-10, -8) if st.get("lashes") else (-22, -18)))
         A.ell(hx, my + hr * 0.06, hr * 0.14, hr * 0.2, MOUTH)
+    elif exp == "angry":     # brows slammed down in the middle, flat frown
+        dot_eyes(look=st.get("look", (0, 0))); brows(16, -8)
+        stroke(lambda: (ctx.move_to(hx - hr * 0.24, my + hr * 0.12), ctx.curve_to(hx - hr * 0.1, my - hr * 0.02, hx + hr * 0.1, my - hr * 0.02, hx + hr * 0.24, my + hr * 0.12)), 6)
+    elif exp == "smug":      # mischievous: half-lidded eyes, one brow up, sideways smirk
+        for sgn in (-1, 1):
+            ex = hx + sgn * hr * 0.36
+            A.ell(ex + er * 0.2, ey + er * 0.15, er * 0.8, er * 0.85, INKF, ol=False)
+            A.poly([(ex - er * 1.2, ey - er * 2), (ex + er * 1.2, ey - er * 2), (ex + er * 1.2, ey - er * 0.1), (ex - er * 1.2, ey - er * 0.1)], st["skin"], ol=False)
+            stroke(lambda: (ctx.move_to(ex - er * 1.05, ey - er * 0.1), ctx.line_to(ex + er * 1.05, ey - er * 0.1)), 6, INKF)
+        for sgn, (inn, out) in ((-1, (2, 4)), (1, (-14, -22))):
+            ex = hx + sgn * hr * 0.36
+            A.limb([(ex - sgn * er * 0.9, hy - hr * 0.24 + inn), (ex + sgn * er * 0.9, hy - hr * 0.24 + out)], 7, bc)
+        stroke(lambda: (ctx.move_to(hx - hr * 0.2, my + hr * 0.04), ctx.curve_to(hx, my + hr * 0.12, hx + hr * 0.2, my + hr * 0.06, hx + hr * 0.3, my - hr * 0.1)), 6)
     elif exp == "sad":
         for sgn in (-1, 1):   # droopy lids: inner end high, outer end low
             ex = hx + sgn * hr * 0.36
