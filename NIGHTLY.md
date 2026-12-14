@@ -1,0 +1,68 @@
+# NIGHTLY RUN (owner's standing order, 14 Dec 2026, 23:55 UK)
+
+> Owner: "I want you to make 2 vids at the end of every night. You do the research on what topic and what vibe does best, and do it. Then make it and schedule both a day."
+> **This file overrides HANDOFF.md, WEEK_PLAN.md and CLAUDE.md** wherever they disagree (approval steps, look, length, voice).
+
+## What changed
+- **No approval rounds.** Don't send scripts, storyboards or shots for an OK. The owner has given you standing approval to pick, make and **schedule** both videos. That replaces CLAUDE.md's "never post without his yes" for these nightly videos only.
+- **Safety valve:** after scheduling, send him both mp4s plus the go-live times and captions in ONE SendUserMessage, so he can cancel before they go live. Never post instantly; always schedule for the next day.
+- Leave everything else alone. Never publish or touch the old Motion Detected Part 2 draft (post 7fff37a7-1b5a-4b41-a5f7-c49ae2561338).
+
+## Each run: 2 videos for TOMORROW
+- Video A goes live at **12:30 UK** and video B at **18:30 UK** tomorrow, on YouTube + TikTok in the same vidIQ draft.
+- YouTube limit: 3 uploads a day.
+
+## 1. Research (about 10 min, free sources first)
+- Windsor `youtube` (check channel_title is WatchLumo): last_28d video_title, views, engaged_views, likes, comments. Find which titles and vibes got the most views AND likes per view, and update the LEARNINGS.md scoreboard.
+- `vidiq_balance`: if it's 20 or more, run `vidiq_outliers` (short, thisMonth) on "what if" ideas. Otherwise skip it (credits are empty until 28 Dec).
+- WebSearch: which "what if" / hypothetical Shorts and TikToks are trending this week.
+- Read HISTORY.md and never repeat a topic.
+- Pick 2 topics that fit the locked format below, and write one line in HISTORY.md on why each was picked.
+
+## 2. Locked format (owner rules, all still apply)
+- **Crazy, funny, cheeky "What if…" videos. Never scary.**
+  - Best so far: "What if you got $1 every time someone said your name" (1.1K views).
+  - Simple personal superpowers / funny consequences work best.
+- "You" is always **Jake**, the same kid in the orange hoodie (kit `ME`).
+- **Script:** 95-120 words, about 35-45s. It must flow with linking words ("so", "then", "but that evening…"), not a rushed list.
+  - First line = the "What if…" question, or the craziest moment.
+  - Escalate through 3-4 funny situations.
+  - Finish with a funny twist/payoff.
+  - Last line is always **"So what/which would YOU …?"** to drive comments.
+  - Write numbers as words, say "mom" not "mum", no UK mentions, no WW2, gore or music.
+- **Voice:** ElevenLabs Daniel `8GmsjNWRZ3Rk8VmRpvBZ`, `eleven_v4`, generations_count 1, ONE call per script (never retry).
+  - Tags: [excited] [mischievously] [nervous] [surprised], never at the very start.
+  - Get the mp3 through jobs/<slot>/audio_url.txt → push → `gh api -X POST repos/elijahharding9-hue/watchlumo-studio/actions/workflows/fetch-audio.yml/dispatches -f ref=main` → git pull until raw.mp3 exists.
+
+## 3. Look: CLEAN + SIMPLE (owner, 14 Dec 23:49)
+> "go back to very basic but super clean and understandable visuals that isn't too much… it just shows everything the script is saying so the viewer can picture what is being said"
+
+- **Every phrase of the script gets its own picture.** Map each line to a shot and check nothing said is left unshown. Expect about 1 new shot every 2-2.5s, so 15-20 shots.
+- Plain soft gradient background per shot (colour = mood or place), a soft ground shadow, and **ONE clear subject in the middle**: Jake doing the thing, plus the one prop or place that line is about. No clutter (no posters, rugs or extra furniture).
+  - Reference: engine/kit/clean_test.py (`bg`, `ground`, one big white outlined keyword at y=330).
+- One big keyword at the top (white outlined text), not a full-sentence box.
+- **Animation:**
+  - The camera moves in every shot (push, pull, pan or tilt, never the same move twice in a row).
+  - Characters always act.
+  - Props pop in on their word.
+  - A quick white flash on magic moments.
+- **Rules:** arms never cross faces, nothing on faces, nothing cut off at the edges, no black bars, front view preferred (3q noses look odd), moving things travel left to right.
+  - Use `handpos.hands()` to put props exactly in hands.
+- **Engine:** kit in engine/kit (copy to /home/claude/kit).
+  - `doors_anim.py` is the full working pipeline: shot list with start times from words.json, camera(), render(), labels, SFX, 2-process render, concat, mix.
+  - `anim.actor`, `styles` (exp: happy smug unsure tired shocked scared sad angry), `pieces` (door bed table chair desk fridge sofa tv…), `fx` (react outline_text confetti sparkles speedlines dust), `locations` (only if a place really needs it, kept simple).
+- **Word timings:** engine/align.py (pocketsphinx) on vo16.wav gives words.json, so every shot starts on its word.
+- **SFX:** quiet whooshes on cuts (gain 0.10), pops on props and labels, dings on ideas, thuds on landings. No music.
+- **Mix:** voice loudnorm I=-14, FX volume 0.6, amix normalize=0, alimiter 0.8, AAC 160k stereo.
+- **Check:** one contact sheet (2 stills per shot) → ONE fresh general-purpose reviewer subagent with the checklist → fix the real problems → final spot-check of the first and last frame.
+
+## 4. Schedule
+- Put each mp4 on the `media` branch (worktree, `media/<slot>.mp4`, rebase on origin/media first). Then `vidiq_video_upload` with the raw.githubusercontent URL.
+- `vidiq_social_post_draft_create`:
+  - **YouTube** `UCzejUhr-YNqRjNcxZeXGPuA`: title with an emoji (no hashtags), 1-2 line description + at most 5 hashtags, tags starting `watchlumo`, categoryId 28, privacyStatus public, publishAt = tomorrow 12:30 or 18:30 UK.
+  - **TikTok** `_000xekwwujRcF9FzYV6QGx029f8sXcCFRgN`: caption with at most 5 hashtags ending #fyp, the same publishAt, PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true.
+- Then `vidiq_social_post_publish` (this schedules it), and check with `vidiq_social_post_status`.
+- Add lines to HISTORY.md, commit jobs/<slot>/ (script, words.json, raw.mp3) + LEARNINGS.md. Commit trailers:
+  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
+- Finally send the owner ONE SendUserMessage: both titles, go-live times, one-line summaries and captions, plus the 2 mp4s (SendUserFile, proactive). Say he can reply "cancel A" or "cancel B".
+- If something blocks you (a connector, the Action, vidIQ, usage limits), finish what you can, send him a short message saying what broke, and stop. Never retry a voice generation.
