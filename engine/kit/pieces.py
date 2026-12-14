@@ -275,9 +275,9 @@ def window(ctx, x, y, s=1.0, time="day", curtains="#e85d8a", open_curtains=True,
             A.poly([(x - w / 2 - 30 * s, y - h / 2 - 22 * s), (x + w / 2 + 30 * s, y - h / 2 - 22 * s), (x + w / 2 + 30 * s, y + h / 2 + 30 * s), (x - w / 2 - 30 * s, y + h / 2 + 30 * s)], cc)
             ctx.set_source_rgb(*OLC); ctx.set_line_width(4); ctx.move_to(x, y - h / 2 - 22 * s); ctx.line_to(x, y + h / 2 + 30 * s); ctx.stroke(); ctx.new_path()
 
-def stairs(ctx, x, fy, s=1.0, col="#c9a77c", steps=8, up="right", carpet="#c0392b", rail=True):
-    """Side-on staircase going up to the right (or left), with a banister."""
-    A = _A(ctx); c = H(col); d = 1 if up == "right" else -1; sw, sh = 54 * s, 46 * s
+def stairs(ctx, x, fy, s=1.0, col="#c9a77c", steps=8, up="right", carpet="#c0392b", rail=True, run=1.0):
+    """Side-on staircase going up to the right (or left), with a banister. run widens the treads."""
+    A = _A(ctx); c = H(col); d = 1 if up == "right" else -1; sw, sh = 54 * s * run, 46 * s
     pts = [(x, fy)]
     for k in range(steps):
         px, py = pts[-1]; pts += [(px, py - sh), (px + d * sw, py - sh)]
@@ -288,11 +288,11 @@ def stairs(ctx, x, fy, s=1.0, col="#c9a77c", steps=8, up="right", carpet="#c0392
         A.poly([(tx, ty), (tx + d * sw, ty), (tx + d * sw, ty + 10 * s), (tx, ty + 10 * s)], c)
         if carpet:
             A.poly([(tx, ty - 2), (tx + d * sw * 0.9, ty - 2), (tx + d * sw * 0.9, ty + sh * 0.5), (tx, ty + sh * 0.5)], H(carpet), ol=False)
-    if rail: banister(ctx, x, fy, s, steps, up)
+    if rail: banister(ctx, x, fy, s, steps, up, run=run)
 
-def banister(ctx, x, fy, s=1.0, steps=8, up="right", spindle="#ffffff", wood="#8a5a2b"):
+def banister(ctx, x, fy, s=1.0, steps=8, up="right", spindle="#ffffff", wood="#8a5a2b", run=1.0):
     """The stair rail on its own, so characters can walk BEHIND it (draw it after them)."""
-    A = _A(ctx); d = 1 if up == "right" else -1; sw, sh = 54 * s, 46 * s
+    A = _A(ctx); d = 1 if up == "right" else -1; sw, sh = 54 * s * run, 46 * s
     for k in range(steps + 1):   # spindles
         bx = x + d * (k * sw + sw * 0.5); by = fy - k * sh - sh * 0.2
         A.limb([(bx, by - 10 * s), (bx, by - 130 * s)], 6 * s, H(spindle))

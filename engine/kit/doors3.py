@@ -249,10 +249,10 @@ def d0(c, L, t, k):       # "Every door you open takes you somewhere random"
 def night_stairs(c, t=0):
     P.wall(c, 0, 0, W, H, "stripes", "#f3e3c8", "#ead6b4")
     P.picture(c, 300, 700, 1.2, "family")
-    P.stairs(c, 40, 1880, 2.2, steps=6, up="right", rail=False)
+    P.stairs(c, -60, 1880, 2.2, steps=4, up="right", rail=False, run=1.9)
     A = Art(c, 7, OLC)
-    top = 1880 - 6 * 46 * 2.2
-    A.poly([(40 + 6 * 54 * 2.2, top), (W + 20, top), (W + 20, top + 40), (40 + 6 * 54 * 2.2, top + 40)], H_("#b07a45"))   # landing
+    top = 1880 - 4 * 46 * 2.2
+    A.poly([(-60 + 4 * 54 * 2.2 * 1.9, top), (W + 20, top), (W + 20, top + 40), (-60 + 4 * 54 * 2.2 * 1.9, top + 40)], H_("#b07a45"))   # landing
     P.door(c, 930, top, 1.55, "#2e6fe0", "closed")
     A.shape(lambda cc: rrect(cc, 840, top - 720, 1020, top - 660, 12), H_("#ffd23f")); text(c, "JAKE'S ROOM", 930, top - 680, 26, OLC)
     P.floor(c, 0, 1880, W, H + 40, "wood")
@@ -262,16 +262,16 @@ def night_stairs(c, t=0):
 
 def d1(c, L, t, k):       # "...the first time it happens, you're just trying to go to bed"
     night_stairs(c, t)
-    sw, sh = 54 * 2.2, 46 * 2.2
-    step = 2 + 2 * k; st_i = int(step); fx = step - st_i
-    x = 40 + st_i * sw + sw * (0.3 + 0.6 * fx); gy = 1880 - (st_i + (1 if fx > 0.5 else 0)) * sh
+    sw, sh = 54 * 2.2 * 1.9, 46 * 2.2
+    st_i = 2                                  # standing on tread 3, both feet on it (animated: steps up one tread at a time)
+    x = -60 + st_i * sw + sw * 0.5; gy = 1880 - (st_i + 1) * sh
     def w(cc):
         sc = 1.0; shadow(cc, x, gy, 120)
         cc.save(); cc.translate(x, gy); cc.scale(sc, sc); cc.translate(-x, -gy)
         side.draw(cc, "kid", PJ, x, t * 0.7, "walk", "tired", gy); cc.restore()
     L.append(w)
     L.append(lambda cc: react(cc, x + 90, gy - 900, "zzz", 0.5, 0.9))
-    L.append(("fg", lambda cc: P.banister(cc, 40, 1880, 2.2, 6, "right", spindle="#9aa0c4", wood="#4f3a32")))   # rail IN FRONT of him
+    L.append(("fg", lambda cc: P.banister(cc, -60, 1880, 2.2, 4, "right", spindle="#9aa0c4", wood="#4f3a32", run=1.9)))   # rail IN FRONT of him
     return "JUST TRYING TO GO TO BED", "BED"
 
 BOARD = [
