@@ -465,14 +465,33 @@ if __name__ == "__main__":
     cv2.imwrite("/home/claude/Doors New Storyboard.png", np.vstack([np.hstack(tiles[r * 7:(r + 1) * 7]) for r in range(len(tiles) // 7)]))
 
 
+def ski_cabin(c, x, gy, s=1.0):
+    """Small log cabin on the mountain: snow on the roof, warm window, wooden door, wreath-free."""
+    A = Art(c, 8, OLC)
+    c.save(); c.translate(x, gy); c.scale(s, s)
+    A.poly([(-250, -640), (250, -640), (250, 0), (-250, 0)], H_("#9a5b32"))                     # log wall
+    for i in range(1, 8):
+        y = -i * 80; A.limb([(-250, y), (250, y)], 5, H_("#6e3e20"))
+        for ex in (-250, 250): A.ell(ex, y + 40, 22, 34, H_("#c88a5a"))                        # log ends
+    A.poly([(-320, -620), (0, -860), (320, -620), (290, -600), (0, -820), (-290, -600)], H_("#5a3420"))   # roof edge
+    A.poly([(-330, -630), (-120, -800), (0, -880), (120, -800), (330, -630), (300, -598), (220, -640), (140, -606), (60, -650), (-40, -610), (-140, -655), (-230, -612), (-300, -598)], H_("#ffffff"), smooth=True)   # snow on roof
+    A.poly([(-140, -520), (140, -520), (140, 0), (-140, 0)], H_("#7a3b1e"))                       # door
+    for dy in (-470, -260): A.shape(lambda cc, dy=dy: rrect(cc, -100, dy, 100, dy + 170, 12), H_("#8e4a26"))
+    A.ell(100, -260, 16, 16, H_("#ffd23f"))                                                      # handle
+    A.shape(lambda cc: rrect(cc, 150, -470, 215, -330, 8), H_("#ffcf6a"))                         # warm window
+    A.limb([(182, -470), (182, -330)], 5, OLC); A.limb([(150, -400), (215, -400)], 5, OLC)
+    A.poly([(-260, 0), (260, 0), (240, -40), (-240, -40)], H_("#ffffff"), smooth=True)            # snow at the base
+    c.restore()
+    soft_light(c, x + 182 * s, gy - 400 * s, 160 * s, (1, 0.8, 0.4), 0.45)
+
+
 def d4_v2(c, L, t, k):   # "Then you work out the trick. Open the same door twice, and you're right back home."
     snow_slope(c, t)
     A0 = Art(c, 6, OLC)
     for (mx, my, mw) in ((260, 1880, 360), (860, 1820, 300)):
         A0.ell(mx + 20, my + 20, mw, 50, H_("#dceaf7"), ol=False); A0.ell(mx, my, mw, 50, H_("#ffffff"), ol=False)
     P.tree(c, 90, 1500, 0.9, "pine", "#2f7d4f")
-    beach_hut(c, 720, 1640, 0.95, open_k=0.0, t=t)          # the same bathroom hut, now standing in the snow
-    A0.ell(720, 1650, 300, 34, H_("#dceaf7"), ol=False)        # snow piled at its base
+    ski_cabin(c, 720, 1660, 0.92)                              # a log cabin door on the mountain
     outline_text(c, "x2", 720, 700, 170, "#ffd23f")
     def kid_(cc):
         shadow(cc, 320, 1860, 140)
