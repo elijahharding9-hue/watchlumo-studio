@@ -102,7 +102,7 @@ def d6n(c, L, t, k):      # "...and by lunch, you're having sushi in Japan."
     return "SUSHI IN JAPAN", "JAPAN"
 
 # 7 ----------------------------------------------------------------------------------------------
-BX, BY = 990, 960
+BX, BY = 930, 980
 def d7n(c, L, t, k):      # "Even school's easy now. You open your wardrobe... and slide straight into your seat, just as the bell rings."
     loc(c, "classroom", t)
     P.wardrobe(c, 960, 1640, 1.3, "#d9a27a", open_door=True)
@@ -185,7 +185,7 @@ def d10n(c, L, t, k):     # "Now she's in Hawaii... on a surfboard... screaming 
     portal_door(c, 880, 1180, 0.36, lambda cc, tt: (hallway_home(cc, tt), cc.set_source_rgba(0.95, 0.5, 0.2, 0.16), cc.paint()), open_k=0.0, col="#2e6fe0", t=t, glow=False)
     bx, by = 470, 1420
     L.append(lambda cc: surfboard(cc, bx, by, 1.1, -0.12, "#ff6fb0"))
-    L.append(lambda cc: actor(cc, "mom", MOMST, bx, by - 20, 0.85, [(0, dict(exp="scared", pose=dict(L=(78, 95, False), R=(78, 95, False)), shake=4))], t))
+    L.append(lambda cc: actor(cc, "mom", MOMST, bx, by - 20, 0.85, [(0, dict(exp="shocked", pose=dict(L=(78, 95, False), R=(78, 95, False)), shake=4))], t))
     def spray(cc):
         rnd = random.Random(int(t * 12)); A = Art(cc, 4, OLC)
         for i in range(30):
