@@ -106,6 +106,9 @@ def draw_back_hair(A, hx, hy, hr, style, hc):
 
 def kid(ctx, st, exp="idle", view="front", pose=None):
     back = view == "back"; tq = view == "3q"
+    real_ctx = None
+    if pose and pose.get("arms_only"):   # draw only the in-front arms onto ctx (used to layer hugs over another character)
+        real_ctx = ctx; ctx = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4))
     """st: style dict. Stance: weight on viewer-left leg, right hand in pocket, left arm relaxed bent."""
     A = Art(ctx, st["ol"], st["olc"]); g = 850; cx = 300
     hr = st["head"]; body_top = g - st["leg"] - st["torso"]
@@ -191,6 +194,8 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
     P_ = dict(pose or {}); front_arms = []
     for side, key, col in ((-1, "L", hood), (1, "R", dark(hood, 0.92))):
         spec = P_.get(key)
+        if spec == "hide":   # drawn separately (e.g. a hug arm layered over someone else)
+            continue
         if spec is None:   # resting arm (the locked idle look)
             el = (cx + side * 86, body_top + st["torso"] * 0.55); hd = hand if side < 0 else handR
             sh = shL if side < 0 else shR
@@ -254,6 +259,13 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
         st["over_torso"](ctx, A, st, cx, bt, st["torso"], hipL[1], g)
     if tq:
         ctx.restore()
+    if real_ctx is not None:
+        ctx = real_ctx; A = Art(ctx, st["ol"], st["olc"]); ctx.save()
+        if tq: ctx.translate(cx, 0); ctx.scale(0.82, 1); ctx.translate(-cx, 0)
+        ctx.translate(0, drop)
+        for side, spec, col in front_arms:
+            arm(side, spec[0], spec[1], col, spec[3] if len(spec) > 3 else None)
+        ctx.restore(); return
     for side, spec, col in front_arms:   # arms that come in front of the body (crossed, holding things)
         arm(side, spec[0], spec[1], col, spec[3] if len(spec) > 3 else None)
     ctx.restore()   # sit/crouch drop (body)

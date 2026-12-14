@@ -321,3 +321,7 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 - Bodies so far: kid, woman, man (each with hair/outfit/skin variety). Every body type must end up with front faces, side faces, walk and run for ALL its looks.
 - Old people never run (they hurry: faster shuffle + lean + cane). Babies crawl. Kids/adults run. (owner, 13 Dec 2026)
 - Cast done: kids (6 looks), young kids 5-10 (4), women (6), men (6), grandma/grandad, babies (4, sit + crawl), pets (dog, cat). All have the shared 5 expressions; everyone walks/runs (side.py).
+- Views locked: front, 3/4 (view="3q"), side (side.py), back (view="back"). Above/below camera warp parked (camera.py).
+- Actions locked: actions.py (wave, point, hips, crossed, shrug, phone call, texting, hands up, cheer), actions2.py (sit, crouch, cower, sleep, fall w/ kicked leg), hug.py (profile bodies, one arm high round shoulders / one low round waist, heads front-facing cheek to cheek on own necks).
+- Owner wants references checked for tricky poses before building (hug took 5 tries).
+- NEXT: sets (bedroom, kitchen, street, school, shop, park; day/night/cosy/scary), then props, then a test scene.
