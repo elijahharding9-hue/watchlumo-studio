@@ -131,6 +131,30 @@ def phone_ui(c, t, lines, tap=None):
     c.restore()
     A.limb([(980, 2100), (720, 1560)], 120, H_("#ff8a1e")); A.ell(700, 1500, 66, 86, ME["skin"])
 
+def order_shot(c, t, name, price, draw_item, t0):
+    phone_ui(c, t, [], tap=(0, 0, t0 + 0.55))
+    c.save(); c.translate(540, 1020); c.rotate(math.radians(-3))
+    A = Art(c, 5, OLC); A.poly([(-220, -400), (220, -400), (220, -40), (-220, -40)], H_("#f4f5fa"))
+    c.save(); c.translate(0, -220); draw_item(c); c.restore()
+    text(c, name, 0, 60, 64, OLC); text(c, price, 0, 150, 58, H_("#2fbf71"))
+    text(c, "QTY: 1   SIZE: NORMAL", 0, 240, 34, H_("#7a7f8c"))
+    c.restore()
+
+def ring(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for lw, col in ((16, OLC), (10, H_("#ffd23f"))):
+        c.set_line_width(lw); c.set_source_rgb(*col); c.arc(0, 0, 40, 0, 6.3); c.stroke()
+    A = Art(c, 4, OLC); A.poly([(-16, -40), (16, -40), (0, -70)], H_("#bfe9ff")); c.restore()
+
+def bus(c, x, gy, s=1.0):
+    c.save(); c.translate(x, gy); c.scale(s, s)
+    A = Art(c, 7, OLC)
+    A.poly([(-420, -420), (420, -420), (420, -40), (-420, -40)], H_("#ffc21a"))
+    for i in range(6): A.poly([(-380 + i * 130, -380), (-280 + i * 130, -380), (-280 + i * 130, -260), (-380 + i * 130, -260)], H_("#9fd6ff"))
+    text(c, "SCHOOL BUS", 0, -150, 70, OLC)
+    for wx in (-280, 280): A.ell(wx, -30, 60, 60, H_("#1d1b33")); A.ell(wx, -30, 26, 26, H_("#b9c2cb"))
+    c.restore()
+
 def drive(c, night=False):
     c.set_source_rgb(*H_("#8fd3ff")); c.paint()
     for (x, y, r) in ((160, 300, 70), (240, 280, 90), (840, 380, 80)):
@@ -148,21 +172,26 @@ def S_hook(c, t, k):
     return dict(label=(0.0, "EVERYTHING ARRIVES 10x BIGGER", "10x"))
 
 def S_burger(c, t, k):
+    if t < 5.2:
+        order_shot(c, t, "BURGER", "$4.99", lambda cc: burger(cc, 0, 30, 0.45), 4.2); return dict(label=(4.2, "YOU ORDER A BURGER", "BURGER"))
     drive(c)
     pallet(c, 640, 1880, 760)
     burger(c, 640, 1760 - 50, 1.6)
     person(c, "man", COURIER, 120, 1900, 0.85, "shocked", "front")
     person(c, "kid", ME, 980, 1910, 0.8, "happy", "front", dict(L=(150, 165, False), R=(150, 165, False)))
-    return dict(label=(4.48, "1 BURGER", "BURGER"))
+    return dict(label=(5.2, "IT COMES ON A PALLET", "PALLET"))
 
 def S_month(c, t, k):
     P.wall(c, 0, 0, W, 1460, "paint", "#d8f3e6"); P.floor(c, 0, 1460, W, H, "wood")
     P.wall_clock(c, 860, 380, 1.4, 6 + int(t * 9) % 12, 0)
     burger(c, 470, 1520, 1.9)
+    day = max(1, min(30, 1 + int((t - 6.7) / 1.4 * 29)))
+    for i in range(int(day / 4)):      # bite marks
+        bx = 470 + 380 - i * 60; c.arc(bx, 1420 + 30 * (i % 2), 70, 0, 6.3); c.set_source_rgb(*H_("#d8f3e6")); c.fill()
     c.save(); c.translate(780, 640); A = Art(c, 6, OLC); A.poly([(-120, -140), (120, -140), (120, 140), (-120, 140)], H_("#ffffff"))
     A.poly([(-120, -140), (120, -140), (120, -70), (-120, -70)], H_("#e23b3b")); day = 1 + int((t - 6.7) / 1.4 * 29); text(c, f"DAY {min(30, max(1, day))}", 0, 60, 70, OLC); c.restore()
-    person(c, "kid", ME, 860, 1920, 0.9, "happy", "front", dict(R=(100, 150, False)))
-    return {}
+    person(c, "kid", ME, 860, 1920, 0.9, "happy", "front", dict(L=(100, 150, False)))
+    return dict(label=(6.88, "YOU EAT FOR A MONTH", "MONTH"))
 
 def S_smart(c, t, k):
     bedroom(c, poster=True)
@@ -188,6 +217,8 @@ def S_lambo(c, t, k):
     return dict(label=(12.64, "REAL LAMBORGHINI", "LAMBORGHINI"))
 
 def S_hoop(c, t, k):
+    if t < 16.0:
+        order_shot(c, t, "TINY GOLD RING", "$15", lambda cc: ring(cc, 0, 20, 1.3), 14.8); return dict(label=(14.8, "A TINY GOLD RING?", "RING?"))
     drive(c)
     zoomto(c, 1.25, 540, 1500)
     sway = 30 * math.sin(t * 9)
@@ -197,11 +228,17 @@ def S_hoop(c, t, k):
 
 def S_sell(c, t, k):
     drive(c)
-    money_rain(c, t, 24, seed=4, speed=600)
-    person(c, "kid", ME, 540, 2050, 1.4, "happy", "front", dict(L=(150, 165, False), R=(150, 165, False)))
-    return dict(counter=(540, 640, 50000, 1.3) if t > 18.5 else None, label=(17.6, "SOLD FOR $50,000", "$50,000") if t > 18.5 else None)
+    zoomto(c, 1.2, 540, 1500)
+    BUYER = guy(88, hstyle="slick", moutfit="shirt", top=H_("#2a3142"), top2=H_("#ffffff"), pants=H_("#2a3142"))
+    person(c, "man", BUYER, 260, 1900, 0.95, "happy", "front", dict(R=(80, 70, False)))
+    hoop(c, 260, 1400, 260, 60)
+    person(c, "kid", ME, 800, 1900, 0.95, "happy", "front", dict(L=(150, 165, False), R=(150, 165, False)))
+    if t > 18.5: money_rain(c, t, 24, seed=4, speed=600)
+    return dict(counter=(540, 1180, 50000, 1.0) if t > 18.5 else None, label=(17.6, "YOU SELL IT", "SELL") if t < 18.5 else (18.5, "FOR $50,000", "$50,000"))
 
 def S_doll(c, t, k):
+    if t < 20.72:
+        order_shot(c, t, "DOLLHOUSE", "$29", lambda cc: dollhouse(cc, 0, 120, 0.3), 19.8); return dict(label=(19.8, "A DOLLHOUSE?", "DOLLHOUSE?"))
     c.set_source_rgb(*H_("#8fd3ff")); c.paint()
     zoomto(c, 1.45, 700, 1300)
     A = Art(c, 6, OLC); A.poly([(-400, 1500), (W + 400, 1500), (W + 400, H + 400), (-400, H + 400)], H_("#5fbf6a"), ol=False)
@@ -209,7 +246,7 @@ def S_doll(c, t, k):
     # you, waving from the top window
     c.save(); c.rectangle(540 + 140 * 1.55 - 60 * 1.55, 1700 - 380 * 1.55, 120 * 1.55, 120 * 1.55); c.clip()
     person(c, "kid", ME, 540 + 140 * 1.55, 1700 - 160 * 1.55, 0.36, "happy", "front", dict(R=(120, 165, False))); c.restore()
-    return dict(label=(20.0, "YOU LIVE IN IT NOW", "LIVE"))
+    return dict(label=(20.72, "YOU LIVE IN IT NOW", "LIVE"))
 
 def S_mom(c, t, k):
     drive(c)
@@ -257,13 +294,23 @@ def S_reveal(c, t, k):
     return dict(label=(31.24, "A PET HAMSTER", "HAMSTER"))
 
 def S_bus(c, t, k):
+    if t < 34.2:    # wide street shot: the hamster parked next to a real bus, same size
+        sc = 0.55
+        c.set_source_rgb(*H_("#8fd3ff")); c.paint()
+        A = Art(c, 6, OLC); A.poly([(0, 1750 - 600 * sc), (W, 1750 - 600 * sc), (W, H), (0, H)], H_("#9a958c"), ol=False)
+        c.save(); c.translate(540, 1750); c.scale(sc, sc); c.translate(-540, -1920)
+        P.house(c, -300, 1320, 2.0, "#7b5cff"); P.house(c, 540, 1320, 2.0, "#e2734a"); P.house(c, 1380, 1320, 2.0, "#2bb5a5")
+        A2 = Art(c, 6, OLC); A2.poly([(-1000, 1320), (2100, 1320), (2100, 2000), (-1000, 2000)], H_("#9a958c"), ol=False)
+        bus(c, 994, 1800, 1.0); hamster(c, 85, 1800, 0.95, t)
+        c.restore()
+        return dict(label=(32.8, "SIZE OF A BUS", "BUS"))
     drive(c)
     eat = (t - 34.3)
     lam_k = max(0, min(1, eat / 0.9))
     hamster(c, 420, 1960, 1.15, t, chew=max(0, eat))
-    if lam_k < 1:      # the hamster munches your Lamborghini like a snack
+    if t >= 34.2 and lam_k < 1:      # the hamster munches your Lamborghini like a snack
         c.save(); c.translate(420 + 60, 1960 - 300 * 1.15); c.rotate(-0.3); c.scale(1 - lam_k * 0.7, 1); lambo(c, 0, 0, 0.42); c.restore()
-    person(c, "kid", ME, 930, 1900, 0.7, "shocked", "front", dict(L=(130, 175, False), R=(130, 175, False)))
+    if t >= 34.2: person(c, "kid", ME, 930, 1900, 0.7, "shocked", "front", dict(L=(130, 175, False), R=(130, 175, False)))
     return dict(label=(32.8, "SIZE OF A BUS", "BUS") if t < 34.6 else (34.64, "AND HUNGRY", "HUNGRY"))
 
 def S_ask(c, t, k):
