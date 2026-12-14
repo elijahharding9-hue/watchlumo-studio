@@ -4,7 +4,7 @@ import sys, math, random
 sys.path.insert(0, "/home/claude/kit")
 import numpy as np, cv2, cairocffi as cairo
 from bro import W, H, H_, OLC, ME, MUM, text, rrect, label, zoomto, back, ease, bubble
-from styles import Art
+from styles import Art, dark
 import pieces as P
 from locations import loc, GY, grad, soft_light, clouds, birds, vignette, floor_shadow, skirting, rug
 from anim import actor, shadow
@@ -301,6 +301,24 @@ def d2a_v2(c, L, t, k):   # "You open your bedroom door..."
     return "YOU OPEN YOUR BEDROOM DOOR...", "DOOR..."
 
 
+def _ski_torso(ctx, A, st, cx, bt, tl, hipy, g):
+    hood = st["top"]
+    for k in (0.35, 0.62):   # puffy jacket quilting
+        y = bt + tl * k; ctx.set_source_rgb(*dark(hood, 0.78)); ctx.set_line_width(5)
+        ctx.move_to(cx - 62, y); ctx.curve_to(cx - 20, y + 10, cx + 20, y + 10, cx + 62, y); ctx.stroke()
+    A.poly([(cx - 70, bt + tl * 0.44), (cx + 70, bt + tl * 0.44), (cx + 70, bt + tl * 0.53), (cx - 70, bt + tl * 0.53)], H_("#ffffff"), ol=False)   # white chest stripe
+    ctx.set_source_rgb(*st["olc"]); ctx.set_line_width(5); ctx.move_to(cx, bt + 6); ctx.line_to(cx, hipy + 4); ctx.stroke()          # zip
+    A.ell(cx, bt + 30, 7, 10, H_("#c9d1d9"))
+    A.poly([(cx - 44, bt - 6), (cx + 44, bt - 6), (cx + 40, bt + 22), (cx - 40, bt + 22)], dark(hood, 0.85), smooth=True)          # high collar
+def _ski_head(ctx, A, st, hx, hy, hr):
+    A.poly([(hx - hr * 1.02, hy - hr * 0.30), (hx - hr * 0.9, hy - hr * 0.95), (hx, hy - hr * 1.18), (hx + hr * 0.9, hy - hr * 0.95), (hx + hr * 1.02, hy - hr * 0.30)], H_("#1f6fd1"), smooth=True)   # beanie
+    A.poly([(hx - hr * 1.06, hy - hr * 0.42), (hx + hr * 1.06, hy - hr * 0.42), (hx + hr * 1.06, hy - hr * 0.22), (hx - hr * 1.06, hy - hr * 0.22)], H_("#ffffff"), smooth=True)                                       # beanie cuff
+    A.ell(hx, hy - hr * 1.22, hr * 0.2, hr * 0.2, H_("#e23b3b"))                                                                     # bobble
+    for sgn in (-1, 1):   # goggles pushed up on the forehead (face stays clear)
+        A.ell(hx + sgn * hr * 0.34, hy - hr * 0.62, hr * 0.32, hr * 0.2, H_("#ffb12e"))
+        A.ell(hx + sgn * hr * 0.30, hy - hr * 0.66, hr * 0.12, hr * 0.06, H_("#fff3c4"), ol=False)
+    A.limb([(hx - hr * 0.04, hy - hr * 0.62), (hx + hr * 0.04, hy - hr * 0.62)], 8, H_("#333844"))
+SKI = dict(ME, top=H_("#e8432f"), top2=H_("#c7321f"), outfit="jumper", pants=H_("#24324f"), shoe=H_("#3a3f4b"), sole=H_("#1f232b"), gloves=H_("#24324f"), over_torso=_ski_torso, over_head=_ski_head)
 SWIM = dict(ME, top=ME["skin"], top2=ME["skin"], outfit="bare", shorts=H_("#ff8a1e"), barefoot=True)
 def d2b_v2(c, L, t, k):   # "...suddenly you're in Hawaii, standing on a surfboard, riding a massive wave"
     big_wave(c, t)
@@ -386,7 +404,7 @@ def d3b_v2(c, L, t, k):   # "...flying down Mount Everest on a snowboard, with s
     c.move_to(-60, 900); c.curve_to(150, 960, 330, 1120, x - 120, y + 30); c.stroke()
     L.append(lambda cc: (cc.save(), cc.translate(x, y), cc.rotate(ang * 0.6), cc.translate(-x, -y), snowboard(cc, x, y + 8, 0.0), cc.restore()))
     L.append(lambda cc: (cc.save(), cc.translate(x, y), cc.rotate(ang * 0.6), cc.translate(-x, -y),
-                         actor(cc, "kid", SWIM, x, y, 0.9, [(0, dict(exp="happy", pose=dict(L=(78, 95, False), R=(78, 95, False), legs="surf")))], t), cc.restore()))
+                         actor(cc, "kid", SKI, x, y, 0.9, [(0, dict(exp="happy", pose=dict(L=(78, 95, False), R=(78, 95, False), legs="surf")))], t), cc.restore()))
     def spray(cc):
         rnd = random.Random(int(t * 12))
         for i in range(55):
