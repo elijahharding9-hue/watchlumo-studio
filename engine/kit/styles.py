@@ -123,6 +123,10 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
         ctx.translate(cx, 0); ctx.scale(0.82, 1); ctx.translate(-cx, 0)
     legs = (pose or {}).get("legs")
     drop = 0
+    shorts = st.get("shorts")          # swim shorts / shorts: bare legs (+ bare feet if st["barefoot"])
+    if shorts:
+        pants = st["skin"]
+        if st.get("barefoot"): shoe, sole = st["skin"], dark(st["skin"], 0.85)
     if legs in ("sit", "crouch"):
         # front view, knees bent: hips drop; thighs come toward the camera (short), shins go down to the feet
         drop = st["leg"] * (0.42 if legs == "sit" else 0.55)
@@ -150,6 +154,17 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
         A.limb([(cx + 30, hipR[1]), (cx + 42, g - 18)], lw * 1.0, dark(pants, 0.88))
         # standing leg: straight, foot under the hip
         A.limb([(cx - 30, hipL[1]), (cx - 42, g - 18)], lw * 1.0, pants)
+    if shorts:   # the shorts over the top of the bare legs
+        sc_ = shorts
+        if legs == "crouch":
+            hy_ = hipL[1] + drop
+            for sg in (1, -1):
+                kn = (cx + sg * 92, hy_ - 30)
+                A.limb([(cx + sg * 30, hy_), (cx + sg * 30 + (kn[0] - cx - sg * 30) * 0.7, hy_ + (kn[1] - hy_) * 0.7)], lw * 1.3, sc_)
+        elif legs not in ("sit", "kick"):
+            for sg, (hx_, hy0) in ((1, hipR), (-1, hipL)):
+                A.limb([(cx + sg * 30, hy0), (cx + sg * 35, hy0 + (g - hy0) * 0.38)], lw * 1.28, sc_)
+        A.poly([(cx - 64, hipL[1] - 14), (cx + 64, hipR[1] - 14), (cx + 64, hipR[1] + 16 + (drop and 0)), (cx - 64, hipL[1] + 16)], sc_)
     if back:   # seen from behind: heels, not toes
         for fx in (cx + 42, cx - 42):
             A.poly([(fx - 26, g - 34), (fx + 26, g - 34), (fx + 32, g - 6), (fx + 30, g + 4), (fx - 30, g + 4), (fx - 32, g - 6)], shoe, smooth=True)
