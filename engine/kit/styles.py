@@ -104,7 +104,7 @@ def draw_back_hair(A, hx, hy, hr, style, hc):
             A.ell(hx, hy - hr * 0.8, hr * 0.34, hr * 0.3, hc)
     A.ell(hx - hr * 0.2, hy - hr * 0.76, hr * 0.3, hr * 0.08, hl, ol=False)
 
-def kid(ctx, st, exp="idle", view="front"):
+def kid(ctx, st, exp="idle", view="front", pose=None):
     back = view == "back"; tq = view == "3q"
     """st: style dict. Stance: weight on viewer-left leg, right hand in pocket, left arm relaxed bent."""
     A = Art(ctx, st["ol"], st["olc"]); g = 850; cx = 300
@@ -140,15 +140,44 @@ def kid(ctx, st, exp="idle", view="front"):
     shL, shR = (cx - 78, body_top + 58), (cx + 78, body_top + 58)
     ax = st.get("arm_ext", 40); hand = (cx - 88, body_top + st["torso"] + ax); handR = (cx + 88, body_top + st["torso"] + ax)
     outfit = st.get("outfit", "hoodie")
-    elL, elR = (cx - 86, body_top + st["torso"] * 0.55), (cx + 86, body_top + st["torso"] * 0.55)
-    if outfit == "tee":
-        A.limb([shL, elL, hand], lw * 0.9, sk); A.limb([shR, elR, handR], lw * 0.9, dark(sk, 0.95))
-        A.limb([shL, (cx - 82, body_top + 100)], lw + 8, hood); A.limb([shR, (cx + 82, body_top + 100)], lw + 8, dark(hood, 0.92))
-    else:
-        A.limb([shL, elL, hand], lw, hood)
-        A.limb([shR, elR, handR], lw, dark(hood, 0.92))
-    A.ell(hand[0], hand[1] + 6, lw * 0.62, lw * 0.7, sk)
-    A.ell(handR[0], handR[1] + 6, lw * 0.62, lw * 0.7, sk)
+    L1, L2 = st["torso"] * 0.56, st["torso"] * 0.55
+    def arm(side, a1, a2, near_col, prop=None):
+        """side -1 = viewer-left arm, +1 = viewer-right. Angles in degrees from straight down; + swings outward/up."""
+        sh = shL if side < 0 else shR
+        r1, r2 = math.radians(a1), math.radians(a2)
+        el = (sh[0] + side * L1 * math.sin(r1), sh[1] + L1 * math.cos(r1))
+        hd = (el[0] + side * L2 * math.sin(r2), el[1] + L2 * math.cos(r2))
+        if outfit == "tee":
+            A.limb([sh, el, hd], lw * 0.9, sk if side < 0 else dark(sk, 0.95))
+            mid = (sh[0] + (el[0] - sh[0]) * 0.6, sh[1] + (el[1] - sh[1]) * 0.6)
+            A.limb([sh, mid], lw + 8, near_col)
+        else:
+            A.limb([sh, el, hd], lw, near_col)
+        if prop == "phone_ear":   # phone held up to the ear
+            A.poly([(hd[0] - 4, hd[1] - 46), (hd[0] + 22, hd[1] - 44), (hd[0] + 20, hd[1] + 30), (hd[0] - 6, hd[1] + 28)], hexc("#22232b"))
+        if prop == "phone_text":  # phone held flat in both hands, screen toward the face
+            px = hd[0] - side * 20
+            A.poly([(px - 26, hd[1] - 22), (px + 26, hd[1] - 22), (px + 26, hd[1] + 22), (px - 26, hd[1] + 22)], hexc("#22232b"))
+            A.ell(px, hd[1], 6, 6, hexc("#555a66"), ol=False)
+        if prop == "phone":
+            A.poly([(hd[0] - 22, hd[1] - 74), (hd[0] + 22, hd[1] - 74), (hd[0] + 22, hd[1] + 6), (hd[0] - 22, hd[1] + 6)], hexc("#22232b"))   # back of the phone
+            A.ell(hd[0] - 10, hd[1] - 62, 5, 5, hexc("#555a66"), ol=False)                                                               # camera dot
+        A.ell(hd[0], hd[1] + 6, lw * 0.62, lw * 0.7, sk)
+    P_ = dict(pose or {}); front_arms = []
+    for side, key, col in ((-1, "L", hood), (1, "R", dark(hood, 0.92))):
+        spec = P_.get(key)
+        if spec is None:   # resting arm (the locked idle look)
+            el = (cx + side * 86, body_top + st["torso"] * 0.55); hd = hand if side < 0 else handR
+            sh = shL if side < 0 else shR
+            if outfit == "tee":
+                A.limb([sh, el, hd], lw * 0.9, sk if side < 0 else dark(sk, 0.95)); A.limb([sh, (cx + side * 82, body_top + 100)], lw + 8, col)
+            else:
+                A.limb([sh, el, hd], lw, col)
+            A.ell(hd[0], hd[1] + 6, lw * 0.62, lw * 0.7, sk)
+        elif spec[2]:
+            front_arms.append((side, spec, col))
+        else:
+            arm(side, spec[0], spec[1], col, spec[3] if len(spec) > 3 else None)
     # torso: neck base -> sloping shoulders -> rounded shoulder caps -> body -> hips
     bt = body_top
     torso = [(cx - 34, bt), (cx + 34, bt), (cx + 70, bt + 14), (cx + 96, bt + 46), (cx + 66, bt + 74),
@@ -200,6 +229,8 @@ def kid(ctx, st, exp="idle", view="front"):
         st["over_torso"](ctx, A, st, cx, bt, st["torso"], hipL[1], g)
     if tq:
         ctx.restore()
+    for side, spec, col in front_arms:   # arms that come in front of the body (crossed, holding things)
+        arm(side, spec[0], spec[1], col, spec[3] if len(spec) > 3 else None)
     ctx.restore()
     # neck + head (tilted)
     hx, hy = cx + 4, body_top - hr * 0.86
@@ -260,7 +291,10 @@ def face(ctx, A, hx, hy, hr, st, exp, hc):
     def stroke(fn, w=5, col=MOUTH):
         ctx.set_source_rgb(*col); ctx.set_line_width(w); ctx.set_line_cap(cairo.LINE_CAP_ROUND); fn(); ctx.stroke()
     my = hy + hr * 0.5
-    if exp == "idle":
+    if exp == "unsure":      # raised brows, wobbly flat mouth (shrugs, "I don't know")
+        dot_eyes(look=st.get("look", (0, 0))); brows(-16, -10)
+        stroke(lambda: (ctx.move_to(hx - hr * 0.22, my + hr * 0.04), ctx.curve_to(hx - hr * 0.08, my - hr * 0.04, hx + hr * 0.08, my + hr * 0.1, hx + hr * 0.22, my + hr * 0.02)))
+    elif exp == "idle":
         dot_eyes(look=st.get("look", (0, 0))); brows(0, -6)
         if st.get("lashes"):
             for sgn in (-1, 1):
