@@ -365,9 +365,9 @@ def d3a_v3(c, L, t, k):   # "So the next morning, you try the bathroom door..." 
     beach_hut(c, 640, 1560, 1.0, open_k=0.35, t=t)
     def kid_(cc):
         shadow(cc, 360, 1840, 140)
-        actor(cc, "kid", SWIM, 330, 1840, 0.95, [(0, dict(exp="shocked", view="front", pose=dict(R=(95, 90, False))))], t)
+        actor(cc, "kid", SWIM, 330, 1840, 0.95, [(0, dict(exp="unsure", view="front", pose=dict(L=(30, 128, False), R=(30, 128, False))))], t)
     L.append(kid_)
-    L.append(lambda cc: react(cc, 330, 1050, "!", 0.5))
+    L.append(lambda cc: react(cc, 330, 1050, "?", 0.5))
     return "THE NEXT MORNING...", "MORNING..."
 
 BOARD = [
