@@ -383,6 +383,14 @@ def face(ctx, A, hx, hy, hr, st, exp, hc):
             ex = hx + sgn * hr * 0.36
             A.limb([(ex - sgn * er * 0.9, hy - hr * 0.24 + inn), (ex + sgn * er * 0.9, hy - hr * 0.24 + out)], 7, bc)
         stroke(lambda: (ctx.move_to(hx - hr * 0.2, my + hr * 0.04), ctx.curve_to(hx, my + hr * 0.12, hx + hr * 0.2, my + hr * 0.06, hx + hr * 0.3, my - hr * 0.1)), 6)
+    elif exp == "tired":     # sleepy: heavy half-closed eyelids, droopy brows, big yawn
+        for sgn in (-1, 1):
+            ex = hx + sgn * hr * 0.36
+            A.ell(ex, ey + er * 0.25, er * 0.75, er * 0.7, INKF, ol=False)
+            A.poly([(ex - er * 1.2, ey - er * 2), (ex + er * 1.2, ey - er * 2), (ex + er * 1.2, ey + er * 0.15), (ex - er * 1.2, ey + er * 0.15)], st["skin"], ol=False)
+            stroke(lambda: (ctx.move_to(ex - er * 1.05, ey + er * 0.15), ctx.curve_to(ex - er * 0.4, ey + er * 0.35, ex + er * 0.4, ey + er * 0.35, ex + er * 1.05, ey + er * 0.15)), 6, INKF)
+        brows(-6, 10)
+        A.ell(hx, my + hr * 0.16, hr * 0.17, hr * 0.24, MOUTH); A.ell(hx, my + hr * 0.28, hr * 0.1, hr * 0.07, TONGUE, ol=False)
     elif exp == "sad":
         for sgn in (-1, 1):   # droopy lids: inner end high, outer end low
             ex = hx + sgn * hr * 0.36
