@@ -120,10 +120,17 @@ def _draw(ctx, body, st, x, t, mode, exp, ground):
     leg_draw(0.5, False); leg_draw(0.0, True)
     leaned()
     torso(ctx, A, body, st, b, x, bt, hip, outfit)
+    if st.get("role"):
+        from wardrobe import side_torso
+        side_torso(ctx, A, st, x, bt, hip[1] - bt, b["back"], b["front"], hip)
     hr = st["head"]
     ctx.save(); ctx.translate(x + 6 + (4 if body == "man" else 0), bt - hr * (0.72 if st.get("old") else 0.88))
     if mode == "walk": ctx.translate(0, 2 * math.sin(4 * math.pi * t / per + 0.6))
-    side_head(ctx, A, 0, 0, st, exp); ctx.restore()
+    side_head(ctx, A, 0, 0, st, exp)
+    if st.get("role"):
+        from wardrobe import side_hat
+        side_hat(ctx, A, st, 0, 0, st["head"])
+    ctx.restore()
     hd = arm(0.5, True)
     ctx.restore()
     if st.get("cane") and mode == "walk":
