@@ -214,7 +214,7 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
         if prop == "phone":
             A.poly([(hd[0] - 22, hd[1] - 74), (hd[0] + 22, hd[1] - 74), (hd[0] + 22, hd[1] + 6), (hd[0] - 22, hd[1] + 6)], hexc("#22232b"))   # back of the phone
             A.ell(hd[0] - 10, hd[1] - 62, 5, 5, hexc("#555a66"), ol=False)                                                               # camera dot
-        A.ell(hd[0], hd[1] + 6, lw * 0.62, lw * 0.7, sk)
+        A.ell(hd[0], hd[1] + 6, lw * 0.62 * (1.15 if st.get('gloves') else 1), lw * 0.7 * (1.15 if st.get('gloves') else 1), st.get('gloves') or sk)
     P_ = dict(pose or {}); front_arms = []
     for side, key, col in ((-1, "L", hood), (1, "R", dark(hood, 0.92))):
         spec = P_.get(key)
@@ -227,7 +227,7 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
                 A.limb([sh, el, hd], lw * 0.9, sk if side < 0 else dark(sk, 0.95)); A.limb([sh, (cx + side * 82, body_top + 100)], lw + 8, col)
             else:
                 A.limb([sh, el, hd], lw, col)
-            A.ell(hd[0], hd[1] + 6, lw * 0.62, lw * 0.7, sk)
+            A.ell(hd[0], hd[1] + 6, lw * 0.62 * (1.15 if st.get('gloves') else 1), lw * 0.7 * (1.15 if st.get('gloves') else 1), st.get('gloves') or sk)
         elif spec[2]:
             front_arms.append((side, spec, col))
         else:
