@@ -207,11 +207,67 @@ def d11n(c, L, t, k):     # "So which door would YOU open first?"
         L.append(lambda cc, x=x, s=s: outline_text(cc, s, x, 1730, 54, "#ffffff", 8))
     return None, None
 
+# extra shots so every line is shown ---------------------------------------------------------------
+def d4c(c, L, t, k):      # "After that, life gets amazing."
+    hallway_home(c, t)
+    for x, inside in ((200, lambda cc, tt: big_wave(cc, tt)), (880, lambda cc, tt: japan(cc, tt))):
+        portal_door(c, x, 1600, 0.6, inside, 0.8, "#2e6fe0", t)
+    x, fy = 540, 1860
+    L.append(lambda cc: (shadow(cc, x, fy, 150), actor(cc, "kid", ME, x, fy, 1.0, [(0, dict(exp="happy", pose=dict(L=(112, 140, False), R=(112, 140, False))))], t)))
+    from fx import confetti
+    L.append(lambda cc: confetti(cc, W, H, t, 0.0))
+    return "LIFE GETS AMAZING", "AMAZING"
+
+def d6b(c, L, t, k):      # "Even school's easy now."
+    loc(c, "bedroom", t)
+    P.bed(c, 420, 1760, 1.5)
+    x, fy = 470, 1500
+    L.append(lambda cc: actor(cc, "kid", ME, x, fy, 0.95, [(0, dict(exp="smug", pose=dict(legs="sit")))], t))
+    def clock(cc):
+        A = Art(cc, 7, OLC)
+        A.shape(lambda q: rrect(q, 690, 1230, 960, 1360, 26), H_("#2b2b3a"))
+        outline_text(cc, "8:59", 825, 1300, 90, "#ff4d4d", 6)
+        A.poly([(720, 1360), (930, 1360), (930, 1380), (720, 1380)], H_("#555a66"))
+        P.drawers(cc, 825, 1640, 1.0, n=2, w=300, h=260)
+    L.append(clock)
+    return "SCHOOL'S EASY NOW", "EASY"
+
+def d6c(c, L, t, k):      # "You open your wardrobe..."
+    loc(c, "bedroom", t)
+    from locations import loc as _l
+    portal_door(c, 680, GY + 10, 0.9, lambda cc, tt: _l(cc, "classroom", tt), open_k=0.35, col="#d9a27a", t=t, glow=True)
+    A = Art(c, 7, OLC); A.poly([(470, 680), (890, 680), (900, 640), (460, 640)], H_("#b07a45"))      # wardrobe top
+    mx, mfy = 330, 1880
+    w = 420 * 0.9; pw = w * 0.65; handle = (680 - w / 2 + pw - 36, GY + 10 - 405); mx = 420
+    a1, a2 = _reach("kid", ME, mx, mfy, 0.95, handle, "back")
+    L.append(lambda cc: (shadow(cc, mx, mfy, 140), actor(cc, "kid", ME, mx, mfy, 0.95, [(0, dict(exp="happy", view="back", pose=dict(R=(a1, a2, False))))], t)))
+    L.append(lambda cc: outline_text(cc, "WARDROBE", 680, 600, 64, "#ffffff", 8))
+    return None, None
+
+def d8b(c, L, t, k):      # "That evening, your mom comes to call you for dinner..."
+    loc(c, "kitchen", t)
+    c.set_source_rgba(0.95, 0.5, 0.2, 0.18); c.paint()
+    mx, mfy = 540, 1900
+    pose = dict(R=(70, 80, False))
+    hp = hands("mom", MOMST, mx, mfy, 1.0, pose)
+    L.append(lambda cc: (shadow(cc, mx, mfy, 150), actor(cc, "mom", MOMST, mx, mfy, 1.0, [(0, dict(exp="happy", pose=pose))], t)))
+    def plate(cc):
+        hx, hy = hp["R"]; A = Art(cc, 6, OLC)
+        A.ell(hx + 30, hy - 10, 110, 26, H_("#ffffff")); A.ell(hx + 30, hy - 26, 70, 26, H_("#e8a03a"))
+        for i in range(3): A.limb([(hx + 6 + i * 22, hy - 70), (hx + 14 + i * 22, hy - 120)], 5, H_("#ffffff"))   # steam
+    L.append(plate)
+    L.append(lambda cc: bubble(cc, 300, 760, "JAKE! DINNER!", 1.0, 56, (0.5, 1)))
+    return "THAT EVENING...", "EVENING..."
+
 SHEET = [("4b", d4b, "...and you're right back home."),
+         ("4c", d4c, "After that, life gets amazing."),
          ("5", d5n, "After that, life gets amazing. You eat breakfast at the top of the Eiffel Tower..."),
          ("6", d6n, "...and by lunch, you're having sushi in Japan."),
+         ("6b", d6b, "Even school's easy now."),
+         ("6c", d6c, "You open your wardrobe..."),
          ("7", d7n, "Even school's easy now. You open your wardrobe... and slide straight into your seat, just as the bell rings."),
          ("8", d8n, "But there's one thing you forgot to tell anyone."),
+         ("8b", d8b, "That evening, your mom comes to call you for dinner..."),
          ("9", d9n, "That evening, your mom comes to call you for dinner... and opens your bedroom door."),
          ("10", d10n, "Now she's in Hawaii... on a surfboard... screaming your name."),
          ("11", d11n, "So which door would YOU open first?")]
