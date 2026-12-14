@@ -74,7 +74,38 @@ def draw_hair(A, hx, hy, hr, style, hc, shade=True):
     if shade and style not in ("curly",):
         A.ell(hx - hr * 0.35, hy - hr * 0.78, hr * 0.28, hr * 0.08, tuple(min(1, v * 1.35) for v in hc), ol=False)
 
-def kid(ctx, st, exp="idle"):
+def back_shoe(A, fx, g, shoe, sole, k=1.0):
+    A.poly([(fx - 26 * k, g - 34 * k), (fx + 26 * k, g - 34 * k), (fx + 32 * k, g - 6), (fx + 30 * k, g + 4), (fx - 30 * k, g + 4), (fx - 32 * k, g - 6)], shoe, smooth=True)
+    A.poly([(fx - 9 * k, g - 36 * k), (fx + 9 * k, g - 36 * k), (fx + 8 * k, g - 18 * k), (fx - 8 * k, g - 18 * k)], dark(shoe, 0.8))
+    A.poly([(fx - 32 * k, g - 2), (fx + 32 * k, g - 2), (fx + 32 * k, g + 10), (fx - 32 * k, g + 10)], sole)
+
+def draw_back_hair(A, hx, hy, hr, style, hc):
+    """Back of the head: hair covers it, with the style's own outline and a bit of neck skin showing for short hair."""
+    P = lambda a, b: (hx + hr * a, hy + hr * b)
+    hl = tuple(min(1, v * 1.3) for v in hc)
+    if style == "bald":
+        A.poly([P(-1.0, 0.1), P(-0.9, 0.6), P(0, 0.75), P(0.9, 0.6), P(1.0, 0.1), P(0.8, 0.35), P(0, 0.45), P(-0.8, 0.35)], hc, smooth=True); return
+    if style in ("long",):
+        A.poly([P(-1.04, -0.2), P(-1.0, -0.8), P(0, -1.12), P(1.0, -0.8), P(1.04, -0.2), P(1.16, 1.3), P(0, 1.42), P(-1.16, 1.3)], hc, smooth=True)
+    elif style == "curly":
+        import math as _m
+        for k in range(14):
+            a_ = _m.radians(k * 360 / 14)
+            A.ell(hx + hr * 0.82 * _m.cos(a_), hy + hr * 0.8 * _m.sin(a_) - hr * 0.08, hr * 0.32, hr * 0.32, hc)
+        A.ell(hx, hy - hr * 0.08, hr * 0.85, hr * 0.82, hc, ol=False)
+    elif style == "spiky":
+        A.poly([P(-1.02, 0.4), P(-1.2, -0.4), P(-0.9, -0.6), P(-1.0, -1.05), P(-0.45, -0.92), P(-0.2, -1.35), P(0.15, -0.98), P(0.5, -1.3),
+                P(0.6, -0.9), P(1.05, -1.0), P(0.92, -0.55), P(1.2, -0.38), P(1.02, 0.4), P(0.5, 0.62), P(0, 0.66), P(-0.5, 0.62)], hc)
+    else:   # messy, buzz, bun, short, slick, pixie, ponytail, shoulder...
+        low = 0.62 if style not in ("buzz",) else 0.45
+        A.poly([P(-1.02, 0.3), P(-1.06, -0.5), P(-0.6, -1.04), P(0, -1.14), P(0.6, -1.04), P(1.06, -0.5), P(1.02, 0.3),
+                P(0.7, low), P(0.3, low + 0.08), P(0, low + 0.02), P(-0.3, low + 0.08), P(-0.7, low)], hc, smooth=True)
+        if style == "bun":
+            A.ell(hx, hy - hr * 0.8, hr * 0.34, hr * 0.3, hc)
+    A.ell(hx - hr * 0.2, hy - hr * 0.76, hr * 0.3, hr * 0.08, hl, ol=False)
+
+def kid(ctx, st, exp="idle", view="front"):
+    back = view == "back"
     """st: style dict. Stance: weight on viewer-left leg, right hand in pocket, left arm relaxed bent."""
     A = Art(ctx, st["ol"], st["olc"]); g = 850; cx = 300
     hr = st["head"]; body_top = g - st["leg"] - st["torso"]
@@ -87,7 +118,12 @@ def kid(ctx, st, exp="idle"):
     A.limb([(cx + 30, hipR[1]), (cx + 42, g - 18)], lw * 1.0, dark(pants, 0.88))
     # standing leg: straight, foot under the hip
     A.limb([(cx - 30, hipL[1]), (cx - 42, g - 18)], lw * 1.0, pants)
-    for fx, f in ((cx + 58, 1), (cx - 58, -1)):
+    if back:   # seen from behind: heels, not toes
+        for fx in (cx + 42, cx - 42):
+            A.poly([(fx - 26, g - 34), (fx + 26, g - 34), (fx + 32, g - 6), (fx + 30, g + 4), (fx - 30, g + 4), (fx - 32, g - 6)], shoe, smooth=True)
+            A.poly([(fx - 9, g - 36), (fx + 9, g - 36), (fx + 8, g - 18), (fx - 8, g - 18)], dark(shoe, 0.8))          # heel tab
+            A.poly([(fx - 32, g - 2), (fx + 32, g - 2), (fx + 32, g + 10), (fx - 32, g + 10)], sole)
+    for fx, f in (() if back else ((cx + 58, 1), (cx - 58, -1))):
         sh_ = [(-30, -34), (8, -36), (46, -10), (46, 4), (-40, 4), (-40, -16)]
         so_ = [(-42, -4), (48, -4), (48, 10), (-42, 10)]
         A.poly([(fx + f * x - (12 * f), g + y) for x, y in sh_], shoe, smooth=True)
@@ -119,7 +155,18 @@ def kid(ctx, st, exp="idle"):
     for sgn in (-1, 1):
         c = ctx; c.set_source_rgb(*st["olc"]); c.set_line_width(4); c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.move_to(cx + sgn * 60, bt + 22); c.curve_to(cx + sgn * 52, bt + 46, cx + sgn * 56, bt + 64, cx + sgn * 64, bt + 76); c.stroke()
-    if outfit == "hoodie":
+    if back:
+        if outfit in ("hoodie", "jumper"):
+            A.poly([(cx - 56, hipL[1] - 8), (cx + 56, hipR[1] - 8), (cx + 54, hipR[1] + 8), (cx - 54, hipL[1] + 8)], hood2 if outfit == "hoodie" else dark(hood, 0.85), smooth=True)
+        if outfit == "hoodie":   # hood lying on the back
+            A.poly([(cx - 52, bt + 4), (cx + 52, bt + 4), (cx + 44, bt + 70), (cx, bt + 96), (cx - 44, bt + 70)], dark(hood, 0.9), smooth=True)
+            A.poly([(cx - 34, bt + 10), (cx + 34, bt + 10), (cx + 26, bt + 56), (cx, bt + 72), (cx - 26, bt + 56)], hood2, smooth=True)
+        elif outfit == "jacket":
+            c = ctx; c.set_source_rgb(*st["olc"]); c.set_line_width(4); c.move_to(cx, bt + 30); c.line_to(cx, hipR[1] + 6); c.stroke()
+        if st.get("role"):
+            from wardrobe import back_torso
+            back_torso(ctx, A, st, cx, bt, st["torso"], hipL[1], g)
+    elif outfit == "hoodie":
         A.poly([(cx - 56, hipL[1] - 8), (cx + 56, hipR[1] - 8), (cx + 54, hipR[1] + 8), (cx - 54, hipL[1] + 8)], hood2, smooth=True)  # waistband
         A.poly([(cx - 34, bt + st["torso"] * 0.55), (cx + 34, bt + st["torso"] * 0.55), (cx + 42, bt + st["torso"] * 0.8), (cx - 42, bt + st["torso"] * 0.8)], dark(hood, 0.8))  # pocket
         A.poly([(cx - 46, bt + 2), (cx + 46, bt + 2), (cx + 26, bt + 26), (cx - 26, bt + 26)], hood2, smooth=True)
@@ -142,7 +189,7 @@ def kid(ctx, st, exp="idle"):
             c.move_to(cx + sgn * 20, bt + 2); c.line_to(cx + sgn * 22, hipR[1] + 6); c.stroke()
         A.poly([(cx - 46, bt + 2), (cx - 18, bt + 4), (cx - 22, bt + 40)], dark(hood, 0.85))                     # collar flaps
         A.poly([(cx + 46, bt + 2), (cx + 18, bt + 4), (cx + 22, bt + 40)], dark(hood, 0.85))
-    if st.get("over_torso"):
+    if st.get("over_torso") and not back:
         st["over_torso"](ctx, A, st, cx, bt, st["torso"], hipL[1], g)
     # neck + head (tilted)
     hx, hy = cx + 4, body_top - hr * 0.86
@@ -154,8 +201,11 @@ def kid(ctx, st, exp="idle"):
         A.ell(hx + hr * 0.55, hy + hr * 0.35, hr * 0.28, hr * 0.18, hexc(st["blush"]), ol=False)
         A.ell(hx - hr * 0.55, hy + hr * 0.35, hr * 0.28, hr * 0.18, hexc(st["blush"]), ol=False)
     hc = st["hair"]
-    draw_hair(A, hx, hy, hr, st.get("hstyle", "messy"), hc, st["shade"])
-    face(ctx, A, hx, hy, hr, st, exp, hc)
+    if back:
+        draw_back_hair(A, hx, hy, hr, st.get("hstyle", "messy"), hc)
+    else:
+        draw_hair(A, hx, hy, hr, st.get("hstyle", "messy"), hc, st["shade"])
+        face(ctx, A, hx, hy, hr, st, exp, hc)
     if st.get("over_head"):
         st["over_head"](ctx, A, st, hx, hy, hr)
     ctx.restore()

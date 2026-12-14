@@ -70,6 +70,22 @@ def police_kit(ctx, A, st, cx, bt, tb, hip_y, g):
     A.poly([(cx - 62, hip_y - 14), (cx + 62, hip_y - 14), (cx + 62, hip_y + 4), (cx - 62, hip_y + 4)], BLACK)   # duty belt
 
 # ---------- hats (drawn over the hair) ----------
+def back_hat(ctx, A, st, hx, hy, hr):
+    """Hats seen from behind: same silhouettes without the face-side details."""
+    role = st.get("role"); P = lambda a, b: (hx + hr * a, hy + hr * b)
+    if role == "police":
+        A.poly([P(-1.0, -0.42), P(-0.92, -0.98), P(0, -1.18), P(0.92, -0.98), P(1.0, -0.42)], BLACK, smooth=True)
+        A.poly([P(-1.0, -0.56), P(1.0, -0.56), P(1.0, -0.4), P(-1.0, -0.4)], H("#e9e9e9"))
+    elif role in ("builder", "firefighter"):
+        hard_hat(H("#ffd23f"))(ctx, A, st, hx, hy, hr) if role == "builder" else fire_helmet(ctx, A, st, hx, hy, hr)
+    elif role == "chef":
+        chef_hat(ctx, A, st, hx, hy, hr)
+    elif role == "delivery":
+        A.poly([P(-0.98, -0.4), P(-0.9, -0.96), P(0, -1.16), P(0.9, -0.96), P(0.98, -0.4)], H("#8a5a2b"), smooth=True)
+        A.ell(hx, hy - hr * 0.5, hr * 0.2, hr * 0.1, dark(H("#8a5a2b"), 0.7))     # strap gap
+    elif role == "scientist":
+        A.poly([P(-1.0, -0.62), P(1.0, -0.62), P(1.0, -0.48), P(-1.0, -0.48)], H("#22232b"))
+
 def peaked_cap(col, band=None):
     def f(ctx, A, st, hx, hy, hr):
         P = lambda a, b: (hx + hr * a, hy + hr * b)
@@ -227,6 +243,42 @@ def dress_as(st, role, body):
     if role in ("police", "builder", "firefighter", "chef") and d.get("whair") in ("long", "curly"):
         d["whair"] = "bun"   # hair tied up under a hat
     return d
+
+# ---------- back views ----------
+def back_torso(ctx, A, st, cx, bt, tb, hip_y, g):
+    role = st.get("role")
+    labels = {"police": ("POLICE", BLACK, (1, 1, 1)), "paramedic": ("PARAMEDIC", HIVIS_Y, (0.1, 0.25, 0.2)), "security": ("SECURITY", HIVIS_Y, (0.1, 0.1, 0.1)),
+              "builder": (None, HIVIS_O, None), "cleaner": ("CLEANING", H("#2bb5a5"), (1, 1, 1))}
+    if role in labels:
+        txt, col, tcol = labels[role]
+        A.poly([(cx - 70, bt + 14), (cx + 70, bt + 14), (cx + 72, bt + tb), (cx - 72, bt + tb)], col)
+        if role in ("paramedic", "security", "builder"):
+            for yy in (tb * 0.62, tb * 0.82):
+                _stripe(A, cx, bt + yy, 68)
+        if txt:
+            _text(ctx, txt, cx, bt + tb * 0.36, 30, tcol, maxw=120)
+    elif role == "firefighter":
+        for yy in (tb * 0.55, tb * 0.85):
+            _stripe(A, cx, bt + yy, 70, HIVIS_Y, 16)
+        _text(ctx, "FIRE", cx, bt + tb * 0.3, 30, HIVIS_Y)
+    elif role in ("doctor", "scientist"):
+        A.poly([(cx - 72, bt + 10), (cx + 72, bt + 10), (cx + 78, hip_y + 150), (cx - 78, hip_y + 150)], WHITE)
+        ctx.set_source_rgb(*OLC_); ctx.set_line_width(4); ctx.move_to(cx, hip_y + 40); ctx.line_to(cx, hip_y + 150); ctx.stroke(); ctx.new_path()
+    elif role in ("chef", "shop worker", "waiter"):
+        col = {"chef": H("#e9e9e9"), "shop worker": H("#2fbf71"), "waiter": H("#22232b")}[role]
+        A.limb([(cx - 60, hip_y - 20), (cx + 60, hip_y - 20)], 10, col)                              # apron strings tied at the back
+        A.ell(cx, hip_y - 20, 12, 9, col)
+        if role != "chef":
+            for sg in (-1, 1):
+                A.limb([(cx + sg * 40, bt + 4), (cx, bt + 70)], 8, col)
+    elif role == "mechanic":
+        A.poly([(cx - 60, bt + 90), (cx + 60, bt + 90), (cx + 62, hip_y + 8), (cx - 62, hip_y + 8)], st["pants"])
+        for sg in (-1, 1):
+            A.limb([(cx + sg * 40, bt + 4), (cx, bt + 92)], 12, st["pants"])
+    elif role == "delivery":
+        A.poly([(cx - 20, hip_y - 60), (cx + 60, hip_y - 60), (cx + 60, hip_y + 20), (cx - 20, hip_y + 20)], H("#7a4a24"))
+
+OLC_ = H("#1d1b33")
 
 # ---------- side views (profile, facing right) ----------
 def side_torso(ctx, A, st, x, bt, tb, bk, fr, hip):
