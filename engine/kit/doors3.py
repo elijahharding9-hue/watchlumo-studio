@@ -249,7 +249,7 @@ def d0(c, L, t, k):       # "Every door you open takes you somewhere random"
 def night_stairs(c, t=0):
     P.wall(c, 0, 0, W, H, "stripes", "#f3e3c8", "#ead6b4")
     P.picture(c, 300, 700, 1.2, "family")
-    P.stairs(c, 40, 1880, 2.2, steps=6, up="right")
+    P.stairs(c, 40, 1880, 2.2, steps=6, up="right", rail=False)
     A = Art(c, 7, OLC)
     top = 1880 - 6 * 46 * 2.2
     A.poly([(40 + 6 * 54 * 2.2, top), (W + 20, top), (W + 20, top + 40), (40 + 6 * 54 * 2.2, top + 40)], H_("#b07a45"))   # landing
@@ -266,11 +266,12 @@ def d1(c, L, t, k):       # "...the first time it happens, you're just trying to
     step = 2 + 2 * k; st_i = int(step); fx = step - st_i
     x = 40 + st_i * sw + sw * (0.3 + 0.6 * fx); gy = 1880 - (st_i + (1 if fx > 0.5 else 0)) * sh
     def w(cc):
-        sc = 0.72; shadow(cc, x, gy, 90)
+        sc = 1.0; shadow(cc, x, gy, 120)
         cc.save(); cc.translate(x, gy); cc.scale(sc, sc); cc.translate(-x, -gy)
         side.draw(cc, "kid", PJ, x, t * 0.7, "walk", "tired", gy); cc.restore()
     L.append(w)
-    L.append(lambda cc: react(cc, x + 60, gy - 700, "zzz", 0.5, 0.8))
+    L.append(lambda cc: react(cc, x + 90, gy - 900, "zzz", 0.5, 0.9))
+    L.append(("fg", lambda cc: P.banister(cc, 40, 1880, 2.2, 6, "right", spindle="#9aa0c4", wood="#4f3a32")))   # rail IN FRONT of him
     return "JUST TRYING TO GO TO BED", "BED"
 
 BOARD = [
@@ -294,8 +295,15 @@ def render(fn, t, k):
     c.save(); cap = fn(c, L, t, k); m = c.get_matrix(); c.restore(); s.flush()
     img = np.ndarray((H, W, 4), np.uint8, buffer=s.get_data()).copy()
     ls, lc = new_layer(); lc.set_matrix(m)
-    for d in L: d(lc)
-    return finish(composite_chars(img, ls)), cap
+    for d in L:
+        if not isinstance(d, tuple): d(lc)
+    img = composite_chars(img, ls)
+    fg = [d[1] for d in L if isinstance(d, tuple)]
+    if fg:
+        s3 = cairo.ImageSurface.create_for_data(memoryview(img).cast("B"), cairo.FORMAT_ARGB32, W, H, W * 4); c3 = cairo.Context(s3); c3.set_matrix(m)
+        for d in fg: d(c3)
+        s3.flush()
+    return finish(img), cap
 
 if __name__ == "__main__":
     tiles = []
