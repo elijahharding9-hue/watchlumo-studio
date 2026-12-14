@@ -10,7 +10,7 @@ from young import YOUNG, SCALE as YS
 from moods import mood
 import pieces as P
 
-END = 41.3
+END = 43.8
 BRO_ST = dict(STYLES["A  Bold cartoon"]); BRO_ST.update(YOUNG)
 BRO_ST.update(hstyle="spiky", hair=H_("#7a4a24"), skin=ME["skin"], outfit="hoodie", top=H_("#2fbf71"), top2=H_("#ffd23f"), pants=H_("#3a3f58"), shoe=H_("#ff3b5c"))
 
@@ -401,6 +401,24 @@ def S_underbed(c, t, k):
         zoomto(c2, 1.6, 500, 1320); c2.translate(470 + 60, 1780 - 30); c_monster(c2, t, 1.0, eyes_only=True); c2.restore()
     return dict(post=post, mood="night", lights=[(540, 1220, 320), (300, 900, 240)])
 
+def S_ask(c, t, k):
+    # end card: the question, written in crayon on the page
+    def words(cc):
+        lines = [("WHAT WOULD", "#2a1d3a"), ("YOU DRAW", "#2a1d3a"), ("FIRST?", "#e23b3b")]
+        for i, (ln, col) in enumerate(lines):
+            cc.select_font_face("Poppins", 0, 1); cc.set_font_size(104 if i < 2 else 160); e = cc.text_extents(ln)
+            cc.move_to(-e[2] / 2 - e[0], -260 + i * 170 + (40 if i == 2 else 0)); cc.text_path(ln)
+            cc.set_source_rgb(*H_(col)); cc.fill()
+        for i, d in enumerate((c_dog, c_pizza)):
+            pass
+        cc.save(); cc.translate(-200, 330); c_pizza(cc, t, 0.45, steam=False); cc.restore()
+        cc.save(); cc.translate(170, 360); c_dog(cc, t, 0.5); cc.restore()
+    paper(c, t, words, min(1, k * 1.8 + 0.05), pen=k < 0.55, tilt=-2)
+    if k > 0.5:   # comment arrow
+        a = min(1, (k - 0.5) / 0.2); c.save(); c.translate(860, 1640 + 20 * math.sin(t * 6)); c.scale(a, a)
+        crayon(c, [(-40, -90), (40, -90), (40, 10), (90, 10), (0, 100), (-90, 10), (-40, 10)], "#ffd23f", t, 140, smooth=False); c.restore()
+    return {}
+
 SHOTS = [
     (0.00, 2.30, S_hook, "push"), (2.30, 3.85, S_drawdog, "slow"), (3.85, 7.15, S_dog, "pan_r"), (7.15, 8.80, S_lick, "dutch"),
     (8.80, 10.10, S_drawpizza, "tilt_down"), (10.10, 12.85, S_pizza, "push"), (12.85, 14.35, S_smart, "crash"),
@@ -408,7 +426,7 @@ SHOTS = [
     (19.50, 21.50, S_thousand, "pull"), (21.50, 23.85, S_car, "pan_r"), (23.85, 25.20, S_pool, "tilt_up"),
     (25.20, 27.50, S_tiger, "pan_l"), (27.50, 30.85, S_wheels, "slow"), (30.85, 32.55, S_night, "push"),
     (32.55, 34.30, S_scribble, "pan_r"), (34.30, 36.30, S_brother, "push"), (36.30, 37.45, S_six, "crash"),
-    (37.45, 39.40, S_drawmonster, "dutch"), (39.40, END, S_underbed, "push"),
+    (37.45, 39.40, S_drawmonster, "dutch"), (39.40, 41.30, S_underbed, "push"), (41.30, END, S_ask, "slow"),
 ]
 
 def frame_at(t):
@@ -463,6 +481,7 @@ def make_fx():
     place(fx, 32.55, scribble_snd(1.7), 0.3)
     place(fx, 36.64, ding(660, 0.9), 0.3)
     place(fx, 39.5, growl(), 0.55)
+    place(fx, 41.3, scribble_snd(1.4), 0.3); place(fx, 42.4, pop(), 0.35)
     return fx[:int(END * SR)]
 
 if __name__ == "__main__":
