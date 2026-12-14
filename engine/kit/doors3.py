@@ -341,6 +341,39 @@ def d3a_v2(c, L, t, k):   # "So the next morning, you try the bathroom door..."
     L.append(kid_)
     return "THE NEXT MORNING...", "MORNING..."
 
+
+def beach_hut(c, x, gy, s=1.0, open_k=0.0, t=0.0):
+    """Little wooden beach toilet hut with a BATHROOM sign; open_k cracks the door (snow blows out)."""
+    A = Art(c, 8, OLC)
+    c.save(); c.translate(x, gy); c.scale(s, s)
+    A.poly([(-220, -720), (220, -720), (220, 0), (-220, 0)], H_("#d9a26a"))
+    for i in range(1, 6): A.limb([(-220 + i * 73, -720), (-220 + i * 73, 0)], 4, H_("#b07a45"))
+    A.poly([(-270, -720), (0, -880), (270, -720)], H_("#2bb5a5"))
+    A.shape(lambda cc: rrect(cc, -130, -690, 130, -620, 14), H_("#7fd3ff")); text(c, "BATHROOM", 0, -642, 34, OLC)
+    from locations import grad
+    c.save(); c.rectangle(-140, -580, 280, 580); c.clip(); grad(c, -580, 0, "#7fbfff", "#e6f4ff"); c.restore()
+    pw = 280 * (1 - open_k)
+    A.poly([(-140, -580), (-140 + pw, -580 + 20 * open_k), (-140 + pw, -20 * open_k), (-140, 0)], H_("#c0392b"))
+    c.set_source_rgb(*OLC); c.set_line_width(7); c.rectangle(-140, -580, 280, 580); c.stroke()
+    c.restore()
+    if open_k > 0:
+        for i in range(22):
+            ph = (t * 0.8 + i / 22) % 1
+            sx = x + s * (-140 + 280 * (1 - open_k) + 20) + 520 * ph; sy = gy - s * 520 + s * 480 * ((i * 37) % 100) / 100
+            c.arc(sx, sy + 40 * math.sin(i + t * 3), 9 + (i % 3) * 5, 0, 6.3); c.set_source_rgba(1, 1, 1, 0.95 * (1 - ph * 0.7)); c.fill()
+        soft_light(c, x + s * 80, gy - s * 300, 420 * s, (0.7, 0.85, 1.0), 0.5)
+
+def d3a_v3(c, L, t, k):   # "So the next morning, you try the bathroom door..." (still in Hawaii!)
+    loc(c, "beach", t)
+    soft_light(c, 200, 300, 800, (1, 0.9, 0.7), 0.35)
+    beach_hut(c, 640, 1560, 1.0, open_k=0.35, t=t)
+    def kid_(cc):
+        shadow(cc, 360, 1840, 140)
+        actor(cc, "kid", SWIM, 360, 1840, 0.95, [(0, dict(exp="shocked", view="3q", pose=dict(R=(95, 90, False))))], t)
+    L.append(kid_)
+    L.append(lambda cc: react(cc, 380, 1060, "!", 0.5))
+    return "THE NEXT MORNING...", "MORNING..."
+
 BOARD = [
     ("1", d1, "Every door you open takes you somewhere random... and the first time, you're just trying to go to bed."),
     ("2a", d2a, "You open your bedroom door..."),
