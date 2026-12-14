@@ -463,3 +463,20 @@ if __name__ == "__main__":
         tiles.append(np.vstack([im, np.ndarray((100, 300, 4), np.uint8, buffer=s.get_data())[:, :, :3].copy()]))
     while len(tiles) % 7: tiles.append(np.zeros_like(tiles[0]))
     cv2.imwrite("/home/claude/Doors New Storyboard.png", np.vstack([np.hstack(tiles[r * 7:(r + 1) * 7]) for r in range(len(tiles) // 7)]))
+
+
+def d4_v2(c, L, t, k):   # "Then you work out the trick. Open the same door twice, and you're right back home."
+    snow_slope(c, t)
+    A0 = Art(c, 6, OLC)
+    for (mx, my, mw) in ((260, 1880, 360), (860, 1820, 300)):
+        A0.ell(mx + 20, my + 20, mw, 50, H_("#dceaf7"), ol=False); A0.ell(mx, my, mw, 50, H_("#ffffff"), ol=False)
+    P.tree(c, 90, 1500, 0.9, "pine", "#2f7d4f")
+    beach_hut(c, 720, 1640, 0.95, open_k=0.0, t=t)          # the same bathroom hut, now standing in the snow
+    A0.ell(720, 1650, 300, 34, H_("#dceaf7"), ol=False)        # snow piled at its base
+    outline_text(c, "x2", 720, 700, 170, "#ffd23f")
+    def kid_(cc):
+        shadow(cc, 320, 1860, 140)
+        actor(cc, "kid", SKI, 320, 1860, 0.95, [(0, dict(exp="smug", view="front", pose=dict(L=None, R=(150, 175, False))))], t)
+    L.append(kid_)
+    L.append(lambda cc: react(cc, 320, 1080, "idea", 0.5))
+    return "OPEN IT TWICE = HOME", "HOME"
