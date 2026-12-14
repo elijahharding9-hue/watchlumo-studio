@@ -142,6 +142,8 @@ def kid(ctx, st, exp="idle"):
             c.move_to(cx + sgn * 20, bt + 2); c.line_to(cx + sgn * 22, hipR[1] + 6); c.stroke()
         A.poly([(cx - 46, bt + 2), (cx - 18, bt + 4), (cx - 22, bt + 40)], dark(hood, 0.85))                     # collar flaps
         A.poly([(cx + 46, bt + 2), (cx + 18, bt + 4), (cx + 22, bt + 40)], dark(hood, 0.85))
+    if st.get("over_torso"):
+        st["over_torso"](ctx, A, st, cx, bt, st["torso"], hipL[1], g)
     # neck + head (tilted)
     hx, hy = cx + 4, body_top - hr * 0.86
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
@@ -154,6 +156,8 @@ def kid(ctx, st, exp="idle"):
     hc = st["hair"]
     draw_hair(A, hx, hy, hr, st.get("hstyle", "messy"), hc, st["shade"])
     face(ctx, A, hx, hy, hr, st, exp, hc)
+    if st.get("over_head"):
+        st["over_head"](ctx, A, st, hx, hy, hr)
     ctx.restore()
 
 INKF = hexc("#1c1830"); MOUTH = hexc("#5a1620"); TONGUE = hexc("#ff7a8a")

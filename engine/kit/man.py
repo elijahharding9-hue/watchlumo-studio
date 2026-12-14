@@ -66,6 +66,8 @@ def man(ctx, st, exp="idle"):
         A.poly([T(-22, 2), T(22, 2), T(24, tb + 4), T(-24, tb + 4)], st["top2"])
         for sg in (-1, 1):
             A.poly([T(sg * 46, 2), T(sg * 20, 4), T(sg * 24, 50)], dark(top, 0.85))
+    if st.get("over_torso"):
+        st["over_torso"](ctx, A, st, cx, bt, st["torso"], hip_y, g)
     # head
     hx, hy = cx + 2, bt - hr * 0.88 + (hr * 0.2 if st.get("old") else 0)
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
@@ -111,6 +113,8 @@ def man(ctx, st, exp="idle"):
             ctx.save(); ctx.translate(hx + sg * hr * 0.36, hy + hr * 0.12); ctx.scale(er * 1.9, er * 1.7); ctx.arc(0, 0, 1, 0, 6.3); ctx.restore()
             ctx.set_source_rgb(*hexc(st.get("glasses_col", "#1d1b33"))); ctx.set_line_width(6); ctx.stroke()
         ctx.move_to(hx - hr * 0.36 + er * 1.9, hy + hr * 0.1); ctx.line_to(hx + hr * 0.36 - er * 1.9, hy + hr * 0.1); ctx.stroke()
+    if st.get("over_head"):
+        st["over_head"](ctx, A, st, hx, hy, hr)
     ctx.restore()
     if st.get("cane"):
         from old import cane; cane(A, (cx + 100, hip_y + 70), g + 6, sk, lw)

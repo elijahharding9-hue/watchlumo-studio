@@ -74,6 +74,8 @@ def mom(ctx, st, exp="idle"):
         A.poly([T(-28, 1), T(28, 1), T(16, 26), T(-16, 26)], sk, smooth=True)
         if st.get("necklace", True):
             A.ell(cx, bt + 34, 8, 8, hexc("#ffd23f"))
+    if st.get("over_torso"):
+        st["over_torso"](ctx, A, st, cx, bt, st["torso"], hip_y, g)
     # head
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
     A.ell(hx - hr * 0.97, hy + 8, hr * 0.15, hr * 0.2, sk); A.ell(hx + hr * 0.97, hy + 8, hr * 0.15, hr * 0.2, sk)
@@ -106,6 +108,8 @@ def mom(ctx, st, exp="idle"):
             ctx.save(); ctx.translate(hx + sg * hr * 0.36, hy + hr * 0.12); ctx.scale(er * 1.9, er * 1.7); ctx.arc(0, 0, 1, 0, 6.3); ctx.restore()
             ctx.set_source_rgb(*hexc(st.get("glasses_col", "#1d1b33"))); ctx.set_line_width(6); ctx.stroke()
         ctx.move_to(hx - hr * 0.36 + er * 1.9, hy + hr * 0.1); ctx.line_to(hx + hr * 0.36 - er * 1.9, hy + hr * 0.1); ctx.stroke()
+    if st.get("over_head"):
+        st["over_head"](ctx, A, st, hx, hy, hr)
     ctx.restore()
     if st.get("cane"):
         from old import cane; cane(A, (cx + 84, hip_y + 74), g + 4, sk, lw)
