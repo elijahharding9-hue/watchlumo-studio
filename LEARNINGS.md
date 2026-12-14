@@ -343,3 +343,4 @@ Owner was losing hope because we kept swapping topics/formats. Locked:
 - ONE style: the kit (engine/kit) exactly as in bro.py / drawreal.py. No redesigns. Quiet whooshes (0.10).
 - ONE rule: make 20 of these before judging. Then double down on whichever "what if" types win (swipe score, subs).
 - Do NOT pitch new formats (facts, scary, A/B, POV comedy, survival) unless the owner asks.
+- 14 Dec (owner goal): views sit at 1-3K reliably; the GOAL now is likes + comments from those views (target 50+ likes per 1K-ish, comments every video). Bro: 1.1K in 2h (best start of last 10) but 12 likes, 0 comments -> cliffhanger with no payoff/no question. Every video now ends with: a satisfying "ohhh" beat, THEN a direct question to the viewer (last VO line + end card), plus a pinned comment question. Owner replies to early comments.
