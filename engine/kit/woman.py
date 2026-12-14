@@ -38,7 +38,7 @@ def woman_back_hair(A, hx, hy, hr, hs, hc):
             A.poly([P(-0.14, -0.26), P(0.14, -0.26), P(0.22, 0.6), P(0.06, 1.2), P(-0.12, 0.7)], hc, smooth=True)
     A.ell(hx + hr * 0.2, hy - hr * 0.8, hr * 0.3, hr * 0.08, hl, ol=False)
 
-def mom(ctx, st, exp="idle", view="front"):
+def mom(ctx, st, exp="idle", view="front", pose=None):
     back = view == "back"; tq = view == "3q"
     A = Art(ctx, st["ol"], st["olc"]); g = 960; cx = 300
     hr = st["head"]; lw = st["limb"]; sk = st["skin"]; top = st["top"]; pants = st["pants"]; hc = st["hair"]
@@ -74,9 +74,18 @@ def mom(ctx, st, exp="idle", view="front"):
         A.poly([(fx - sg * 24, g - 30), (fx + sg * 16, g - 30), (fx + sg * 46, g - 6), (fx + sg * 46, g + 4), (fx - sg * 30, g + 4), (fx - sg * 30, g - 12)], st["shoe"], smooth=True)
         A.poly([(fx - sg * 30, g), (fx + sg * 42, g), (fx + sg * 42, g + 8), (fx - sg * 30, g + 8)], st["sole"])
     # arms (behind the shoulder caps), slight elbow bend, hands at mid-thigh
+    front_arms = []
     for sg, col in ((-1, top), (1, dark(top, 0.92))):
         kx = -22 if (tq and sg == 1) else 0
         sh = (cx + sg * 68 + kx, bt + 52); el = (cx + sg * 80 + kx, bt + st["torso"] * 0.62); hd = (cx + sg * 84 + kx, hip_y + 74)
+        spec = (pose or {}).get("L" if sg < 0 else "R")
+        if spec == "hide":
+            continue
+        if spec:
+            from poses import pose_arm
+            if spec[2]:
+                front_arms.append((sh, sg, spec, col)); continue
+            pose_arm(A, sh, sg, spec[0], spec[1], 150, 148, col, sk, lw, outfit, spec[3] if len(spec) > 3 else None); continue
         if outfit in ("tee", "dress"):
             A.limb([sh, el, hd], lw * 0.9, sk if sg < 0 else dark(sk, 0.95))
             A.limb([sh, (cx + sg * 76, bt + 104)], lw + 8, col)
@@ -115,6 +124,9 @@ def mom(ctx, st, exp="idle", view="front"):
         from wardrobe import back_torso; back_torso(ctx, A, st, cx, bt, st["torso"], hip_y, g)
     elif st.get("over_torso") and not back:
         st["over_torso"](ctx, A, st, cx, bt, st["torso"], hip_y, g)
+    for sh_, sg_, spec_, col_ in front_arms:   # arms in front of the body (texting, checking a watch...)
+        from poses import pose_arm
+        pose_arm(A, sh_, sg_, spec_[0], spec_[1], 150, 148, col_, sk, lw, outfit, spec_[3] if len(spec_) > 3 else None)
     ctx.restore()
     # head
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)

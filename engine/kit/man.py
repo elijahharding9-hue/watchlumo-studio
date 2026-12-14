@@ -19,7 +19,7 @@ def man_hair(A, hx, hy, hr, hc):
             P(0.86, -0.3), P(0.7, -0.46), P(0.2, -0.5), P(-0.2, -0.56), P(-0.7, -0.46), P(-0.86, -0.3)], hc, smooth=True)
     A.ell(hx - hr * 0.3, hy - hr * 0.8, hr * 0.28, hr * 0.08, tuple(min(1, v * 1.35) for v in hc), ol=False)
 
-def man(ctx, st, exp="idle", view="front"):
+def man(ctx, st, exp="idle", view="front", pose=None):
     back = view == "back"; tq = view == "3q"
     A = Art(ctx, st["ol"], st["olc"]); g = 960; cx = 300
     hr = st["head"]; lw = st["limb"]; sk = st["skin"]; top = st["top"]; pants = st["pants"]
@@ -38,9 +38,18 @@ def man(ctx, st, exp="idle", view="front"):
         A.poly([(fx - sg * 36, g), (fx + sg * 54, g), (fx + sg * 54, g + 10), (fx - sg * 36, g + 10)], st["sole"])
     # arms
     outfit = st.get("moutfit", "jumper")
+    front_arms = []
     for sg, col in ((-1, top), (1, dark(top, 0.92))):
         kx = -22 if (tq and sg == 1) else 0
         sh = (cx + sg * 84 + kx, bt + 58); el = (cx + sg * 96 + kx, bt + st["torso"] * 0.6); hd = (cx + sg * 100 + kx, hip_y + 70)
+        spec = (pose or {}).get("L" if sg < 0 else "R")
+        if spec == "hide":
+            continue
+        if spec:
+            from poses import pose_arm
+            if spec[2]:
+                front_arms.append((sh, sg, spec, col)); continue
+            pose_arm(A, sh, sg, spec[0], spec[1], 160, 156, col, sk, lw, outfit, spec[3] if len(spec) > 3 else None); continue
         if outfit == "tee":
             A.limb([sh, el, hd], lw * 0.9, sk if sg < 0 else dark(sk, 0.95))
             A.limb([sh, (cx + sg * 92, bt + 112)], lw + 10, col)
@@ -84,6 +93,9 @@ def man(ctx, st, exp="idle", view="front"):
         from wardrobe import back_torso; back_torso(ctx, A, st, cx, bt, st["torso"], hip_y, g)
     elif st.get("over_torso") and not back:
         st["over_torso"](ctx, A, st, cx, bt, st["torso"], hip_y, g)
+    for sh_, sg_, spec_, col_ in front_arms:   # arms in front of the body (texting, checking a watch...)
+        from poses import pose_arm
+        pose_arm(A, sh_, sg_, spec_[0], spec_[1], 160, 156, col_, sk, lw, outfit, spec_[3] if len(spec_) > 3 else None)
     ctx.restore()
     # head
     hx, hy = cx + 2, bt - hr * 0.88 + (hr * 0.2 if st.get("old") else 0)
