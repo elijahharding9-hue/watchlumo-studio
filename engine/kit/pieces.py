@@ -322,16 +322,20 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "room":
     out.write_to_png("/home/claude/Set Pieces 2 - Room Parts.png")
 
 # ======================= Step 3: things in rooms =======================
-def tv(ctx, x, fy, s=1.0, state="on", stand=True, screen=None):
+def tv(ctx, x, fy, s=1.0, state="on", stand=True, screen=None, wall_mount=False):
     """state: on | off | static. Bottom centre of the TV unit at (x, fy)."""
     A = _A(ctx); w, h = 300 * s, 180 * s
-    if stand:
+    if wall_mount:   # hung on the wall: fy is the floor, the TV sits at standing eye height
+        base = fy - 330 * s + 20 * s
+        A.poly([(x - 40 * s, base - 30 * s), (x + 40 * s, base - 30 * s), (x + 40 * s, base - 10 * s), (x - 40 * s, base - 10 * s)], H("#22232b"))   # bracket
+    elif stand:
         _box(A, x - 200 * s, fy - 90 * s, x + 200 * s, fy - 10 * s, H("#3a3f4a"), top=12 * s)
         for lx in (x - 180 * s, x + 180 * s): _box(A, lx - 8 * s, fy - 10 * s, lx + 8 * s, fy, H("#22232b"))
         base = fy - 102 * s
     else:
         base = fy
-    _box(A, x - 30 * s, base - 20 * s, x + 30 * s, base, H("#22232b"))
+    if not wall_mount:
+        _box(A, x - 30 * s, base - 20 * s, x + 30 * s, base, H("#22232b"))
     A.poly([(x - w / 2, base - 20 * s - h), (x + w / 2, base - 20 * s - h), (x + w / 2, base - 20 * s), (x - w / 2, base - 20 * s)], H("#22232b"))
     sx0, sy0, sx1, sy1 = x - w / 2 + 12 * s, base - 8 * s - h, x + w / 2 - 12 * s, base - 32 * s
     ctx.save(); ctx.rectangle(sx0, sy0, sx1 - sx0, sy1 - sy0); ctx.clip()
@@ -481,8 +485,8 @@ def bath_toilet(ctx, x, fy, s=1.0):
     A.ell(x + 110 * s, fy - 128 * s, 66 * s, 14 * s, H("#ffffff"))
 
 ROOM_STUFF = [
-    ("TV: on / off", lambda c, x, y: (tv(c, x - 80, y, 0.4, "on", stand=False), tv(c, x + 80, y, 0.4, "off", stand=False), _box(_A(c), x - 180, y - 12, x + 180, y, H("#3a3f4a")))),
-    ("TV static (scary)", lambda c, x, y: tv(c, x, y, 0.55, "static")),
+    ("TV on wall: on / off", lambda c, x, y: (tv(c, x - 90, y, 0.5, "on", wall_mount=True), tv(c, x + 90, y, 0.5, "off", wall_mount=True), drawers(c, x, y, 0.8, n=2, w=380, h=120))),
+    ("TV on wall: static (scary)", lambda c, x, y: (tv(c, x, y, 0.58, "static", wall_mount=True), drawers(c, x, y, 0.8, n=2, w=380, h=120))),
     ("Floor lamp + ceiling light", lambda c, x, y: (floor_lamp(c, x - 110, y, 0.75), ceiling_light(c, x + 90, y - 400, 0.7))),
     ("Fridge: closed / open", lambda c, x, y: (fridge(c, x - 90, y, 0.6), fridge(c, x + 110, y, 0.6, open_door=True))),
     ("Kitchen: sink + hob + oven", lambda c, x, y: kitchen_unit(c, x, y, 0.72)),
