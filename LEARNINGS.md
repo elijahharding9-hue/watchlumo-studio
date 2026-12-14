@@ -349,3 +349,8 @@ Owner was losing hope because we kept swapping topics/formats. Locked:
 - 14 Dec evening (owner): topic stays GENERAL crazy "What if..." (not only money). Vibe: funny/cheeky, never scary, same orange-hoodie kid as the "you" every time, money counter only when it fits, every video ends on a twist + "What would YOU...?" question. Next focus = improving the VISUALS step by step (one thing at a time, owner OKs each), not hunting for new formats.
 - 14 Dec (owner's idea, LOCKED PROCESS): build sets per video, and the OWNER PICKS THE VISUALS before render.
   Flow: 1) script -> owner OK  2) STORYBOARD: one still per line (numbered, with the line under it) -> owner approves / changes any picture  3) only then voice + full render. No full render before the storyboard is approved. New sets are built for the video and kept in engine/kit/locations.py for reuse.
+- 14 Dec VISUAL UPGRADE DONE (owner OK'd each step), use in EVERY new video (engine/kit):
+  1) anim.py actor(): breathing, blinks, pose tweening w/ overshoot, jump/hop/shake/lean, squash & stretch + shadow()
+  2) fx.py: react icons (! ? sweat heart anger idea zzz), burst, speedlines, motion_lines, dust, sparkles, confetti, hearts_float, flash, shake_offset, pop_in
+  3) locations.py: bedroom, kitchen, classroom, corridor, park, street, supermarket, beach (+FG foreground). Build new sets per video and add them here.
+  4) polish.py: draw characters on new_layer() -> composite_chars() (drop shadow + rim light), floor_ao() on indoor sets, finish() = bloom + colour grade on every frame.
