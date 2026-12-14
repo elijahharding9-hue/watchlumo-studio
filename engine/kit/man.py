@@ -19,14 +19,18 @@ def man_hair(A, hx, hy, hr, hc):
             P(0.86, -0.3), P(0.7, -0.46), P(0.2, -0.5), P(-0.2, -0.56), P(-0.7, -0.46), P(-0.86, -0.3)], hc, smooth=True)
     A.ell(hx - hr * 0.3, hy - hr * 0.8, hr * 0.28, hr * 0.08, tuple(min(1, v * 1.35) for v in hc), ol=False)
 
-def man(ctx, st, exp="idle"):
+def man(ctx, st, exp="idle", view="front"):
+    back = view == "back"
     A = Art(ctx, st["ol"], st["olc"]); g = 960; cx = 300
     hr = st["head"]; lw = st["limb"]; sk = st["skin"]; top = st["top"]; pants = st["pants"]
     hip_y = g - st["leg"]; bt = hip_y - st["torso"]
     # legs + shoes
     for sg, col in ((1, dark(pants, 0.9)), (-1, pants)):
         A.limb([(cx + sg * 34, hip_y), (cx + sg * 36, hip_y + st["leg"] * 0.5), (cx + sg * 40, g - 18)], lw * 1.15, col)
-    for sg in (1, -1):
+    if back:
+        from styles import back_shoe
+        for sg in (1, -1): back_shoe(A, cx + sg * 40, g, st["shoe"], st["sole"])
+    for sg in (() if back else (1, -1)):
         fx = cx + sg * 50
         A.poly([(fx - sg * 28, g - 34), (fx + sg * 14, g - 36), (fx + sg * 52, g - 8), (fx + sg * 52, g + 4), (fx - sg * 34, g + 4), (fx - sg * 34, g - 14)], st["shoe"], smooth=True)
         A.poly([(fx - sg * 36, g), (fx + sg * 54, g), (fx + sg * 54, g + 10), (fx - sg * 36, g + 10)], st["sole"])
@@ -48,7 +52,14 @@ def man(ctx, st, exp="idle"):
         c.set_source_rgb(*st["olc"]); c.set_line_width(4); c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.move_to(cx + sg * 66, bt + 18); c.curve_to(cx + sg * 58, bt + 44, cx + sg * 62, bt + 66, cx + sg * 72, bt + 80); c.stroke()
     A.poly([T(-64, tb - 12), T(64, tb - 12), T(66, tb + 6), T(-66, tb + 6)], dark(top, 0.85), smooth=True)
-    if outfit in ("jumper", "tee"):
+    if back:
+        if outfit == "hoodie":
+            A.poly([T(-56, 4), T(56, 4), T(46, 74), T(0, 100), T(-46, 74)], dark(top, 0.85), smooth=True)
+        elif outfit == "jacket":
+            c.set_source_rgb(*st["olc"]); c.set_line_width(4); c.move_to(cx, bt + 30); c.line_to(cx, bt + tb); c.stroke()
+        elif outfit == "shirt":
+            A.poly([T(-34, -2), T(34, -2), T(30, 16), T(-30, 16)], st["top2"])
+    elif outfit in ("jumper", "tee"):
         A.poly([T(-36, 0), T(36, 0), T(24, 28), T(-24, 28)], dark(top, 0.85), smooth=True)
         A.poly([T(-28, 1), T(28, 1), T(16, 18), T(-16, 18)], sk, smooth=True)
     elif outfit == "hoodie":
@@ -66,13 +77,30 @@ def man(ctx, st, exp="idle"):
         A.poly([T(-22, 2), T(22, 2), T(24, tb + 4), T(-24, tb + 4)], st["top2"])
         for sg in (-1, 1):
             A.poly([T(sg * 46, 2), T(sg * 20, 4), T(sg * 24, 50)], dark(top, 0.85))
-    if st.get("over_torso"):
+    if back and st.get("role"):
+        from wardrobe import back_torso; back_torso(ctx, A, st, cx, bt, st["torso"], hip_y, g)
+    elif st.get("over_torso") and not back:
         st["over_torso"](ctx, A, st, cx, bt, st["torso"], hip_y, g)
     # head
     hx, hy = cx + 2, bt - hr * 0.88 + (hr * 0.2 if st.get("old") else 0)
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
     A.ell(hx - hr * 0.97, hy + 8, hr * 0.16, hr * 0.21, sk); A.ell(hx + hr * 0.97, hy + 8, hr * 0.16, hr * 0.21, sk)
     A.ell(hx, hy, hr, hr * st["hsq"], sk)
+    if back:
+        from styles import draw_back_hair
+        hs_ = st.get("hstyle", "short")
+        if st.get("beard") == "full":    # beard shows at the sides of the jaw
+            for sg in (-1, 1):
+                A.ell(hx + sg * hr * 0.86, hy + hr * 0.5, hr * 0.2, hr * 0.32, st["hair"])
+        draw_back_hair(A, hx, hy, hr, {"short": "messy", "slick": "messy", "manbun": "bun"}.get(hs_, hs_), st["hair"])
+        if st.get("cap"):
+            from old import flat_cap; flat_cap(A, hx, hy, hr, hexc(st["cap"]))
+        if st.get("role"):
+            from wardrobe import back_hat; back_hat(ctx, A, st, hx, hy, hr)
+        ctx.restore()
+        if st.get("cane"):
+            from old import cane; cane(A, (cx - 100, hip_y + 70), g + 6, sk, lw)
+        return
     if st.get("stubble") and st.get("beard") in (None, "stubble"):   # jaw shadow, clipped to the face
         ctx.save()
         ctx.save(); ctx.translate(hx, hy); ctx.scale(hr, hr * st["hsq"]); ctx.arc(0, 0, 0.97, 0, 2 * math.pi); ctx.restore(); ctx.clip()

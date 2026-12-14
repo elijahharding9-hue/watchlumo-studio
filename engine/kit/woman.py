@@ -15,14 +15,40 @@ MOM.update(dict(
     shoe=hexc("#3a3a48"), sole=hexc("#ffffff"), bg="#7fd3ff",
 ))
 
-def mom(ctx, st, exp="idle"):
+def woman_back_hair(A, hx, hy, hr, hs, hc):
+    P = lambda a, b: (hx + hr * a, hy + hr * b); hl = tuple(min(1, v * 1.3) for v in hc)
+    if hs in ("shoulder", "long"):
+        end = 1.42 if hs == "shoulder" else 2.6
+        A.poly([P(-1.1, 0.1), P(-1.12, -0.6), P(-0.6, -1.1), P(0, -1.18), P(0.6, -1.1), P(1.12, -0.6), P(1.1, 0.1), P(1.22, end - 0.15),
+                P(0.6, end), P(0, end - 0.06), P(-0.6, end), P(-1.22, end - 0.15)], hc, smooth=True)
+        A.limb([P(0, -1.05), P(0.05, end - 0.3)], 3, tuple(v * 0.8 for v in hc))           # parting / strand line
+    elif hs == "curly":
+        import math as _m
+        for k in range(18):
+            a_ = _m.radians(k * 20)
+            A.ell(hx + hr * 1.05 * _m.cos(a_), hy + hr * 0.2 + hr * 1.15 * _m.sin(a_), hr * 0.36, hr * 0.36, hc)
+        A.ell(hx, hy + hr * 0.2, hr * 1.1, hr * 1.2, hc, ol=False)
+    else:   # bun, ponytail, pixie: hair close to the head, neck showing
+        A.poly([P(-1.04, 0.3), P(-1.08, -0.5), P(-0.6, -1.06), P(0, -1.14), P(0.6, -1.06), P(1.08, -0.5), P(1.04, 0.3),
+                P(0.7, 0.55), P(0, 0.62), P(-0.7, 0.55)], hc, smooth=True)
+        if hs == "bun":
+            A.ell(hx, hy - hr * 0.7, hr * 0.38, hr * 0.34, hc)
+        elif hs == "ponytail":
+            A.ell(hx, hy - hr * 0.3, hr * 0.14, hr * 0.1, hexc("#ff6fb0"))
+            A.poly([P(-0.14, -0.26), P(0.14, -0.26), P(0.22, 0.6), P(0.06, 1.2), P(-0.12, 0.7)], hc, smooth=True)
+    A.ell(hx + hr * 0.2, hy - hr * 0.8, hr * 0.3, hr * 0.08, hl, ol=False)
+
+def mom(ctx, st, exp="idle", view="front"):
+    back = view == "back"
     A = Art(ctx, st["ol"], st["olc"]); g = 960; cx = 300
     hr = st["head"]; lw = st["limb"]; sk = st["skin"]; top = st["top"]; pants = st["pants"]; hc = st["hair"]
     hip_y = g - st["leg"]; bt = hip_y - st["torso"]
     hx, hy = cx + 2, bt - hr * 0.9 + (hr * 0.2 if st.get("old") else 0)
     P = lambda a, b: (hx + hr * a, hy + hr * b)
     hs = st.get("whair", "shoulder"); outfit = st.get("woutfit", "jumper")
-    if hs == "shoulder":
+    if back:
+        pass
+    elif hs == "shoulder":
         A.poly([P(-1.12, -0.5), P(1.12, -0.5), P(1.26, 1.25), P(0.9, 1.42), P(-0.9, 1.42), P(-1.26, 1.25)], hc, smooth=True)
     elif hs == "long":
         A.poly([P(-1.12, -0.5), P(1.12, -0.5), P(1.3, 2.4), P(0.9, 2.6), P(-0.9, 2.6), P(-1.3, 2.4)], hc, smooth=True)
@@ -38,7 +64,10 @@ def mom(ctx, st, exp="idle"):
     legc = (sk, dark(sk, 0.94)) if outfit == "dress" else (pants, dark(pants, 0.9))
     for sg, col in ((1, legc[1]), (-1, legc[0])):
         A.limb([(cx + sg * 30, hip_y), (cx + sg * 32, hip_y + st["leg"] * 0.5), (cx + sg * 36, g - 16)], lw * 1.1, col)
-    for sg in (1, -1):
+    if back:
+        from styles import back_shoe
+        for sg in (1, -1): back_shoe(A, cx + sg * 36, g, st["shoe"], st["sole"], 0.9)
+    for sg in (() if back else (1, -1)):
         fx = cx + sg * 44
         A.poly([(fx - sg * 24, g - 30), (fx + sg * 16, g - 30), (fx + sg * 46, g - 6), (fx + sg * 46, g + 4), (fx - sg * 30, g + 4), (fx - sg * 30, g - 12)], st["shoe"], smooth=True)
         A.poly([(fx - sg * 30, g), (fx + sg * 42, g), (fx + sg * 42, g + 8), (fx - sg * 30, g + 8)], st["sole"])
@@ -66,7 +95,12 @@ def mom(ctx, st, exp="idle"):
         A.poly([T(-50, st["torso"] * 0.6), T(50, st["torso"] * 0.6), T(50, st["torso"] * 0.68), T(-50, st["torso"] * 0.68)], st["top2"])   # belt
     else:
         A.poly([T(-62, st["torso"] - 12), T(62, st["torso"] - 12), T(64, st["torso"] + 6), T(-64, st["torso"] + 6)], dark(top, 0.85), smooth=True)
-    if outfit == "jacket":
+    if back:
+        if outfit == "jacket":
+            c.set_source_rgb(*st["olc"]); c.set_line_width(4); c.move_to(cx, bt + 30); c.line_to(cx, hip_y + 4); c.stroke()
+        if outfit == "dress":
+            A.limb([T(-30, st["torso"] * 0.64), T(30, st["torso"] * 0.64)], 6, dark(st["top2"], 0.85))
+    elif outfit == "jacket":
         A.poly([T(-20, 2), T(20, 2), T(22, st["torso"] + 4), T(-22, st["torso"] + 4)], st["top2"])
         for sg in (-1, 1):
             A.poly([T(sg * 40, 2), T(sg * 18, 4), T(sg * 22, 44)], dark(top, 0.85))
@@ -74,12 +108,22 @@ def mom(ctx, st, exp="idle"):
         A.poly([T(-28, 1), T(28, 1), T(16, 26), T(-16, 26)], sk, smooth=True)
         if st.get("necklace", True):
             A.ell(cx, bt + 34, 8, 8, hexc("#ffd23f"))
-    if st.get("over_torso"):
+    if back and st.get("role"):
+        from wardrobe import back_torso; back_torso(ctx, A, st, cx, bt, st["torso"], hip_y, g)
+    elif st.get("over_torso") and not back:
         st["over_torso"](ctx, A, st, cx, bt, st["torso"], hip_y, g)
     # head
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
     A.ell(hx - hr * 0.97, hy + 8, hr * 0.15, hr * 0.2, sk); A.ell(hx + hr * 0.97, hy + 8, hr * 0.15, hr * 0.2, sk)
     A.ell(hx, hy, hr, hr * st["hsq"], sk)
+    if back:
+        woman_back_hair(A, hx, hy, hr, hs, hc)
+        if st.get("role"):
+            from wardrobe import back_hat; back_hat(ctx, A, st, hx, hy, hr)
+        ctx.restore()
+        if st.get("cane"):
+            from old import cane; cane(A, (cx - 84, hip_y + 74), g + 4, sk, lw)
+        return
     # front hair: side part, fringe sweeping to one side, framing the face down to the jaw
     if hs in ("shoulder", "long"):
         A.poly([P(-1.1, 0.75), P(-1.14, -0.4), P(-0.7, -1.06), P(0, -1.16), P(0.72, -1.06), P(1.14, -0.4), P(1.1, 0.75),
