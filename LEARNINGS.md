@@ -324,4 +324,5 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 - Views locked: front, 3/4 (view="3q"), side (side.py), back (view="back"). Above/below camera warp parked (camera.py).
 - Actions locked: actions.py (wave, point, hips, crossed, shrug, phone call, texting, hands up, cheer), actions2.py (sit, crouch, cower, sleep, fall w/ kicked leg), hug.py (profile bodies, one arm high round shoulders / one low round waist, heads front-facing cheek to cheek on own necks).
 - Owner wants references checked for tricky poses before building (hug took 5 tries).
-- NEXT: sets (bedroom, kitchen, street, school, shop, park; day/night/cosy/scary), then props, then a test scene.
+- NO fixed sets (owner, 14 Dec 2026): sets get built fresh per video so every one is different. Instead build a library of set PIECES/props (furniture, doors, windows, beds, sofas, TVs, kitchen bits, lamps, plants, posters, trees, cars, street lights, shop shelves, school desks...) that slot together. Lighting moods (day/night/cosy/scary) apply on top.
+- NEXT: set-piece library, one category at a time, then a test scene.
