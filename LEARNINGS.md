@@ -332,3 +332,4 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
   3. My own checks on small crops/low-res stills only; no repeated full-size re-reads; no reviewer agent unless something is hard.
   4. Reuse Art/limb/poly helpers and the existing outline/colour style; no new systems.
   5. Order: furniture -> room parts (doors/windows/walls/floors/stairs) -> room stuff (TV, lamps, kitchen, plants, posters) -> outside (houses, trees, cars, street) -> lighting moods. Then one short test scene.
+- SCALE BUG (owner, 14 Dec 2026): in the test scene the characters looked huge next to the furniture. Fix before any real video: one shared world scale so sizes are automatic. Reference rules: adult = about 85% of a door's height; a kid's head reaches about an adult's chest; sofa seat = knee height; table/counter = an adult's hip; a TV on the wall sits at an adult's head height. Owner said: don't build anything until he says go.
