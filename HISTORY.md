@@ -75,3 +75,4 @@
 - 2026-12-13 | Motion Detected Part 3 FINAL (series ends; copy of you, camera hub, 'we never bought any cameras'; 88.7s, hook scored 6/10 then tweaked) | built, sent to owner
 - 2026-12-14 The 5th Person (lift riddle) - built, SCRAPPED by owner ("obvious where the guy is"), not posted
 - 2026-12-14 What If You Got $1 Every Time Someone Said Your Name? (Bro) - 42s, kit style, Daniel, POSTED by owner 14 Dec. Owner: 'pretty good'
+- 2026-12-14 What If Everything You Drew Came to Life? - 41s, kit + crayon drawings, Daniel, built, sent to owner
