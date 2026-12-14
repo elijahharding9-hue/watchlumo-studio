@@ -197,7 +197,7 @@ def S_smart(c, t, k):
     bedroom(c, poster=True)
     zoomto(c, 2.2, 520, 1180)
     person(c, "kid", ME, 520, 1840, 1.0, "smug", "front", dict(L=(35, -83, True), R=(35, -83, True, "phone_text")))
-    return {}
+    return dict(label=(8.24, "THEN YOU GET SMART", "SMART"))
 
 def S_order(c, t, k):
     phone_ui(c, t, [("TOY CAR", 9.84), ("1:24 scale", 10.0), ("$9.99", 10.16)], tap=(0, 0, 10.7))
@@ -268,16 +268,15 @@ def S_care(c, t, k):
     lambo(c, 540, 1880, 1.4)
     person(c, "kid", ME, 520, 1690, 0.85, "smug", "front", dict(L=(42, -55, False), R=(42, -55, False), legs="sit"))
     shades(c, "kid", 520, 1690, 0.85)
-    return {}
+    return dict(label=(25.33, "YOU DON'T CARE", "CARE"))
 
 def S_van(c, t, k):
     c.set_source_rgb(*H_("#8fd3ff")); c.paint()
     P.house(c, 220, 1300, 1.5, "#2bb5a5"); P.house(c, 880, 1300, 1.5, "#ffb020"); P.road(c, 0, W, 1300, 1.6)
-    vx = -500 + 1000 * ease(min(1, (t - 26.3) / 1.4))
+    vx = -500 + 880 * ease(min(1, (t - 26.3) / 1.4))
     van(c, vx, 1640, 1.2)
     person(c, "kid", ME, 900, 1900, 0.85, "unsure" if t < 27.9 else "scared", "3q")
-    shades(c, "kid", 900, 1900, 0.85) if False else None
-    return {}
+    return dict(label=(27.2, "DELIVERY VAN", "VAN"))
 
 def S_history(c, t, k):
     phone_ui(c, t, [("ORDERED LAST NIGHT:", 28.9), ("1x Pet Hamster", 29.9), ("ARRIVING NOW", 30.5)])
@@ -325,11 +324,58 @@ def S_ask(c, t, k):
         A2 = Art(c2, 8, OLC); A2.poly([(-50, -100), (50, -100), (50, 0), (110, 0), (0, 110), (-110, 0), (-50, 0)], H_("#ffd23f")); c2.restore()
     return dict(post=post)
 
+
+def S_online(c, t, k):
+    # "Everything you order online..." : scrolling a shop full of stuff on your phone
+    c.set_source_rgb(*H_("#bfe3ff")); c.paint()
+    A = Art(c, 8, OLC)
+    c.save(); c.translate(540, 1020); c.rotate(math.radians(-3))
+    A.shape(lambda cc: rrect(cc, -330, -640, 330, 640, 70), H_("#15161c"))
+    c.set_source_rgb(1, 1, 1); rrect(c, -300, -560, 300, 600, 40); c.fill()
+    c.save(); rrect(c, -300, -440, 300, 600, 30); c.clip()
+    scroll = (t * 260) % 560
+    items = [(lambda cc: burger(cc, 0, 10, 0.28)), (lambda cc: toycar(cc, 0, 20, 1.2)), (lambda cc: ring(cc, 0, 0, 1.0)),
+             (lambda cc: dollhouse(cc, 0, 90, 0.2)), (lambda cc: hamster(cc, 0, 80, 0.14)), (lambda cc: parcel(cc, 0, 60, 120, 100))]
+    for i in range(12):
+        col, row = i % 2, i // 2
+        x, y = -140 + col * 280, -340 + row * 280 - scroll
+        A2 = Art(c, 4, OLC); A2.shape(lambda cc, x=x, y=y: rrect(cc, x - 120, y - 120, x + 120, y + 120, 20), H_("#f4f5fa"))
+        c.save(); c.translate(x, y); items[i % len(items)](c); c.restore()
+    c.restore()
+    A.poly([(-300, -560), (300, -560), (300, -440), (-300, -440)], H_("#ff8a1e"), ol=False); text(c, "QUICKSHIP", 0, -480, 52, (1, 1, 1))
+    c.restore()
+    A.limb([(980, 2100), (720, 1560)], 120, H_("#ff8a1e")); A.ell(700, 1500 - 30 * math.sin(t * 6), 66, 86, ME["skin"])
+    return dict(label=(0.0, "EVERYTHING YOU ORDER ONLINE", "ONLINE"))
+
+def S_arrive(c, t, k):
+    # "...arrives ten times bigger": a normal box next to YOUR box
+    drive(c)
+    parcel(c, 230, 1820, 150, 120, 1.0, None)
+    text_c(c, "NORMAL", 230, 1630, 52, "#ffffff", 8)
+    grow = min(1, (t - 1.9) / 0.5)
+    parcel(c, 700, 1830, 620 * (0.3 + 0.7 * grow), 620 * (0.3 + 0.7 * grow), 1.0, "10x")
+    if grow >= 1: text_c(c, "YOURS", 700, 1110, 70, "#ffd23f", 10)
+    return dict(label=(1.9, "ARRIVES 10x BIGGER", "10x"))
+
+def S_twodays(c, t, k):
+    c.set_source_rgb(*H_("#fff3e0")); c.paint()
+    c.save(); c.translate(540, 900); A = Art(c, 7, OLC)
+    A.poly([(-220, -240), (220, -240), (220, 240), (-220, 240)], H_("#ffffff")); A.poly([(-220, -240), (220, -240), (220, -110), (-220, -110)], H_("#e23b3b"))
+    d = 1 + int(min(1, (t - 11.36) / 0.7) * 2); text(c, "DAY", 0, -150, 64, (1, 1, 1)); text(c, str(d), 0, 150, 240, OLC); c.restore()
+    text_c(c, "2 DAYS LATER...", 540, 1450, 90, "#ffd23f")
+    return {}
+
+def S_realize(c, t, k):
+    drive(c)
+    zoomto(c, 2.4, 900, 1250)
+    person(c, "kid", ME, 900, 1900, 0.85, "shocked", "front")
+    return dict(label=(28.72, "WHAT DID YOU ORDER LAST NIGHT?", "LAST"))
+
 SHOTS = [
-    (0.00, 3.98, S_hook, "push"), (3.98, 6.70, S_burger, "pan_r"), (6.70, 8.22, S_month, "pull"), (8.22, 9.82, S_smart, "crash"),
-    (9.82, 11.32, S_order, "tilt_down"), (11.32, 14.60, S_lambo, "push"), (14.60, 17.56, S_hoop, "dutch"), (17.56, 19.66, S_sell, "pull"),
+    (0.00, 1.88, S_online, "tilt_down"), (1.88, 3.98, S_arrive, "push"), (3.98, 6.70, S_burger, "pan_r"), (6.70, 8.22, S_month, "pull"), (8.22, 9.82, S_smart, "crash"),
+    (9.82, 11.32, S_order, "tilt_down"), (11.32, 12.60, S_twodays, "crash"), (12.60, 14.60, S_lambo, "push"), (14.60, 17.56, S_hoop, "dutch"), (17.56, 19.66, S_sell, "pull"),
     (19.66, 21.98, S_doll, "tilt_up"), (21.98, 23.72, S_mom, "push"), (23.72, 25.30, S_neigh, "pan_l"), (25.30, 26.30, S_care, "slow"),
-    (26.30, 28.70, S_van, "pan_r"), (28.70, 30.96, S_history, "push"), (30.96, 32.44, S_reveal, "crash"), (32.44, 35.44, S_bus, "pull"),
+    (26.30, 28.70, S_van, "pan_r"), (28.70, 29.86, S_realize, "crash"), (29.86, 30.96, S_history, "push"), (30.96, 32.44, S_reveal, "crash"), (32.44, 35.44, S_bus, "pull"),
     (35.44, END, S_ask, "slow"),
 ]
 
