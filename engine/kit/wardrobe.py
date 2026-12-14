@@ -214,7 +214,7 @@ KID_ROLES = {
 }
 
 def dress_as(st, role, body):
-    d = dict(st); r = dict(ROLES.get(role) or KID_ROLES[role])
+    d = dict(st); d["role"] = role; r = dict(ROLES.get(role) or KID_ROLES[role])
     hint = r.pop("outfit_hint", None) or r.pop("out", None)
     if r.get("over_head", 1) is None: r.pop("over_head"); d.pop("over_head", None)
     d.update(r)
@@ -227,6 +227,76 @@ def dress_as(st, role, body):
     if role in ("police", "builder", "firefighter", "chef") and d.get("whair") in ("long", "curly"):
         d["whair"] = "bun"   # hair tied up under a hat
     return d
+
+# ---------- side views (profile, facing right) ----------
+def side_torso(ctx, A, st, x, bt, tb, bk, fr, hip):
+    role = st.get("role")
+    if not role: return
+    T = lambda a, b: (x + a, bt + b)
+    def front_panel(col, x0=-6, top=6, bottom=None, w=None):
+        A.poly([T(x0, top), T(fr + 2, top + 6), T(fr + 2, (bottom or tb)), T(x0, (bottom or tb))], col)
+    if role in ("paramedic", "builder", "security"):
+        col = HIVIS_O if role == "builder" else HIVIS_Y
+        A.poly([T(-bk + 6, 30), T(-bk + 30, 6), T(fr - 18, 8), T(fr + 4, 34), T(fr + 4, tb), T(-bk + 4, tb)], col)
+        for yy in (tb * 0.5, tb * 0.74):
+            A.poly([T(-bk + 4, yy), T(fr + 4, yy), T(fr + 4, yy + 12), T(-bk + 4, yy + 12)], SILVER)
+    elif role == "police":
+        A.poly([T(-bk + 6, 30), T(-bk + 30, 6), T(fr - 18, 8), T(fr + 4, 34), T(fr + 4, tb), T(-bk + 4, tb)], BLACK)
+        A.poly([T(fr - 10, 40), T(fr + 8, 36), T(fr + 10, 70), T(fr - 8, 74)], BLACK)
+        A.poly([T(-bk + 4, tb - 14), T(fr + 4, tb - 14), T(fr + 4, tb + 4), T(-bk + 4, tb + 4)], BLACK)
+    elif role == "firefighter":
+        for yy in (tb * 0.55, tb * 0.85):
+            A.poly([T(-bk + 2, yy), T(fr, yy), T(fr, yy + 16), T(-bk + 2, yy + 16)], HIVIS_Y)
+    elif role in ("doctor", "scientist"):
+        A.poly([T(-bk - 2, 10), T(fr - 4, 2), T(fr + 8, 40), T(fr + 12, tb + 150), T(-bk - 8, tb + 150)], WHITE)
+        A.poly([T(fr - 14, 4), T(fr + 2, 8), T(fr + 2, tb), T(fr - 14, tb)], H("#7fb2e5"))
+    elif role == "nurse":
+        ctx.set_source_rgb(*H("#e23b3b")); ctx.set_line_width(4); ctx.move_to(x + fr - 20, bt + 4); ctx.line_to(x + fr - 4, bt + 100); ctx.stroke(); ctx.new_path()
+        A.poly([T(fr - 14, 98), T(fr + 6, 98), T(fr + 6, 134), T(fr - 14, 134)], WHITE)
+    elif role in ("chef", "shop worker", "waiter"):
+        col = {"chef": H("#e9e9e9"), "shop worker": H("#2fbf71"), "waiter": H("#22232b")}[role]
+        top_y = tb - 40 if role != "shop worker" else 40
+        A.poly([T(fr - 10, top_y), T(fr + 6, top_y), T(fr + 14, tb + 120), T(fr - 18, tb + 120)], col)
+        if role == "waiter":
+            A.poly([T(-bk + 6, 20), T(fr - 6, 20), T(fr + 4, tb), T(-bk + 6, tb)], H("#22232b"))
+    elif role == "teacher":
+        ctx.set_source_rgb(*H("#2e6fe0")); ctx.set_line_width(4); ctx.move_to(x + fr - 20, bt + 4); ctx.line_to(x + fr - 4, bt + 100); ctx.stroke(); ctx.new_path()
+        A.poly([T(fr - 14, 98), T(fr + 6, 98), T(fr + 6, 134), T(fr - 14, 134)], WHITE)
+    elif role == "office":
+        A.poly([T(fr - 14, 2), T(fr + 2, 6), T(fr + 2, tb * 0.6), T(fr - 10, tb * 0.6)], WHITE)
+        A.poly([T(fr - 6, 16), T(fr + 6, 20), T(fr + 4, tb * 0.55), T(fr - 6, tb * 0.5)], H("#c0392b"))
+    elif role == "mechanic":
+        A.poly([T(-bk + 4, 70), T(fr + 2, 70), T(fr + 2, tb + 8), T(-bk + 4, tb + 8)], st["pants"])
+        A.limb([T(-10, 74), T(-4, 4)], 12, st["pants"])
+    elif role == "delivery":
+        ctx.set_source_rgb(*H("#5a3a22")); ctx.set_line_width(10); ctx.move_to(x - 10, bt + 6); ctx.line_to(x - 40, bt + tb - 10); ctx.stroke(); ctx.new_path()
+        A.poly([T(-bk - 40, tb - 40), T(-bk + 20, tb - 40), T(-bk + 20, tb + 30), T(-bk - 40, tb + 30)], H("#7a4a24"))
+    elif role == "cleaner":
+        A.poly([T(-bk + 4, 30), T(-bk + 26, 4), T(fr - 10, 4), T(fr + 4, 30), T(fr + 6, tb + 60), T(-bk + 2, tb + 60)], H("#2bb5a5"))
+    elif role == "school uniform":
+        A.poly([T(fr - 14, 0), T(fr + 2, 4), T(fr - 6, 30)], WHITE)
+        A.poly([T(fr - 6, 14), T(fr + 4, 18), T(fr + 2, tb * 0.6), T(fr - 6, tb * 0.55)], H("#c0392b"))
+
+def side_hat(ctx, A, st, hx, hy, hr):
+    role = st.get("role"); P = lambda a, b: (hx + hr * a, hy + hr * b)
+    if role == "police":
+        A.poly([P(-1.0, -0.4), P(-0.9, -0.98), P(0.1, -1.18), P(0.9, -0.95), P(1.0, -0.42)], BLACK, smooth=True)
+        A.poly([P(-1.0, -0.56), P(1.0, -0.56), P(1.0, -0.42), P(-1.0, -0.42)], H("#e9e9e9"))
+        A.poly([P(0.6, -0.44), P(1.35, -0.38), P(1.3, -0.26), P(0.6, -0.3)], BLACK, smooth=True)
+    elif role in ("builder", "firefighter"):
+        col = H("#ffd23f") if role == "builder" else H("#d62f2f")
+        A.poly([P(-0.98, -0.36), P(-0.88, -0.98), P(0.1, -1.22), P(0.9, -0.96), P(1.0, -0.36)], col, smooth=True)
+        A.poly([P(-1.2 if role == "firefighter" else -1.05, -0.42), P(1.25, -0.42), P(1.25, -0.28), P(-1.25 if role == "firefighter" else -1.05, -0.28)], dark(col, 0.85), smooth=True)
+    elif role == "chef":
+        A.poly([P(-0.8, -0.5), P(0.8, -0.5), P(0.8, -0.86), P(-0.8, -0.86)], WHITE)
+        for dx in (-0.45, 0.2):
+            A.ell(hx + hr * dx, hy - hr * 1.12, hr * 0.48, hr * 0.38, WHITE)
+    elif role == "delivery":
+        A.poly([P(-0.98, -0.4), P(-0.9, -0.96), P(0.1, -1.16), P(0.9, -0.96), P(0.98, -0.4)], H("#8a5a2b"), smooth=True)
+        A.poly([P(0.6, -0.44), P(1.45, -0.4), P(1.4, -0.26), P(0.6, -0.3)], dark(H("#8a5a2b"), 0.8), smooth=True)
+    elif role == "scientist":
+        A.poly([P(-1.0, -0.62), P(1.0, -0.62), P(1.0, -0.48), P(-1.0, -0.48)], H("#22232b"))
+        A.ell(hx + hr * 0.6, hy - hr * 0.56, hr * 0.26, hr * 0.17, H("#bfe6ff"))
 
 # ---------- random casual generator ----------
 SKINS = ["#f8d2b0", "#f2c6a0", "#e9b48c", "#d9a27a", "#c98d62", "#a86f4a", "#8d5a3b", "#6e4229"]
