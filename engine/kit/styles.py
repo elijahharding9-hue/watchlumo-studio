@@ -261,7 +261,7 @@ def face(ctx, A, hx, hy, hr, st, exp, hc):
         ctx.set_source_rgb(*col); ctx.set_line_width(w); ctx.set_line_cap(cairo.LINE_CAP_ROUND); fn(); ctx.stroke()
     my = hy + hr * 0.5
     if exp == "idle":
-        dot_eyes(); brows(0, -6)
+        dot_eyes(look=st.get("look", (0, 0))); brows(0, -6)
         if st.get("lashes"):
             for sgn in (-1, 1):
                 ex = hx + sgn * hr * 0.36
