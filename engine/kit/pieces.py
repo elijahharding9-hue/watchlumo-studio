@@ -320,3 +320,187 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "room":
         c.set_source_rgb(0.1, 0.1, 0.15); c.select_font_face("Poppins", 0, 1); c.set_font_size(24)
         e = c.text_extents(lab); c.move_to(k * cw + cw / 2 - e[2] / 2, r * ch + 32); c.show_text(lab)
     out.write_to_png("/home/claude/Set Pieces 2 - Room Parts.png")
+
+# ======================= Step 3: things in rooms =======================
+def tv(ctx, x, fy, s=1.0, state="on", stand=True, screen=None):
+    """state: on | off | static. Bottom centre of the TV unit at (x, fy)."""
+    A = _A(ctx); w, h = 300 * s, 180 * s
+    if stand:
+        _box(A, x - 200 * s, fy - 90 * s, x + 200 * s, fy - 10 * s, H("#3a3f4a"), top=12 * s)
+        for lx in (x - 180 * s, x + 180 * s): _box(A, lx - 8 * s, fy - 10 * s, lx + 8 * s, fy, H("#22232b"))
+        base = fy - 102 * s
+    else:
+        base = fy
+    _box(A, x - 30 * s, base - 20 * s, x + 30 * s, base, H("#22232b"))
+    A.poly([(x - w / 2, base - 20 * s - h), (x + w / 2, base - 20 * s - h), (x + w / 2, base - 20 * s), (x - w / 2, base - 20 * s)], H("#22232b"))
+    sx0, sy0, sx1, sy1 = x - w / 2 + 12 * s, base - 8 * s - h, x + w / 2 - 12 * s, base - 32 * s
+    ctx.save(); ctx.rectangle(sx0, sy0, sx1 - sx0, sy1 - sy0); ctx.clip()
+    if state == "off":
+        ctx.set_source_rgb(*H("#2c3140")); ctx.paint()
+        ctx.set_source_rgba(1, 1, 1, 0.12); ctx.move_to(sx0 + 20 * s, sy1); ctx.line_to(sx0 + 90 * s, sy0); ctx.line_to(sx0 + 130 * s, sy0); ctx.line_to(sx0 + 60 * s, sy1); ctx.fill()
+    elif state == "static":
+        import random; rnd = random.Random(int(x))
+        ctx.set_source_rgb(*H("#8a8f99")); ctx.paint()
+        for _ in range(400):
+            v = rnd.random(); ctx.set_source_rgb(v, v, v); ctx.rectangle(sx0 + rnd.random() * (sx1 - sx0), sy0 + rnd.random() * (sy1 - sy0), 6 * s, 4 * s); ctx.fill()
+    else:   # a simple cartoon on screen
+        ctx.set_source_rgb(*H(screen or "#7fd3ff")); ctx.paint()
+        ctx.set_source_rgb(*H("#5fc46a")); ctx.rectangle(sx0, sy1 - 40 * s, sx1 - sx0, 40 * s); ctx.fill()
+        ctx.set_source_rgb(*H("#ffd23f")); ctx.arc(sx1 - 40 * s, sy0 + 34 * s, 18 * s, 0, 6.3); ctx.fill()
+        ctx.set_source_rgb(*H("#e23b3b")); ctx.arc(x - 20 * s, sy1 - 56 * s, 22 * s, 0, 6.3); ctx.fill()
+    ctx.restore()
+    A.ell(x + w / 2 - 22 * s, base - 22 * s, 4 * s, 4 * s, H("#ff3b3b") if state != "off" else H("#555a66"), ol=False)
+
+def floor_lamp(ctx, x, fy, s=1.0, on=True, shade="#ffd23f"):
+    A = _A(ctx)
+    if on:   # warm glow
+        g = cairo.RadialGradient(x, fy - 390 * s, 10, x, fy - 390 * s, 220 * s)
+        g.add_color_stop_rgba(0, 1, 0.92, 0.6, 0.55); g.add_color_stop_rgba(1, 1, 0.92, 0.6, 0)
+        ctx.set_source(g); ctx.arc(x, fy - 390 * s, 220 * s, 0, 6.3); ctx.fill()
+    A.ell(x, fy - 6 * s, 50 * s, 12 * s, H("#3a3f4a"))
+    _box(A, x - 7 * s, fy - 380 * s, x + 7 * s, fy - 8 * s, H("#3a3f4a"))
+    A.poly([(x - 70 * s, fy - 360 * s), (x + 70 * s, fy - 360 * s), (x + 44 * s, fy - 450 * s), (x - 44 * s, fy - 450 * s)], H(shade) if on else dark(H(shade), 0.75))
+
+def ceiling_light(ctx, x, top_y, s=1.0, on=True, swinging=0.0):
+    A = _A(ctx)
+    bx = x + math.sin(swinging) * 60 * s
+    A.limb([(x, top_y), (bx, top_y + 140 * s)], 4 * s, H("#22232b"))
+    if on:
+        g = cairo.RadialGradient(bx, top_y + 180 * s, 10, bx, top_y + 180 * s, 200 * s)
+        g.add_color_stop_rgba(0, 1, 0.95, 0.7, 0.6); g.add_color_stop_rgba(1, 1, 0.95, 0.7, 0)
+        ctx.set_source(g); ctx.arc(bx, top_y + 180 * s, 200 * s, 0, 6.3); ctx.fill()
+    A.poly([(bx - 70 * s, top_y + 200 * s), (bx + 70 * s, top_y + 200 * s), (bx + 26 * s, top_y + 140 * s), (bx - 26 * s, top_y + 140 * s)], H("#f4f4f2"))
+    A.ell(bx, top_y + 204 * s, 22 * s, 12 * s, H("#fff4b0") if on else H("#bbbbbb"))
+
+def fridge(ctx, x, fy, s=1.0, col="#e9eef2", open_door=False):
+    A = _A(ctx); c = H(col); w, h = 200 * s, 440 * s
+    if open_door:
+        A.poly([(x - w / 2, fy - h), (x + w / 2, fy - h), (x + w / 2, fy), (x - w / 2, fy)], c)
+        ctx.save(); ctx.rectangle(x - w / 2 + 12 * s, fy - h + 12 * s, w - 24 * s, h - 24 * s); ctx.clip()
+        ctx.set_source_rgb(*H("#fffbe0")); ctx.paint(); ctx.restore()
+        A.poly([(x - w / 2 + 12 * s, fy - h + 12 * s), (x + w / 2 - 12 * s, fy - h + 12 * s), (x + w / 2 - 12 * s, fy - 12 * s), (x - w / 2 + 12 * s, fy - 12 * s)], H("#fffbe0"))
+        for k in range(1, 4):
+            sy = fy - h + k * h / 4
+            A.limb([(x - w / 2 + 14 * s, sy), (x + w / 2 - 14 * s, sy)], 5 * s, H("#cfd8df"))
+        A.ell(x - 40 * s, fy - h + h / 4 - 26 * s, 26 * s, 22 * s, H("#e23b3b")); _box(A, x + 10 * s, fy - h + h / 4 - 60 * s, x + 50 * s, fy - h + h / 4, H("#ffffff"))
+        _box(A, x - 60 * s, fy - h + h / 2 - 50 * s, x - 20 * s, fy - h + h / 2, H("#2fbf71")); A.ell(x + 40 * s, fy - h + h / 2 - 20 * s, 34 * s, 18 * s, H("#ffd23f"))
+        A.poly([(x - w / 2, fy - h), (x - w / 2 - 90 * s, fy - h + 30 * s), (x - w / 2 - 90 * s, fy - 30 * s), (x - w / 2, fy)], dark(c, 0.92))   # door swung open
+        g = cairo.LinearGradient(x, fy, x, fy + 60 * s); g.add_color_stop_rgba(0, 1, 0.98, 0.8, 0.5); g.add_color_stop_rgba(1, 1, 0.98, 0.8, 0)
+        ctx.set_source(g); ctx.rectangle(x - w, fy, 2 * w, 60 * s); ctx.fill()
+    else:
+        A.poly([(x - w / 2, fy - h), (x + w / 2, fy - h), (x + w / 2, fy), (x - w / 2, fy)], c)
+        ctx.set_source_rgb(*OLC); ctx.set_line_width(4); ctx.move_to(x - w / 2, fy - h * 0.66); ctx.line_to(x + w / 2, fy - h * 0.66); ctx.stroke(); ctx.new_path()
+        for y0, y1 in ((fy - h + 30 * s, fy - h * 0.66 - 30 * s), (fy - h * 0.66 + 30 * s, fy - h * 0.66 + 140 * s)):
+            _box(A, x + w / 2 - 30 * s, y0, x + w / 2 - 18 * s, y1, H("#9aa0aa"))
+        for k, cc in enumerate(("#ff6b6b", "#ffd23f", "#3fa7ff")):   # fridge magnets / drawing
+            A.ell(x - 50 * s + k * 34 * s, fy - h * 0.45, 12 * s, 12 * s, H(cc))
+        A.poly([(x - 60 * s, fy - h * 0.4), (x + 10 * s, fy - h * 0.4), (x + 10 * s, fy - h * 0.25), (x - 60 * s, fy - h * 0.25)], H("#ffffff"))
+
+def kitchen_unit(ctx, x, fy, s=1.0, col="#2bb5a5", top="#e9e4da", width=520, hob=True, sink=True):
+    """Counter with cupboards; optional hob (with oven) and sink + tap."""
+    A = _A(ctx); c = H(col); w, h = width * s, 200 * s
+    _box(A, x - w / 2, fy - h, x + w / 2, fy - 10 * s, c)
+    n = max(2, int(w / (130 * s)))
+    for k in range(n):
+        dx0 = x - w / 2 + 10 * s + k * (w - 20 * s) / n
+        if hob and k == n - 1:   # oven door
+            A.poly([(dx0 + 4 * s, fy - h + 30 * s), (dx0 + (w - 20 * s) / n - 4 * s, fy - h + 30 * s), (dx0 + (w - 20 * s) / n - 4 * s, fy - 20 * s), (dx0 + 4 * s, fy - 20 * s)], H("#3a3f4a"))
+            A.poly([(dx0 + 18 * s, fy - h + 60 * s), (dx0 + (w - 20 * s) / n - 18 * s, fy - h + 60 * s), (dx0 + (w - 20 * s) / n - 18 * s, fy - 40 * s), (dx0 + 18 * s, fy - 40 * s)], H("#ffb54a"), ol=True)
+            continue
+        A.poly([(dx0 + 4 * s, fy - h + 14 * s), (dx0 + (w - 20 * s) / n - 4 * s, fy - h + 14 * s), (dx0 + (w - 20 * s) / n - 4 * s, fy - 20 * s), (dx0 + 4 * s, fy - 20 * s)], tuple(min(1, v * 1.06) for v in c))
+        A.limb([(dx0 + (w - 20 * s) / n - 22 * s, fy - h + 40 * s), (dx0 + (w - 20 * s) / n - 22 * s, fy - h + 90 * s)], 6 * s, H("#d9dde3"))
+    _box(A, x - w / 2 - 10 * s, fy - h - 22 * s, x + w / 2 + 10 * s, fy - h, H(top), top=14 * s)
+    if sink:
+        sx = x - w / 4
+        A.ell(sx, fy - h - 26 * s, 70 * s, 10 * s, H("#cfd8df"))
+        A.limb([(sx + 40 * s, fy - h - 30 * s), (sx + 40 * s, fy - h - 90 * s), (sx + 10 * s, fy - h - 90 * s), (sx + 10 * s, fy - h - 74 * s)], 10 * s, H("#9aa0aa"))
+    if hob:
+        hx = x + w / 2 - (w - 20 * s) / n / 2 - 10 * s
+        for dx in (-34, 34):
+            A.ell(hx + dx * s, fy - h - 30 * s, 26 * s, 7 * s, H("#22232b"))
+        A.poly([(hx - 70 * s, fy - h - 100 * s), (hx + 10 * s, fy - h - 100 * s), (hx + 10 * s, fy - h - 40 * s), (hx - 70 * s, fy - h - 40 * s)], H("#c0392b"))   # pan
+        A.limb([(hx + 10 * s, fy - h - 80 * s), (hx + 70 * s, fy - h - 86 * s)], 8 * s, H("#22232b"))
+
+def plant(ctx, x, fy, s=1.0, pot="#e2734a", kind="leafy"):
+    A = _A(ctx); g = H("#2f9e5a")
+    if kind == "tall":
+        A.limb([(x, fy - 80 * s), (x, fy - 300 * s)], 10 * s, H("#6b4a2e"))
+        for k, (dx, dy) in enumerate(((-60, -300), (50, -280), (-40, -230), (60, -210), (0, -340))):
+            A.ell(x + dx * s, fy + dy * s, 52 * s, 30 * s, g if k % 2 else dark(g, 0.85))
+    else:
+        for k, a in enumerate((-60, -30, 0, 30, 60)):
+            r = math.radians(a); L = 130 * s
+            A.poly([(x, fy - 80 * s), (x + math.sin(r) * L - 22 * s, fy - 80 * s - math.cos(r) * L), (x + math.sin(r) * L * 1.1, fy - 80 * s - math.cos(r) * L * 1.15),
+                    (x + math.sin(r) * L + 22 * s, fy - 80 * s - math.cos(r) * L)], g if k % 2 else dark(g, 0.85), smooth=True)
+    A.poly([(x - 56 * s, fy - 90 * s), (x + 56 * s, fy - 90 * s), (x + 42 * s, fy), (x - 42 * s, fy)], H(pot))
+    A.poly([(x - 62 * s, fy - 104 * s), (x + 62 * s, fy - 104 * s), (x + 62 * s, fy - 84 * s), (x - 62 * s, fy - 84 * s)], dark(H(pot), 0.9))
+
+def picture(ctx, x, y, s=1.0, kind="landscape", frame="#b07a45", w=170, h=130):
+    """kind: landscape | portrait | poster (text) | family. x, y = centre."""
+    A = _A(ctx); w *= s; h *= s
+    A.poly([(x - w / 2, y - h / 2), (x + w / 2, y - h / 2), (x + w / 2, y + h / 2), (x - w / 2, y + h / 2)], H(frame))
+    ix0, iy0, ix1, iy1 = x - w / 2 + 12 * s, y - h / 2 + 12 * s, x + w / 2 - 12 * s, y + h / 2 - 12 * s
+    ctx.save(); ctx.rectangle(ix0, iy0, ix1 - ix0, iy1 - iy0); ctx.clip()
+    if kind == "landscape":
+        ctx.set_source_rgb(*H("#9fd8ff")); ctx.paint(); ctx.set_source_rgb(*H("#5fc46a")); ctx.arc(x - 20 * s, iy1 + 30 * s, 90 * s, 0, 6.3); ctx.fill()
+        ctx.set_source_rgb(*H("#3fa35a")); ctx.arc(x + 50 * s, iy1 + 40 * s, 80 * s, 0, 6.3); ctx.fill(); ctx.set_source_rgb(*H("#ffd23f")); ctx.arc(ix1 - 24 * s, iy0 + 22 * s, 12 * s, 0, 6.3); ctx.fill()
+    elif kind == "family":
+        ctx.set_source_rgb(*H("#ffe9b0")); ctx.paint()
+        for k, (dx, r, cc) in enumerate(((-40, 20, "#e85d8a"), (0, 22, "#3f8f5a"), (36, 15, "#ff7a1a"))):
+            ctx.set_source_rgb(*H("#f2c6a0")); ctx.arc(x + dx * s, y - 8 * s, r * 0.6 * s, 0, 6.3); ctx.fill()
+            ctx.set_source_rgb(*H(cc)); ctx.arc(x + dx * s, y + 30 * s, r * s, 0, 6.3); ctx.fill()
+    elif kind == "poster":
+        ctx.set_source_rgb(*H("#7b5cff")); ctx.paint()
+        ctx.set_source_rgb(*H("#ffd23f")); ctx.move_to(x, iy0 + 10 * s); ctx.line_to(ix1 - 10 * s, iy1 - 10 * s); ctx.line_to(ix0 + 10 * s, iy1 - 10 * s); ctx.fill()
+    else:
+        ctx.set_source_rgb(*H("#bfe6ff")); ctx.paint()
+    ctx.restore()
+
+def wall_clock(ctx, x, y, s=1.0, hour=3, minute=0, col="#ffffff"):
+    A = _A(ctx); r = 54 * s
+    A.ell(x, y, r, r, H(col))
+    ctx.set_source_rgb(*OLC)
+    for k in range(12):
+        a = math.radians(k * 30); ctx.arc(x + math.sin(a) * r * 0.8, y - math.cos(a) * r * 0.8, 3 * s, 0, 6.3); ctx.fill()
+    for ang, L, wdt in ((math.radians((hour % 12) * 30 + minute * 0.5), r * 0.5, 7 * s), (math.radians(minute * 6), r * 0.75, 5 * s)):
+        ctx.set_line_width(wdt); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.move_to(x, y); ctx.line_to(x + math.sin(ang) * L, y - math.cos(ang) * L); ctx.stroke()
+    ctx.arc(x, y, 6 * s, 0, 6.3); ctx.fill()
+
+def mirror(ctx, x, y, s=1.0, frame="#f2c94c", w=150, h=230):
+    A = _A(ctx); w *= s; h *= s
+    A.ell(x, y, w / 2, h / 2, H(frame)); A.ell(x, y, w / 2 - 14 * s, h / 2 - 14 * s, H("#cfeaf7"))
+    ctx.set_source_rgba(1, 1, 1, 0.7); ctx.set_line_width(10 * s); ctx.move_to(x - w * 0.2, y - h * 0.1); ctx.line_to(x - w * 0.02, y - h * 0.3); ctx.stroke(); ctx.new_path()
+
+def bath_toilet(ctx, x, fy, s=1.0):
+    A = _A(ctx)
+    _box(A, x - 330 * s, fy - 150 * s, x - 30 * s, fy, H("#ffffff"), top=16 * s)                      # bath
+    A.limb([(x - 300 * s, fy - 166 * s), (x - 300 * s, fy - 230 * s), (x - 260 * s, fy - 230 * s)], 10 * s, H("#9aa0aa"))
+    A.ell(x + 110 * s, fy - 20 * s, 60 * s, 20 * s, H("#ffffff"))                                       # toilet
+    A.poly([(x + 60 * s, fy - 120 * s), (x + 160 * s, fy - 120 * s), (x + 140 * s, fy - 20 * s), (x + 80 * s, fy - 20 * s)], H("#ffffff"))
+    A.poly([(x + 50 * s, fy - 220 * s), (x + 170 * s, fy - 220 * s), (x + 170 * s, fy - 140 * s), (x + 50 * s, fy - 140 * s)], H("#ffffff"))
+    A.ell(x + 110 * s, fy - 128 * s, 66 * s, 14 * s, H("#ffffff"))
+
+ROOM_STUFF = [
+    ("TV: on / off", lambda c, x, y: (tv(c, x - 80, y, 0.4, "on", stand=False), tv(c, x + 80, y, 0.4, "off", stand=False), _box(_A(c), x - 180, y - 12, x + 180, y, H("#3a3f4a")))),
+    ("TV static (scary)", lambda c, x, y: tv(c, x, y, 0.55, "static")),
+    ("Floor lamp + ceiling light", lambda c, x, y: (floor_lamp(c, x - 110, y, 0.75), ceiling_light(c, x + 90, y - 400, 0.7))),
+    ("Fridge: closed / open", lambda c, x, y: (fridge(c, x - 90, y, 0.6), fridge(c, x + 110, y, 0.6, open_door=True))),
+    ("Kitchen: sink + hob + oven", lambda c, x, y: kitchen_unit(c, x, y, 0.72)),
+    ("Plants", lambda c, x, y: (plant(c, x - 90, y, 0.8), plant(c, x + 90, y, 0.8, "#3fa7ff", "tall"))),
+    ("Pictures + clock", lambda c, x, y: (picture(c, x - 110, y - 260, 0.8), picture(c, x + 30, y - 280, 0.7, "family"), picture(c, x + 30, y - 130, 0.6, "poster", "#22232b"), wall_clock(c, x - 110, y - 110, 0.9, 3, 0))),
+    ("Mirror", lambda c, x, y: mirror(c, x, y - 200, 0.9)),
+    ("Bathroom: bath + toilet", lambda c, x, y: bath_toilet(c, x + 50, y, 0.62)),
+]
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "stuff":
+    cols, cw, ch = 5, 400, 470
+    rows = (len(ROOM_STUFF) + cols - 1) // cols
+    out = cairo.ImageSurface(cairo.FORMAT_RGB24, cols * cw, rows * ch); c = cairo.Context(out); c.set_source_rgb(1, 1, 1); c.paint()
+    for i, (lab, fn) in enumerate(ROOM_STUFF):
+        r, k = divmod(i, cols); x0, y0 = k * cw, r * ch
+        c.save(); c.rectangle(x0 + 4, y0 + 44, cw - 8, ch - 48); c.clip()
+        wall(c, x0, y0 + 44, x0 + cw, y0 + ch - 70, "paint", "#f3e3c8"); floor(c, x0, y0 + ch - 70, x0 + cw, y0 + ch, "wood")
+        fn(c, x0 + cw / 2, y0 + ch - 60); c.restore()
+        c.set_source_rgb(0.1, 0.1, 0.15); c.select_font_face("Poppins", 0, 1); c.set_font_size(22)
+        e = c.text_extents(lab); c.move_to(x0 + cw / 2 - e[2] / 2, y0 + 32); c.show_text(lab)
+    out.write_to_png("/home/claude/Set Pieces 3 - Room Stuff.png")
