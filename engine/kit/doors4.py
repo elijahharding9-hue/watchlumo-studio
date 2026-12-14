@@ -220,15 +220,16 @@ def d4c(c, L, t, k):      # "After that, life gets amazing."
 
 def d6b(c, L, t, k):      # "Even school's easy now."
     loc(c, "bedroom", t)
-    P.bed(c, 420, 1760, 1.5)
-    x, fy = 470, 1500
-    L.append(lambda cc: actor(cc, "kid", ME, x, fy, 0.95, [(0, dict(exp="smug", pose=dict(legs="sit")))], t))
+    x, fy = 400, 1870
+    a1, a2 = _reach("kid", ME, x, fy, 1.0, (680, 1330), "front")
+    L.append(lambda cc: (shadow(cc, x, fy, 150), actor(cc, "kid", ME, x, fy, 1.0, [(0, dict(exp="smug", pose=dict(R=(a1, a2, False))))], t)))
     def clock(cc):
         A = Art(cc, 7, OLC)
+        P.drawers(cc, 825, 1640, 1.0, n=2, w=300, h=260)
         A.shape(lambda q: rrect(q, 690, 1230, 960, 1360, 26), H_("#2b2b3a"))
         outline_text(cc, "8:59", 825, 1300, 90, "#ff4d4d", 6)
         A.poly([(720, 1360), (930, 1360), (930, 1380), (720, 1380)], H_("#555a66"))
-        P.drawers(cc, 825, 1640, 1.0, n=2, w=300, h=260)
+        pass
     L.append(clock)
     return "SCHOOL'S EASY NOW", "EASY"
 
