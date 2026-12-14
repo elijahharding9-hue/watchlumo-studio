@@ -144,7 +144,7 @@ FURNITURE = [
     ("Drawers + lamp", lambda c, x, y: drawers(c, x, y, 0.9, lamp=True)),
 ]
 
-if __name__ == "__main__":
+if __name__ == "__main__" and len(sys.argv) == 1:
     cols, cw, ch = 5, 460, 470
     rows = (len(FURNITURE) + cols - 1) // cols
     out = cairo.ImageSurface(cairo.FORMAT_RGB24, cols * cw, rows * ch); c = cairo.Context(out); c.set_source_rgb(1, 1, 1); c.paint()
@@ -157,3 +157,166 @@ if __name__ == "__main__":
         c.set_source_rgb(0.1, 0.1, 0.15); c.select_font_face("Poppins", 0, 1); c.set_font_size(24)
         e = c.text_extents(lab); c.move_to(x0 + cw / 2 - e[2] / 2, y0 + 32); c.show_text(lab)
     out.write_to_png("/home/claude/Set Pieces 1 - Furniture.png")
+
+# ======================= Step 2: room parts =======================
+def wall(ctx, x0, y0, x1, y1, style="paint", col="#f3e3c8", col2=None):
+    """Fills a wall area. style: paint | stripes | brick | tiles | panels."""
+    c = H(col); c2 = H(col2) if col2 else dark(c, 0.9)
+    ctx.save(); ctx.rectangle(x0, y0, x1 - x0, y1 - y0); ctx.clip()
+    ctx.set_source_rgb(*c); ctx.paint()
+    ctx.set_source_rgb(*c2)
+    if style == "stripes":
+        k = x0
+        while k < x1: ctx.rectangle(k, y0, 26, y1 - y0); k += 64
+        ctx.fill()
+    elif style == "brick":
+        ctx.set_source_rgb(*dark(c, 0.78)); ctx.set_line_width(4); r = 0; y = y0
+        while y < y1:
+            ctx.move_to(x0, y); ctx.line_to(x1, y)
+            k = x0 - (40 if r % 2 else 0)
+            while k < x1: ctx.move_to(k, y); ctx.line_to(k, y + 40); k += 80
+            y += 40; r += 1
+        ctx.stroke()
+    elif style == "tiles":
+        ctx.set_source_rgb(*dark(c, 0.82)); ctx.set_line_width(3)
+        k = x0
+        while k < x1: ctx.move_to(k, y0); ctx.line_to(k, y1); k += 50
+        k = y0
+        while k < y1: ctx.move_to(x0, k); ctx.line_to(x1, k); k += 50
+        ctx.stroke()
+    elif style == "panels":
+        A = _A(ctx); A.ol = 4
+        mid = y0 + (y1 - y0) * 0.55
+        ctx.set_source_rgb(*c2); ctx.rectangle(x0, mid, x1 - x0, y1 - mid); ctx.fill()
+        k = x0 + 20
+        while k < x1 - 60:
+            A.poly([(k, mid + 20), (k + 90, mid + 20), (k + 90, y1 - 20), (k, y1 - 20)], dark(c2, 0.95)); k += 120
+        A.poly([(x0, mid - 8), (x1, mid - 8), (x1, mid + 6), (x0, mid + 6)], H("#ffffff"))
+    ctx.restore()
+
+def floor(ctx, x0, y0, x1, y1, style="wood", col="#c9a77c"):
+    """style: wood | carpet | tiles | lino."""
+    c = H(col); ctx.save(); ctx.rectangle(x0, y0, x1 - x0, y1 - y0); ctx.clip(); ctx.set_source_rgb(*c); ctx.paint()
+    if style == "wood":
+        ctx.set_source_rgb(*dark(c, 0.85)); ctx.set_line_width(3); y = y0 + 22; r = 0
+        while y < y1:
+            ctx.move_to(x0, y); ctx.line_to(x1, y)
+            k = x0 + (r % 3) * 70
+            while k < x1: ctx.move_to(k, y - 22); ctx.line_to(k, y); k += 210
+            y += 22; r += 1
+        ctx.stroke()
+    elif style == "tiles":
+        ctx.set_source_rgb(*dark(c, 0.8))
+        sz = 50; r = 0; y = y0
+        while y < y1:
+            k = x0 + (sz if r % 2 else 0)
+            while k < x1: ctx.rectangle(k, y, sz, sz); k += 2 * sz
+            y += sz; r += 1
+        ctx.fill()
+    elif style == "carpet":
+        A = _A(ctx); A.ell((x0 + x1) / 2, (y0 + y1) / 2 + 6, (x1 - x0) * 0.32, (y1 - y0) * 0.36, H("#e85d8a"))
+        A.ell((x0 + x1) / 2, (y0 + y1) / 2 + 6, (x1 - x0) * 0.22, (y1 - y0) * 0.22, H("#ffd23f"), ol=False)
+    ctx.restore()
+    ctx.set_source_rgb(*H("#ffffff")); ctx.rectangle(x0, y0 - 14, x1 - x0, 14); ctx.fill()             # skirting board
+    ctx.set_source_rgb(*OLC); ctx.set_line_width(4); ctx.move_to(x0, y0 - 14); ctx.line_to(x1, y0 - 14); ctx.move_to(x0, y0); ctx.line_to(x1, y0); ctx.stroke(); ctx.new_path()
+
+def door(ctx, x, fy, s=1.0, col="#b07a45", state="closed", inside="#1b1a24"):
+    """state: closed | ajar | open. Open/ajar shows the dark room beyond (or `inside` colour)."""
+    A = _A(ctx); c = H(col); w, h = 190 * s, 400 * s
+    A.poly([(x - w / 2 - 16 * s, fy - h - 16 * s), (x + w / 2 + 16 * s, fy - h - 16 * s), (x + w / 2 + 16 * s, fy), (x - w / 2 - 16 * s, fy)], H("#ffffff"))   # frame
+    if state == "closed":
+        A.poly([(x - w / 2, fy - h), (x + w / 2, fy - h), (x + w / 2, fy), (x - w / 2, fy)], c)
+        for (a, b) in ((0.08, 0.45), (0.55, 0.92)):
+            A.poly([(x - w / 2 + 24 * s, fy - h + h * a), (x + w / 2 - 24 * s, fy - h + h * a), (x + w / 2 - 24 * s, fy - h + h * b), (x - w / 2 + 24 * s, fy - h + h * b)], dark(c, 0.9))
+        A.ell(x + w / 2 - 26 * s, fy - h * 0.5, 11 * s, 11 * s, H("#f2c94c"))
+    else:
+        A.poly([(x - w / 2, fy - h), (x + w / 2, fy - h), (x + w / 2, fy), (x - w / 2, fy)], H(inside))
+        sw = w * (0.55 if state == "ajar" else 0.2)                                                  # door swung toward us
+        A.poly([(x - w / 2, fy - h), (x - w / 2 + sw, fy - h - 24 * s), (x - w / 2 + sw, fy + 20 * s), (x - w / 2, fy)], c)
+        A.ell(x - w / 2 + sw - 16 * s, fy - h * 0.5, 9 * s, 11 * s, H("#f2c94c"))
+        if state == "ajar":   # a sliver of light on the floor
+            ctx.set_source_rgba(1, 0.95, 0.7, 0.5); ctx.move_to(x - w / 2 + sw, fy); ctx.line_to(x + w / 2, fy); ctx.line_to(x + w / 2 + 60 * s, fy + 40 * s); ctx.line_to(x - w / 2 + sw + 30 * s, fy + 40 * s); ctx.fill()
+
+def window(ctx, x, y, s=1.0, time="day", curtains="#e85d8a", open_curtains=True, frame="#ffffff"):
+    """x, y = centre of the window. time: day | sunset | night."""
+    A = _A(ctx); w, h = 230 * s, 200 * s
+    sky = {"day": ("#7fd3ff", "#bfe9ff"), "sunset": ("#ff9a5c", "#ffd27a"), "night": ("#1b2347", "#2c3a6e")}[time]
+    A.poly([(x - w / 2, y - h / 2), (x + w / 2, y - h / 2), (x + w / 2, y + h / 2), (x - w / 2, y + h / 2)], H(sky[0]))
+    ctx.save(); ctx.rectangle(x - w / 2, y - h / 2, w, h); ctx.clip()
+    ctx.set_source_rgb(*H(sky[1])); ctx.rectangle(x - w / 2, y + h * 0.1, w, h); ctx.fill()
+    if time == "day":
+        for cx_, cy_ in ((x - 40 * s, y - 40 * s), (x + 10 * s, y - 50 * s)):
+            ctx.set_source_rgb(1, 1, 1); ctx.arc(cx_, cy_, 26 * s, 0, 6.3); ctx.fill()
+        ctx.set_source_rgb(*H("#ffd23f")); ctx.arc(x + 70 * s, y - 50 * s, 22 * s, 0, 6.3); ctx.fill()
+    elif time == "sunset":
+        ctx.set_source_rgb(*H("#ff5c3a")); ctx.arc(x + 20 * s, y + 40 * s, 40 * s, 0, 6.3); ctx.fill()
+    else:
+        ctx.set_source_rgb(*H("#f4f0d0")); ctx.arc(x + 60 * s, y - 50 * s, 24 * s, 0, 6.3); ctx.fill()
+        ctx.set_source_rgb(*H(sky[0])); ctx.arc(x + 72 * s, y - 58 * s, 22 * s, 0, 6.3); ctx.fill()
+        ctx.set_source_rgb(1, 1, 1)
+        for sx, sy in ((-80, -60), (-30, -20), (10, -70), (-60, 20), (40, 0)):
+            ctx.arc(x + sx * s, y + sy * s, 3 * s, 0, 6.3); ctx.fill()
+    # rooftops silhouette in the distance
+    ctx.set_source_rgb(*dark(H(sky[1]), 0.7)); ctx.rectangle(x - w / 2, y + h * 0.3, w, h); ctx.fill()
+    ctx.restore()
+    fr = H(frame)
+    for (ax, ay, bx, by) in ((x - 6 * s, y - h / 2, x + 6 * s, y + h / 2), (x - w / 2, y - 6 * s, x + w / 2, y + 6 * s)):
+        A.poly([(ax, ay), (bx, ay), (bx, by), (ax, by)], fr)
+    ctx.set_source_rgb(*OLC); ctx.set_line_width(14 * s); ctx.rectangle(x - w / 2, y - h / 2, w, h); ctx.stroke()
+    ctx.set_source_rgb(*fr); ctx.set_line_width(8 * s); ctx.rectangle(x - w / 2, y - h / 2, w, h); ctx.stroke(); ctx.new_path()
+    A.poly([(x - w / 2 - 20 * s, y + h / 2 + 4 * s), (x + w / 2 + 20 * s, y + h / 2 + 4 * s), (x + w / 2 + 20 * s, y + h / 2 + 20 * s), (x - w / 2 - 20 * s, y + h / 2 + 20 * s)], fr)   # sill
+    if curtains:
+        cc = H(curtains); A.limb([(x - w / 2 - 40 * s, y - h / 2 - 22 * s), (x + w / 2 + 40 * s, y - h / 2 - 22 * s)], 8 * s, H("#555a66"))
+        if open_curtains:
+            for sg in (-1, 1):
+                ex = x + sg * (w / 2 + 6 * s)
+                A.poly([(ex - 34 * s, y - h / 2 - 22 * s), (ex + 34 * s, y - h / 2 - 22 * s), (ex + sg * 10 * s + 26 * s, y + h / 2 + 30 * s), (ex + sg * 10 * s - 26 * s, y + h / 2 + 30 * s)], cc, smooth=False)
+        else:
+            A.poly([(x - w / 2 - 30 * s, y - h / 2 - 22 * s), (x + w / 2 + 30 * s, y - h / 2 - 22 * s), (x + w / 2 + 30 * s, y + h / 2 + 30 * s), (x - w / 2 - 30 * s, y + h / 2 + 30 * s)], cc)
+            ctx.set_source_rgb(*OLC); ctx.set_line_width(4); ctx.move_to(x, y - h / 2 - 22 * s); ctx.line_to(x, y + h / 2 + 30 * s); ctx.stroke(); ctx.new_path()
+
+def stairs(ctx, x, fy, s=1.0, col="#c9a77c", steps=8, up="right", carpet="#c0392b"):
+    """Side-on staircase going up to the right (or left), with a banister."""
+    A = _A(ctx); c = H(col); d = 1 if up == "right" else -1; sw, sh = 54 * s, 46 * s
+    pts = [(x, fy)]
+    for k in range(steps):
+        px, py = pts[-1]; pts += [(px, py - sh), (px + d * sw, py - sh)]
+    pts += [(pts[-1][0], fy)]
+    A.poly(pts, dark(c, 0.85))
+    for k in range(steps):
+        tx = x + d * k * sw; ty = fy - (k + 1) * sh
+        A.poly([(tx, ty), (tx + d * sw, ty), (tx + d * sw, ty + 10 * s), (tx, ty + 10 * s)], c)
+        if carpet:
+            A.poly([(tx, ty - 2), (tx + d * sw * 0.9, ty - 2), (tx + d * sw * 0.9, ty + sh * 0.5), (tx, ty + sh * 0.5)], H(carpet), ol=False)
+    for k in range(steps + 1):   # spindles
+        bx = x + d * (k * sw + sw * 0.5); by = fy - k * sh - sh * 0.2
+        A.limb([(bx, by - 10 * s), (bx, by - 130 * s)], 6 * s, H("#ffffff"))
+    A.limb([(x + d * sw * 0.5, fy - 140 * s - sh * 0.2), (x + d * (steps * sw + sw * 0.5), fy - steps * sh - 140 * s - sh * 0.2)], 14 * s, H("#8a5a2b"))
+    A.ell(x + d * sw * 0.5, fy - 144 * s, 14 * s, 14 * s, H("#8a5a2b"))
+
+def light_switch(ctx, x, y, s=1.0, on=True):
+    A = _A(ctx); A.ol = 4
+    A.poly([(x - 18 * s, y - 26 * s), (x + 18 * s, y - 26 * s), (x + 18 * s, y + 26 * s), (x - 18 * s, y + 26 * s)], H("#ffffff"))
+    A.poly([(x - 6 * s, y - (14 if on else 0) * s), (x + 6 * s, y - (14 if on else 0) * s), (x + 6 * s, y + (0 if on else 14) * s), (x - 6 * s, y + (0 if on else 14) * s)], H("#d9dde3"))
+
+ROOM_PARTS = [
+    ("Walls: paint / stripes", lambda c, x0, y0, x1, y1: (wall(c, x0, y0, (x0 + x1) / 2, y1, "paint", "#bfe6ff"), wall(c, (x0 + x1) / 2, y0, x1, y1, "stripes", "#ffe9b0", "#ffd27a"))),
+    ("Walls: brick / tiles", lambda c, x0, y0, x1, y1: (wall(c, x0, y0, (x0 + x1) / 2, y1, "brick", "#d9845a"), wall(c, (x0 + x1) / 2, y0, x1, y1, "tiles", "#e9f4f2"))),
+    ("Wall: panels", lambda c, x0, y0, x1, y1: wall(c, x0, y0, x1, y1, "panels", "#d6ecd2", "#7fb38a")),
+    ("Floors: wood / tiles / rug", lambda c, x0, y0, x1, y1: (wall(c, x0, y0, x1, y1 - 140, "paint", "#f3e3c8"), floor(c, x0, y1 - 140, x0 + (x1 - x0) / 3, y1, "wood"),
+                                                              floor(c, x0 + (x1 - x0) / 3, y1 - 140, x0 + 2 * (x1 - x0) / 3, y1, "tiles", "#e9e4da"), floor(c, x0 + 2 * (x1 - x0) / 3, y1 - 140, x1, y1, "carpet", "#7fb2e5"))),
+    ("Door: closed / ajar / open", lambda c, x0, y0, x1, y1: (wall(c, x0, y0, x1, y1, "paint", "#f3e3c8"), door(c, x0 + 80, y1 - 20, 0.55), door(c, x0 + 230, y1 - 20, 0.55, state="ajar"), door(c, x0 + 380, y1 - 20, 0.55, col="#7fb2e5", state="open"))),
+    ("Windows: day / sunset / night", lambda c, x0, y0, x1, y1: (wall(c, x0, y0, x1, y1, "paint", "#f3e3c8"), window(c, x0 + 78, y0 + 190, 0.4), window(c, x0 + 226, y0 + 190, 0.4, "sunset", "#2bb5a5"), window(c, x0 + 374, y0 + 190, 0.4, "night", "#3f4a8a"))),
+    ("Stairs + switch", lambda c, x0, y0, x1, y1: (wall(c, x0, y0, x1, y1, "stripes", "#f3e3c8", "#ead6b4"), floor(c, x0, y1 - 50, x1, y1, "wood"), stairs(c, x0 + 60, y1 - 50, 0.85), light_switch(c, x0 + 40, y0 + 200))),
+]
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "room":
+    cols, cw, ch = 4, 460, 470
+    rows = (len(ROOM_PARTS) + cols - 1) // cols
+    out = cairo.ImageSurface(cairo.FORMAT_RGB24, cols * cw, rows * ch); c = cairo.Context(out); c.set_source_rgb(1, 1, 1); c.paint()
+    for i, (lab, fn) in enumerate(ROOM_PARTS):
+        r, k = divmod(i, cols); x0, y0 = k * cw + 4, r * ch + 44
+        c.save(); c.rectangle(x0, y0, cw - 8, ch - 48); c.clip(); fn(c, x0, y0, x0 + cw - 8, y0 + ch - 48); c.restore()
+        c.set_source_rgb(0.1, 0.1, 0.15); c.select_font_face("Poppins", 0, 1); c.set_font_size(24)
+        e = c.text_extents(lab); c.move_to(k * cw + cw / 2 - e[2] / 2, r * ch + 32); c.show_text(lab)
+    out.write_to_png("/home/claude/Set Pieces 2 - Room Parts.png")
