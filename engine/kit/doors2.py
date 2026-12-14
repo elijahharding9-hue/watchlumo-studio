@@ -196,7 +196,30 @@ def s12(c, L, t, k):
     L.append(card)
     return None, None
 
-BOARD = [("1", s1a, "Behind him: door opens, flicking between places"),
+
+def space(cc, tt):
+    from locations import grad
+    grad(cc, 0, H, "#0b0f2a", "#241a4a"); rnd = random.Random(2)
+    for i in range(150): cc.arc(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(2, 6), 0, 6.3); cc.set_source_rgba(1, 1, 1, rnd.uniform(0.5, 1)); cc.fill()
+    A = Art(cc, 10, OLC); A.ell(700, 800, 300, 300, H_("#ff8a1e")); A.ell(620, 720, 80, 50, H_("#ffb04a"), ol=False)
+    cc.save(); cc.translate(700, 800); cc.scale(1, 0.25); cc.set_line_width(40); cc.set_source_rgb(*H_("#ffd23f")); cc.arc(0, 0, 480, 0, 6.3); cc.stroke(); cc.restore()
+
+def s1b(c, L, t, k):
+    safe_zoom(c, 1.15, 540, 1300)
+    c.set_source_rgb(*H_("#8fd3ff")); c.paint(); P.house(c, 540, 1300, 1.8, "#7b5cff"); P.road(c, 0, W, 1300, 1.6)
+    P.car(c, 540, 1700, 2.6, "#e23b3b")
+    portal_door(c, 470, 1640, 0.3, japan, 1.0, col="#e23b3b", t=t)
+    front(L, 860, 1880, 0.95, t, "shocked", dict(L=(130, 175, False), R=(130, 175, False)), key_t=t - k * 1.0, jump=80)
+    return "CAR DOOR? JAPAN", "JAPAN"
+
+def s1c(c, L, t, k):
+    loc(c, "kitchen", t); floor_ao(c, GY)
+    portal_door(c, 420, 1500, 0.4, space, 1.0, col="#2bb5a5", t=t)
+    front(L, 760, 1860, 0.95, t, "shocked", dict(L=(95, 90, False)))
+    L.append(lambda cc: react(cc, 760, 1100, "!", 0.5))
+    return "CUPBOARD? SPACE", "SPACE"
+
+BOARD = [("1a", s1a, "Behind him: hallway door opens, flicking between places"), ("1b", s1b, "Front: car door opens onto Japan, he jumps back"), ("1c", s1c, "Front: kitchen cupboard opens onto SPACE"),
          ("2a", s2a, "Behind: bedroom door opens onto a beach"), ("2b", s2b, "Side: he walks out onto the sand"), ("2c", s2c, "Front: jumps for joy in Hawaii"),
          ("3a", s3a, "Side: walks out of the bathroom into snow"), ("3b", s3b, "Close-up: shivering, freezing"),
          ("4a", s4a, "Behind: walks back through the door"), ("4b", s4b, "Front: back home, smug, x2 = HOME"),

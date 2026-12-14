@@ -160,6 +160,16 @@ def side_head(ctx, A, hx, hy, st, exp="idle"):
     elif exp == "shocked":
         big_eye(0.3); brow(*((-8, -10) if st.get("lashes") else (-20, -22)))
         A.ell(hx + hr * 0.66, hy + hr * 0.56, hr * 0.12, hr * 0.17, MOUTH)
+    elif exp == "tired":     # heavy half-shut lid + small yawn
+        A.ell(ex, ey + er * 0.3, er * 0.65, er * 0.75, INKF, ol=False)
+        A.poly([(ex - er * 1.1, ey + er * 0.15), (ex + er * 1.1, ey + er * 0.1), (ex + er * 1.1, ey - er * 2), (ex - er * 1.1, ey - er * 2)], sk, ol=False)
+        stroke(lambda: (ctx.move_to(ex - er * 1.0, ey + er * 0.15), ctx.curve_to(ex - er * 0.3, ey + er * 0.35, ex + er * 0.4, ey + er * 0.3, ex + er * 1.0, ey + er * 0.1)), 6, INKF)
+        brow(-6, 10)
+        A.ell(hx + hr * 0.7, hy + hr * 0.58, hr * 0.11, hr * 0.15, MOUTH)
+    elif exp == "unsure":
+        A.ell(ex, ey, er * 0.7, er, INKF, ol=False); A.ell(ex + er * 0.25, ey - er * 0.35, er * 0.2, er * 0.2, (1, 1, 1), ol=False)
+        brow(-10, 6)
+        stroke(lambda: (ctx.move_to(hx + hr * 0.58, hy + hr * 0.56), ctx.line_to(hx + hr * 0.86, hy + hr * 0.5)))
     elif exp == "sad":
         A.ell(ex, ey + er * 0.2, er * 0.85, er * 1.1, INKF, ol=False)
         fx_, bx_ = ex + er * 1.1, ex - er * 1.1        # front (inner) lid end higher, back end droops
