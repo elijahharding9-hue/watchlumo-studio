@@ -357,10 +357,6 @@ def beach_hut(c, x, gy, s=1.0, open_k=0.0, t=0.0):
     c.set_source_rgb(*OLC); c.set_line_width(7); c.rectangle(-140, -580, 280, 580); c.stroke()
     c.restore()
     if open_k > 0:
-        for i in range(22):
-            ph = (t * 0.8 + i / 22) % 1
-            sx = x + s * (-140 + 280 * (1 - open_k) + 20) + 520 * ph; sy = gy - s * 520 + s * 480 * ((i * 37) % 100) / 100
-            c.arc(sx, sy + 40 * math.sin(i + t * 3), 9 + (i % 3) * 5, 0, 6.3); c.set_source_rgba(1, 1, 1, 0.95 * (1 - ph * 0.7)); c.fill()
         soft_light(c, x + s * 80, gy - s * 300, 420 * s, (0.7, 0.85, 1.0), 0.5)
 
 def d3a_v3(c, L, t, k):   # "So the next morning, you try the bathroom door..." (still in Hawaii!)
@@ -369,9 +365,9 @@ def d3a_v3(c, L, t, k):   # "So the next morning, you try the bathroom door..." 
     beach_hut(c, 640, 1560, 1.0, open_k=0.35, t=t)
     def kid_(cc):
         shadow(cc, 360, 1840, 140)
-        actor(cc, "kid", SWIM, 360, 1840, 0.95, [(0, dict(exp="shocked", view="3q", pose=dict(R=(95, 90, False))))], t)
+        actor(cc, "kid", SWIM, 330, 1840, 0.95, [(0, dict(exp="shocked", view="front", pose=dict(R=(95, 90, False))))], t)
     L.append(kid_)
-    L.append(lambda cc: react(cc, 380, 1060, "!", 0.5))
+    L.append(lambda cc: react(cc, 330, 1050, "!", 0.5))
     return "THE NEXT MORNING...", "MORNING..."
 
 BOARD = [
