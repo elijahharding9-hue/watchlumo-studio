@@ -339,7 +339,7 @@ RULE: "What if you had [power]" at ~40s with an arguable ending question is the 
 
 ## LOCKED PLAN (owner, 14 Dec 2026) - NO MORE SWITCHING
 Owner was losing hope because we kept swapping topics/formats. Locked:
-- ONE format: "What if you..." fantasy story (~40s): weird power/rule -> clever use -> it gets huge -> twist -> question for the comments. Models: Bro ($1 per name), Everything You Draw Comes Alive.
+- ONE format: CRAZY "What if you..." fantasy story (owner: "just do crazy what if and keep it at that") (~40s): weird power/rule -> clever use -> it gets huge -> twist -> question for the comments. Models: Bro ($1 per name), Everything You Draw Comes Alive.
 - ONE style: the kit (engine/kit) exactly as in bro.py / drawreal.py. No redesigns. Quiet whooshes (0.10).
 - ONE rule: make 20 of these before judging. Then double down on whichever "what if" types win (swipe score, subs).
 - Do NOT pitch new formats (facts, scary, A/B, POV comedy, survival) unless the owner asks.
