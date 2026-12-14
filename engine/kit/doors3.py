@@ -301,14 +301,14 @@ def d2a_v2(c, L, t, k):   # "You open your bedroom door..."
     return "YOU OPEN YOUR BEDROOM DOOR...", "DOOR..."
 
 
-SWIM = dict(ME, top=H_("#2bb5a5"), top2=H_("#2bb5a5"), outfit="tee", shorts=H_("#ff8a1e"), barefoot=True)
+SWIM = dict(ME, top=ME["skin"], top2=ME["skin"], outfit="bare", shorts=H_("#ff8a1e"), barefoot=True)
 def d2b_v2(c, L, t, k):   # "...suddenly you're in Hawaii, standing on a surfboard, riding a massive wave"
     big_wave(c, t)
     bx, by = 600 + 30 * math.sin(t * 2), 1250 + 30 * math.sin(t * 2.6)
     tilt = 0.08 * math.sin(t * 2.2)
     L.append(lambda cc: surfboard(cc, bx, by + 6, 1.1, -0.12 + tilt))
     L.append(lambda cc: (cc.save(), cc.translate(bx, by), cc.rotate(tilt), cc.translate(-bx, -by),
-                         actor(cc, "kid", SWIM, bx, by, 0.9, [(0, dict(exp="happy", pose=dict(L=(95, 20, False), R=(95, 20, False), legs="crouch")))], t), cc.restore()))
+                         actor(cc, "kid", SWIM, bx, by, 0.9, [(0, dict(exp="happy", pose=dict(L=(78, 95, False), R=(78, 95, False), legs="surf")))], t), cc.restore()))
     def spray(cc):
         rnd = random.Random(int(t * 12))
         for i in range(36):

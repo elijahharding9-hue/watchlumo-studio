@@ -127,7 +127,12 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
     if shorts:
         pants = st["skin"]
         if st.get("barefoot"): shoe, sole = st["skin"], dark(st["skin"], 0.85)
-    if legs in ("sit", "crouch"):
+    if legs == "surf":
+        drop = st["leg"] * 0.22; hy_ = hipL[1] + drop
+        for sg, col in ((1, dark(pants, 0.88)), (-1, pants)):
+            kn = (cx + sg * 62, hy_ + (g - hy_) * 0.48)
+            A.limb([(cx + sg * 30, hy_), kn, (cx + sg * 70, g - 18)], lw * 1.05, col)
+    elif legs in ("sit", "crouch"):
         # front view, knees bent: hips drop; thighs come toward the camera (short), shins go down to the feet
         drop = st["leg"] * (0.42 if legs == "sit" else 0.55)
         hy_ = hipL[1] + drop
@@ -161,10 +166,14 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
             for sg in (1, -1):
                 kn = (cx + sg * 92, hy_ - 30)
                 A.limb([(cx + sg * 30, hy_), (cx + sg * 30 + (kn[0] - cx - sg * 30) * 0.7, hy_ + (kn[1] - hy_) * 0.7)], lw * 1.3, sc_)
+        elif legs == "surf":
+            hy_ = hipL[1] + drop
+            for sg in (1, -1):
+                A.limb([(cx + sg * 30, hy_ - 30), (cx + sg * 50, hy_ + (g - hy_) * 0.34)], lw * 1.3, sc_)
         elif legs not in ("sit", "kick"):
             for sg, (hx_, hy0) in ((1, hipR), (-1, hipL)):
                 A.limb([(cx + sg * 30, hy0), (cx + sg * 35, hy0 + (g - hy0) * 0.38)], lw * 1.28, sc_)
-        A.poly([(cx - 64, hipL[1] - 14), (cx + 64, hipR[1] - 14), (cx + 64, hipR[1] + 16 + (drop and 0)), (cx - 64, hipL[1] + 16)], sc_)
+        A.poly([(cx - 64, hipL[1] - 14 + drop), (cx + 64, hipR[1] - 14 + drop), (cx + 64, hipR[1] + 16 + drop), (cx - 64, hipL[1] + 16 + drop)], sc_)
     if back:   # seen from behind: heels, not toes
         for fx in (cx + 42, cx - 42):
             A.poly([(fx - 26, g - 34), (fx + 26, g - 34), (fx + 32, g - 6), (fx + 30, g + 4), (fx - 30, g + 4), (fx - 32, g - 6)], shoe, smooth=True)
@@ -259,6 +268,11 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
         A.poly([(cx - 26, bt + 1), (cx + 26, bt + 1), (cx + 14, bt + 16), (cx - 14, bt + 16)], sk, smooth=True)
         if st.get("necklace"):
             A.ell(cx, bt + 40, 9, 9, hexc(st["necklace"]))
+    elif outfit == "bare":   # no top (swimming): belly button + the shorts' waistband over the hips
+        A.ell(cx, bt + st["torso"] * 0.72, 5, 6, dark(sk, 0.7), ol=False)
+        if st.get("shorts"):
+            A.poly([(cx - 66, hipL[1] - 22), (cx + 66, hipR[1] - 22), (cx + 66, hipR[1] + 30), (cx - 66, hipL[1] + 30)], st["shorts"])
+            A.limb([(cx, hipL[1] - 20), (cx + 4, hipL[1] + 6)], 4, dark(st["shorts"], 0.75))
     elif outfit == "tee":
         A.poly([(cx - 30, bt + 1), (cx + 30, bt + 1), (cx + 18, bt + 22), (cx - 18, bt + 22)], sk, smooth=True)   # round neck
         if st.get("logo"):
