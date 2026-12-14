@@ -29,6 +29,13 @@ def big_wave(c, t=0):
     clouds(c, t, 230, 3, seed=5, speed=10)
     grad(c, 800, H, "#2a8fe0", "#145a9e")
     A = Art(c, 8, OLC)
+    # a Hawaiian island on the horizon with palm trees
+    A.shape(lambda cc: (cc.move_to(620, 805), cc.curve_to(700, 700, 820, 660, 900, 700), cc.curve_to(980, 650, 1060, 700, 1120, 805), cc.close_path()), H_("#3fa35a"))
+    A.shape(lambda cc: (cc.move_to(640, 805), cc.curve_to(800, 780, 1000, 780, 1120, 805), cc.close_path()), H_("#f2d99a"))
+    for (px, ph) in ((760, 1.0), (840, 1.25), (960, 0.9)):
+        A.limb([(px, 760), (px + 14, 760 - 110 * ph)], 9, H_("#8a5a2b"))
+        for a in (-2.6, -2.0, -1.2, -0.5):
+            A.limb([(px + 14, 760 - 110 * ph), (px + 14 + 60 * math.cos(a), 760 - 110 * ph + 40 * math.sin(a) + 20)], 12, H_("#2f9d4f"))
     sw = 20 * math.sin(t * 1.5)
     # the curling wave wall on the left
     A.shape(lambda cc: (cc.move_to(-50, H), cc.line_to(-50, 500), cc.curve_to(250 + sw, 380, 520 + sw, 520, 560 + sw, 760),
@@ -292,6 +299,22 @@ def d2a_v2(c, L, t, k):   # "You open your bedroom door..."
     backv(L, 640, 1880, 1.0, t, dict(R=(60, 50, False)))
     L[-1] = (lambda f: (lambda cc: (shadow(cc, 740, 1640, 130), actor(cc, "kid", PJ, 740, 1640, 0.88, [(0, dict(exp="idle", view="back", pose=dict(L=(112, 112, False), R=(8, 6, False))))], t))))(None)
     return "YOU OPEN YOUR BEDROOM DOOR...", "DOOR..."
+
+
+def d2b_v2(c, L, t, k):   # "...suddenly you're in Hawaii, standing on a surfboard, riding a massive wave"
+    big_wave(c, t)
+    bx, by = 600 + 30 * math.sin(t * 2), 1250 + 30 * math.sin(t * 2.6)
+    tilt = 0.08 * math.sin(t * 2.2)
+    L.append(lambda cc: surfboard(cc, bx, by + 6, 1.1, -0.12 + tilt))
+    L.append(lambda cc: (cc.save(), cc.translate(bx, by), cc.rotate(tilt), cc.translate(-bx, -by),
+                         actor(cc, "kid", PJ, bx, by, 0.9, [(0, dict(exp="happy", pose=dict(L=(95, 20, False), R=(95, 20, False), legs="crouch")))], t), cc.restore()))
+    def spray(cc):
+        rnd = random.Random(int(t * 12))
+        for i in range(36):
+            px = bx - 280 - rnd.uniform(0, 260); py = by + rnd.uniform(-160, 40)
+            cc.arc(px, py, rnd.uniform(6, 15), 0, 6.3); cc.set_source_rgba(1, 1, 1, 0.95); cc.fill()
+    L.append(spray)
+    return "SURFING IN HAWAII", "HAWAII"
 
 BOARD = [
     ("1", d1, "Every door you open takes you somewhere random... and the first time, you're just trying to go to bed."),
