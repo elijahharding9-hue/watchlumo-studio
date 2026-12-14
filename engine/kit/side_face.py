@@ -130,7 +130,11 @@ def side_head(ctx, A, hx, hy, st, exp="idle"):
         w_ = er * (1.15 if exp != "idle" else 0.7); h_ = er * (1.5 if exp != "idle" else 1.0)
         stroke(lambda: (ctx.move_to(ex + w_ * 0.4, ey - h_ * 0.9), ctx.line_to(ex + w_ * 0.9, ey - h_ * 1.25)), 5, INKF)
         stroke(lambda: (ctx.move_to(ex + w_ * 0.75, ey - h_ * 0.65), ctx.line_to(ex + w_ * 1.3, ey - h_ * 0.9)), 5, INKF)
-    if exp == "idle":
+    if exp == "sleep":
+        stroke(lambda: (ctx.move_to(ex - er * 0.8, ey), ctx.curve_to(ex - er * 0.3, ey + er * 0.7, ex + er * 0.3, ey + er * 0.7, ex + er * 0.8, ey)), 6, INKF)
+        brow(4, 4)
+        A.ell(hx + hr * 0.8, hy + hr * 0.55, hr * 0.06, hr * 0.05, MOUTH)
+    elif exp == "idle":
         A.ell(ex, ey, er * 0.7, er, INKF, ol=False)
         A.ell(ex + er * 0.25, ey - er * 0.35, er * 0.2, er * 0.2, (1, 1, 1), ol=False)
         brow(0, -2)

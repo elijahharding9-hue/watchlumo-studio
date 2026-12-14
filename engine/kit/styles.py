@@ -118,21 +118,46 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
     ctx.save()
     if tq:   # three-quarter: body turned toward the viewer's right, so it reads narrower
         ctx.translate(cx, 0); ctx.scale(0.82, 1); ctx.translate(-cx, 0)
-    # back leg (relaxed, knee in, foot out)
-    # relaxed leg: knee drifts in a little, foot steps out
-    A.limb([(cx + 30, hipR[1]), (cx + 42, g - 18)], lw * 1.0, dark(pants, 0.88))
-    # standing leg: straight, foot under the hip
-    A.limb([(cx - 30, hipL[1]), (cx - 42, g - 18)], lw * 1.0, pants)
+    legs = (pose or {}).get("legs")
+    drop = 0
+    if legs in ("sit", "crouch"):
+        # front view, knees bent: hips drop; thighs come toward the camera (short), shins go down to the feet
+        drop = st["leg"] * (0.42 if legs == "sit" else 0.55)
+        hy_ = hipL[1] + drop
+        if legs == "sit":
+            for sg, col in ((1, dark(pants, 0.88)), (-1, pants)):
+                A.limb([(cx + sg * 34, hy_), (cx + sg * 40, hy_ + 26)], lw * 1.25, col)        # thigh, foreshortened
+                A.ell(cx + sg * 40, hy_ + 30, lw * 0.72, lw * 0.62, col)                     # knee
+                A.limb([(cx + sg * 40, hy_ + 34), (cx + sg * 42, g - 18)], lw, col)          # shin
+        else:
+            for sg, col in ((1, dark(pants, 0.88)), (-1, pants)):
+                kn = (cx + sg * 92, hy_ - 30)
+                A.limb([(cx + sg * 30, hy_), kn], lw * 1.1, col)                             # thigh out to the knee
+                A.limb([kn, (cx + sg * 58, g - 18)], lw, col)                               # shin down to the foot
+    elif legs == "kick":   # one leg flung up (falling, tripping, kicking)
+        A.limb([(cx - 30, hipL[1]), (cx - 42, g - 18)], lw * 1.0, pants)
+        kn = (cx + 96, hipR[1] - 34); ft = (cx + 178, hipR[1] + 40)
+        A.limb([(cx + 30, hipR[1]), kn, ft], lw * 1.0, dark(pants, 0.88))
+        ctx.save(); ctx.translate(*ft); ctx.rotate(math.radians(-55))
+        A.poly([(-30, -34), (8, -36), (46, -10), (46, 4), (-40, 4), (-40, -16)], shoe, smooth=True)
+        A.poly([(-42, -4), (48, -4), (48, 10), (-42, 10)], sole); ctx.restore()
+    else:
+        # back leg (relaxed, knee in, foot out)
+        # relaxed leg: knee drifts in a little, foot steps out
+        A.limb([(cx + 30, hipR[1]), (cx + 42, g - 18)], lw * 1.0, dark(pants, 0.88))
+        # standing leg: straight, foot under the hip
+        A.limb([(cx - 30, hipL[1]), (cx - 42, g - 18)], lw * 1.0, pants)
     if back:   # seen from behind: heels, not toes
         for fx in (cx + 42, cx - 42):
             A.poly([(fx - 26, g - 34), (fx + 26, g - 34), (fx + 32, g - 6), (fx + 30, g + 4), (fx - 30, g + 4), (fx - 32, g - 6)], shoe, smooth=True)
             A.poly([(fx - 9, g - 36), (fx + 9, g - 36), (fx + 8, g - 18), (fx - 8, g - 18)], dark(shoe, 0.8))          # heel tab
             A.poly([(fx - 32, g - 2), (fx + 32, g - 2), (fx + 32, g + 10), (fx - 32, g + 10)], sole)
-    for fx, f in (() if back else (((cx + 62, 1), (cx - 34, 1)) if tq else ((cx + 58, 1), (cx - 58, -1)))):
+    for fx, f in (((cx - 58, -1),) if legs == "kick" else () if back else (((cx + 62, 1), (cx - 34, 1)) if tq else ((cx + 58, 1), (cx - 58, -1)))):
         sh_ = [(-30, -34), (8, -36), (46, -10), (46, 4), (-40, 4), (-40, -16)]
         so_ = [(-42, -4), (48, -4), (48, 10), (-42, 10)]
         A.poly([(fx + f * x - (12 * f), g + y) for x, y in sh_], shoe, smooth=True)
         A.poly([(fx + f * x - (12 * f), g + y) for x, y in so_], sole)
+    ctx.save(); ctx.translate(0, drop)    # everything above the hips sits lower when sitting/crouching
     if st.get("hstyle") == "long":      # back hair sits behind the body
         bhx, bhy = cx + 4, body_top - hr * 0.86
         A.poly([(bhx - hr * 1.1, bhy - hr * 0.4), (bhx + hr * 1.1, bhy - hr * 0.4), (bhx + hr * 1.08, bhy + hr * 1.3), (bhx - hr * 1.08, bhy + hr * 1.3)], st["hair"], smooth=True)
@@ -231,7 +256,9 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
         ctx.restore()
     for side, spec, col in front_arms:   # arms that come in front of the body (crossed, holding things)
         arm(side, spec[0], spec[1], col, spec[3] if len(spec) > 3 else None)
-    ctx.restore()
+    ctx.restore()   # sit/crouch drop (body)
+    ctx.restore()   # three-quarter body scale
+    ctx.save(); ctx.translate(0, drop)   # head drops with the body
     # neck + head (tilted)
     hx, hy = cx + 4, body_top - hr * 0.86
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
@@ -261,6 +288,7 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
     if st.get("over_head"):
         st["over_head"](ctx, A, st, hx, hy, hr)
     ctx.restore()
+    ctx.restore()   # head drop
 
 INKF = hexc("#1c1830"); MOUTH = hexc("#5a1620"); TONGUE = hexc("#ff7a8a")
 
@@ -291,7 +319,13 @@ def face(ctx, A, hx, hy, hr, st, exp, hc):
     def stroke(fn, w=5, col=MOUTH):
         ctx.set_source_rgb(*col); ctx.set_line_width(w); ctx.set_line_cap(cairo.LINE_CAP_ROUND); fn(); ctx.stroke()
     my = hy + hr * 0.5
-    if exp == "unsure":      # raised brows, wobbly flat mouth (shrugs, "I don't know")
+    if exp == "sleep":
+        for sgn in (-1, 1):
+            ex = hx + sgn * hr * 0.36
+            stroke(lambda: (ctx.move_to(ex - er * 0.9, ey), ctx.curve_to(ex - er * 0.4, ey + er * 0.7, ex + er * 0.4, ey + er * 0.7, ex + er * 0.9, ey)), 6, INKF)
+        brows(4, 4)
+        A.ell(hx, my + hr * 0.06, hr * 0.08, hr * 0.06, MOUTH)
+    elif exp == "unsure":      # raised brows, wobbly flat mouth (shrugs, "I don't know")
         dot_eyes(look=st.get("look", (0, 0))); brows(-16, -10)
         stroke(lambda: (ctx.move_to(hx - hr * 0.22, my + hr * 0.04), ctx.curve_to(hx - hr * 0.08, my - hr * 0.04, hx + hr * 0.08, my + hr * 0.1, hx + hr * 0.22, my + hr * 0.02)))
     elif exp == "idle":
