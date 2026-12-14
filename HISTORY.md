@@ -78,3 +78,6 @@
 - 2026-12-14 What If Everything You Drew Came to Life? - 41s, kit + crayon drawings, Daniel, built, sent to owner
 - 2026-12-14 $1 Million Now or a Penny That Doubles? (A/B choice, money counter, 50s, Daniel, countdown gap) - built, sent to owner
 - 2026-12-14 What If Everything You Ordered Online Arrived 10x Bigger? - 38.6s, kit, Daniel, payoff (hamster eats the Lambo) + question end card. Built, sent to owner
+- 2026-12-14 Every Door (54s, 19 shots, detailed kit look) - built, NOT posted. Owner: "vids ain't hitting the spot", wants very basic, super clean visuals -> NIGHTLY.md
+- 2026-12-14 QUEUED for the first nightly run: "What If Everything You Said Came True?" (owner picked it, said "just make it"; script in jobs/next-say/script_idea.txt; tags can be added)
+- 2026-12-14 23:58 Owner handed over the channel for 15-21 Dec: nightly run at 20:37 UK makes 2 videos, auto-schedules 12:30 + 18:30 next day (NIGHTLY.md)

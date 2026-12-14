@@ -1,6 +1,7 @@
 # NIGHTLY RUN (owner's standing order, 14 Dec 2026, 23:55 UK)
 
 > Owner: "I want you to make 2 vids at the end of every night. You do the research on what topic and what vibe does best, and do it. Then make it and schedule both a day."
+> Week handover: owner, 14 Dec 23:58, "don't even ask just run the channel for a week" (15-21 Dec). Don't ask him anything; just send the summary.
 > **This file overrides HANDOFF.md, WEEK_PLAN.md and CLAUDE.md** wherever they disagree (approval steps, look, length, voice).
 
 ## What changed
