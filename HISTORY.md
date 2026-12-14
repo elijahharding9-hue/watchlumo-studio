@@ -77,3 +77,4 @@
 - 2026-12-14 What If You Got $1 Every Time Someone Said Your Name? (Bro) - 42s, kit style, Daniel, POSTED by owner 14 Dec. Owner: 'pretty good'
 - 2026-12-14 What If Everything You Drew Came to Life? - 41s, kit + crayon drawings, Daniel, built, sent to owner
 - 2026-12-14 $1 Million Now or a Penny That Doubles? (A/B choice, money counter, 50s, Daniel, countdown gap) - built, sent to owner
+- 2026-12-14 What If Everything You Ordered Online Arrived 10x Bigger? - 38.6s, kit, Daniel, payoff (hamster eats the Lambo) + question end card. Built, sent to owner
