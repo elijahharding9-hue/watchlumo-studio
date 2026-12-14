@@ -85,13 +85,13 @@ def mom(ctx, st, exp="idle", view="front", pose=None):
             from poses import pose_arm
             if spec[2]:
                 front_arms.append((sh, sg, spec, col)); continue
-            pose_arm(A, sh, sg, spec[0], spec[1], 150, 148, col, sk, lw, outfit, spec[3] if len(spec) > 3 else None); continue
+            pose_arm(A, sh, sg, spec[0], spec[1], 150, 148, col, sk, lw, outfit, spec[3] if len(spec) > 3 else None, hand=st.get("gloves")); continue
         if outfit in ("tee", "dress"):
             A.limb([sh, el, hd], lw * 0.9, sk if sg < 0 else dark(sk, 0.95))
             A.limb([sh, (cx + sg * 76, bt + 104)], lw + 8, col)
         else:
             A.limb([sh, el, hd], lw, col)
-        A.ell(hd[0], hd[1] + 6, lw * 0.58, lw * 0.68, sk)
+        A.ell(hd[0], hd[1] + 6, lw * 0.58, lw * 0.68, st.get("gloves") or sk)
     # torso: narrower shoulders than a man, defined waist, wider hips
     T = lambda a, b: (cx + a, bt + b)
     tor = [T(-30, 0), T(30, 0), T(62, 12), T(84, 40), T(60, 74), T(48, st["torso"] * 0.62), T(64, st["torso"] + 6),
@@ -126,7 +126,7 @@ def mom(ctx, st, exp="idle", view="front", pose=None):
         st["over_torso"](ctx, A, st, cx, bt, st["torso"], hip_y, g)
     for sh_, sg_, spec_, col_ in front_arms:   # arms in front of the body (texting, checking a watch...)
         from poses import pose_arm
-        pose_arm(A, sh_, sg_, spec_[0], spec_[1], 150, 148, col_, sk, lw, outfit, spec_[3] if len(spec_) > 3 else None)
+        pose_arm(A, sh_, sg_, spec_[0], spec_[1], 150, 148, col_, sk, lw, outfit, spec_[3] if len(spec_) > 3 else None, hand=st.get("gloves"))
     ctx.restore()
     # head
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
