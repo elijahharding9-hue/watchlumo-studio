@@ -274,6 +274,25 @@ def d1(c, L, t, k):       # "...the first time it happens, you're just trying to
     L.append(("fg", lambda cc: P.banister(cc, -60, 1880, 2.2, 4, "right", spindle="#9aa0c4", wood="#4f3a32", run=1.9)))   # rail IN FRONT of him
     return "JUST TRYING TO GO TO BED", "BED"
 
+
+def d2a_v2(c, L, t, k):   # "You open your bedroom door..."
+    safe_zoom(c, 1.15, 560, 1250)
+    hallway_home(c, t)
+    A = Art(c, 6, OLC); A.shape(lambda cc: rrect(cc, 430, 465, 690, 545, 16), H_("#ffd23f")); text(c, "JAKE'S ROOM", 560, 520, 34, OLC)
+    c.set_source_rgba(0.06, 0.08, 0.26, 0.5); c.paint()                    # night
+    # door opening a crack: bright sunshine bursts out of it
+    def sun(cc, tt):
+        g = cairo.RadialGradient(W / 2, H / 2, 50, W / 2, H / 2, 1200); g.add_color_stop_rgb(0, 1, 1, 0.9); g.add_color_stop_rgb(1, 1, 0.85, 0.45)
+        cc.rectangle(0, 0, W, H); cc.set_source(g); cc.fill()
+    portal_door(c, 560, GY, 1.0, sun, open_k=0.35, col="#2e6fe0", t=t, glow=False)
+    c.save(); c.set_operator(cairo.OPERATOR_ADD)
+    c.move_to(350, GY); c.line_to(770, GY); c.line_to(980, H); c.line_to(140, H); c.close_path()   # light spilling onto the floor
+    c.set_source_rgba(0.45, 0.38, 0.18, 0.55); c.fill(); c.restore()
+    soft_light(c, 600, 1050, 650, (1, 0.9, 0.6), 0.5)
+    backv(L, 640, 1880, 1.0, t, dict(R=(60, 50, False)))
+    L[-1] = (lambda f: (lambda cc: (shadow(cc, 740, 1640, 130), actor(cc, "kid", PJ, 740, 1640, 0.88, [(0, dict(exp="idle", view="back", pose=dict(L=(112, 112, False), R=(8, 6, False))))], t))))(None)
+    return "YOU OPEN YOUR BEDROOM DOOR...", "DOOR..."
+
 BOARD = [
     ("1", d1, "Every door you open takes you somewhere random... and the first time, you're just trying to go to bed."),
     ("2a", d2a, "You open your bedroom door..."),
