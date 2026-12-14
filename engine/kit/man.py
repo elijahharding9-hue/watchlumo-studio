@@ -20,24 +20,27 @@ def man_hair(A, hx, hy, hr, hc):
     A.ell(hx - hr * 0.3, hy - hr * 0.8, hr * 0.28, hr * 0.08, tuple(min(1, v * 1.35) for v in hc), ol=False)
 
 def man(ctx, st, exp="idle", view="front"):
-    back = view == "back"
+    back = view == "back"; tq = view == "3q"
     A = Art(ctx, st["ol"], st["olc"]); g = 960; cx = 300
     hr = st["head"]; lw = st["limb"]; sk = st["skin"]; top = st["top"]; pants = st["pants"]
     hip_y = g - st["leg"]; bt = hip_y - st["torso"]
+    ctx.save()
+    if tq:
+        ctx.translate(cx, 0); ctx.scale(0.82, 1); ctx.translate(-cx, 0)
     # legs + shoes
     for sg, col in ((1, dark(pants, 0.9)), (-1, pants)):
         A.limb([(cx + sg * 34, hip_y), (cx + sg * 36, hip_y + st["leg"] * 0.5), (cx + sg * 40, g - 18)], lw * 1.15, col)
     if back:
         from styles import back_shoe
         for sg in (1, -1): back_shoe(A, cx + sg * 40, g, st["shoe"], st["sole"])
-    for sg in (() if back else (1, -1)):
-        fx = cx + sg * 50
+    for sg, fx in ((() if back else ((1, cx + 50 + 14), (1, cx - 50 + 14))) if tq else ((sg_, cx + sg_ * 50) for sg_ in (() if back else (1, -1)))):
         A.poly([(fx - sg * 28, g - 34), (fx + sg * 14, g - 36), (fx + sg * 52, g - 8), (fx + sg * 52, g + 4), (fx - sg * 34, g + 4), (fx - sg * 34, g - 14)], st["shoe"], smooth=True)
         A.poly([(fx - sg * 36, g), (fx + sg * 54, g), (fx + sg * 54, g + 10), (fx - sg * 36, g + 10)], st["sole"])
     # arms
     outfit = st.get("moutfit", "jumper")
     for sg, col in ((-1, top), (1, dark(top, 0.92))):
-        sh = (cx + sg * 84, bt + 58); el = (cx + sg * 96, bt + st["torso"] * 0.6); hd = (cx + sg * 100, hip_y + 70)
+        kx = -22 if (tq and sg == 1) else 0
+        sh = (cx + sg * 84 + kx, bt + 58); el = (cx + sg * 96 + kx, bt + st["torso"] * 0.6); hd = (cx + sg * 100 + kx, hip_y + 70)
         if outfit == "tee":
             A.limb([sh, el, hd], lw * 0.9, sk if sg < 0 else dark(sk, 0.95))
             A.limb([sh, (cx + sg * 92, bt + 112)], lw + 10, col)
@@ -81,10 +84,12 @@ def man(ctx, st, exp="idle", view="front"):
         from wardrobe import back_torso; back_torso(ctx, A, st, cx, bt, st["torso"], hip_y, g)
     elif st.get("over_torso") and not back:
         st["over_torso"](ctx, A, st, cx, bt, st["torso"], hip_y, g)
+    ctx.restore()
     # head
     hx, hy = cx + 2, bt - hr * 0.88 + (hr * 0.2 if st.get("old") else 0)
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
-    A.ell(hx - hr * 0.97, hy + 8, hr * 0.16, hr * 0.21, sk); A.ell(hx + hr * 0.97, hy + 8, hr * 0.16, hr * 0.21, sk)
+    if not tq:
+        A.ell(hx - hr * 0.97, hy + 8, hr * 0.16, hr * 0.21, sk); A.ell(hx + hr * 0.97, hy + 8, hr * 0.16, hr * 0.21, sk)
     A.ell(hx, hy, hr, hr * st["hsq"], sk)
     if back:
         from styles import draw_back_hair
@@ -130,17 +135,30 @@ def man(ctx, st, exp="idle", view="front"):
         A.ell(hx, hy + hr * 0.6, hr * 0.2, hr * 0.08, dark(sk, 0.62), ol=False)
     elif bd == "tache":
         A.poly([P(-0.36, 0.48), P(-0.1, 0.38), P(0, 0.42), P(0.1, 0.38), P(0.36, 0.48), P(0.2, 0.52), P(0, 0.48), P(-0.2, 0.52)], hc, smooth=True)
+    if tq:
+        ctx.save(); ctx.translate(hx + hr * 0.3, 0); ctx.scale(0.78, 1); ctx.translate(-hx, 0)
     face(ctx, A, hx, hy + hr * (0.04 if bd != "tache" else 0.12), hr, st, exp, hc)
+    if tq:
+        ctx.restore()
+        ctx.set_source_rgb(*dark(sk, 0.7)); ctx.set_line_width(5); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(hx + hr * 0.36, hy + hr * 0.22); ctx.curve_to(hx + hr * 0.46, hy + hr * 0.3, hx + hr * 0.44, hy + hr * 0.4, hx + hr * 0.34, hy + hr * 0.4); ctx.stroke(); ctx.new_path()
+        if not st.get("whair") in ("shoulder", "long", "curly") and not (False and st.get("whair", "shoulder") in ("shoulder", "long", "curly")):
+            A.poly([(hx - hr * 1.0, hy - hr * 0.35), (hx - hr * 0.62, hy - hr * 0.42), (hx - hr * 0.66, hy + hr * 0.02), (hx - hr * 0.96, hy + hr * 0.28)], st["hair"], smooth=True) if st.get("hstyle") != "bald" else None
+            A.ell(hx - hr * 0.78, hy + hr * 0.14, hr * 0.14, hr * 0.2, sk)
     if st.get("old"):
         from old import wrinkles; wrinkles(ctx, hx, hy, hr, st)
     if st.get("cap"):
         from old import flat_cap; flat_cap(A, hx, hy, hr, hexc(st["cap"]))
+    if tq:
+        ctx.save(); ctx.translate(hx + hr * 0.3, 0); ctx.scale(0.78, 1); ctx.translate(-hx, 0)
     if st.get("glasses"):
         er = hr * st["eye"]
         for sg in (-1, 1):
             ctx.save(); ctx.translate(hx + sg * hr * 0.36, hy + hr * 0.12); ctx.scale(er * 1.9, er * 1.7); ctx.arc(0, 0, 1, 0, 6.3); ctx.restore()
             ctx.set_source_rgb(*hexc(st.get("glasses_col", "#1d1b33"))); ctx.set_line_width(6); ctx.stroke()
         ctx.move_to(hx - hr * 0.36 + er * 1.9, hy + hr * 0.1); ctx.line_to(hx + hr * 0.36 - er * 1.9, hy + hr * 0.1); ctx.stroke()
+    if tq:
+        ctx.restore()
     if st.get("over_head"):
         st["over_head"](ctx, A, st, hx, hy, hr)
     ctx.restore()

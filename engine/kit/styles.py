@@ -105,7 +105,7 @@ def draw_back_hair(A, hx, hy, hr, style, hc):
     A.ell(hx - hr * 0.2, hy - hr * 0.76, hr * 0.3, hr * 0.08, hl, ol=False)
 
 def kid(ctx, st, exp="idle", view="front"):
-    back = view == "back"
+    back = view == "back"; tq = view == "3q"
     """st: style dict. Stance: weight on viewer-left leg, right hand in pocket, left arm relaxed bent."""
     A = Art(ctx, st["ol"], st["olc"]); g = 850; cx = 300
     hr = st["head"]; body_top = g - st["leg"] - st["torso"]
@@ -113,6 +113,11 @@ def kid(ctx, st, exp="idle", view="front"):
     shL, shR = (cx - 64, body_top + 34), (cx + 64, body_top + 34)
     sk, hood, hood2, pants, shoe, sole = st["skin"], st["top"], st["top2"], st["pants"], st["shoe"], st["sole"]
     lw = st["limb"]
+    if tq:
+        shR = (shR[0] - 22, shR[1]); shL = (shL[0] + 4, shL[1])
+    ctx.save()
+    if tq:   # three-quarter: body turned toward the viewer's right, so it reads narrower
+        ctx.translate(cx, 0); ctx.scale(0.82, 1); ctx.translate(-cx, 0)
     # back leg (relaxed, knee in, foot out)
     # relaxed leg: knee drifts in a little, foot steps out
     A.limb([(cx + 30, hipR[1]), (cx + 42, g - 18)], lw * 1.0, dark(pants, 0.88))
@@ -123,7 +128,7 @@ def kid(ctx, st, exp="idle", view="front"):
             A.poly([(fx - 26, g - 34), (fx + 26, g - 34), (fx + 32, g - 6), (fx + 30, g + 4), (fx - 30, g + 4), (fx - 32, g - 6)], shoe, smooth=True)
             A.poly([(fx - 9, g - 36), (fx + 9, g - 36), (fx + 8, g - 18), (fx - 8, g - 18)], dark(shoe, 0.8))          # heel tab
             A.poly([(fx - 32, g - 2), (fx + 32, g - 2), (fx + 32, g + 10), (fx - 32, g + 10)], sole)
-    for fx, f in (() if back else ((cx + 58, 1), (cx - 58, -1))):
+    for fx, f in (() if back else (((cx + 62, 1), (cx - 34, 1)) if tq else ((cx + 58, 1), (cx - 58, -1)))):
         sh_ = [(-30, -34), (8, -36), (46, -10), (46, 4), (-40, 4), (-40, -16)]
         so_ = [(-42, -4), (48, -4), (48, 10), (-42, 10)]
         A.poly([(fx + f * x - (12 * f), g + y) for x, y in sh_], shoe, smooth=True)
@@ -155,6 +160,8 @@ def kid(ctx, st, exp="idle", view="front"):
     for sgn in (-1, 1):
         c = ctx; c.set_source_rgb(*st["olc"]); c.set_line_width(4); c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.move_to(cx + sgn * 60, bt + 22); c.curve_to(cx + sgn * 52, bt + 46, cx + sgn * 56, bt + 64, cx + sgn * 64, bt + 76); c.stroke()
+    if tq:
+        ctx.save(); ctx.translate(18, 0)
     if back:
         if outfit in ("hoodie", "jumper"):
             A.poly([(cx - 56, hipL[1] - 8), (cx + 56, hipR[1] - 8), (cx + 54, hipR[1] + 8), (cx - 54, hipL[1] + 8)], hood2 if outfit == "hoodie" else dark(hood, 0.85), smooth=True)
@@ -191,11 +198,17 @@ def kid(ctx, st, exp="idle", view="front"):
         A.poly([(cx + 46, bt + 2), (cx + 18, bt + 4), (cx + 22, bt + 40)], dark(hood, 0.85))
     if st.get("over_torso") and not back:
         st["over_torso"](ctx, A, st, cx, bt, st["torso"], hipL[1], g)
+    if tq:
+        ctx.restore()
+    ctx.restore()
     # neck + head (tilted)
     hx, hy = cx + 4, body_top - hr * 0.86
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(math.radians(st["tilt"])); ctx.translate(-hx, -hy)
-    A.ell(hx - hr * 0.95, hy + 6, hr * 0.17, hr * 0.22, sk)
-    A.ell(hx + hr * 0.95, hy + 6, hr * 0.17, hr * 0.22, sk)
+    if tq:
+        A.ell(hx - hr * 0.72, hy + 8, hr * 0.17, hr * 0.22, sk)        # near ear, further round the head; far ear hidden
+    else:
+        A.ell(hx - hr * 0.95, hy + 6, hr * 0.17, hr * 0.22, sk)
+        A.ell(hx + hr * 0.95, hy + 6, hr * 0.17, hr * 0.22, sk)
     A.ell(hx, hy, hr, hr * st["hsq"], sk)
     if st["shade"] and st.get("blush"):
         A.ell(hx + hr * 0.55, hy + hr * 0.35, hr * 0.28, hr * 0.18, hexc(st["blush"]), ol=False)
@@ -205,7 +218,15 @@ def kid(ctx, st, exp="idle", view="front"):
         draw_back_hair(A, hx, hy, hr, st.get("hstyle", "messy"), hc)
     else:
         draw_hair(A, hx, hy, hr, st.get("hstyle", "messy"), hc, st["shade"])
-        face(ctx, A, hx, hy, hr, st, exp, hc)
+        if tq:   # face slides toward the turned side; the far eye gets narrower
+            ctx.save(); ctx.translate(hx + hr * 0.3, 0); ctx.scale(0.78, 1); ctx.translate(-hx, 0)
+            face(ctx, A, hx, hy, hr, st, exp, hc); ctx.restore()
+            ctx.set_source_rgb(*dark(sk, 0.7)); ctx.set_line_width(5); ctx.set_line_cap(cairo.LINE_CAP_ROUND)   # small nose line, inside the face
+            ctx.move_to(hx + hr * 0.36, hy + hr * 0.18); ctx.curve_to(hx + hr * 0.46, hy + hr * 0.26, hx + hr * 0.44, hy + hr * 0.36, hx + hr * 0.34, hy + hr * 0.36); ctx.stroke(); ctx.new_path()
+            A.poly([(hx - hr * 1.0, hy - hr * 0.35), (hx - hr * 0.62, hy - hr * 0.42), (hx - hr * 0.66, hy + hr * 0.02), (hx - hr * 0.96, hy + hr * 0.28)], hc, smooth=True)   # hair round the turned-away side
+            A.ell(hx - hr * 0.78, hy + hr * 0.14, hr * 0.14, hr * 0.2, sk)           # near ear
+        else:
+            face(ctx, A, hx, hy, hr, st, exp, hc)
     if st.get("over_head"):
         st["over_head"](ctx, A, st, hx, hy, hr)
     ctx.restore()
