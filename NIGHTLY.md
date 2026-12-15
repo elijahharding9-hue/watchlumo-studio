@@ -67,3 +67,10 @@
   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
 - Finally send the owner ONE SendUserMessage: both titles, go-live times, one-line summaries and captions, plus the 2 mp4s (SendUserFile, proactive). Say he can reply "cancel A" or "cancel B".
 - If something blocks you (a connector, the Action, vidIQ, usage limits), finish what you can, send him a short message saying what broke, and stop. Never retry a voice generation.
+
+## Already scheduled (done 15 Dec, 00:04 UK)
+- 15 Dec 12:30: What If Everything You Ordered Arrived 10x Bigger? (vidIQ post 2fac0671-ca62-4f4c-8f77-85c38c47c23e)
+- 15 Dec 18:30: $1 Million Now or a Penny That Doubles? (post 3e1aaca9-38bc-4112-a97d-0a8871b858f7)
+- 16 Dec 12:30: Every Door (post 54e83358-687a-4100-bb87-98cbd75d8e7c; YouTube upload published at the 08:10 UK limit reset)
+- **So the 15 Dec night run makes ONLY ONE video, for 16 Dec 18:30** ("Anything you say comes true"). From 16 Dec on, make 2 a night as above.
+- vidIQ free plan: max 3 YouTube uploads per day, resetting at midnight Pacific (08:00 UK). The upload counts when you call publish, not at the go-live time.
