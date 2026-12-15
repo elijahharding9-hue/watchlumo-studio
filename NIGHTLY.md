@@ -87,3 +87,19 @@ Based on the deep analysis of 46 YouTube Shorts + 50 TikToks (dashboard https://
 - **YouTube title** = the same hook in title case with an emoji.
 - Still Jake, the clean simple look, funny payoff, 30-55s.
 - **vidIQ moved to a NEW account on 15 Dec** (2,000 credits a month, TikTok + YouTube reconnected). Old post IDs above are gone. Research tools are affordable now: use `vidiq_tiktok_my_post_analytics` (5 credits) and `vidiq_user_videos` (5) each night to check what's working.
+
+## COMPETITOR RESEARCH RULES (15 Dec 23:00; full doc https://claude.ai/artifact/NeaVGyZUNcKHU44UR6cjkP). These add to the topic rule above.
+- **Title shapes that win in our niche:** "What If [X] Happened/Disappeared For [5/10] Seconds" and "What If You [extreme change] For [time]" / "…Every Day/Hour" with a counter.
+  - Molli Kroni (48.5K subs) "What If Time Stopped For 5 Seconds" has 16.4M views. Small channels (78-1.3K subs) broke out 10-14x with "for 5/10 seconds".
+  - NEVER reuse a competitor's exact topic.
+- **Script shape** (from transcripts of 16.4M, 9.4M and 7x-breakout videos):
+  - Line 1 already IS the twist; no "imagine" or "have you ever wondered".
+  - A new consequence for YOU every 3-5s, using real science said simply.
+  - Sensory, everyday details (coffee, sneakers, mom's hug).
+  - A COST halfway through (the power turns on you).
+  - Escalating counter where it fits (Day 1… Day 20 / 10x… 1000x).
+  - End on a callback joke OR a two-option choice. Never a summary.
+- **Length:** aim for 55-65 seconds (one cut for both apps). TikTok's what-if breakouts this month are 1-4 min, Creator Rewards needs 60s+, and Molli Kroni's YouTube hits are 45-60s.
+- **Frame 1:** the premise visual PLUS the title question as big on-screen text (our stayed-to-watch is about 50-60%; the next test pool needs about 70%).
+- **Topic list for the next 2 weeks** is in the doc. Work through it in order unless the nightly research finds something hotter:
+  hair 1m/hour, see-through skin 10s, 1 year younger every day, 1-hour day, sneeze at speed of sound, weight doubles every hour, hear everything within 10 miles, Moon as close as a plane, teaspoon of a dead star, heart 10x faster for a day, mirrors 10s late, snow upwards for a day, taste colours, shadow moves on its own.
