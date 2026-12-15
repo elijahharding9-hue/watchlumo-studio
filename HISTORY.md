@@ -82,3 +82,4 @@
 - 2026-12-14 QUEUED for the first nightly run: "What If Everything You Said Came True?" (owner picked it, said "just make it"; script in jobs/next-say/script_idea.txt; tags can be added)
 - 2026-12-14 23:58 Owner handed over the channel for 15-21 Dec: nightly run at 20:37 UK makes 2 videos, auto-schedules 12:30 + 18:30 next day (NIGHTLY.md)
 - 2026-12-15 00:04 SCHEDULED: 10x Bigger 15 Dec 12:30, Penny 15 Dec 18:30, Every Door 16 Dec 12:30 (YouTube + TikTok via vidIQ; owner said "get 2 scheduled for tomz then another one next day")
+- 2026-12-15 20:37 nightly | What If Everything You Said Came True? (owner-queued topic; picked because personal-power what-ifs lead the last 28 days: IQ 1000 2188 views / 110% avg view) | clean+simple kit look, Daniel, 39.6s, 17 shots, horse-stare hook + loop, engine/kit/say.py | SCHEDULED 16 Dec 18:30 UK YouTube + TikTok (vidIQ post 0471f704-ce15-45b9-b5cc-58113059d68b)
