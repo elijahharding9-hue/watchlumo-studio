@@ -52,6 +52,20 @@ Every run reads this before picking a topic. Step 1a of CLAUDE.md updates it. Ne
 Older (YouTube Studio screenshots, "stayed to watch"): Glass 75.4%, Emu War 62.8%, Rats 60.6%, Eiffel 56.2%, Casinos 53%, Voyager 52.4%, Pigeons 51.8%, Nicotine 50.4%, Monopoly 48.4%, Hot Coffee 31.1%. Channel average 56.9%.
 Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue planets, Earth stopped spinning. Score these on the next review.
 
+
+## Scoreboard update (Windsor last_28d, pulled 2026-12-15 nightly)
+| Video | Views | Swipe | Watch % | Likes/1K |
+|---|---|---|---|---|
+| You've Never Actually Touched Anything | 5330 | 59.5% | 75.4% | 9.6 |
+| Planet Where It Rains Glass | 4537 | 59.0% | 81.0% | 17.0 |
+| What If It Rained for 100 Years | 2879 | 51.3% | 86.0% | 6.9 |
+| It Rains Diamonds On Neptune | 2264 | 55.7% | 82.5% | 16.8 |
+| What If Your IQ Was 1,000? | 2188 | 53.6% | 109.5% | 15.5 |
+| What If Every Lie Glowed Red? | 1256 | 57.4% | 64.7% | 22.3 |
+| Camera Says Someone's In The Living Room | 1165 | 51.5% | 67.2% | 20.6 (17 comments) |
+| What If You Could Freeze Time? | 755 | 47.7% | 61.0% | 9.3 |
+Note: the nightly what-if series (from 14 Dec) is not in Windsor yet; score it next run.
+
 ## Log
 - 2026-11-30: First self-review. Windsor confirmed as the WatchLumo channel. Glass Planet still leads on every metric that matters (swipe score and subs). The three facts videos have high Watch % but a weak swipe score, so their hooks fail and not their middles. Set rules 1-5 above.
 
