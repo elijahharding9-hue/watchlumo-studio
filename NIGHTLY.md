@@ -74,3 +74,16 @@
 - 16 Dec 12:30: Every Door (post 54e83358-687a-4100-bb87-98cbd75d8e7c; YouTube upload published at the 08:10 UK limit reset)
 - **So the 15 Dec night run makes ONLY ONE video, for 16 Dec 18:30** ("Anything you say comes true"). From 16 Dec on, make 2 a night as above.
 - vidIQ free plan: max 3 YouTube uploads per day, resetting at midnight Pacific (08:00 UK). The upload counts when you call publish, not at the go-live time.
+
+## TOPIC RULE (owner approved 15 Dec 22:35: "Yes make a new topic rule 100%"). This overrides the topic lines above.
+Based on the deep analysis of 46 YouTube Shorts + 50 TikToks (dashboard https://claude.ai/artifact/T32xSu5ExFDEtm2BM3hCdZ):
+- **Pick "YOU" science/world what-ifs with stakes:** a crazy change to your body, the world or physics that happens to YOU, with a clock or a danger in the first line.
+  - Winners on BOTH apps: "Your bones just disappeared… you've got 10 seconds" (TT 3.3K), "1,000,000x stronger" (TT 3.3K), "$1 every time someone says your name" (TT 3.6K), "IQ of 1,000" (YT 2.2K), "What if it rained for 100 years" (YT 2.9K), "You've never actually touched anything" (YT 5.3K).
+  - Good next ideas: your skin turns see-through, gravity flips for 10 seconds, the Moon disappears tonight, you stop needing sleep, the oceans drain for a day, you can't feel pain.
+- **Avoid** pure space-planet facts (YouTube only, TikTok flop), "nice" superpower fantasies with no danger (freeze time, swap lives, lies glow red: floor on both), and long videos.
+- **First line** = the stakes, impossible-sounding, with no set-up ("Your bones just disappeared… and you've got ten seconds").
+- **End** with a PICK-ONE question ("Would you keep it or take the cure?", "A or B?"). Penny's choice ending got the most comments of the new batch.
+- **TikTok caption = the hook line itself** + the pick-one question + max 5 hashtags ending #fyp. Example: "Your bones just disappeared… you've got 10 seconds 🦴 Keep fighting or give up? #whatif #science #animation #fyp". Not a plain "Which would YOU…?" line.
+- **YouTube title** = the same hook in title case with an emoji.
+- Still Jake, the clean simple look, funny payoff, 30-55s.
+- **vidIQ moved to a NEW account on 15 Dec** (2,000 credits a month, TikTok + YouTube reconnected). Old post IDs above are gone. Research tools are affordable now: use `vidiq_tiktok_my_post_analytics` (5 credits) and `vidiq_user_videos` (5) each night to check what's working.
