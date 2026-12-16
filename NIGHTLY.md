@@ -138,3 +138,16 @@ Every night, in this order:
   - "What if you could add ONE zero to your hearing" (20x)
   - "$1,000,000 to Outrun a T-Rex… Which One Are You Picking?" (choice)
   - "Realistic superpower" what-ifs (laser eyes, iron suit) are huge too, but NEVER use a named or copyrighted character: make it a generic power.
+
+## QUEUED FIRST for the 16 Dec night run (owner liked vidIQ's octopus idea)
+- Make it in our format: **"What If You Had Three Hearts Like An Octopus?"** It's a "you" body what-if with a twist, a 55-65s clean-look video.
+- FACT CHECK before writing:
+  - Octopuses do have 3 hearts: 2 branchial hearts pump blood through the gills, 1 systemic heart pumps it round the body.
+  - It's the SYSTEMIC heart that stops beating while it swims, which is why swimming tires it and it prefers crawling.
+  - vidIQ's suggested hook "two stop beating when it swims" is WRONG: don't use it.
+  - The blood is blue (copper-based haemocyanin). Web-check all of these and put the sources in jobs/<slot>/sources.md.
+- Funny angle:
+  - You get 2 extra hearts, then super stamina, then blue blood at the doctor's.
+  - Twist: your main heart stops every time you go swimming, so you have to crawl across the pool.
+  - Ending choice: "Keep three hearts and never swim again, or stay normal?"
+- Title options to score: "You Just Got Two Extra Hearts…" / "What If You Had Three Hearts Like An Octopus?"
