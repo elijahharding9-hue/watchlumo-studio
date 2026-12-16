@@ -103,3 +103,38 @@ Based on the deep analysis of 46 YouTube Shorts + 50 TikToks (dashboard https://
 - **Frame 1:** the premise visual PLUS the title question as big on-screen text (our stayed-to-watch is about 50-60%; the next test pool needs about 70%).
 - **Topic list for the next 2 weeks** is in the doc. Work through it in order unless the nightly research finds something hotter:
   hair 1m/hour, see-through skin 10s, 1 year younger every day, 1-hour day, sneeze at speed of sound, weight doubles every hour, hear everything within 10 miles, Moon as close as a plane, teaspoon of a dead star, heart 10x faster for a day, mirrors 10s late, snow upwards for a day, taste colours, shadow moves on its own.
+
+## vidIQ PLAYBOOK (tested 16 Dec on the new account: 2,000 credits a month, resets 15th; budget about 50 credits a night)
+Every night, in this order:
+1. **Research (about 20 credits):**
+   - `vidiq_youtube_video_idea` (channelId, videoFormat short, topic "what if science hypothetical you"; FREE) then `vidiq_job_poll`. It returns this week's breakout what-if Shorts with multiples and transcripts, plus our channel's title habits. Read `topic_videos`.
+   - `vidiq_outliers` (short, thisWeek, keyword "what if").
+   - `vidiq_instagram_tiktok_outlier_search` (what-if animation, sort outlier_score).
+   - `vidiq_tiktok_my_post_analytics` (platformAccountId `_000xekwwujRcF9FzYV6QGx029f8sXcCFRgN`, limit 20).
+   - `vidiq_user_videos` (our last 20 Shorts).
+   - Optional, when a breakout looks copyable: `vidiq_video_transcript` (5).
+2. **Title check:** `vidiq_score_title` (5, type short) on 2 options, and keep the higher. Statement hooks scored a bit higher than questions ("Your Hair Now Grows 1 Metre Every Hour…" 92 vs "What If Your Hair Grew…?" 89).
+3. **PRE-PUBLISH CHECK, the most useful tool found:** after rendering, `vidiq_video_upload` the mp4 (free), then `vidiq_view_forecast` with `videoUrl` + videoFormat short + title + platformAccountId UCzejUhr-YNqRjNcxZeXGPuA (15 credits; poll `vidiq_job_poll`).
+   - It reads the frames and audio and returns a content score, timed "moments to fix" and opening fixes.
+   - Example: Every Door scored 57/100 and was flagged "first 3 seconds are static… add motion / have the character react immediately" plus "too much text to scan at 0:00-0:01".
+   - Rule: if any HIGH-impact fix is about the opening, fix it and re-render the first shot before scheduling (one fix round only). Log the score in HISTORY.md.
+4. **Don't use:**
+   - `vidiq_keyword_research` rising (it returned AI and gaming noise for "what if").
+   - `vidiq_view_forecast` with only a postUrl on a scheduled video (no inputs, useless).
+   - `vidiq_channel_analytics_extended` (needs the vidIQ browser extension on the owner's computer; not installed).
+- **Audience (YouTube, 28 days):**
+  - 62% male. Ages: 13-17 21%, 18-24 10%, 25-34 24%, 35-44 28%.
+  - Top countries: GB 19.8K and US 18.1K views, then PH, IN, MY, CA, AU. So keep jokes universal, not teen-only.
+- **Posting times** (subscriber activity, UTC = UK in winter): best windows Wed 12-15, Tue 18-21 and 21-24. 12:30 and 18:30 are right.
+- **What viewers in this niche ask for:** "Part 2 / make this a series" (most common request), and complaints about scripts that "sound like they came straight out of a prompt" and "copy cat videos".
+  - So: when a video beats 1.5x our median, make a Part 2 within 2 days.
+  - Write in a natural, specific voice, and never clone a competitor's script.
+- **Breakout what-ifs this week** (from video_idea, as angle ideas, never copies):
+  - "What if there was a floor 9000?" (232x)
+  - "What If You Never Stopped Charging Your Phone?" (42x; escalating %)
+  - "What If You Found a Black Hole in Your Pocket?" (70x)
+  - "What Happens If You Drop Mount Everest?" (88x)
+  - "What If You Couldn't Blink?" (50x)
+  - "What if you could add ONE zero to your hearing" (20x)
+  - "$1,000,000 to Outrun a T-Rex… Which One Are You Picking?" (choice)
+  - "Realistic superpower" what-ifs (laser eyes, iron suit) are huge too, but NEVER use a named or copyrighted character: make it a generic power.
