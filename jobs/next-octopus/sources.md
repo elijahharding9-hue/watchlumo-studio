@@ -1,0 +1,4 @@
+# Sources (checked 16 Dec 2026)
+- Three hearts: 2 branchial pump blood past the gills, 1 systemic pumps it to the body. The systemic heart stops while swimming, so octopuses prefer crawling. Smithsonian https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/ ; Shedd Aquarium https://www.sheddaquarium.org/stories/eight-strange-and-wonderful-facts-about-octopuses
+- Blue blood from copper-based hemocyanin, more efficient at low temperature and low oxygen. Shedd Aquarium (above); Scientific American https://www.scientificamerican.com/blog/octopus-chronicles/octopuses-survive-sub-zero-temps-thanks-to-specialized-blue-blood/
+- "Nine brains": a central brain plus a nerve cluster in each of the 8 arms (two-thirds of the neurons are in the arms). Smithsonian (above). It's a common simplification and fine for a Short.
