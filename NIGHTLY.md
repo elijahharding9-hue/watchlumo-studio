@@ -151,3 +151,8 @@ Every night, in this order:
   - Twist: your main heart stops every time you go swimming, so you have to crawl across the pool.
   - Ending choice: "Keep three hearts and never swim again, or stay normal?"
 - Title options to score: "You Just Got Two Extra Hearts…" / "What If You Had Three Hearts Like An Octopus?"
+
+## STANDING RULE (owner, 16 Dec 01:14): "I don't have to say yes bro, just post any vids you build, you're still running the channel."
+- Any video Claude builds, nightly or on request, gets scheduled into the next free 12:30/18:30 slot without asking.
+- Octopus (vidIQ post 0baefb01-42ce-4036-bd83-28ce11146ba3) takes **17 Dec 12:30**, so the **16 Dec night run makes ONLY ONE video, for 17 Dec 18:30**.
+- If vidIQ asks for "YouTube verification" when publishing, send the owner the link it returns (he must open it himself and tick every box), then retry.
