@@ -164,7 +164,7 @@ Every night, in this order:
 - SKIP: the 4th dimension and the speed/time ones (too abstract to show cleanly, and overdone).
 
 ## LOCKED DATES for the owner's picks (owner OK'd 16 Dec 01:22)
-- Wed 16 Dec night run → TICKLE → goes live Thu 17 Dec 18:30 (the only video made that night)
+- Wed 16 Dec night run → TICKLE → goes live Thu 17 Dec 18:30 (the only video made that night) [DONE, post 7a3e086c]
 - Thu 17 Dec night run → CHRISTMAS MOON (Fri 18 Dec 12:30) + STOMACH LINING (Fri 18 Dec 18:30)
 - Sat 19 Dec onward: back to the normal topic research.
 
