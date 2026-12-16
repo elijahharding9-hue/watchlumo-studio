@@ -228,14 +228,12 @@ def hook_img(c, lt, big=True):
     # LEFT: someone else tickles you -> you crack up.  RIGHT: you tickle yourself -> nothing.
     c.save(); c.rectangle(0, 0, 540, H); c.clip()
     bg(c, "#fff1a8", "#ffb84a")
-    kid(c, ME, 270, 1980, 1.12, lt, [(0, dict(exp="happy", pose=dict(L=(118, 160, False), R=(118, 160, False)), hop=22, shake=9))], seed=1)
+    kid(c, ME, 270, 1980, 1.12, lt, [(0, dict(exp="happy", pose=dict(L=(118, 160, False), R=(118, 160, False)), hop=34, shake=12))], seed=1)
     feather(c, 450, 1700 + 25 * math.sin(lt * 7), 0.85, lt)
-    for i, (hx, hy) in enumerate(((120, 820), (420, 980))):
-        outline_text(c, "HA!", hx, hy + 12 * math.sin(lt * 9 + i), 110, "#ffffff", 12, 0.2 * (1 - 2 * i))
     c.restore()
     c.save(); c.rectangle(540, 0, 540, H); c.clip()
     bg(c, "#dfe4ea", "#a9b3bf")
-    kid(c, ME, 810, 1980, 1.12, lt, [(0, dict(exp="tired", pose=TICK_POSE, shake=3))], seed=3)
+    kid(c, ME, 810, 1980, 1.12, lt, [(0, dict(exp="tired", pose=TICK_POSE, shake=6))], seed=3)
     for sg in (-1, 1): wiggle_marks(c, 810 + sg * 190, 1420, lt, 1.2, sg)
     c.restore()
     c.set_source_rgb(*OLC); c.rectangle(533, 0, 14, H); c.fill()
