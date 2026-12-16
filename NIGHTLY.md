@@ -4,6 +4,30 @@
 > Week handover: owner, 14 Dec 23:58, "don't even ask just run the channel for a week" (15-21 Dec). Don't ask him anything; just send the summary.
 > **This file overrides HANDOFF.md, WEEK_PLAN.md and CLAUDE.md** wherever they disagree (approval steps, look, length, voice).
 
+## OWNER RULES, 16 Dec 2026 21:30 (these come first, every run)
+> Owner: "Have you not done your daily's homework and research... why are you okay with the vids being 26/100 it's poor we want it 60+ from now on"
+
+### 1. Do the full research EVERY night before picking or writing anything. No skipping.
+- Run the whole vidIQ PLAYBOOK research block below, plus Windsor and WebSearch: `vidiq_youtube_video_idea` (poll until done), `vidiq_outliers`, `vidiq_instagram_tiktok_outlier_search`, `vidiq_tiktok_my_post_analytics`, `vidiq_user_videos`.
+- Write 3-5 lines of findings into LEARNINGS.md each night: what is winning, why, and what you'll copy (the format, never the exact topic). Use them in the script and the visuals.
+- Locked or queued topics still get the research. It shapes the hook, the caption and the visuals even when the topic is fixed.
+
+### 2. vidIQ content score must be 60+ before anything is scheduled
+- After rendering, run `vidiq_view_forecast` (videoUrl, short, title, platformAccountId).
+- If the score is under 60: apply EVERY fix it lists (any impact, not just high), raise the motion (see below), re-render and check again. Up to 3 checks a video (45 credits).
+- Never schedule a video under 60. If it is still under 60 after 3 checks, don't post it. Message the owner with the score and what's dragging it down, and leave that slot empty unless he says otherwise.
+- Log every score in HISTORY.md (v1 → v2 → v3).
+- Past scores: Every Door 57 (detailed kit look), Octopus 45 → 50, Tickle 26 (clean look: the motion strip was almost all under 0.1, so the frames were too static).
+- What drags the score down: static frames, a still opening, text to scan at 0:00, distracting overlays. So: a character mid-action from frame 1, ONE short hook line, movement in every second (characters doing big actions, props flying in, quick cuts about every 1.5-2s, real camera moves, not tiny drifts).
+
+### 3. What the 16 Dec research found (use it)
+- **YouTube:** almost every Short stalls at about 1.0-1.3K views (the first test pool). Only IQ 1000 (2.2K) broke out. "What If Everything You Said Came True?" had the best start: 1.4K views and 51 likes in its first hours, a 3.5% like rate (most others are under 2%). So funny Jake personal-power what-ifs earn the most likes.
+- **TikTok:** the 2 winners are "$1 every time someone says your name → Bro" (3.6K) and "Close your left eye and try this" (blind spot, 3.3K). Everything else gets 200-800.
+  - Interactive "try this right now" body tests and a funny payoff win.
+  - Captions that START with the action ("Close your left eye and try this 👁️") beat question captions.
+- **Breakout Shorts this month:** "things your body won't let you do" (274K, 2.5x), "What happens if you sneeze with your eyes open" (490K, 21x), "What if you could run on water" (19x on a 115-sub channel), "What if you drank the entire ocean" (16x).
+  - Body "can't do / try it" facts and physical what-ifs are hot right now.
+
 ## What changed
 - **No approval rounds.** Don't send scripts, storyboards or shots for an OK. The owner has given you standing approval to pick, make and **schedule** both videos. That replaces CLAUDE.md's "never post without his yes" for these nightly videos only.
 - **Safety valve:** after scheduling, send him both mp4s plus the go-live times and captions in ONE SendUserMessage, so he can cancel before they go live. Never post instantly; always schedule for the next day.
