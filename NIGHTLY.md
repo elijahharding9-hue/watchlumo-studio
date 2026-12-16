@@ -167,3 +167,14 @@ Every night, in this order:
 - Wed 16 Dec night run → TICKLE → goes live Thu 17 Dec 18:30 (the only video made that night)
 - Thu 17 Dec night run → CHRISTMAS MOON (Fri 18 Dec 12:30) + STOMACH LINING (Fri 18 Dec 18:30)
 - Sat 19 Dec onward: back to the normal topic research.
+
+## SCRIPT STYLE: LOCKED (owner, 16 Dec 01:23). Every script I write from now on matches the owner's vidIQ scripts
+Reference examples: jobs/next-octopus/script_plain.txt plus the 5 scripts sent on 16 Dec (tickle, moon, stomach, 4D, speed).
+Write it in this exact 6-part shape:
+1. HOOK: one short line, either a shocking fact or a direct "Why can't you…?" / "What would happen if…?" question.
+2. SETUP: what most people think, or what you've already tried ("You've probably tried…", "Most people think…").
+3. UNEXPECTED ACTION: the turn. Something is secretly going on ("Your brain is actually playing a trick on you").
+4. EXPLANATION: 2-4 plain sentences on the real science. Name the real thing (cerebellum, 29.5-day cycle) but explain it simply.
+5. PAYOFF: one line that reframes it ("Tickle is fundamentally about surprise…").
+6. CLOSE: a question to the viewer, or a "try it right now" dare.
+Tone: calm, clear and confident, like a smart friend explaining. Short sentences. No forced jokes, no slang, no "Part 2", no overhyped words. One topic only, explained properly, not a list of facts. This REPLACES the older "crazy funny what-if with Jake" script format (the visual look stays clean and simple).
