@@ -139,7 +139,7 @@ Every night, in this order:
   - "$1,000,000 to Outrun a T-Rex… Which One Are You Picking?" (choice)
   - "Realistic superpower" what-ifs (laser eyes, iron suit) are huge too, but NEVER use a named or copyrighted character: make it a generic power.
 
-## QUEUED FIRST for the 16 Dec night run (owner liked vidIQ's octopus idea)
+## DONE, do NOT remake: the octopus video was made on 16 Dec 01:10 from vidIQ's own script (jobs/next-octopus, media/octopus-v2.mp4, vidIQ draft 0baefb01-42ce-4036-bd83-28ce11146ba3 planned for 17 Dec 12:30, awaiting the owner's yes). Old queue note kept below for reference:
 - Make it in our format: **"What If You Had Three Hearts Like An Octopus?"** It's a "you" body what-if with a twist, a 55-65s clean-look video.
 - FACT CHECK before writing:
   - Octopuses do have 3 hearts: 2 branchial hearts pump blood through the gills, 1 systemic heart pumps it round the body.
