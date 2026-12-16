@@ -156,3 +156,9 @@ Every night, in this order:
 - Any video Claude builds, nightly or on request, gets scheduled into the next free 12:30/18:30 slot without asking.
 - Octopus (vidIQ post 0baefb01-42ce-4036-bd83-28ce11146ba3) takes **17 Dec 12:30**, so the **16 Dec night run makes ONLY ONE video, for 17 Dec 18:30**.
 - If vidIQ asks for "YouTube verification" when publishing, send the owner the link it returns (he must open it himself and tick every box), then retry.
+
+## OWNER'S vidIQ SCRIPT PICKS (16 Dec 01:19): use these before inventing topics
+1. **Christmas Moon** (TIME-SENSITIVE: must go live by Tue 22 Dec 18:30). FACT FIX: the full moon is NOT on Christmas Day this year. It peaks 24 Dec 01:28 GMT (23 Dec in the US). It's a SUPERMOON, the closest full moon since Jan 2018 (Farmer's Almanac, Sky at Night). The last Christmas Day full moon was 2015 and the next is 2034 (NASA). Rewrite the hook around "the biggest full moon in 9 years lands on Christmas Eve". Keep vidIQ's structure and close.
+2. **Why you can't tickle yourself**: strong, with a "try it right now" moment, and body facts do well on TikTok. Keep vidIQ's script (cerebellum prediction).
+3. **Stomach lining renews every few days**: OK. Hedge "dissolve metal" to "strong enough to eat through some metals". Use as a backup.
+- SKIP: the 4th dimension and the speed/time ones (too abstract to show cleanly, and overdone).
