@@ -1,0 +1,4 @@
+- Full moon peaks 24 Dec 2026 01:28 UTC (23 Dec 8:28pm EST). It's a supermoon, the closest full moon since 2 Jan 2018: Farmer's Almanac (farmersalmanac.com/?p=444968), Star Walk (starwalk.space/en/news/full-moon-december)
+- Christmas Eve supermoon, biggest and brightest of the year: Sky at Night (skyatnightmagazine.com/news/biggest-brightest-supermoon-2026)
+- Next Christmas Day full moon is 2034 (the last was 2015): NASA via ScienceDaily (sciencedaily.com/releases/2015/12/151217151714.htm)
+- Best view: look east at moonrise on 23 Dec: Farmer's Almanac
