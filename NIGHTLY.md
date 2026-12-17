@@ -230,3 +230,6 @@ TONIGHT'S RUN: do NOT make the moon video. Check vidIQ/YouTube: if the moon is a
 ## 17 Dec 16:05: CHRISTMAS MOON 3D: DONE + SCHEDULED
 YouTube 1GGzDq6-IYs + TikTok, both Fri 18 Dec 12:30 UK (vidIQ post 82b53daf). TONIGHT: make ONLY the stomach video (Fri 18:30). Do not remake the moon.
 PC 3D pipeline that worked: write job .py + tex into the PC folder → go.txt → EEVEE renders frames (~1.2-2.2 s/frame) → go.txt encode_full.py → stage moon_full_raw.mp4 → finish_full.py (captions, labels, VO, sfx) here.
+
+## 17 Dec 15:43: OWNER VERDICT: 3D STYLE DROPPED. Keep the old clean 2D style for everything.
+"no point waiting that long for it to end up like that". Don't use the PC/Blender pipeline unless the owner asks again. The moon 3D video that's already scheduled for Fri 12:30 stays as it is unless the owner says to swap it.
