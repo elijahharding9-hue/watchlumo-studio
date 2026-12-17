@@ -368,3 +368,9 @@ Owner was losing hope because we kept swapping topics/formats. Locked:
   2) fx.py: react icons (! ? sweat heart anger idea zzz), burst, speedlines, motion_lines, dust, sparkles, confetti, hearts_float, flash, shake_offset, pop_in
   3) locations.py: bedroom, kitchen, classroom, corridor, park, street, supermarket, beach (+FG foreground). Build new sets per video and add them here.
   4) polish.py: draw characters on new_layer() -> composite_chars() (drop shadow + rim light), floor_ao() on indoor sets, finish() = bloom + colour grade on every frame.
+
+## Nightly research, 17 Dec 2026
+- YouTube: "Everything You Said Came True" is now 9.7K views / 207 likes / 22 comments (best ever). Octopus 1.2K/28 likes, Tickle 519/8 in its first 2h. Funny Jake what-ifs out-earn the calm science explainers on likes per view, about 21 vs 15 per 1K.
+- TikTok: the vidIQ auto-posts stay stuck on "reconciliationRequired" (octopus x2, tickle). Only hand-posted videos appear. Bro (3.6K) is still the top post.
+- Breakouts this month: body explainers with a "your body secretly does X" statement hook and a 2D cutaway diagram ("Before you fart, your body takes a sample" IG 4.1M, 525x; "There's a valve in your stomach that decides how drunk you get" 148x; "Your Stomach vs a Fingernail" YT 19x; "Why do fingers wrinkle" 7.2M). We copy the format: a statement hook about YOUR body + a cutaway, not a question.
+- vidIQ content score on the stomach explainer stayed about 30 (33/33/29) even after measured motion doubled (avg 0.05 -> 0.11, beat-cuts every 1.1s). So motion is NOT the main lever for the score. Each check said "the opening takes too long before the core question". Calm 6-part science scripts score 26-33; funny what-ifs scored 45-57. Next science script: put the QUESTION in the first 2 seconds (one hook shot, no second shot repeating the hook idea), or lean back to funny what-ifs.
