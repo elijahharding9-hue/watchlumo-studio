@@ -230,6 +230,6 @@ if args:
     for f in [int(a) for a in args]:
         sc.frame_set(f); r.filepath=os.path.join(HERE,"frames",f"still_{f:04d}.jpg"); bpy.ops.render.render(write_still=True)
 else:
-    r.filepath=os.path.join(HERE,"frames","f"); sc.frame_start=int(os.environ.get("A","1")); sc.frame_end=int(os.environ.get("B",str(NF))); bpy.ops.render.render(animation=True)
+    r.filepath=os.path.join(HERE,"frames","f"); sc.frame_start=int(os.environ.get("WL_A","1")); sc.frame_end=int(os.environ.get("WL_B",str(NF))); bpy.ops.render.render(animation=True)
 open(os.path.join(HERE,"DONE.txt"),"w").write("done")
 
