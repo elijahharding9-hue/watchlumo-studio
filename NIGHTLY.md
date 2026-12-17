@@ -238,3 +238,8 @@ PC 3D pipeline that worked: write job .py + tex into the PC folder â†’ go.txt â†
 - The octopus TikTok got stuck twice ("TikTok is still processing"). The owner posted it by hand. Never re-send it.
 - Tonight: check that the TIKTOK post for tickle (18:30 today) actually went public (vidiq_social_post_status / vidiq_tiktok_profile_videos). If it's stuck on "processing", DON'T re-send it: tell the owner in the summary message and attach the mp4 so he can post it by hand.
 - Apply vidIQ's moon feedback to the stomach video: ONE big clear hook line on frame 1 (no stacked labels), and show the main subject (the stomach + acid) in the first second.
+
+## 17 Dec 20:20: TIKTOK AUTO-POSTING IS BROKEN. Do NOT post to TikTok through vidIQ any more
+Every vidIQ TikTok post since 17 Dec has stuck on "TikTok is still processing" and never appeared: octopus x2, tickle. The account shows as connected but posts don't go live.
+NEW RULE until the owner says it's fixed: schedule YouTube ONLY through vidIQ. For TikTok, send the owner the mp4 (SendUserFile, proactive) + the exact caption + the time to post it (12:30 / 18:30). He posts by hand.
+The moon TikTok (vidIQ post 82b53daf) was cancelled so it can't double-post. The owner posts it by hand Fri 12:30.
