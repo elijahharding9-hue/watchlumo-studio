@@ -208,3 +208,8 @@ Tone: calm, clear and confident, like a smart friend explaining. Short sentences
 Why it worked: 40s (short), a funny "what if" with Jake, simple clean visuals, an instant premise. The title was renamed to "The Worst Thing You Could Say If It Came True 😱".
 RULE: do NOT drop the funny what-if format. ALTERNATE it: one science explainer (owner's 6-part style) + one funny "what if you…" (same 6-part bones: hook, setup, twist, explanation of the consequences, payoff, pick-one/question close) every day. Keep it 40-50s. Make a follow-up idea in the same vein soon (e.g. "Anything you draw becomes real" was done; try "Every lie you tell appears on your forehead" or "Whatever you wish for, your enemy gets double").
 - TITLES: the owner used vidIQ's suggested title on the breakout ("The Worst Thing You Could Say If It Came True 😱 #shorts #whatif #funny"). Every night, run vidiq_score_title on 2-3 options and use the best. Lead with curiosity or danger ("The Worst…", "Why Can't You…"). 2-3 hashtags in the title are OK.
+
+## NEW LOOK IN PROGRESS: 3D Blender style (owner, 17 Dec 11:36)
+The owner loved the round-2 Blender test (engine/blender/: a real 3D world, wet reflective floor, flat cartoon card-characters standing in it, crowd, DOF, moving camera, Freestyle outlines). He PREFERS the fully built 3D background over AI-painted plates ("nothing can move in the back"). NO AI image credits for backgrounds.
+To fix before using it: the main character is still too big, and he should hold the sword with TWO hands. Characters: wl2.py (big white heads).
+Do NOT switch the nightly videos to this look until the owner says so.
