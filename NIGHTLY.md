@@ -222,3 +222,7 @@ CHRISTMAS MOON VOICEOVER ALREADY EXISTS: jobs/next-moon/raw.mp3 (53.8s, Daniel, 
 ## OWNER'S PC RENDERER (RTX 3060), set up 17 Dec
 Folder: C:\Users\emily\OneDrive\Desktop\watchlumo (device desktop-4bkp29d). Files: engine/pc/.
 Once the owner has run install_watcher.bat, a Windows task checks the folder every minute. To render: write <job>.py (+ tex/) into the folder, then write go.txt containing just the job filename. Watch log.txt / progress.txt / DONE.txt, then stage the frames back. The PC must be on and the Claude desktop app open. If it's not reachable, fall back to the cloud 2D style.
+
+## 17 Dec 15:20: CHRISTMAS MOON IS BEING MADE NOW IN 3D (owner: "make the full vid rn")
+Rendering on the owner's PC with EEVEE (engine/pc/moon_full.py). I'll schedule it myself for Fri 18 Dec 12:30 (YT + TikTok).
+TONIGHT'S RUN: do NOT make the moon video. Check vidIQ/YouTube: if the moon is already scheduled for Fri 12:30, make ONLY the stomach video (Fri 18:30). If the moon is somehow NOT scheduled, make the moon in 2D from jobs/next-moon/raw.mp3 for 12:30 as a fallback.
