@@ -233,3 +233,8 @@ PC 3D pipeline that worked: write job .py + tex into the PC folder â†’ go.txt â†
 
 ## 17 Dec 15:43: OWNER VERDICT: 3D STYLE DROPPED. Keep the old clean 2D style for everything.
 "no point waiting that long for it to end up like that". Don't use the PC/Blender pipeline unless the owner asks again. The moon 3D video that's already scheduled for Fri 12:30 stays as it is unless the owner says to swap it.
+
+## 17 Dec 15:57: notes for tonight's run
+- The octopus TikTok got stuck twice ("TikTok is still processing"). The owner posted it by hand. Never re-send it.
+- Tonight: check that the TIKTOK post for tickle (18:30 today) actually went public (vidiq_social_post_status / vidiq_tiktok_profile_videos). If it's stuck on "processing", DON'T re-send it: tell the owner in the summary message and attach the mp4 so he can post it by hand.
+- Apply vidIQ's moon feedback to the stomach video: ONE big clear hook line on frame 1 (no stacked labels), and show the main subject (the stomach + acid) in the first second.
