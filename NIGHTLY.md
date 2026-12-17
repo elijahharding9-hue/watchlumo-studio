@@ -202,3 +202,8 @@ Write it in this exact 6-part shape:
 5. PAYOFF: one line that reframes it ("Tickle is fundamentally about surprise…").
 6. CLOSE: a question to the viewer, or a "try it right now" dare.
 Tone: calm, clear and confident, like a smart friend explaining. Short sentences. No forced jokes, no slang, no "Part 2", no overhyped words. One topic only, explained properly, not a list of facts. This REPLACES the older "crazy funny what-if with Jake" script format (the visual look stays clean and simple).
+
+## FIRST BREAKOUT (17 Dec 10:25): "Everything You Said Came True" (D9AFsXCECBI)
+6,874 views, 189 likes (27.5 per 1K, the best ever), 18 comments in about 16h. The owner says about 70% stayed to watch.
+Why it worked: 40s (short), a funny "what if" with Jake, simple clean visuals, an instant premise. The title was renamed to "The Worst Thing You Could Say If It Came True 😱".
+RULE: do NOT drop the funny what-if format. ALTERNATE it: one science explainer (owner's 6-part style) + one funny "what if you…" (same 6-part bones: hook, setup, twist, explanation of the consequences, payoff, pick-one/question close) every day. Keep it 40-50s. Make a follow-up idea in the same vein soon (e.g. "Anything you draw becomes real" was done; try "Every lie you tell appears on your forehead" or "Whatever you wish for, your enemy gets double").
