@@ -213,3 +213,8 @@ RULE: do NOT drop the funny what-if format. ALTERNATE it: one science explainer 
 The owner loved the round-2 Blender test (engine/blender/: a real 3D world, wet reflective floor, flat cartoon card-characters standing in it, crowd, DOF, moving camera, Freestyle outlines). He PREFERS the fully built 3D background over AI-painted plates ("nothing can move in the back"). NO AI image credits for backgrounds.
 To fix before using it: the main character is still too big, and he should hold the sword with TWO hands. Characters: wl2.py (big white heads).
 Do NOT switch the nightly videos to this look until the owner says so.
+
+## 17 Dec 12:04: 3D test verdict (owner): NOT good enough
+The moon 3D hook was pixelated (rendered too small and upscaled), the moon was blown out, and worst of all the visuals didn't explain the script (it just zoomed into people on a Christmas street). The 3D style is paused. Keep the clean 2D style for nightly videos.
+RULE (again, hardest rule): every shot must SHOW what the line says. E.g. "biggest full moon in nine years" = a normal moon next to a bigger one with "+14%" or a calendar flipping 2018 to 2026. "oval orbit" = a diagram of Earth and the moon on an oval with "CLOSE" and "FAR". Never just atmosphere.
+CHRISTMAS MOON VOICEOVER ALREADY EXISTS: jobs/next-moon/raw.mp3 (53.8s, Daniel, made 17 Dec). Do NOT generate a new one; reuse it tonight. The script is jobs/next-moon/script_plain.txt.
