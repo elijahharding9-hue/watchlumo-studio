@@ -48,12 +48,24 @@ Length 35-45s. Look: START_HERE.md (say.py camera, one calm move per shot).
 - Thu 24 Dec, 01:28 GMT (evening of 23 Dec in the US): closest full moon of the year, 221,178 miles.
 - 4 Jan, about 03:30 UTC: Quadrantid meteors peak. 22 Jan: supermoon. 6 Feb: annular solar eclipse. 2 Aug 2027: total solar eclipse.
 
-## QUEUE: pitched 18 Dec, owner has NOT picked yet (don't build until he does)
-- A. FUNNY "Everything You Think Appears Above Your Head"
-- B. FUNNY "Every Time You Blink, You Skip An Hour"
-- C. FUNNY "Every Time You Say Sorry, You Shrink"
-- D. TIMELY "Tonight Is The Longest Night Of The Year" (Mon 21 Dec)
-- E. TIMELY "TONIGHT: The Biggest Moon In 9 Years" (Wed 23 Dec)
+## Merged from the owner's production brief (screenshots, 18 Dec 22:49)
+- Start mid-scenario, "you", present tense, no greeting.
+- At least 5 payoffs per script (count them), a new one every 6-8s at most. Came True already did this.
+- Escalate, don't explain. Last line = a question people can answer in about 3 words.
+- Three types: DEADLINE (real checked date), ABSURD ESCALATION, TIMELESS WHAT-IF (only with 5 payoffs).
+- Aim for 10+ comments. The owner replies within 24h. Never reply for him without being asked.
+- Source every number and date before the voice is made. No two videos on one subject within 24h.
+- Length: 40-50s (the brief says 45-60; the 11K video was 40s).
+- Caution: the brief says beat density + the closing question, "not the topic", made the hit. Our data doesn't back that: Penny, 10x Bigger and Every Door also ended on a question and got 1.0-1.2K views with 0-7 comments. Penny also beat YouTube's typical retention for its whole length. Topic still matters.
+- Search volume is a weak guide: only about 5% of the hit's views came from YouTube search.
+
+## QUEUE: waiting for the owner's OK (don't build until he says)
+1. "What If The Moon Disappeared Tonight?" script drafted in jobs/next-moongone (brief #1)
+2. Deadline: "TONIGHT: The Biggest Moon In 9 Years" for Wed 23 Dec
+3. Deadline: Quadrantids, best hours before dawn Mon 4 Jan 2027, about 6h peak, up to 100+/hour in perfect skies, nearly no moon (EarthSky: 05:47 UTC; Star Walk: about 03:30 UTC, so say "before dawn", not an exact time). Title must match the post day ("in 16 days" is only right on 19 Dec).
+4. Deadline: "2027 Has 5 Eclipses (One Lasts 6 Minutes)": true per NASA (6m23s max, 2 Aug), but 3 of the 5 are faint penumbral ones. Lead with 2 Aug. Hold for after New Year.
+5. Funny: "Everything You Think Appears Above Your Head"
+Later: Why the Moon looks huge on the horizon (explainer type, demand falling), longest night Mon 21 Dec, blink/skip an hour, sorry/shrink.
 
 ## Bug to avoid (found 18 Dec, owner + a viewer both spotted it)
 The posted moon video has no voice for its last ~3s: it cuts out at 48.1s, mid-sentence ("look | east at sunset. Will you be heading outside to see it?"), while the captions carry on. The recording itself (jobs/next-moon/raw.mp3) is complete; the voice track used in that mix was cut short. apad then hid it as silence.
