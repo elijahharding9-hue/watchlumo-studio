@@ -55,5 +55,6 @@ Length 35-45s. Look: START_HERE.md (say.py camera, one calm move per shot).
 - D. TIMELY "Tonight Is The Longest Night Of The Year" (Mon 21 Dec)
 - E. TIMELY "TONIGHT: The Biggest Moon In 9 Years" (Wed 23 Dec)
 
-## Bug to avoid
-A viewer asked why the moon video has no sound at the end: the last 1.6s of the mp4 is silent. Check every final mp4 with silencedetect before it goes out.
+## Bug to avoid (found 18 Dec, owner + a viewer both spotted it)
+The posted moon video has no voice for its last ~3s: it cuts out at 48.1s, mid-sentence ("look | east at sunset. Will you be heading outside to see it?"), while the captions carry on. The recording itself (jobs/next-moon/raw.mp3) is complete; the voice track used in that mix was cut short. apad then hid it as silence.
+CHECK EVERY FINAL MP4 before it goes out: measure the volume of the last 3 seconds and listen/transcribe the tail. The last word of the script must be audible. Never use apad on a voice track without checking its length against words.json.
