@@ -1,3 +1,10 @@
+> # STOP: READ THIS BEFORE ANYTHING ELSE (18 Dec 2026, 23:05 UK)
+> The owner said "No build nothing yet", then kept this nightly task on for "extra checking". So this run is **CHECKS ONLY**, even though the task's saved prompt says to make and schedule 2 videos without asking. That older go-ahead (14 Dec) is replaced.
+> - **Do NOT** make a voiceover, build, upload, draft, schedule or publish anything unless the owner has picked that exact video after 18 Dec 23:05 and the pick is written in STRUCTURE.md's queue as "PICKED". "ON HOLD" and "pitched" do not count.
+> - **Do:** check how the latest videos are doing (views, likes, comments, shares, how many watch to the end), check the moon video's odd like jump, check that nothing failed to post, read tonight's EVENTS.md entry (the 19:36 events task writes it) and double-check its dates. Add short findings to LEARNINGS.md and push.
+> - Then send him ONE short message: what moved, anything wrong, and the best idea waiting for his pick. No mp4s.
+> - The rule to switch this task off after 21 Dec still applies.
+
 > **18 Dec 2026: read `START_HERE.md`, then `STRUCTURE.md` FIRST. They are newer and override this file** (pitch topics and build only what the owner picked, no calm explainers, no chasing the vidIQ 60 score, TikTok posted by hand).
 
 # NIGHTLY RUN (owner's standing order, 14 Dec 2026, 23:55 UK)
