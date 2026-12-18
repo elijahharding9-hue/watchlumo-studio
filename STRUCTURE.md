@@ -50,7 +50,7 @@ Length 35-45s. Look: START_HERE.md (say.py camera, one calm move per shot).
 
 ## QUEUE: pitched 18 Dec, owner has NOT picked yet (don't build until he does)
 - A. FUNNY "Everything You Think Appears Above Your Head"
-- B. FUNNY "Whatever You Draw On Yourself Becomes Real"
+- B. FUNNY "Every Time You Blink, You Skip An Hour"
 - C. FUNNY "Every Time You Say Sorry, You Shrink"
 - D. TIMELY "Tonight Is The Longest Night Of The Year" (Mon 21 Dec)
 - E. TIMELY "TONIGHT: The Biggest Moon In 9 Years" (Wed 23 Dec)
