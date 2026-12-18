@@ -19,7 +19,7 @@ Newest strategy file. START_HERE.md rules still apply. This adds the evidence an
 - Motion Detected (series, A/B vote): only about 1.1K views, but 17 comments and 7-8 subs per 1K views, against 2.3 for Came True. Series win fans, not reach.
 - Space has the best hit rate (4 of 10 over 1.8K), but all of those are from the channel's first days, and they flop on TikTok.
 - Calm explainers (tickle, octopus): about 1.1-1.2K.
-- Moon: its likes jumped 44 -> 228 in under an hour (20:41-21:35) while views went up by only about 300. That isn't a normal pattern. Don't use its like rate as a lesson until it settles.
+- Moon (updated 18 Dec ~23:55): now 9,970 views, 594 likes, 8 comments, and it was gaining about 5,900 views an hour at 23:38. The odd 44 -> 228 like jump was most likely the view count lagging behind, since views then jumped too. About 60 likes per 1K, the best on the channel. Real event + a date is now the lead format to test. Unknown: whether the DATE or the 3D LOOK did it (one video, both at once).
 - vidIQ content score: Every Door scored 57 and flopped. It doesn't predict views. Don't chase it.
 
 ## Outside evidence (last 30 days)
@@ -58,6 +58,12 @@ Length 35-45s. Look: START_HERE.md (say.py camera, one calm move per shot).
 - Length: 40-50s (the brief says 45-60; the 11K video was 40s).
 - Caution: the brief says beat density + the closing question, "not the topic", made the hit. Our data doesn't back that: Penny, 10x Bigger and Every Door also ended on a question and got 1.0-1.2K views with 0-7 comments. Penny also beat YouTube's typical retention for its whole length. Topic still matters.
 - Search volume is a weak guide: only about 5% of the hit's views came from YouTube search.
+
+## PROPOSED CALENDAR (18 Dec ~23:55, owner has NOT picked yet)
+- Sun 20 Dec 18:30: longest night of the year (event Mon 21 Dec, 20:50)
+- Wed 23 Dec 12:30: "TONIGHT" moon follow-up. Same 3D look if the owner's PC is on.
+- Sat 2 Jan 18:30: meteor shower (best before dawn Mon 4 Jan)
+- Funny Jake videos fill the gaps.
 
 ## QUEUE: waiting for the owner's OK (don't build until he says)
 1. "What If The Moon Disappeared Tonight?" ON HOLD, owner said don't build yet. Script + finished voice in jobs/2026-12-19-moongone
