@@ -63,7 +63,11 @@ Length 35-45s. Look: START_HERE.md (say.py camera, one calm move per shot).
 - Sun 20 Dec 18:30: longest night of the year (event Mon 21 Dec, 20:50)
 - Wed 23 Dec 12:30: "TONIGHT" moon follow-up. Same 3D look if the owner's PC is on.
 - Sat 2 Jan 18:30: meteor shower (best before dawn Mon 4 Jan)
-- Funny Jake videos fill the gaps.
+- In-between videos (owner, 19 Dec ~00:00: "they need to be doing well as well, it can't be 20 likes again"; moon now 18K views / 601 likes per owner). Each must be FUNNY + TIED TO SOMETHING HAPPENING NOW. No random fillers: max 1 a day, and skip the day if there's nothing strong.
+  - Sat 19 or Mon 21: Moon disappears (voice done, rides the moon video)
+  - Tue 22 Dec: "Every Christmas Present You Ever Asked For Just Arrived" (Came True + Christmas)
+  - Wed 30 Dec: "Your New Year's Resolution Just Became The Law"
+  - All proposed, NOT picked yet.
 
 ## QUEUE: waiting for the owner's OK (don't build until he says)
 1. "What If The Moon Disappeared Tonight?" ON HOLD, owner said don't build yet. Script + finished voice in jobs/2026-12-19-moongone
