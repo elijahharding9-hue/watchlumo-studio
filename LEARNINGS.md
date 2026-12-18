@@ -374,3 +374,10 @@ Owner was losing hope because we kept swapping topics/formats. Locked:
 - TikTok: the vidIQ auto-posts stay stuck on "reconciliationRequired" (octopus x2, tickle). Only hand-posted videos appear. Bro (3.6K) is still the top post.
 - Breakouts this month: body explainers with a "your body secretly does X" statement hook and a 2D cutaway diagram ("Before you fart, your body takes a sample" IG 4.1M, 525x; "There's a valve in your stomach that decides how drunk you get" 148x; "Your Stomach vs a Fingernail" YT 19x; "Why do fingers wrinkle" 7.2M). We copy the format: a statement hook about YOUR body + a cutaway, not a question.
 - vidIQ content score on the stomach explainer stayed about 30 (33/33/29) even after measured motion doubled (avg 0.05 -> 0.11, beat-cuts every 1.1s). So motion is NOT the main lever for the score. Each check said "the opening takes too long before the core question". Calm 6-part science scripts score 26-33; funny what-ifs scored 45-57. Next science script: put the QUESTION in the first 2 seconds (one hook shot, no second shot repeating the hook idea), or lean back to funny what-ifs.
+
+## TWO BREAKOUTS (owner, 18 Dec): both ~70% stayed-to-watch (others ~50-60%)
+- "The Worst Thing You Could Say If It Came True 😱" (16 Dec): 11.1K views, 207 likes, 22 comments. Funny Jake what-if, 40s.
+- "Don't miss the biggest moon in 9 years! 🎄" (Christmas Moon 3D, 18 Dec): owner says ~6K, about 200 likes within hours (about 11 likes per 100 views, the best ratio ever).
+- Shared traits: the premise is clear in second 1 and it is about YOU (what you'd say / something you can go and see); the payoff is emotional (a funny image / excitement + a date), not a lesson; one simple idea, no list of facts; a reason to stay to the end (horse reveal / when to look).
+- Flops this week (tickle, octopus, stomach, Every Door): "here's a fact explained" with no personal stakes, about 1.1K and a 50% swipe.
+- RULE: every video must be either a FUNNY "what if YOU..." or a TIMELY "don't miss / this is happening to you" hook. No more calm explainers.
