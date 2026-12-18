@@ -1,3 +1,5 @@
+> **18 Dec 2026: read `START_HERE.md`, then `STRUCTURE.md` FIRST. They are newer and override this file** (pitch topics and build only what the owner picked, no calm explainers, no chasing the vidIQ 60 score, TikTok posted by hand).
+
 # NIGHTLY RUN (owner's standing order, 14 Dec 2026, 23:55 UK)
 
 > Owner: "I want you to make 2 vids at the end of every night. You do the research on what topic and what vibe does best, and do it. Then make it and schedule both a day."

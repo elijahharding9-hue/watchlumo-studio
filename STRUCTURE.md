@@ -1,0 +1,59 @@
+# THE STRUCTURE (18 Dec 2026, from the owner asking for "a good structure for the future")
+Newest strategy file. START_HERE.md rules still apply. This adds the evidence and the weekly plan.
+
+## What the data says (47 Shorts, YouTube Analytics, pulled 18 Dec ~22:30 UK)
+- Median is about 1,260 views. 10 of 47 went over 1,500. Most videos stop at 1.0-1.4K whatever we do, so a hit is roughly 1 in 5. Judge the format over about 10 videos, not one.
+- No single number predicts views. Rank correlation with views: engaged/views 0.08, average % watched 0.28, likes per view 0.23, engaged x watched 0.36. Small sample, so treat all of this as hints.
+- How much of the video is being watched (audienceWatchRatio; over 1.0 = replays):
+  | Video | Views | Start | 25% | 50% | Very end |
+  |---|---|---|---|---|---|
+  | Came True | 11.2K | 1.58 | 1.10 | 0.98 | 0.69 |
+  | IQ 1,000 | 2.2K | 1.65 | 1.28 | 1.16 | 0.83 |
+  | Penny | 1.07K | 1.47 | 1.17 | 1.04 | 0.12 |
+  | 10x Bigger | 1.04K | 1.30 | 1.03 | 0.84 | 0.33 |
+  | Every Door | 1.2K | 1.14 | 0.64 | 0.38 | 0.15 |
+  - The two bigger ones hold people to the last frame. Penny held everyone, then fell off a cliff in the last ~3s.
+  - Every Door lost people straight away (a list of places, no single thread).
+- Came True: 21 shares, against 0-5 on nearly everything else (Motion Detected Pt 2 got 10). 95% of its views are from the Shorts feed. It was already at 1.5K 3 hours in. The title was changed between 20:36 and 21:35 UK, and the biggest push came at 02:30-05:00, so the new title did not cause the fast start.
+- Comments on Came True are people saying what THEY would say. The premise is easy to play along with.
+- Motion Detected (series, A/B vote): only about 1.1K views, but 17 comments and 7-8 subs per 1K views, against 2.3 for Came True. Series win fans, not reach.
+- Space has the best hit rate (4 of 10 over 1.8K), but all of those are from the channel's first days, and they flop on TikTok.
+- Calm explainers (tickle, octopus): about 1.1-1.2K.
+- Moon: its likes jumped 44 -> 228 in under an hour (20:41-21:35) while views went up by only about 300. That isn't a normal pattern. Don't use its like rate as a lesson until it settles.
+- vidIQ content score: Every Door scored 57 and flopped. It doesn't predict views. Don't chase it.
+
+## Outside evidence (last 30 days)
+- A wish/power that backfires: "I wish for straight teeth" IG 7.3M and 6.1M; "choose ONE superpower, each has a ridiculous downside" IG 439K from a 713-follower account.
+- Escalating "never stopped" what-if: "What If You Never Stopped Charging Your Phone?" YT 3.3M (41x).
+- Rarity ladder: "The rarer the superpower, the STRONGER it is" YT 1.6M (121x).
+- TikTok what-ifs that break out are mostly 105-250 SECONDS long. Ours are 35-50s.
+
+## Every video: 5 checks before building
+1. **One rule, said in the first line**, that you can play along with ("everything you say comes true"). If a friend couldn't repeat it in 8 words, bin it.
+2. **Frame 1 = the funniest or biggest picture from the payoff**, plus 2-5 big words.
+3. **One thread, 3 steps up, then it turns on Jake.** Setup joke -> he gets clever -> life is perfect -> one careless moment -> disaster. Never a list of places or facts.
+4. **Voice runs to the last frame.** No end card hold, no silent tail (under 0.3s). Last picture = first picture, so it loops.
+5. **Shareable:** would you send this to one mate? If not, sharpen the payoff.
+Length 35-45s. Look: START_HERE.md (say.py camera, one calm move per shot).
+
+## Weekly mix (2 slots a day)
+- **12:30 = test slot:** TIMELY "don't miss it" when there's a real date; otherwise a new funny rule.
+- **18:30 = banker:** funny "What if YOU..." with Jake (the Came True slot and time).
+- One follow-up to a winner each week. Same rule type, NEW rule, never the same jokes.
+- If there's nothing good for a slot, leave it empty. One good video beats two fillers.
+- Sunday review: views at 24h, shares, the very-end watch number. Keep a format if 2 of its last 10 beat 2K; otherwise swap it.
+
+## Real dates (checked 18 Dec)
+- Mon 21 Dec, 20:50 GMT: winter solstice (shortest day in the northern half of the world).
+- Thu 24 Dec, 01:28 GMT (evening of 23 Dec in the US): closest full moon of the year, 221,178 miles.
+- 4 Jan, about 03:30 UTC: Quadrantid meteors peak. 22 Jan: supermoon. 6 Feb: annular solar eclipse. 2 Aug 2027: total solar eclipse.
+
+## QUEUE: pitched 18 Dec, owner has NOT picked yet (don't build until he does)
+- A. FUNNY "Everything You Think Appears Above Your Head"
+- B. FUNNY "Whatever You Draw On Yourself Becomes Real"
+- C. FUNNY "Every Time You Say Sorry, You Shrink"
+- D. TIMELY "Tonight Is The Longest Night Of The Year" (Mon 21 Dec)
+- E. TIMELY "TONIGHT: The Biggest Moon In 9 Years" (Wed 23 Dec)
+
+## Bug to avoid
+A viewer asked why the moon video has no sound at the end: the last 1.6s of the mp4 is silent. Check every final mp4 with silencedetect before it goes out.
