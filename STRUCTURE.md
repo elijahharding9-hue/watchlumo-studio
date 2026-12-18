@@ -60,7 +60,7 @@ Length 35-45s. Look: START_HERE.md (say.py camera, one calm move per shot).
 - Search volume is a weak guide: only about 5% of the hit's views came from YouTube search.
 
 ## QUEUE: waiting for the owner's OK (don't build until he says)
-1. "What If The Moon Disappeared Tonight?" script drafted in jobs/next-moongone (brief #1)
+1. "What If The Moon Disappeared Tonight?" ON HOLD, owner said don't build yet. Script + finished voice in jobs/2026-12-19-moongone
 2. Deadline: "TONIGHT: The Biggest Moon In 9 Years" for Wed 23 Dec
 3. Deadline: Quadrantids, best hours before dawn Mon 4 Jan 2027, about 6h peak, up to 100+/hour in perfect skies, nearly no moon (EarthSky: 05:47 UTC; Star Walk: about 03:30 UTC, so say "before dawn", not an exact time). Title must match the post day ("in 16 days" is only right on 19 Dec).
 4. Deadline: "2027 Has 5 Eclipses (One Lasts 6 Minutes)": true per NASA (6m23s max, 2 Aug), but 3 of the 5 are faint penumbral ones. Lead with 2 Aug. Hold for after New Year.
