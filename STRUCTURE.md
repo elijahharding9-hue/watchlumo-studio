@@ -70,6 +70,9 @@ Length 35-45s. Look: START_HERE.md (say.py camera, one calm move per shot).
   - New sayings every time; never repeat a joke.
   - Moon disappears: voice done, on hold. Nothing above is PICKED yet.
 
+- **19 Dec, later: owner REJECTED the "It comes true" / mom idea.** Don't re-pitch it. The type for the non-event slot is still open.
+- **NEXT VIDEO: the owner is writing the script with vidIQ** (the moon script came from vidIQ too). His usage resets Sat 19 Dec about 21:00 UK and he wants it built straight away then. Wait for his script. Fact-check it, flag only real errors, keep his wording, then voice (once) and build.
+
 ## QUEUE: waiting for the owner's OK (don't build until he says)
 1. "What If The Moon Disappeared Tonight?" ON HOLD, owner said don't build yet. Script + finished voice in jobs/2026-12-19-moongone
 2. Deadline: "TONIGHT: The Biggest Moon In 9 Years" for Wed 23 Dec
