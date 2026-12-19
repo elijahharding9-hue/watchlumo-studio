@@ -40,7 +40,6 @@ Length 35-45s. Look: START_HERE.md (say.py camera, one calm move per shot).
 - **12:30 = test slot:** TIMELY "don't miss it" when there's a real date; otherwise a new funny rule.
 - **18:30 = banker:** funny "What if YOU..." with Jake (the Came True slot and time).
 - One follow-up to a winner each week. Same rule type, NEW rule, never the same jokes.
-- If there's nothing good for a slot, leave it empty. One good video beats two fillers.
 - Sunday review: views at 24h, shares, the very-end watch number. Keep a format if 2 of its last 10 beat 2K; otherwise swap it.
 
 ## Real dates (checked 18 Dec)
@@ -63,11 +62,13 @@ Length 35-45s. Look: START_HERE.md (say.py camera, one calm move per shot).
 - Sun 20 Dec 18:30: longest night of the year (event Mon 21 Dec, 20:50)
 - Wed 23 Dec 12:30: "TONIGHT" moon follow-up. Same 3D look if the owner's PC is on.
 - Sat 2 Jan 18:30: meteor shower (best before dawn Mon 4 Jan)
-- In-between videos (owner, 19 Dec ~00:00: "they need to be doing well as well, it can't be 20 likes again"; moon now 18K views / 601 likes per owner). Each must be FUNNY + TIED TO SOMETHING HAPPENING NOW. No random fillers: max 1 a day, and skip the day if there's nothing strong.
-  - Sat 19 or Mon 21: Moon disappears (voice done, rides the moon video)
-  - Tue 22 Dec: "Every Christmas Present You Ever Asked For Just Arrived" (Came True + Christmas)
-  - Wed 30 Dec: "Your New Year's Resolution Just Became The Law"
-  - All proposed, NOT picked yet.
+- **TWO VIDEOS A DAY (owner, 19 Dec: "no we still do 2 a day", "we can't just keep relying on events"). Replaces any "max 1 a day" note.**
+  - 12:30 = EVENT when there's a real one. No event: a second strong non-event video.
+  - 18:30 = the everyday type: **"IT COMES TRUE"**: things people really say, taken literally, until it backfires on Jake.
+  - Why this type: Came True (11.2K). Other magic-rule videos stayed at 1.0-1.3K (draw, 10x, doors, lies, $1 name). The likely difference: Came True used sayings viewers already know, so they get the joke instantly and can add their own. That's a theory from ONE hit; test it with 4 videos before trusting it.
+  - Ideas: everything your MOM says (script in jobs/next-momsays), every TEXT you send, everything your TEACHER says, every Christmas present you ever asked for.
+  - New sayings every time; never repeat a joke.
+  - Moon disappears: voice done, on hold. Nothing above is PICKED yet.
 
 ## QUEUE: waiting for the owner's OK (don't build until he says)
 1. "What If The Moon Disappeared Tonight?" ON HOLD, owner said don't build yet. Script + finished voice in jobs/2026-12-19-moongone
