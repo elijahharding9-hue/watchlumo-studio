@@ -381,3 +381,12 @@ Owner was losing hope because we kept swapping topics/formats. Locked:
 - Shared traits: the premise is clear in second 1 and it is about YOU (what you'd say / something you can go and see); the payoff is emotional (a funny image / excitement + a date), not a lesson; one simple idea, no list of facts; a reason to stay to the end (horse reveal / when to look).
 - Flops this week (tickle, octopus, stomach, Every Door): "here's a fact explained" with no personal stakes, about 1.1K and a 50% swipe.
 - RULE: every video must be either a FUNNY "what if YOU..." or a TIMELY "don't miss / this is happening to you" hook. No more calm explainers.
+
+## Nightly check, 19 Dec 2026 ~23:00 (checks only, nothing made or posted)
+- **Christmas Moon is the channel's biggest video: 53.3K views, 1,176 likes, 25 comments** (34h). Peak about 5,900 views/h at 23:38 on 18 Dec, second wave 4,400/h at 09:40 on 19 Dec, then it flattened: 11 views/h by 22:35. Treat it as finished unless it gets another push.
+- Like jump (44 -> 228 in an hour, 18 Dec): views followed straight after (2.7K -> 9.1K in the next 2h), so it fits lagging view counts. Not proven, but nothing since looks odd. Likes settled at 22 per 1K (not the early 60): about the same as Came True (18).
+- Retention and shares for the moon aren't in Windsor/vidIQ analytics yet. Re-check on 20-21 Dec.
+- Came True: 11.4K views, 208 likes, 24 comments, 113% average viewed (best of the week). Every Door 1.27K (47% viewed), Octopus 1.24K (54%), Tickle 1.13K (73%): all finished.
+- Moon comments: 2 viewers objected to Christmas Eve being called the 23rd; several said the sound cuts out at the end. Any follow-up must say "the night of the 23rd in the US, early on the 24th in the UK", and the tail audio must be checked.
+- TikTok: the moon is up (510 views, 8 likes) so the YouTube breakout did NOT carry over. Tickle isn't on the TikTok profile; vidIQ's Tickle TikTok post is still "reconciliationRequired". No failed YouTube posts, nothing scheduled.
+- The 19:36 events task failed on 19 Dec (usage limit), so EVENTS.md has no entry for that night. Dates re-checked here instead: see the EVENTS.md log.
