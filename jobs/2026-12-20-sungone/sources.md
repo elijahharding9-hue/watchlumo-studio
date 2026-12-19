@@ -1,0 +1,4 @@
+- Light delay 8m20s, gravity delay, planets fly off in the direction they were going: livescience.com/planet-earth/what-would-happen-to-earth-if-the-sun-suddenly-vanished
+- Subfreezing across most of the world in 2-3 days; below 0F within a week; about -100F after a year; ocean tops freeze first, deep water stays liquid: Live Science, popsci.com/science/article/2013-07/if-sun-went-out-how-long-could-life-earth-survive
+- Distant stars stay visible, the moon goes dark (Live Science), so the black-sky shots show stars and no moon.
+- Owner's vidIQ script, word for word. Voice generated ONCE (Daniel, 51.8s). Never regenerate.
