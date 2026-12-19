@@ -1,0 +1,4 @@
+- Without the Moon, tides would be about a third as strong (only the Sun's tides are left), so the tidal range shrinks. High tides get lower and low tides higher. NOT "beaches wider than ever", so the owner's line was changed to "the waves barely reach up the beach. High tide hardly comes in at all." Sources: NOAA Tides & Currents (Sun's tidal force is about 46% of the Moon's); NASA Science "What if the Moon disappeared".
+- The Moon's glare hides faint stars on moonlit nights: NASA / Sky at Night.
+- The Moon stabilizes Earth's axial tilt; without it the tilt could vary much more over millions of years (Laskar et al. 1993, Nature). Later work says the change would be slower/smaller, hence "slowly" and "over millions of years".
+- Moonlight cues for nocturnal animals and navigation (e.g. dung beetles, some birds): Current Biology (Dacke 2013); bird migration studies.
