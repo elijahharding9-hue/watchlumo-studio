@@ -343,7 +343,8 @@ def camera(img, move, k):
     return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 # captions: short phrases from the aligned words (start index, gold keyword)
 import json
-WORDS = json.load(open(OUT + "/words.json"))
+try: WORDS = json.load(open(OUT + "/words.json"))
+except FileNotFoundError: WORDS = []          # imported by a later video
 CAP = [(5, 7), (8, 8), (9, 11), (12, 14), (15, 16), (17, 20), (21, 23), (24, 25), (26, 28), (29, 31), (32, 36), (37, 39), (40, 42), (43, 47), (48, 49), (50, 51), (52, 55), (56, 58), (59, 61), (62, 65),
        (66, 67), (68, 69), (70, 72), (73, 75), (76, 78), (79, 82), (83, 85), (86, 88), (89, 90), (91, 93), (94, 96), (97, 99), (100, 102), (103, 105), (106, 109), (110, 110), (111, 113), (114, 117), (118, 121), (122, 124), (125, 127),
        (128, 131), (132, 133), (134, 136), (137, 139), (140, 142), (143, 144), (145, 149), (150, 150), (151, 155), (156, 157), (158, 160), (161, 162), (163, 164), (165, 166), (167, 169), (170, 170), (171, 173), (174, 176), (177, 180)]

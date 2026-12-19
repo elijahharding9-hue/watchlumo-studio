@@ -1,4 +1,5 @@
 # Posted / made videos (newest first). Check this before picking a topic: never repeat one.
+- 2026-12-20 | What If the Sun Disappeared Right Now? (owner's vidIQ script, word for word; an older "sun disappeared" Short exists from Nov) | same look as Moon Vanished, Daniel, 43.8s, 17 shots, engine/kit/sungone.py | BUILT 19 Dec night, sent to owner, NOT posted (needs his yes). File: media/2026-12-20-sungone.mp4 on the media branch
 - 2026-12-20 | The Moon Vanished. The First Thing That Changed Wasn't the Sky. (owner's vidIQ package) | clean say.py look, Daniel, 54.7s, 23 shots, engine/kit/moonv.py, opening matches his thumbnail | POSTED on YouTube 19 Dec ~23:30 UK (owner: "post it rn"): au6GlSS2dSg. TikTok: owner posts by hand. File: media/2026-12-20-moonvanished.mp4 on the media branch
 - 2026-12-06 | He Survived 3 Days At The Bottom Of The Ocean (Harrison Okene, true story) | stickman, 52s, 30 shots, engine/okene.py | TEST 1/7 of rule 32 lane | SCHEDULED 7 Dec 13:00 UK: YouTube Hq2Nh2_hnn8, TikTok post efe569b9 (owner said yes)
 - 2026-12-01-1230 Oxygen vanished for 5 seconds, 5 Seconds #3 (made 30 Nov night, vidIQ draft e42a9628 for 1 Dec 12:30 UK, needs his yes)
