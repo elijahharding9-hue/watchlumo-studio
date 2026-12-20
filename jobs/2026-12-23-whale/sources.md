@@ -1,0 +1,1 @@
+Humpback throat about the size of a fist / grapefruit; mouth about 10 ft wide (Whale and Dolphin Conservation, Nat Geo). Chile kayaker: Adrian Simancas, Feb 2025, Strait of Magellan, filmed by his father Dell (AP).
