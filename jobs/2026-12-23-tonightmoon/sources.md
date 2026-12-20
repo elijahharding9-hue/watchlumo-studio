@@ -1,0 +1,4 @@
+- Full moon 24 Dec 2026 01:28 UTC (evening of the 23rd in the US); closest full moon since 2 Jan 2018; next closer one 10 Feb 2028: watchers.news. Distances differ by source, so none is quoted.
+- Closest on any 24 Dec since 1787 (closest point about 08:30 UK on the 24th): IFLScience + PyEphem check logged in EVENTS.md, 19 Dec. This is about the DATE, not "biggest full moon since 1787".
+- Moon is about half a degree wide, a thumb at arm's length about two: thumb covers it. Looking biggest near the horizon is the moon illusion.
+- Must post Wed 23 Dec ("tonight").
