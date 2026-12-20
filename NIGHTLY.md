@@ -252,3 +252,8 @@ PC 3D pipeline that worked: write job .py + tex into the PC folder â†’ go.txt â†
 Every vidIQ TikTok post since 17 Dec has stuck on "TikTok is still processing" and never appeared: octopus x2, tickle. The account shows as connected but posts don't go live.
 NEW RULE until the owner says it's fixed: schedule YouTube ONLY through vidIQ. For TikTok, send the owner the mp4 (SendUserFile, proactive) + the exact caption + the time to post it (12:30 / 18:30). He posts by hand.
 The moon TikTok (vidIQ post 82b53daf) was cancelled so it can't double-post. The owner posts it by hand Fri 12:30.
+
+## 20 Dec: TIKTOK THROUGH vidIQ, TRYING AGAIN (owner: "I ain't doing it, I want you to"). Replaces the 17 Dec "post by hand" rule.
+- Post TikToks through vidIQ again, with his saved settings (everyone, comments on, music terms accepted). Use a separate vidIQ post from YouTube's.
+- The sun video was the test: it sat on "inProgress" for at least 7 minutes, then showed "completed" by about 15 minutes. So wait 25 minutes before calling a post stuck.
+- "completed" only means delivered. Confirm with vidiq_tiktok_my_post_analytics. NEVER re-send a stuck one (double posts).
