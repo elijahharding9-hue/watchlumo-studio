@@ -45,12 +45,12 @@ Why they won: the premise is clear in second 1 and it's about YOU; the payoff is
 - He's watching usage closely: be efficient, no wasted re-renders.
 
 ## STATE AT 20 Dec 21:45 (all of 21-26 Dec is scheduled, nothing left to build)
-- Mon 21: 12:30 Never Slept | 15:00 Christmas Time Loop (long, 5:43) | 18:30 Year 3026  (3 YouTube = the daily max)
+- Mon 21: 12:30 Never Slept | 18:30 Year 3026
 - Tue 22: 12:30 Quicksand | 18:30 Reactions 10x
 - Wed 23: 12:30 TONIGHT moon (3D, owner's PC; YT post 7d9705d4 = IYeD4iTS2W0, TikTok post f1f0aad6) | 18:30 Whale
 - Thu 24: 12:30 Dog talks | 18:30 Santa 30 hours
 - Fri 25: 12:30 Christmas Island crabs | 18:30 Read your mind
-- Sat 26: 12:30 Moon leaving us | 18:30 Off switch (sleep paralysis)
+- Sat 26: 12:30 Moon leaving us | 18:30 Off switch (sleep paralysis) | + Christmas Time Loop LONG (owner moved it here himself; 3 YouTube = the daily max)
 - Next open slot: Sun 27 Dec. Pitched ideas waiting: Ethiopia still in 2019 (Thu 31 Dec), New Year twice (Wed 30 Dec), closest to the Sun (Fri 1 Jan), Quadrantids (Sat 2 Jan). See EVENTS.md.
 - TikTok goes through vidIQ again (20 Dec rule), separate post from YouTube.
 - 20 Dec 22:00 owner: "Never do the auto runs in this chat, make sure this is always our chat." Nightly 2-Shorts task (trig_01PManUtTvrPBhWNAX6ANFPK) turned OFF: the week is fully scheduled and another run would have doubled up Tue 22. Only the 19:36 events research task is still on (research + pitch only, own session). The owner's main chat is session_01CCxDQsQTibMMF2KbzMRd7X.
