@@ -48,9 +48,10 @@ def jacket_mat():
     L(pw, cr.inputs[0]); L(cr.outputs[0], b.inputs['Base Color'])
     return m
 
-def jeans_mat():
-    if 'jn' in _M: return _M['jn']
-    m = pmat('jn', '#3D5E92', 0.85); nt, N, L = _nodes(m); b = N['Principled BSDF']
+def legs_mat(col):
+    key = 'legs' + col
+    if key in _M: return _M[key]
+    m = pmat(key, col, 0.85); nt, N, L = _nodes(m); b = N['Principled BSDF']
     nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 240
     bump = N.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.15
     L(nz.outputs['Fac'], bump.inputs['Height']); L(bump.outputs[0], b.inputs['Normal'])
@@ -85,6 +86,9 @@ def mesh_obj(name, bm, mat, coll, smooth=True):
     ob = bpy.data.objects.new(name, me)
     if mat: me.materials.append(mat)
     return link(ob, coll)
+
+def cyl_bm(r1, r2, depth, seg=24):
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r1, radius2=r2, depth=depth); return bm
 
 def usphere(r, u=48, v=32):
     bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=u, v_segments=v, radius=r); return bm
@@ -176,7 +180,31 @@ def skin_garment(name, joints, edges, mat, arm, coll, bones, sub=2):
     s2 = ob.modifiers.new('sub', 'SUBSURF'); s2.levels = 0; s2.render_levels = 1
     return ob
 
-def build(name='jake', loc=(0, 0, 0), rot=0.0, scale=0.74, coll=None, coat='#F06A12'):
+OUTFITS = {
+    # name: body colour, sleeve colour, roughness, band colour, legs colour, extras
+    'puffer':  dict(body='#F26A10', sleeve=None, rough=0.38, band='#D85A0C', legs='#3D5E92', kind='puffer', scarf=True),
+    'hoodie':  dict(body='#F07020', sleeve=None, rough=0.85, band='#D45E14', legs='#5E636E', kind='hoodie', scarf=False),
+    'bomber':  dict(body='#5E6B3A', sleeve=None, rough=0.55, band='#22252B', legs='#25282F', kind='bomber', scarf=False),
+    'varsity': dict(body='#C8332B', sleeve='#F1E8D8', rough=0.7, band='#2B2F45', legs='#34496E', kind='varsity', scarf=False),
+}
+
+def fabric_mat(key, body, sleeve, rough, puffer=False):
+    if key in _M: return _M[key]
+    if puffer: return jacket_mat()
+    m = pmat(key, body, rough, sheen=0.3); nt, N, L = _nodes(m); b = N['Principled BSDF']
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 300
+    bump = N.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.12
+    L(nz.outputs['Fac'], bump.inputs['Height']); L(bump.outputs[0], b.inputs['Normal'])
+    if sleeve:
+        uv = N.new('ShaderNodeUVMap'); uv.uv_map = 'band'; sep = N.new('ShaderNodeSeparateXYZ'); L(uv.outputs[0], sep.inputs[0])
+        gt = N.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 2.26; L(sep.outputs['Y'], gt.inputs[0])
+        mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; L(gt.outputs[0], mix.inputs[0])
+        mix.inputs[6].default_value = (*lin(body), 1); mix.inputs[7].default_value = (*lin(sleeve), 1)
+        L(mix.outputs[2], b.inputs['Base Color'])
+    return m
+
+def build(name='jake', loc=(0, 0, 0), rot=0.0, scale=0.74, coll=None, outfit='hoodie'):
+    O = OUTFITS[outfit]
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=MODEL)
     new = set(bpy.data.objects) - before
@@ -197,14 +225,14 @@ def build(name='jake', loc=(0, 0, 0), rot=0.0, scale=0.74, coll=None, coat='#F06
                ('wr' + sd, (s_ * 0.72, 0.068, 1.439), (0.064, 0.064))]
     E_ = [('p', 's1'), ('s1', 's2'), ('s2', 's3'), ('s3', 'nk'), ('s3', 'shl'), ('shl', 'ell'), ('ell', 'wrl'),
           ('s3', 'shr'), ('shr', 'elr'), ('elr', 'wrr')]
-    jk = skin_garment(name + '_jacket', J_, E_, jacket_mat(), arm, coll,
+    jk = skin_garment(name + '_jacket', J_, E_, fabric_mat('top_' + outfit, O['body'], O['sleeve'], O['rough'], O['kind'] == 'puffer'), arm, coll,
                       ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'clavicle_l', 'clavicle_r', 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r', 'hand_l', 'hand_r'])
     L_ = [('w', (0, 0.01, 0.95), (0.13, 0.095))]
     for s_, sd in ((1, 'l'), (-1, 'r')):
         L_ += [('h' + sd, (s_ * 0.092, 0.0, 0.86), (0.088, 0.088)), ('k' + sd, (s_ * 0.089, -0.019, 0.526), (0.07, 0.07)),
                ('a' + sd, (s_ * 0.089, 0.045, 0.13), (0.062, 0.062))]
     LE_ = [('w', 'hl'), ('hl', 'kl'), ('kl', 'al'), ('w', 'hr'), ('hr', 'kr'), ('kr', 'ar')]
-    skin_garment(name + '_jeans', L_, LE_, jeans_mat(), arm, coll, ['pelvis', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r'])
+    lg = skin_garment(name + '_jeans', L_, LE_, legs_mat(O['legs']), arm, coll, ['pelvis', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r'])
     # puffer details: quilt lines come from a 'band' UV (torso: height, sleeves: distance out); hem, cuffs, zip
     vs = [v.co for v in jk.data.vertices]
     def meas_z(z):
@@ -213,14 +241,47 @@ def build(name='jake', loc=(0, 0, 0), rot=0.0, scale=0.74, coll=None, coat='#F06
     def meas_x(x):
         sl = [c for c in vs if abs(abs(c.x) - x) < 0.01]
         return max(((c.y - 0.068) ** 2 + (c.z - 1.44) ** 2) ** 0.5 for c in sl)
-    band = pmat('jkband', '#D85A0C', 0.6)
+    band = pmat('band_' + outfit, O['band'], 0.75)
     rx, ry = meas_z(0.93); ring(name + '_hem', band, coll, arm, 'pelvis', (0, 0.012, 0.93), rx + 0.004, ry + 0.004, 0.02)
     for s_, sd in ((1, 'l'), (-1, 'r')):
         rr = meas_x(0.70); ring(name + '_cuff', band, coll, arm, 'lowerarm_' + sd, (s_ * 0.70, 0.068, 1.44), rr + 0.003, rr + 0.003, 0.016, (0, math.pi / 2, 0))
-    frontY = min(c.y for c in vs if abs(c.x) < 0.01 and abs(c.z - 1.13) < 0.02)
-    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
-    zp = mesh_obj(name + '_zip', bm, pmat('zip', '#2A2A30', 0.35), coll, smooth=False)
-    zp.location = (0, frontY - 0.001, 1.13); zp.scale = (0.012, 0.008, 0.40); to_bone(zp, arm, 'spine_02')
+    def front_y(z):
+        return min(c.y for c in vs if abs(c.x) < 0.012 and abs(c.z - z) < 0.02)
+    if O['kind'] == 'puffer':
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+        zp = mesh_obj(name + '_zip', bm, pmat('zip', '#2A2A30', 0.35), coll, smooth=False)
+        zp.location = (0, front_y(1.13) - 0.001, 1.13); zp.scale = (0.012, 0.008, 0.40); to_bone(zp, arm, 'spine_02')
+    else:
+        # neck + crew collar
+        nk = mesh_obj(name + '_neck', cyl_bm(0.052, 0.05, 0.2), skin, coll); nk.location = (0, 0.02, 1.52); to_bone(nk, arm, 'neck_01')
+        ring(name + '_collar', band if O['kind'] != 'hoodie' else fabric_mat('top_' + outfit, O['body'], None, O['rough']), coll, arm, 'spine_03', (0, 0.02, 1.455), 0.085, 0.08, 0.016)
+        if O['kind'] == 'bomber':
+            ring(name + '_tee', pmat('tee', '#F2F2F2', 0.8), coll, arm, 'spine_03', (0, 0.017, 1.44), 0.075, 0.07, 0.012)
+            bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+            zp = mesh_obj(name + '_zip', bm, pmat('zip', '#2A2A30', 0.35), coll, smooth=False)
+            zp.location = (0, front_y(1.13) - 0.001, 1.13); zp.scale = (0.01, 0.006, 0.40); to_bone(zp, arm, 'spine_02')
+        if O['kind'] == 'hoodie':
+            top = fabric_mat('top_' + outfit, O['body'], None, O['rough'])
+            bm = usphere(0.16, 48, 32); kill = [v for v in bm.verts if v.co.y < -0.01 or v.co.z > 0.07]
+            bmesh.ops.delete(bm, geom=kill, context='VERTS')
+            hd = mesh_obj(name + '_hood', bm, top, coll); hd.location = (0, 0.075, 1.47); hd.scale = (1.05, 0.75, 0.8)
+            so = hd.modifiers.new('sol', 'SOLIDIFY'); so.thickness = 0.02; to_bone(hd, arm, 'spine_03')
+            bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+            pk = mesh_obj(name + '_pocket', bm, top, coll); pk.location = (0, front_y(1.0) + 0.004, 1.0); pk.scale = (0.2, 0.02, 0.1)
+            sv = pk.modifiers.new('sub', 'SUBSURF'); sv.levels = 2; sv.render_levels = 2; to_bone(pk, arm, 'spine_01')
+            for s_ in (1, -1):
+                st = mesh_obj(name + '_string', cyl_bm(0.005, 0.005, 0.11), pmat('string', '#F4F0EA', 0.7), coll)
+                st.location = (s_ * 0.035, front_y(1.33) - 0.006, 1.33); to_bone(st, arm, 'spine_03')
+        if O['kind'] == 'varsity':
+            for z in (0.95, ):
+                pass
+        # ankle cuffs on joggers
+        lvs = [v.co for v in lg.data.vertices]
+        if O['kind'] == 'hoodie':
+            for s_, sd in ((1, 'l'), (-1, 'r')):
+                sl = [c for c in lvs if abs(c.z - 0.16) < 0.012 and (c.x * s_) > 0]
+                ra = max(((c.x - s_ * 0.089) ** 2 + (c.y - 0.04) ** 2) ** 0.5 for c in sl)
+                ring(name + '_acuff', pmat('legcuff', '#4A4E57', 0.9), coll, arm, 'calf_' + sd, (s_ * 0.089, 0.04, 0.16), ra + 0.003, ra + 0.003, 0.018)
     for s_, sd in ((1, 'l'), (-1, 'r')):
         bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
         shoe = mesh_obj(name + '_shoe', bm, shoe_mat(), coll, smooth=True)
@@ -306,6 +367,14 @@ def build(name='jake', loc=(0, 0, 0), rot=0.0, scale=0.74, coll=None, coat='#F06
         tmp_me = bpy.data.meshes.new('t'); tmp.to_mesh(tmp_me); tmp.free(); lockbm.from_mesh(tmp_me); bpy.data.meshes.remove(tmp_me)
     lk = mesh_obj(name + '_locks', lockbm, hair, coll); lk.location = HC; lk.scale = head.scale; parts.append(lk)
     # scarf ring on the neck
+    if O['scarf']:
+        build_scarf(name, arm, coll)
+    for p in parts: to_bone(p, arm, 'head')
+    mover = bpy.data.objects.new(name + '_mover', None); link(mover, coll)
+    arm.parent = mover; mover.scale = (scale, scale, scale); mover.location = loc; mover.rotation_euler = (0, 0, rot)
+    return dict(arm=arm, name=name, mover=mover)
+
+def build_scarf(name, arm, coll):
     bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=False, segments=48, radius1=0.098, radius2=0.085, depth=0.10)
     bmesh.ops.solidify(bm, geom=bm.faces, thickness=0.03)
     scf = mesh_obj(name + '_scarf', bm, scarf_mat(), coll); scf.location = (0, 0.01, 1.49); scf.scale = (1.15, 1.05, 1)
@@ -314,10 +383,6 @@ def build(name='jake', loc=(0, 0, 0), rot=0.0, scale=0.74, coll=None, coat='#F06
     tl = mesh_obj(name + '_scarftail', tail, scarf_mat(), coll); tl.location = (0.04, -0.125, 1.38); tl.scale = (0.05, 0.016, 0.15)
     bv = tl.modifiers.new('bv', 'BEVEL'); bv.width = 0.004; bv.segments = 2
     to_bone(tl, arm, 'spine_03')
-    for p in parts: to_bone(p, arm, 'head')
-    mover = bpy.data.objects.new(name + '_mover', None); link(mover, coll)
-    arm.parent = mover; mover.scale = (scale, scale, scale); mover.location = loc; mover.rotation_euler = (0, 0, rot)
-    return dict(arm=arm, name=name, mover=mover)
 
 _ACTS = {}
 def action(name):
