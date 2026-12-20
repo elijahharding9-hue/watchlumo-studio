@@ -16,7 +16,12 @@ def mind_t(c): cosy(c, 1, False); A_(c, "mom", MI.GRAN, 235, 2150, 1.5, .45, "an
 def moon_(c): MO.hill(c, 1, 1640); MO.mface(c, 600, 1130, 330, .3, "smug"); big_n(c); vig(c); T(c, "THE MOON IS", 350, 152, "LEAVING", 560, 224)
 def big_n(c): njake(c, 230, 1870, .95, .45, "sad", mul=(.95, .88, .86), L=(20, 10, False), R=(140, 160, False))
 def sleep_(c): OF.room_(c, True, False); lit(c, lambda q: OF.coat_(q, 900, 1580, 1.0), (.22, .14, .14)); OF.inbed(c, .5, "scared", x=470, y=1620, s=1.75); vig(c, .6); T(c, "CAN'T", 360, 220, "MOVE", 590, 270)
-L = (("1_Quicksand", quick), ("2_Reactions", react_), ("3_Whale", whale_), ("4_Dog", dog_), ("5_Santa", santa_), ("6_Crabs", crabs_), ("7_Read_Your_Mind", mind_t), ("8_Moon_Leaving", moon_), ("9_Sleep_Paralysis", sleep_)); t = []
+import neversleep as NSL
+def never(c):
+    NSL.rm(c, 1, 4, "bored", pic=False); g = cairo.RadialGradient(540, 1250, 60, 540, 1250, 620); g.add_color_stop_rgba(0, 1, .85, .6, .38); g.add_color_stop_rgba(1, 1, .85, .6, 0); c.set_source(g); c.paint(); sc = 2.05; x, fy = 540, 2400; big(c, x, fy, sc, "shocked", P0); x0, hy = x + 4 * math.sin(1.45 * .9) + 4 * sc, fy - 572 * sc; [NSL.bags(c, x0 - 8 * sc, fy + (13 + j * 7) * sc, sc, 1 - .45 * j) for j in (0, 1)]
+    c.set_source_rgba(.85, .1, .15, .8); c.set_line_width(5); c.set_line_cap(1)
+    vig(c, .6); T(c, "11 DAYS", 400, 220, "NO SLEEP", 620, 200)
+L = (("0_Never_Slept", never), ("1_Quicksand", quick), ("2_Reactions", react_), ("3_Whale", whale_), ("4_Dog", dog_), ("5_Santa", santa_), ("6_Crabs", crabs_), ("7_Read_Your_Mind", mind_t), ("8_Moon_Leaving", moon_), ("9_Sleep_Paralysis", sleep_)); t = []
 for n, f in L:
     if len(sys.argv) > 1 and n[0] not in sys.argv[1]: continue
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); c.set_line_join(1); f(c); s.flush(); im = np.ndarray((H, W, 4), np.uint8, s.get_data())[:, :, :3].copy(); cv2.imwrite(f"/home/claude/thumbs/{n}.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 93]); t.append(cv2.resize(im, (324, 576), interpolation=cv2.INTER_AREA))
