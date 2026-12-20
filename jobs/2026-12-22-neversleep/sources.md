@@ -1,0 +1,6 @@
+- Randy Gardner, 17, Dec 1963 to 8 Jan 1964, 264 hours, then slept just over 14 hours; Guinness no longer tracks the record because of health risks: npr.org/transcripts/1227217274
+- Day 11: subtracting sevens from 100, stopped at 65, had forgotten what he was doing. Robert McDonald later did 453h 40m. Guinness stopped accepting attempts in 1997: en.wikipedia.org/wiki/Randy_Gardner_(record_holder); guinnessworldrecords.com/news/2023/1/whats-the-limit-to-how-long-a-human-can-stay-awake-733188
+- Day 4 street sign seen as a person, microsleeps: see jobs/2026-12-02-nosleep/sources.md (older 58s version of this story, built but never posted; don't post both).
+- Day 7 "told the same story" is a joke about the memory problems, not a record of what Randy did.
+- Voice generated ONCE (Daniel). Never regenerate.
+- Description fix: vidIQ's "His body just stopped working properly" is wrong, leave it out. Year is 1964.
