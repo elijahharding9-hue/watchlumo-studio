@@ -5,7 +5,7 @@ slot, name, tempo = sys.argv[1:4]; J = f"/home/claude/watchlumo-studio/jobs/{slo
 PR = dict(re.findall(r'"([a-z\'-]+)": ?"([A-Z ]+)"', open("/home/claude/y3026/al.py").read()))
 PR.update({"yanking":"Y AE NG K IH NG","wiggle":"W IH G AH L","quicksand":"K W IH K S AE N D","humpback":"HH AH M P B AE K","kayaker":"K AY AE K ER","superhero":"S UW P ER HH IH R OW","superpower":"S UW P ER P AW ER"})
 PR.update(json.loads(sys.argv[4]) if len(sys.argv) > 4 else {})
-sr = 48000; a = np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",J+"/raw.mp3","-ac","1","-ar",str(sr),"-f","f32le","-"]), np.float32)
+import os; LP = tuple(map(float, os.environ.get('PAUSE', '.16,.28').split(','))); sr = 48000; a = np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",J+"/raw.mp3","-ac","1","-ar",str(sr),"-f","f32le","-"]), np.float32)
 hop = 480; n = len(a)//hop; db = 20*np.log10(np.sqrt((a[:n*hop].reshape(n,hop)**2).mean(1))+1e-9); q = db < -40; seg = []; i = 0
 while i < n:
     if q[i]:
@@ -18,7 +18,7 @@ for i, j in seg:
     d = (j-i)*.01
     if i == 0: keep = .02
     elif j >= n: keep = .10
-    elif d > .25: keep = min(d, .16 if d < .5 else .28)
+    elif d > .25: keep = min(d, LP[0] if d < .5 else LP[1])
     else: continue
     s, e = i*hop, j*hop; k = int(keep*sr)
     if i == 0: out.append(a[e-k:e])
