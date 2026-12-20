@@ -1,0 +1,1 @@
+Facts: habit about 66 days on average (PMC3505409). Hedonic decline: Galak & Redden 2018 (PubMed 28854001). Deja vu about 2.7 times in 6 months (PMC3842028). Day after Christmas is the 26th. Owner has NOT approved the voice yet (20 Dec).
