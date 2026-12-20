@@ -1,0 +1,4 @@
+- Solstice Mon 21 Dec 2026, 20:50 UTC: earthsky.org/astronomy-essentials/everything-you-need-to-know-december-solstice. Southern half has its shortest night.
+- Our own calculation (PyEphem): the longest night starts 21 Dec in New York, London, Toronto, LA, Delhi and Manila; halfway is 23:51-00:19 in all six; New York sunset 16:32, sunrise 07:16. Sydney sunset 20:05, Melbourne 20:41, so "eight p.m." holds there.
+- Longest noon shadow of the year on the solstice: true outside the tropics in the northern half.
+- "Tomorrow" is only right if it is posted on 20 Dec. Voice generated ONCE (Daniel). Never regenerate.
