@@ -129,9 +129,12 @@ def S_real(c, lt, k): S_old(c, -9, 0); tag(c, "THIS PART IS REAL", 540, 960, 100
 def S_old(c, lt, k):                     # This is English from a thousand years ago. You probably can't read it.
     c.set_source(lin(0, H, (0, "#3a2716"), (1, "#23160c"))); c.paint(); A = Art(c, 9, OLC); r = random.Random(5); pts = [(95 + r.uniform(-9, 9), 610 + i * 80) for i in range(12)] + [(985 + r.uniform(-9, 9), 1490 - i * 80) for i in range(12)]; A.poly(pts, H_("#ecd9ac"), smooth=False)
     for i in range(16): x, y = r.uniform(130, 950), r.uniform(640, 1460); c.arc(x, y, r.uniform(14, 60), 0, 6.3); c.set_source_rgba(.6, .42, .18, .07); c.fill()
-    L = ("HWÆT. We Gar-", "dena in geardagum,", "þeodcyninga,", "þrym gefrunon,", "hu ða æþelingas", "ellen fremedon."); c.select_font_face("FreeSerif", 0, 1)
-    for i, s in enumerate(L):
-        q = cl((lt - .12 * i + .25) / .25); c.set_font_size(90); c.move_to(165, 765 + i * 124); c.set_source_rgba(*H_("#a0281c" if i == 0 else "#3a2412"), q); c.show_text(s)
+    L = (("HWÆT!", 200, "#a0281c", 800), ("We Gardena", 150, "#3a2412", 1010), ("in geardagum", 136, "#3a2412", 1230)); c.select_font_face("FreeSerif", 0, 1)     # one short line, huge
+    for i, (s, size, col, y) in enumerate(L):
+        q = cl((lt - .16 * i + .25) / .25); c.set_font_size(size); e = c.text_extents(s)
+        if i == 2 and lt > 1.0: h = ease(cl((lt - 1.0) / .35)); c.rectangle(540 - e[2] / 2 - 18, y - 112, (e[2] + 36) * h, 158); c.set_source_rgba(1, .80, .15, .85); c.fill()      # highlighter
+        c.move_to(540 - e[2] / 2 - e[0], y); c.set_source_rgba(*H_(col), q); c.show_text(s)
+    if lt > 1.35: tag(c, "= IN THE OLD DAYS", 540, 1400, 74, lt - 1.35, "#ffffff", "#2f8f4f")
     tag(c, "BEOWULF, AROUND THE YEAR 1000", 540, 1585, 46, lt - .5, "#ffffff", "#6b4a2e")
 def S_trip(c, lt, k):                    # Then a school trip walks in.
     hall(c); rope(c, 1890); x0 = 900 * (1 - ease(cl(lt / 1.1)))
