@@ -260,3 +260,11 @@ The moon TikTok (vidIQ post 82b53daf) was cancelled so it can't double-post. The
 
 ## 20 Dec: SOUND MIX, use engine/kit/mix.sh from now on
 The old mix (loudnorm I=-14 + alimiter 0.8) kept the voice pressed against the limiter (about 10% of the last 5s on Year 3026), which vidIQ heard as a rough ending. mix.sh uses gentle compression + steady gain (about 1%). Run: mix.sh <folder with vo.wav, v.mp4, fx.wav> <out.mp4>.
+
+## LOCKED PLAN, 22-26 Dec (owner + vidIQ agreed, 20 Dec). Two a day, YouTube + TikTok
+- Tue 22: 12:30 Quicksand | 18:30 Reactions 10x faster
+- Wed 23: 12:30 TONIGHT moon (3D on the owner's PC, made LAST, must be up by 12:30) | 18:30 Whale swallows you
+- Thu 24: 12:30 Your dog can talk for one day | 18:30 Santa's got 30 hours
+- Fri 25: 12:30 Christmas Island crabs | 18:30 Everyone can read your mind (Christmas morning)
+- Sat 26: 12:30 The moon is leaving us | 18:30 Sleep paralysis (gentle, "your body has an off switch", not horror)
+Scripts for dog, Santa and mind-reading were shown to him in the 20 Dec chat; the other six go to him before any voice. Each video still needs his yes before it is scheduled.
