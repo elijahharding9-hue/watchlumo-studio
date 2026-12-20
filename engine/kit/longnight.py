@@ -94,7 +94,20 @@ def S_pole(c, lt, k):                    # near the North Pole? The sun isn't co
         sun(c, 850, 1740, 92, .9 * cl((lt - 1.5) / .3)); c.set_source_rgb(*OLC); c.set_line_width(8); c.set_line_cap(1)
         for sg in (-1, 1): c.new_sub_path(); c.arc(850 + sg * 32, 1728, 15, .2, 2.94)
         c.stroke(); react(c, 930, 1610, "zzz", .3 + .08 * math.sin(lt * 2), .85)
+def S_globe(c, lt, k):                  # But in Australia...  (top of the world -> bottom)
+    space(c, .5); cx, cy, R = 540, 1150, 400; A = Art(c, 9, OLC); earth(c, cx, cy, R, 1.2, 0, False)
+    c.save(); c.arc(cx, cy, R - 5, 0, 6.3); c.clip()
+    A.shape(lambda q: (q.move_to(600, 1370), q.curve_to(640, 1330, 690, 1350, 705, 1325), q.curve_to(735, 1340, 770, 1330, 790, 1385), q.curve_to(780, 1440, 730, 1450, 700, 1430), q.curve_to(660, 1425, 620, 1440, 600, 1370)), H_("#ffd23f"))
+    g = cairo.LinearGradient(0, cy - R, 0, cy + 60); g.add_color_stop_rgba(0, .01, .01, .10, .86); g.add_color_stop_rgba(.6, .01, .01, .10, .6); g.add_color_stop_rgba(1, .01, .01, .10, 0); c.set_source(g); c.paint(); c.restore()
+    e = ease(cl((lt - .12) / .55)); a = -1.45 + 2.0 * e; n = 26
+    for i in range(n):
+        q = i / n
+        if q > e: break
+        b = -1.45 + 2.0 * q; c.arc(cx + (R + 52) * math.cos(b), cy + (R + 52) * math.sin(b), 9, 0, 6.3); c.set_source_rgb(1, 1, 1); c.fill()
+    px, py = cx + (R + 52) * math.cos(a), cy + (R + 52) * math.sin(a); A.ell(px, py, 34, 34, H_("#ff7a1a"))
+    if lt > .5: tag(c, "AUSTRALIA", 560, 1640, 92, lt - .5, "#1d1b33", "#ffd23f")
 def S_aus(c, lt, k):                     # But in Australia, it's the shortest night of the year. Still at the beach at 8 p.m., sunburnt.
+    lt += 1.13
     sky(c, (0, "#ff9f5a"), (.6, "#ffd58a"), (1, "#ffe9b5"), y1=1250); sun(c, 830, 1010, 120); waves(c, 1190, lt, "#2fa8c9", 10, 300, 60); c.set_source_rgb(*H_("#f3d08a")); c.move_to(-100, 1370)
     x = -100
     while x <= W + 100: c.line_to(x, 1370 + 12 * math.sin(x / 80 + lt)); x += 16
@@ -114,18 +127,21 @@ def S_ask(c, lt, k):                     # So... could you stay awake all night?
     outline_text(c, "COULD YOU?", 540, 690, 130, "#ffd23f", 26) if lt > .65 else None
 
 SHOTS = [(0, S_hook, "push"), (2.42, S_awake, "pull"), (4.36, S_five, "push"), (8.86, S_nine, "pan_l"), (10.94, S_mid, "push"), (13.07, S_three, "pan_r"), (16.19, S_bored, "push"), (17.89, S_six, "pull"),
-         (21.77, S_pole, "push"), (24.91, S_aus, "pull"), (30.50, S_noon, "pan_l"), (36.66, S_ask, "push")]
+         (21.77, S_pole, "push"), (24.91, S_globe, "hold"), (26.04, S_aus, "pull"), (30.50, S_noon, "pan_l"), (36.66, S_ask, "push")]
 WORDS = json.load(open(OUT + "/words.json"))
 for w in WORDS: w[0] = w[0].replace("peeyem", "p.m.").replace("ayem", "a.m.")
-CAP = [(8, 10), (11, 12), (13, 15), (16, 17), (18, 21), (22, 24), (25, 27), (28, 29), (30, 31), (32, 33), (34, 34), (35, 37), (38, 39), (40, 43), (44, 45), (46, 47), (48, 50), (51, 52), (53, 54), (55, 56), (57, 58), (59, 59), (60, 61),
-       (62, 65), (66, 69), (70, 72), (73, 76), (77, 79), (80, 83), (84, 86), (87, 88), (89, 91), (92, 94), (95, 95), (96, 97), (98, 99), (100, 101), (102, 104), (105, 106), (107, 109), (110, 112), (113, 116), (117, 117), (118, 121), (122, 123)]
+CAP = [(8, 10), (11, 15), (16, 17), (18, 21), (22, 24), (25, 27), (28, 29), (30, 33), (34, 34), (35, 37), (38, 39), (40, 43), (44, 47), (48, 50), (51, 52), (53, 54), (55, 58), (59, 59), (60, 61),
+       (62, 65), (66, 69), (70, 72), (73, 76), (77, 79), (80, 83), (84, 86), (87, 91), (92, 95), (96, 97), (98, 101), (102, 104), (105, 106), (107, 109), (110, 112), (113, 116), (117, 121), (122, 123)]
 SKIP = {16, 28, 34, 38, 53}              # the clock card already says it
-_cap = G._cap
 def caption(c, t):
+    """Same dark box behind every caption (vidIQ note: readable at a glance on any background)."""
     for i, (a, b) in enumerate(CAP):
-        t1 = WORDS[CAP[i + 1][0]][1] - .04 if i + 1 < len(CAP) else END
-        if WORDS[a][1] - .04 <= t < t1 and a in SKIP: return
-    _cap(c, t)
+        t0 = WORDS[a][1] - .04; t1 = WORDS[CAP[i + 1][0]][1] - .04 if i + 1 < len(CAP) else END
+        if not t0 <= t < t1: continue
+        if a in SKIP: return
+        s = " ".join(w[0] for w in WORDS[a:b + 1]); s = s if s.endswith("p.m.") else s.rstrip(".,")
+        c.select_font_face("Poppins", 0, 1); c.set_font_size(84); size = min(84, 84 * 850 / c.text_extents(s)[2]); c.set_font_size(size); e = c.text_extents(s); q = .9 + .1 * ease(cl((t - t0) / .1))
+        c.save(); c.translate(540, 440); c.scale(q, q); rrect(c, -e[2] / 2 - 38, -72, e[2] / 2 + 38, 72, 34); c.set_source_rgba(.03, .03, .10, .78); c.fill(); c.set_source_rgb(1, 1, 1); c.move_to(-e[2] / 2 - e[0], size * .35); c.show_text(s); c.restore(); return
 M.WORDS, M.CAP, M.SHOTS, M.END, M.title, M.caption = WORDS, CAP, SHOTS, END, title, caption
 frame = M.frame
 def make_sfx():
