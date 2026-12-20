@@ -1,0 +1,1 @@
+Quicksand: National Geographic, 'Quicksand science: why it traps, how to escape' (2005 Nature study, Khaldoun et al., Bonn): density about 2 g/ml vs body 1 g/ml, you float at waist level; pulling a foot out at 1 cm/s needs about the force to lift a medium car; wiggle legs to let water in.
