@@ -53,3 +53,4 @@ Why they won: the premise is clear in second 1 and it's about YOU; the payoff is
 - Sat 26: 12:30 Moon leaving us | 18:30 Off switch (sleep paralysis)
 - Next open slot: Sun 27 Dec. Pitched ideas waiting: Ethiopia still in 2019 (Thu 31 Dec), New Year twice (Wed 30 Dec), closest to the Sun (Fri 1 Jan), Quadrantids (Sat 2 Jan). See EVENTS.md.
 - TikTok goes through vidIQ again (20 Dec rule), separate post from YouTube.
+- 20 Dec 22:00 owner: "Never do the auto runs in this chat, make sure this is always our chat." Nightly 2-Shorts task (trig_01PManUtTvrPBhWNAX6ANFPK) turned OFF: the week is fully scheduled and another run would have doubled up Tue 22. Only the 19:36 events research task is still on (research + pitch only, own session). The owner's main chat is session_01CCxDQsQTibMMF2KbzMRd7X.
