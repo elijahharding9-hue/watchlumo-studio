@@ -257,3 +257,6 @@ The moon TikTok (vidIQ post 82b53daf) was cancelled so it can't double-post. The
 - Post TikToks through vidIQ again, with his saved settings (everyone, comments on, music terms accepted). Use a separate vidIQ post from YouTube's.
 - The sun video was the test: it sat on "inProgress" for at least 7 minutes, then showed "completed" by about 15 minutes. So wait 25 minutes before calling a post stuck.
 - "completed" only means delivered. Confirm with vidiq_tiktok_my_post_analytics. NEVER re-send a stuck one (double posts).
+
+## 20 Dec: SOUND MIX, use engine/kit/mix.sh from now on
+The old mix (loudnorm I=-14 + alimiter 0.8) kept the voice pressed against the limiter (about 10% of the last 5s on Year 3026), which vidIQ heard as a rough ending. mix.sh uses gentle compression + steady gain (about 1%). Run: mix.sh <folder with vo.wav, v.mp4, fx.wav> <out.mp4>.
