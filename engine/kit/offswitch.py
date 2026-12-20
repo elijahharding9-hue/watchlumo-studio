@@ -49,14 +49,14 @@ def bodybg(c): c.set_source(lin(0, H, (0, "#2b1f52"), (1, "#5a3f8c"))); c.paint(
 def S_hook(c, lt, k): room_(c, True, True); inbed(c, lt, "shocked" if lt > .8 else "unsure")
 def title(c): outline_text(c, "YOUR BODY HAS", 540, 600, 112, "#ffffff", 26); outline_text(c, "AN OFF SWITCH", 540, 735, 122, "#ffd23f", 28)
 def S_cant(c, lt, k):                    # But you can't move. At all.
-    room_(c, True, True); inbed(c, lt, "scared" if lt > .5 else "shocked", s=1.35); tag(c, "CAN'T MOVE", 540, 690, 136, lt - .25, "#ffffff", "#d8232f")
-    if lt > 1.15: [arrow(c, 540 + sg * 330, 1760, 540 + sg * (400 + 14 * math.sin(lt * 22)), 1760, .0, 1) for sg in (-1, 1)]
+    room_(c, True, True); inbed(c, lt, "scared" if lt > .5 else "shocked", s=1.35); tag(c, "CAN'T MOVE" if lt < 1.15 else "AT ALL.", 540, 690, 136 if lt < 1.15 else 170, lt - .25 if lt < 1.15 else lt - 1.15, "#ffffff", "#d8232f")
+    if False: [arrow(c, 540 + sg * 330, 1760, 540 + sg * (400 + 14 * math.sin(lt * 22)), 1760, .0, 1) for sg in (-1, 1)]
 def S_worry(c, lt, k): room_(c, True, True); inbed(c, lt, "unsure"); tag(c, "DON'T WORRY", 540, 690, 124, lt, "#ffffff", "#2f8f4f")
 def S_switch(c, lt, k):                  # Your body's just forgotten to turn itself back on.
     bodybg(c); switch(c, 360, 1230, 1.25, 0); lit(c, lambda q: actor(q, "kid", ME, 800, 1760, 1.0, [(0, dict(exp="unsure" if lt > .6 else "sleep", pose=P0))], 0, 1), (.72, .66, .66)); tag(c, "STILL OFF", 540, 690, 136, lt - .9, "#ffffff", "#d8232f")
 def S_brain(c, lt, k):                   # Every night when you dream, your brain switches your muscles off.
     bodybg(c); f = cl((lt - 1.85) / .12); switch(c, 800, 1270, 1.1, 1 - f); brain(c, 330, 1330, 1.15, lt, arms=((-180, 70), (290, -60 + 100 * f))); 
-    if lt < 1.5: react(c, 360, 900, "zzz", .3 + .08 * math.sin(lt * 2), 1.2)
+    if lt < 1.5: react(c, 360, 900, "zzz", .3 + .08 * math.sin(lt * 2), 1.2); tag(c, "DREAMING...", 540, 690, 124, lt - .3, "#ffffff", "#7b5cff")
     else: tag(c, "MUSCLES: ON" if f < .5 else "MUSCLES: OFF", 540, 690, 116, lt - 1.4 if f < .5 else lt - 1.9, "#ffffff", "#2f8f4f" if f < .5 else "#d8232f")
 def S_act(c, lt, k):                     # Otherwise you'd act it all out.
     bedroom(c, True, True); lit(c, lambda q: actor(q, "kid", ME, 560, 1780, 1.08, [(0, dict(exp="sleep", pose=dict(L=(95, 80 + 10 * math.sin(lt * 9), False), R=(95 + 30 * math.sin(lt * 9), 130, False)), hop=14))], lt, 1), (.9, .8, .8)); react(c, 760, 1010, "zzz", .3 + .08 * math.sin(lt * 2), 1.1); tag(c, "SLEEP-FIGHTING", 540, 690, 104, lt - .6, "#1d1b33", "#ffd23f")
@@ -72,9 +72,10 @@ def dragon(c, x, y, s, t):
     c.set_source_rgb(*OLC); c.set_line_width(8); c.new_path(); c.arc(0, -338, 30, .3, math.pi - .3); c.stroke(); c.restore()
 def S_dragon(c, lt, k):                  # You'd be fighting a dragon... in your kitchen.
     kitchen(c); dragon(c, 800, 1800, 1.25, lt); a = -.4 + .5 * math.sin(lt * 7); jake(c, 270, 1790, 1.0, lt, "angry", L=(42, -55, False), R=(118, 130, False)); A = Art(c, 9, OLC); c.save(); c.translate(455, 1190); c.rotate(a); A.limb([(0, 30), (0, -70)], 20, H_("#22232b")); A.ell(0, -140, 82, 82, H_("#4a4f5a")); A.ell(0, -140, 58, 58, H_("#2c2f3a"), ol=False); c.restore()
+    if lt < 1.5: tag(c, "VS DRAGON", 540, 690, 130, lt - .5, "#ffffff", "#d8232f")
     if lt > 1.55: tag(c, "IN YOUR KITCHEN", 540, 690, 104, lt - 1.55, "#1d1b33", "#ffd23f")
 def S_first(c, lt, k):                   # But sometimes your brain wakes up first.
-    room_(c, True); inbed(c, lt, "sleep", y=1600); react(c, 830, 1300, "zzz", .3 + .08 * math.sin(lt * 2), 1.0); w = lt > 1.2; brain(c, 540, 1010, .85, lt, "sleep" if not w else "happy", arms=((-190, 60), (190, 60)) if not w else ((-210, -150), (210, -150))); bubble(c, 800, 790, "Morning!", min(1, max(0, lt - 1.4) / .3), 78, (-1, 1)) if lt > 1.4 else None
+    room_(c, True); tag(c, "BODY: ASLEEP" if lt < 1.2 else "BRAIN: AWAKE", 540, 620, 116, lt - .15 if lt < 1.2 else lt - 1.2, "#ffffff", "#3a3f8c" if lt < 1.2 else "#2f8f4f"); inbed(c, lt, "sleep", y=1600); react(c, 830, 1300, "zzz", .3 + .08 * math.sin(lt * 2), 1.0); w = lt > 1.2; brain(c, 540, 1010, .85, lt, "sleep" if not w else "happy", arms=((-190, 60), (190, 60)) if not w else ((-210, -150), (210, -150))); bubble(c, 800, 790, "Morning!", min(1, max(0, lt - 1.4) / .3), 78, (-1, 1)) if lt > 1.4 else None
 def S_name(c, lt, k): room_(c, True, True); inbed(c, lt, "unsure"); tag(c, "SLEEP PARALYSIS", 540, 720, 108, lt - .35, "#1d1b33", "#ffd23f")
 PP = [("kid", random_casual("kid", s, ME)) for s in (7, 23, 34, 41, 52, 63, 74, 85, 96)]
 def S_ten(c, lt, k):                     # About one in ten people get it.
@@ -99,7 +100,7 @@ def S_click(c, lt, k):                   # Then... click. You're back.
 def S_ask(c, lt, k): room_(c, False, True); inbed(c, lt, "unsure", False); outline_text(c, "HAS IT HAPPENED", 540, 610, 104, "#ffffff", 24); outline_text(c, "TO YOU?", 540, 755, 160, "#ffd23f", 28)
 
 SHOTS = [(0, S_hook, "push"), (2.07, S_cant, "push"), (4.06, S_worry, "pull"), (4.79, S_switch, "push"), (7.15, S_brain, "pull"), (10.22, S_act, "push"), (11.69, S_dragon, "pull"), (13.99, S_first, "push"), (16.42, S_name, "pull"), (18.05, S_ten, "push"), (19.88, S_who, "push"), (23.37, S_coat, "pull"), (25.37, S_hurt, "push"), (28.58, S_click, "hold"), (29.98, S_ask, "pull")]
-WORDS = json.load(open(OUT + "/words.json")); CAP = run.caps(WORDS, 3); SKIP = {14, 59, 61, 102, 103} - {61}
+WORDS = json.load(open(OUT + "/words.json")); CAP = run.caps(WORDS, 3); SKIP = {a for a, b in CAP}      # owner's note: no word-for-word captions here, only the big key-word cards
 FX = dict(pop=(2.4, 4.15, 5.75, 8.7, 10.85, 13.3, 15.45, 16.8, 18.4, 23.6, 24.4, 26.35, 26.9), thud=(9.05, 22.0, 29.1), ding=(25.5, 29.5))
 frame = M.frame; run.setup(globals())
 if __name__ == "__main__": run.go(globals())
