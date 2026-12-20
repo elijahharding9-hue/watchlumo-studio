@@ -1,0 +1,3 @@
+- Only factual claim: English from 1,000 years ago is unreadable to most people today. On screen: the real opening lines of Beowulf (text: rpo.library.utoronto.ca/poems/beowulf). The British Library dates the manuscript to around the year 1000: bl.uk/stories/blogs/posts/beowulf-online
+- Everything about 3026 is a joke, never presented as fact.
+- Voice generated ONCE (Daniel). Never regenerate.
