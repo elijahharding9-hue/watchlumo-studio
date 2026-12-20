@@ -1,0 +1,1 @@
+model.glb + anim/*.glb: Mesh2Motion (github.com/Mesh2Motion/mesh2motion-app), human rig + animations, CC0 1.0. Animations decoded from meshopt with gltf-transform copy so the pip bpy can read them.
