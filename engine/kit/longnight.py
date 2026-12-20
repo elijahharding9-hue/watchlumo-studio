@@ -139,7 +139,7 @@ def caption(c, t):
         t0 = WORDS[a][1] - .04; t1 = WORDS[CAP[i + 1][0]][1] - .04 if i + 1 < len(CAP) else END
         if not t0 <= t < t1: continue
         if a in SKIP: return
-        s = " ".join(w[0] for w in WORDS[a:b + 1]); s = s if s.endswith("p.m.") else s.rstrip(".,")
+        s = " ".join(w[0] for w in WORDS[a:b + 1] if w[0]); s = s.replace('"', "") if s.count('"') == 1 else s; s = s if s.endswith("p.m.") else s.rstrip(".,")
         c.select_font_face("Poppins", 0, 1); c.set_font_size(84); size = min(84, 84 * 850 / c.text_extents(s)[2]); c.set_font_size(size); e = c.text_extents(s); q = .9 + .1 * ease(cl((t - t0) / .1))
         c.save(); c.translate(540, 440); c.scale(q, q); rrect(c, -e[2] / 2 - 38, -72, e[2] / 2 + 38, 72, 34); c.set_source_rgba(.03, .03, .10, .78); c.fill(); c.set_source_rgb(1, 1, 1); c.move_to(-e[2] / 2 - e[0], size * .35); c.show_text(s); c.restore(); return
 M.WORDS, M.CAP, M.SHOTS, M.END, M.title, M.caption = WORDS, CAP, SHOTS, END, title, caption
