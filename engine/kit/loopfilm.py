@@ -2,9 +2,9 @@
 from loopsets import *
 import json, subprocess, random
 O = "/home/claude/loop"; FPS = 30
-WA = json.load(open("/home/claude/loopa/words.json")); WB = json.load(open("/home/claude/loopb/words.json")); GAP = 132.3
+WA = json.load(open("/home/claude/loop/wa.json")); WB = json.load(open("/home/claude/loop/wb.json")); TT = json.load(open("/home/claude/loop/t.json")); GAP = TT["gap"]
 a_ = lambda i: max(0, WA[i][1] - .05); b_ = lambda i: GAP + WB[i][1] - .05
-END = GAP + 192.53 + 2.6
+END = TT["end"]
 wh = lambda lt, i, t0f, j: lt > (t0f(i) - j)                      # helper (unused words ok)
 S = []                                                             # (start, fn, move)
 def sh(t, move="push"):
@@ -37,7 +37,7 @@ def s(c, lt, k):
 @sh(a_(40), "push")
 def s(c, lt, k): living(c, lt, True); p(c, "M", 1250, "happy", HIP, lt=lt); p(c, "D", 1560, "happy", lt=lt); J(c, 880, "happy", HOLD, lt=lt); box(c, 880, 1600, 1.0, "#35a36a", "#ffffff", ease(cl((lt - 1.2) / .5)))
 @sh(a_(46), "pull")
-def s(c, lt, k): dining(c, lt); [p(c, w, x, "happy", lt=lt, fy=1940) for w, x in (("M", 330), ("U", 620), ("D", 1580))]; J(c, 1290, "happy", lt=lt, fy=1920); tabl(c)
+def s(c, lt, k): dining(c, lt, chair=True); [p(c, w, x, "happy", lt=lt, fy=1940) for w, x in (("M", 250), ("U", 500), ("D", 1640))]; J(c, 745, "happy", lt=lt, fy=1920); tabl(c)
 @sh(a_(49), "push")
 def s(c, lt, k): living(c, lt, False, True, False, True); J(c, 980, "sleep" if lt > .7 else "tired", lt=lt, fy=1830, legs="sit"); glow(c, 1500, 1700, 900, (.4, .7, 1), .3 + .08 * math.sin(lt * 9)); react(c, 1120, 1180, "zzz", .3 + .08 * math.sin(lt * 2), 1.3) if lt > .7 else None
 @sh(a_(55), "push")
@@ -116,7 +116,7 @@ def s(c, lt, k): dining(c, lt); sad = lt > 2.1; p(c, "U", 1280, "happy" if lt < 
 @sh(a_(255), "push")
 def s(c, lt, k): bedr(c, lt, "happy" if lt < 4.0 else "sad", "11:42", blink=False); MI.mind_(c, "I have to tell Max!", 900, 1000, lt, 1.2, 84, dx=-20) if lt < 4.0 else None
 @sh(a_(273), "push")
-def s(c, lt, k): bedr(c, lt, "sad", "11:43", blink=False)
+def s(c, lt, k): bedr(c, lt, "sad", "11:43", blink=False); tg(c, "NO TOMORROW", lt - .12, size=120, col="#ffffff", bgc="#3a3f8c")
 @sh(a_(276), "crash")
 def s(c, lt, k): living(c, lt, True); J(c, 960, "happy", UP, lt=lt, jump=70); r = random.Random(3); [(c.save(), c.translate(r.random() * 1920, 840 + (r.random() * 1080 + lt * 420) % 1080), c.rotate(r.random() * 6 + lt * 4), c.rectangle(-14, -8, 28, 16), c.set_source_rgb(*H_(r.choice(("#ffd23f", "#7fd3ff", "#7be08a", "#ff8fc4")))), c.fill(), c.restore()) for _ in range(60)]; tg(c, "BEST WEEK EVER", lt - .75, size=116, col="#ffffff", bgc="#2f8f4f")
 # ============ THE BOX ============
@@ -165,7 +165,7 @@ def juggle(c, lt, n, ok, spud=False):
         z = (lt * 1.15 + i / n) % 1; x = 960 + 190 * math.cos(z * 2 * math.pi); y = 1260 - (330 if n < 5 else 360) * max(0, math.sin(z * math.pi)) if ok else min(1790, 1200 + 900 * ((lt + i * .22) % 1) ** 2)
         potato(c, x, y, .62) if spud else RE.ball(c, x if ok else 720 + i * 230, y, 44, lt * 5 + i)
 @sh(b_(14), "push")
-def s(c, lt, k): living(c, lt, True, sofa=False); ok = lt > 2.2; juggle(c, lt, 3, ok); tg(c, "TERRIBLE" if not ok else "OKAY", lt - 1.1 if not ok else lt - 2.75, size=116, col="#ffffff", bgc="#d8232f" if not ok else "#e8703a")
+def s(c, lt, k): outside(c, lt); P.house(c, 1560, 1610, 1.5, "#c9705a", roof="#ffffff"); P.tree(c, 230, 1620, 1.6, "pine"); snow(c, lt); ok = lt > 2.2; juggle(c, lt, 3, ok); tg(c, "TERRIBLE" if not ok else "OKAY", lt - 1.1 if not ok else lt - 2.75, size=116, col="#ffffff", bgc="#d8232f" if not ok else "#e8703a")
 @sh(b_(23), "push")
 def s(c, lt, k): kitchen(c, lt, True, False); juggle(c, lt, 5, True, True); tg(c, "WITH POTATOES", lt - .8, size=116, col="#ffffff", bgc="#2f8f4f")
 @sh(b_(30), "push")
@@ -173,7 +173,7 @@ def s(c, lt, k):
     living(c, lt, True); [p(c, w, x, "idle", lt=lt) for w, x in (("M", 380), ("D", 660), ("U", 1360), ("C", 1620))]; grey(c, .4); [react(c, x, 1020, "?", .3 + .1 * math.sin(lt * 2 + x), 1.0) for x in (380, 660, 1360, 1620)] if lt < 1.7 else None; J(c, 1010, "smug", HIP, lt=lt, sc=1.08)
     if lt > 2.4: tg(c, "LEVEL UP", lt - 2.4, size=130)
 @sh(b_(43), "push")
-def s(c, lt, k): living(c, lt, True); J(c, 1000, "happy", HOLD, lt=lt, fy=1830, legs="sit"); A = Art(c, 10, OLC); y = 1560; A.poly([(1000, y), (820, y - 40), (820, y - 230), (1000, y - 190)], H_("#2b7fd0"), smooth=False); A.poly([(1000, y), (1180, y - 40), (1180, y - 230), (1000, y - 190)], H_("#3fa7ff"), smooth=False)
+def s(c, lt, k): hall(c, lt); c.translate(-6, -180); J(c, 1000, "happy", HOLD, lt=lt, fy=1830, legs="sit"); A = Art(c, 10, OLC); y = 1560; A.poly([(1000, y), (820, y - 40), (820, y - 230), (1000, y - 190)], H_("#2b7fd0"), smooth=False); A.poly([(1000, y), (1180, y - 40), (1180, y - 230), (1000, y - 190)], H_("#3fa7ff"), smooth=False)
 @sh(b_(52), "push")
 def s(c, lt, k): dining(c, lt); p(c, "D", 1380, "idle" if lt < 1.1 else "shocked", P0 if lt < 1.1 else SHR, lt=lt, fy=1940); J(c, 560, "smug", lt=lt, fy=1920); tabl(c, 0); chess(c, 960, 1610, 1.35); tg(c, "CHECKMATE", lt - 1.0, size=124); react(c, 1380, 960, "?", .3 + .1 * math.sin(lt * 2), 1.2) if lt > 2 else None
 # ============ DAY 30: FIX IT ============
@@ -209,7 +209,7 @@ def s(c, lt, k): save_plate(c, lt)
 def s(c, lt, k): save_candle(c, lt)
 @sh(b_(119), "crash")
 def s(c, lt, k): save_cousin(c, lt)
-def family(c, lt, e="happy", food=1): dining(c, lt); [p(c, w, x, e, lt=lt, fy=1940) for w, x in (("M", 300), ("U", 590), ("D", 1620))]; p(c, "C", 1380, e, lt=lt, fy=1920); tabl(c, food)
+def family(c, lt, e="happy", food=1): dining(c, lt, chair=True); [p(c, w, x, e, lt=lt, fy=1940) for w, x in (("M", 280), ("U", 560), ("D", 1780))]; p(c, "C", 1545, e, lt=lt, fy=1920); tabl(c, food)
 @sh(b_(123), "push")
 def s(c, lt, k): family(c, lt); glow(c, 960, 1500, 600); sparkles(c, 960, 1480, lt, 10, 380, 1.4, 3); tg(c, "ON TIME", lt - .8, size=116)
 @sh(b_(129), "pull")
@@ -288,7 +288,7 @@ def s(c, lt, k):
 @sh(b_(340), "pull")
 def s(c, lt, k): split(c, lambda q: (kitchen(q, lt, True, False), p(q, "M", 960, "tired", lt=lt), tag(q, f"DAY {min(50, 1 + int(lt * 24))}", 960, 1840, 100, 1)), lambda q: (bedr(q, lt, "sleep", "5:00", blink=False, x=960, clks=.01), react(q, 1150, 1230, "zzz", .3 + .08 * math.sin(lt * 2), 1.2)))
 @sh(b_(349), "push")
-def s(c, lt, k): dining(c, lt); [p(c, w, x, "happy", lt=lt, fy=1940) for w, x in (("M", 300), ("U", 590), ("D", 1650))]; glow(c, 1290, 1350, 480, (1, 1, 1), .35); A = Art(c, 10, OLC); [A.poly([(x, 1290), (x + 34, 1290), (x + 34, 1700), (x, 1700)], H_("#8a5a3a"), smooth=False) for x in (1170, 1376)]; [A.poly([(1160, y), (1420, y), (1420, y + 46), (1160, y + 46)], H_("#b07a45"), smooth=False) for y in (1270, 1370, 1470)]; tabl(c, 1); tag(c, "GRANDMA", 1290, 1740, 76, lt - 1.4, "#ffffff", "#7b4fa0")
+def s(c, lt, k): family(c, lt); glow(c, 1290, 1330, 520, (1, 1, 1), .34 * cl((lt - .6) / .5)); tag(c, "GRANDMA", 1290, 1740, 76, lt - 1.4, "#ffffff", "#7b4fa0")
 @sh(b_(363), "push")
 def s(c, lt, k): living(c, lt, True, little=False); J(c, 1180, "unsure", lt=lt); glow(c, 620, 1750, 380, (1, .95, .7), .6); lbox(c, 620, 1850, .9); arrow(c, 860, 1500, 720, 1660, cl((lt - .8) / .3), 22)
 @sh(b_(371), "push")
@@ -296,7 +296,7 @@ def s(c, lt, k): wallf(c, "#a8434b", "#c9656a", y=1720); glow(c, 960, 1500, 700)
 @sh(b_(377), "crash")
 def s(c, lt, k):
     wallf(c, "#a8434b", "#c9656a", y=2100); A = Art(c, 14, OLC); c.save(); c.translate(960, 1400); c.rotate(-.05); c.set_line_cap(1); c.move_to(-560, 0); c.curve_to(-700, -120, -860, -60, -1100, -180); c.set_source_rgb(*OLC); c.set_line_width(26); c.stroke_preserve(); c.set_source_rgb(1, 1, 1); c.set_line_width(12); c.stroke(); A.poly([(-640, 0), (-430, -250), (640, -250), (640, 250), (-430, 250)], H_("#fff8e6"), smooth=False); A.ell(-500, 0, 34, 34, H_("#c9656a"))
-    r = cl((lt - 1.5) / .35); text(c, "Love,", 90, -30, 150, tuple(list(OLC))) if r > 0 else text(c, "?", 100, 60, 220, H_("#c9b98a")); text(c, "Grandma", 100, 140, 170, H_("#d8232f")) if lt > 1.9 else None; c.restore()
+    r = cl((lt - 2.7) / .35); text(c, "Love,", 90, -30, 150, tuple(list(OLC))) if r > 0 else text(c, "?", 100, 60, 220, H_("#c9b98a")); text(c, "Grandma", 100, 140, 170, H_("#d8232f")) if lt > 3.1 else None; c.restore()
 @sh(b_(385), "push")
 def s(c, lt, k): living(c, lt, True, little=False); J(c, 960, "unsure" if lt < 2.2 else "sad", HOLD, lt=lt, fy=2100, sc=1.45); lbox(c, 960, 1780, 1.5)
 # ============ THE CALL ============
@@ -324,14 +324,14 @@ def s(c, lt, k): kitchen(c, lt, True, False); p(c, "M", 960, "shocked" if lt < 1
 @sh(b_(462), "push")
 def s(c, lt, k): kitchen(c, lt, True, False); p(c, "M", 1080, "happy", dict(L=(70, 40, False), R=(20, 10, False)), lt=lt); J(c, 880, "happy", dict(L=(20, 10, False), R=(60, 30, False)), lt=lt); glow(c, 980, 1350, 800, (1, .85, .5), .4); DG_heart(c, 980, 1010 - 20 * math.sin(lt * 3), 1.6); tg(c, "THAT'S NEW", lt - 1.7, size=110, x=440) if lt > 1.7 else None
 @sh(b_(467), "push")
-def s(c, lt, k): dining(c, lt); p(c, "D", 1300, "unsure" if lt < 1.8 else "happy", lt=lt, fy=1940); J(c, 640, "happy", RF, lt=lt, fy=1920); tabl(c, 0); bacon(c, 820, 1500, .8); bacon(c, 960, 1610, 1.2); smoke(c, 960, 1590, lt, 6, .8); bubble(c, 640, 960, "It's great!", min(1, max(0, lt - 1.9) / .3), 92, (0, 1)) if 1.9 < lt < 4.0 else None
-# ============ THE MESS ============
+def s(c, lt, k): kitchen(c, lt, True); bacon(c, 935, 1410, .7); J(c, 780, "happy", RF, lt=lt); p(c, "D", 1420, "unsure" if lt < 1.8 else "happy", P0 if lt < 3.4 else SHR, lt=lt); bubble(c, 640, 960, "It's great!", min(1, max(0, lt - 1.9) / .3), 92, (.5, 1)) if 1.9 < lt < 4.2 else None
 @sh(b_(485), "push")
-def s(c, lt, k): family(c, lt, "shocked", 0); q = ease(cl((lt - .55) / .3)); glass(c, 960, 1620, 1.6, 1.5 * q, q < .5); Art(c, 6, OLC).ell(1130, 1625, 150 * q + 1, 22 * q + 1, H_("#ff9f4a")) if q > .4 else None; hound(c, 700, 1600, 1.1, lt)
+def s(c, lt, k): dining(c, lt); tabl(c, 0); q = ease(cl((lt - .5) / .28)); glass(c, 1060, 1620, 1.5, -1.5 * q, q < .5); Art(c, 6, OLC).ell(880, 1625, 170 * q + 1, 24 * q + 1, H_("#ff9f4a")) if q > .4 else None; hound(c, 1500 - 330 * ease(cl(lt / .5)), 1600, 1.25, lt, -1); J(c, 560, "shocked" if .5 < lt < 1.1 else "happy", P0, lt=lt, fy=1900)
+# ============ THE MESS ============
 @sh(b_(489), "crash")
-def s(c, lt, k): kitchen(c, lt, True, False); br = lt > .55; plate_(c, 1150, 1760 if br else 1200 + 550 * (lt / .55) ** 2, 1.2, 0, br); p(c, "C", 1380, "shocked", SHR, lt=lt); J(c, 800, "shocked" if lt < .9 else "happy", SHR if lt < .9 else HIP, lt=lt)
-@sh(b_(492), "hold")
-def s(c, lt, k): dining(c, lt); p(c, "U", 560, "angry", TALK, lt=lt, fy=1940, shake=4); p(c, "C", 1380, "angry", TALK, lt=lt, fy=1920, shake=4); p(c, "D", 960, "shocked", SHR, lt=lt, fy=1900); tabl(c, 0); c.save(); c.translate(960, 1480 - 120 * cl(lt)); c.rotate(.5 * cl(lt)); game(c, 0, 0, 1.2); c.restore(); [react(c, x, 980, "anger", .3 + .1 * math.sin(lt * 4), 1.1) for x in (560, 1380)]
+def s(c, lt, k): kitchen(c, lt, False, False); br = lt > .5; plate_(c, 1130, 1780 if br else 1015 + 740 * (lt / .5) ** 2, .95, 0, br); J(c, 940, "happy" if lt < .4 or lt > .9 else "shocked", HIP, lt=lt); speed(c, 1130, 1150) if not br else None
+@sh(b_(492), "push")
+def s(c, lt, k): dining(c, lt); p(c, "C", 1330, "angry", UP, lt=lt, fy=1920, shake=5); J(c, 600, "shocked" if lt < .9 else "happy", HIP, lt=lt, fy=1920); tabl(c, 0); z = cl((lt - .35) / .5); c.save(); c.translate(960, 1610 - 330 * math.sin(z * 2.6)); c.rotate(.9 * z); game(c, 0, 0, 1.3); c.restore(); react(c, 1330, 960, "anger", .3 + .1 * math.sin(lt * 4), 1.2)
 @sh(b_(499), "push")
 def s(c, lt, k): family(c, lt, "idle" if lt < 3.1 else "happy"); tabl(c, 0); f = lt > 3.1; dining(c, lt); p(c, "U", 1280, "happy", TALK, lt=lt, fy=1940, hop=6 if f else 0); J(c, 640, "idle" if not f else "happy", lt=lt, fy=1920, hop=9 if f else 0); p(c, "C", 330, "happy" if f else "idle", lt=lt, fy=1920); tabl(c, 0); bubble(c, 1200, 950, "What do you call a snowman with a six pack?" if lt < 2.3 else "An ABDOMINAL snowman!", 1, 54 if lt < 2.3 else 78, (.2, 1))
 @sh(b_(513), "pull")
@@ -370,7 +370,7 @@ def day_at(t):
     for t0, v in DAYS:
         if t >= t0: d = v; tt = t - t0
     return d, tt
-HIDE = {T0.index(a_(36)), T0.index(a_(24)), T0.index(a_(85))}
+HIDE = {T0.index(b_(76)), T0.index(b_(87)), T0.index(a_(36)), T0.index(a_(24)), T0.index(a_(85))}
 def frame(i):
     t = i / FPS; j = max(n for n, z in enumerate(T0) if z <= t + 1e-6); t0, fn, mv = S[j]; t1 = T0[j + 1] if j + 1 < len(T0) else END; d, tt = day_at(t)
     def over(c):

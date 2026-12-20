@@ -93,7 +93,12 @@ def hall(c, t, door=True):
     if door: P.door(c, 300, 1800, 1.5, "#b5432f")
     P.picture(c, 620, 1080, .85)
 def rail(c): P.banister(c, 700, 1800, 1.55, 9)
-def dining(c, t, nice=True): wallf(c, "#3f7a5c", "#5fa07c"); fairy(c, t); P.window(c, 960, 1080, 1.3)
+def gchair(c, x=1290):
+    """Grandma's empty chair: there at every dinner, nobody mentions it until day 50."""
+    A = Art(c, 10, OLC); [A.poly([(q, 1290), (q + 34, 1290), (q + 34, 1700), (q, 1700)], H_("#8a5a3a"), smooth=False) for q in (x - 120, x + 86)]; [A.poly([(x - 130, y), (x + 130, y), (x + 130, y + 46), (x - 130, y + 46)], H_("#b07a45"), smooth=False) for y in (1270, 1370, 1470)]
+def dining(c, t, nice=True, chair=False):
+    wallf(c, "#3f7a5c", "#5fa07c"); fairy(c, t); P.window(c, 960, 1080, 1.3)
+    if chair: gchair(c)
 def tabl(c, food=1, cloth="#d8232f"):
     A = Art(c, 10, OLC); A.poly([(170, 1560), (1750, 1560), (1860, 1660), (60, 1660)], H_(cloth), smooth=False); A.poly([(60, 1660), (1860, 1660), (1860, 2100), (60, 2100)], dark(H_(cloth), .82), smooth=False)
     for x in (360, 660, 1260, 1560): A.ell(x, 1612, 88, 22, (1, 1, 1)); 
