@@ -6,13 +6,14 @@ def caps(words, start, mx=4, chars=20):
     """Phrases of up to mx words, always broken after . , ? ! or a pause."""
     out, a = [], start
     for i in range(start, len(words)):
-        w = words[i][0]; s = " ".join(x[0] for x in words[a:i + 1]); last = i == len(words) - 1
+        if i + 1 < len(words) and words[i + 1][0] == "": continue
+        w = words[i][0] or words[i - 1][0] or words[i - 2][0]; s = " ".join(x[0] for x in words[a:i + 1]); last = i == len(words) - 1
         nxt = len(s) + 1 + len(words[i + 1][0]) if not last else 0
-        if last or w[-1:] in ".,?!" or words[i + 1][1] - words[i][2] > .16 or i - a + 1 >= mx or nxt > chars: out.append((a, i)); a = i + 1
+        if last or w.rstrip("\"")[-1:] in ".,?!" or words[i + 1][1] - words[i][2] > .16 or i - a + 1 >= mx or nxt > chars: out.append((a, i)); a = i + 1
     i = 1
     while i < len(out):                                   # glue a lonely middle word to the phrase before it
         (a, b), (c, d) = out[i - 1], out[i]
-        if c == d and words[b][0][-1:] not in ".,?!" and len(" ".join(x[0] for x in words[a:d + 1])) <= chars + 6: out[i - 1:i + 1] = [(a, d)]
+        if c == d and words[b][0].rstrip("\"")[-1:] not in ".,?!" and len(" ".join(x[0] for x in words[a:d + 1])) <= chars + 6: out[i - 1:i + 1] = [(a, d)]
         else: i += 1
     return out
 def setup(g):
