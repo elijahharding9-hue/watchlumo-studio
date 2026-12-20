@@ -1,0 +1,6 @@
+- Full moon 24 Dec 01:28 UTC (23 Dec 20:28 EST), closest full moon since 2 Jan 2018: Sky at Night, Farmer's Almanac, Star Walk, National Geographic.
+- Perigee 08:30 UTC on 24 Dec (= "by tomorrow morning"): Sky at Night, watchers.news (Espenak tables).
+- Closest to Earth on a Christmas Eve since 1787: IFLScience (hedged "we believe").
+- Next closer full moon is 10 Feb 2028 (356,720 km vs 356,740 km): watchers.news citing Espenak/AstroPixels; AccuWeather and Farmer's Almanac ("not this close again until February 2028").
+- Look east at sunset on 23 Dec: Farmer's Almanac. A thumb at arm's length (~2°) covers the moon (~0.5°): standard moon-illusion fact.
+- Post Wed 23 Dec 12:30 UK so "tonight" is correct.
