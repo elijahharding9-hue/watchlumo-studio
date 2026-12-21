@@ -390,3 +390,9 @@ Owner was losing hope because we kept swapping topics/formats. Locked:
 - Moon comments: 2 viewers objected to Christmas Eve being called the 23rd; several said the sound cuts out at the end. Any follow-up must say "the night of the 23rd in the US, early on the 24th in the UK", and the tail audio must be checked.
 - TikTok: the moon is up (510 views, 8 likes) so the YouTube breakout did NOT carry over. Tickle isn't on the TikTok profile; vidIQ's Tickle TikTok post is still "reconciliationRequired". No failed YouTube posts, nothing scheduled.
 - The 19:36 events task failed on 19 Dec (usage limit), so EVENTS.md has no entry for that night. Dates re-checked here instead: see the EVENTS.md log.
+
+## Nightly check, 21 Dec 2026 ~19:30 (the nightly task is OFF but fired anyway; checks only, nothing made)
+- Longest Night (event, 20 Dec 18:30): 3,349 views, 48 likes, 5 comments after ~25h. That's about 2.7x the channel median (~1.26K), so a second event video beat the median. Date-driven still looks like the lead format (one moon outlier + one solid result).
+- Never Slept (21 Dec 12:30): 1,094 views, 6 likes after ~7h, a normal start. Year 3026 (18:30): 208 views, 3 likes, 1 comment after ~1h.
+- vidIQ post list: no failed posts. All TikToks 20-21 Dec completed; 22-27 Dec TikToks scheduled.
+- To check: Venus has two YouTube uploads (R-bHA_SeOdE from 15:41, not readable now so private or deleted; xVyLwCFm08o from 17:40, ready). HISTORY lists the older vidIQ post 1dab8ba3, so make sure only one goes public on 27 Dec.
