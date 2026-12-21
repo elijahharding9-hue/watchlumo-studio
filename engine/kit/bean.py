@@ -42,6 +42,25 @@ def arm(c, sh, a1, a2, L1=78, L2=74):
     hd = (el[0] + L2 * math.sin(r2), el[1] + L2 * math.cos(r2))
     stick(c, [sh, el, hd]); hand(c, *hd); HANDS.append(c.user_to_device(*hd)); return hd
 
+HAND = [None, None]      # device position of [viewer-left, viewer-right] hand after draw()
+def ik(sh, tx, ty, side, L1=78, L2=74):
+    """2-bone IK in bean units: angles (screen-right convention) so the hand lands on (tx,ty); elbow bends outward."""
+    dx, dy = tx - sh[0], ty - sh[1]; d = max(abs(L1 - L2) + 1, min(L1 + L2 - 0.5, math.hypot(dx, dy)))
+    base = math.atan2(dx, dy); al = math.acos(max(-1, min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))))
+    best = None
+    for sgn in (1, -1):
+        a1 = base + sgn * al; ex, ey = sh[0] + L1 * math.sin(a1), sh[1] + L1 * math.cos(a1)
+        a12 = math.atan2(sh[0] + d * math.sin(base) - ex, sh[1] + d * math.cos(base) - ey)
+        score = ex * side
+        if best is None or score > best[0]: best = (score, math.degrees(a1), math.degrees(a12 - a1))
+    return best[1], best[2]
+def _arm(c, sh, spec, i):
+    if isinstance(spec[0], str):                       # ('ik', device_x, device_y)
+        tx, ty = c.device_to_user(spec[1], spec[2]); a1, a2 = ik(sh, tx, ty, -1 if i == 0 else 1)
+    else:
+        a1, a2 = spec; a1, a2 = (-a1, -a2) if i == 0 else (a1, a2)
+    hd = arm(c, sh, a1, a2); HAND[i] = c.user_to_device(*hd)
+
 def face(c, hcx, hcy, R, look, exp, facing, blink, st):
     off = {0: 0.0, 1: 0.28, -1: -0.28}[facing] * R
     ex = 0.33 * R; ey = -0.05 * R
@@ -110,7 +129,7 @@ def draw(c, x, fy, sc, facing=0, walk=None, arms=((8, 10), (8, 10)), exp='idle',
         fy0 = 0 if legs_pose == 'crouch' else hipY + LEG * 0.75
         for s_ in (1, -1):
             hip = (s_ * 20, hipY); ft = (s_ * 34 + facing * 10, fy0)
-            kn = (s_ * 62 + facing * 40, (hipY + fy0) / 2 - (10 if legs_pose == 'crouch' else 30))
+            kn = (s_ * (30 if facing else 62) + facing * 75, (hipY + fy0) / 2 - (18 if legs_pose == 'crouch' else 30))
             stick(c, [hip, kn, ft]); shoe(c, ft[0], ft[1], facing, st)
     elif legs_pose == 'sit':
         for s_ in (1, -1):
@@ -124,8 +143,7 @@ def draw(c, x, fy, sc, facing=0, walk=None, arms=((8, 10), (8, 10)), exp='idle',
     if facing: shL, shR = (shL[0] * 0.7 + facing * 8, shL[1]), (shR[0] * 0.7 + facing * 8, shR[1])
     back_arm, front_arm = ((0, shL), (1, shR)) if facing >= 0 else ((1, shR), (0, shL))
     if facing:   # far arm behind the body
-        i, sh = (0, shL) if facing > 0 else (1, shR); a1, a2 = arms[i]
-        arm(c, sh, (-a1 if i == 0 else a1), (-a2 if i == 0 else a2))
+        i, sh = (0, shL) if facing > 0 else (1, shR); _arm(c, sh, arms[i], i)
     # bean body (hoodie)
     w = BODY_W * (0.82 if facing else 1.0) / 2 * st.get('bw', 1.0)
     c.new_path(); c.move_to(-w * 0.86, bodyTop + 20)
@@ -156,7 +174,7 @@ def draw(c, x, fy, sc, facing=0, walk=None, arms=((8, 10), (8, 10)), exp='idle',
     # near arm(s)
     for i, sh in ((0, shL), (1, shR)):
         if facing and ((facing > 0 and i == 0) or (facing < 0 and i == 1)): continue
-        a1, a2 = arms[i]; arm(c, sh, (-a1 if i == 0 else a1), (-a2 if i == 0 else a2))
+        _arm(c, sh, arms[i], i)
     # head
     hcx, hcy = 0 + facing * 6, bodyTop - HEAD_R * 0.72
     c.save(); c.translate(hcx, hcy + HEAD_R * 0.7); c.rotate(math.radians(tilt)); c.translate(-hcx, -(hcy + HEAD_R * 0.7))

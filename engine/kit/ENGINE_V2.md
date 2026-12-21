@@ -26,3 +26,21 @@ Proof: airport2.py -> "Engine v2 Airport.mp4".
   stage the second character within ~2.5 m of the hero.
 - Check: Scene.must_see = [(t0, t1, actor)] flags when someone the story needs is off-screen.
   Check report now lists each continuous problem stretch separately.
+
+## Round 2 review -> fixes (owner: "scan it, find everything wrong, fix it, remember it")
+Every new scene must pass these BEFORE it is shown:
+1. Hands touch what they use: pose 'reach' = {arm_index: world point} (+ 'reach_w' to ease in/out). bean.py has 2-bone IK
+   (arms spec ('ik', x, y)). B.HAND[0]=viewer-left, B.HAND[1]=viewer-right hand (props use these, fixed indices).
+2. Use the NEAR arm for reaching: facing -1 -> arm 0, facing +1 -> arm 1. The far arm hides behind the body.
+3. Characters turn (facing +-1) to the thing they use/throw at. Never interact while facing the camera.
+4. Props sized to the bean body (1.25 m tall): trolley handle 0.6 m, basket 0.28-0.64 m. Real-world sizes look giant.
+5. Crouch must read: bob 110-120 + knees forward (bean 'crouch' legs). bob 70 looked like standing.
+6. Story logic: a hiding place must be BETWEEN the hider and the searcher; the torch never lands on the hider.
+7. Throws: flight 0.5-0.6 s with an arc + spin and a landing bounce + sound; 0.3 s is unreadable.
+8. Shot changes inside the one take: FollowCam cues (frac/sx/eye/k) + {'at': (x,z)} to whip to something
+   (checks pause while looking away) + {'with': [actor]} two-shots. Low eye (0.55-0.7) + frac 0.45-0.5 = tense close-up.
+9. Dark scenes: darkness 0.8; light radius 0.7-1.1 m; no floor 'reflection' streaks (they read as glitches);
+   torch_beam = convex-hull cone + soft pool; characters near a torch get a long shadow (Actor.light_from).
+10. Fill dead space at the top: ceiling fixtures, overstock on shelves, security camera; keep labels clear of signs.
+11. Life: blinking LED, flickering tube (+ its buzz), mop bucket, sale signs.
+12. Sound: bigger characters use step='heavy'; tension drone under the threat; heartbeat thumps with the heart icon.

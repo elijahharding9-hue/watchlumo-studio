@@ -32,11 +32,11 @@ def light_pass(c, cam, t, dark, lights, tint=(0.02, 0.03, 0.10)):
     mc.set_source_rgba(*tint, dark); mc.paint(); mc.set_operator(cairo.OPERATOR_DEST_OUT)
     for L in lights:
         if L[0] == 'point':
-            _, x, y, r, col, k = L; g = cairo.RadialGradient(x, y, 0, x, y, r); g.add_color_stop_rgba(0, 0, 0, 0, k); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+            _, x, y, r, col, k = L[:6]; g = cairo.RadialGradient(x, y, 0, x, y, r); g.add_color_stop_rgba(0, 0, 0, 0, k); g.add_color_stop_rgba(1, 0, 0, 0, 0)
             mc.set_source(g); mc.arc(x, y, r, 0, 6.3); mc.fill()
         else:
-            _, (x0, y0), polyg, col, k = L; cx_ = sum(p[0] for p in polyg) / len(polyg); cy_ = sum(p[1] for p in polyg) / len(polyg)
-            rx = (max(p[0] for p in polyg) - min(p[0] for p in polyg)) / 2; ry = max(4, (max(p[1] for p in polyg) - min(p[1] for p in polyg)) / 2)
+            _, (x0, y0), polyg, col, k, ell = L; cx_ = sum(p[0] for p in ell) / len(ell); cy_ = sum(p[1] for p in ell) / len(ell)
+            rx = (max(p[0] for p in ell) - min(p[0] for p in ell)) / 2; ry = max(4, (max(p[1] for p in ell) - min(p[1] for p in ell)) / 2)
             g = cairo.LinearGradient(x0, y0, cx_, cy_); g.add_color_stop_rgba(0, 0, 0, 0, k * 0.5); g.add_color_stop_rgba(1, 0, 0, 0, k * 0.15)
             mc.set_source(g); mc.move_to(x0, y0); [mc.line_to(*p) for p in polyg]; mc.close_path(); mc.fill()
             mc.save(); mc.translate(cx_, cy_); mc.scale(1, ry / rx); g = cairo.RadialGradient(0, 0, 0, 0, 0, rx * 1.15)
@@ -45,21 +45,27 @@ def light_pass(c, cam, t, dark, lights, tint=(0.02, 0.03, 0.10)):
     c.save(); c.set_operator(cairo.OPERATOR_ADD)
     for L in lights:
         if L[0] == 'point':
-            _, x, y, r, col, k = L; g = cairo.RadialGradient(x, y, 0, x, y, r * 0.8); g.add_color_stop_rgba(0, *col, 0.22 * k); g.add_color_stop_rgba(1, *col, 0)
+            _, x, y, r, col, k = L[:6]; g = cairo.RadialGradient(x, y, 0, x, y, r * 0.8); g.add_color_stop_rgba(0, *col, 0.22 * k); g.add_color_stop_rgba(1, *col, 0)
             c.set_source(g); c.arc(x, y, r, 0, 6.3); c.fill()
+            if len(L) > 6 and L[6]:                          # shiny-floor reflection streak under the light
+                fx_, fy_ = L[6]; c.save(); c.translate(fx_, fy_); c.scale(r * 0.12, r * 0.6)
+                g = cairo.RadialGradient(0, 0, 0, 0, 0, 1); g.add_color_stop_rgba(0, *col, 0.25 * k); g.add_color_stop_rgba(1, *col, 0); c.set_source(g); c.arc(0, 0, 1, 0, 6.3); c.fill(); c.restore()
         else:
-            _, (x0, y0), polyg, col, k = L; cx_ = sum(p[0] for p in polyg) / len(polyg); cy_ = sum(p[1] for p in polyg) / len(polyg)
+            _, (x0, y0), polyg, col, k, ell = L; cx_ = sum(p[0] for p in ell) / len(ell); cy_ = sum(p[1] for p in ell) / len(ell)
             g = cairo.LinearGradient(x0, y0, cx_, cy_); g.add_color_stop_rgba(0, *col, 0.30 * k); g.add_color_stop_rgba(1, *col, 0.04 * k)
             c.set_source(g); c.move_to(x0, y0); [c.line_to(*p) for p in polyg]; c.close_path(); c.fill()
     c.restore()
 
-def point_light(cam, p, radius_m, col, k=1.0):
-    q = cam.P(p); return ('point', q[0], q[1], cam.f * radius_m / max(0.3, p[2] - cam.z), col, k)
+def point_light(cam, p, radius_m, col, k=1.0, reflect=False):
+    q = cam.P(p); fl = cam.P((p[0], 0.0, p[2] - 0.6)) if reflect else None
+    return ('point', q[0], q[1], cam.f * radius_m / max(0.3, p[2] - cam.z), col, k, fl)
 
 def torch_beam(cam, hand_xy, target, spread=0.55, col=(1.0, 0.95, 0.75), k=1.0, n=14):
     """cone from the hand (screen) to an ellipse on the floor around world target (x,z)"""
-    tx, tz = target; pts = [cam.P((tx + spread * math.cos(a), 0.0, tz + spread * 0.55 * math.sin(a))) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
-    return ('beam', hand_xy, pts, col, k)
+    tx, tz = target; pts = [cam.P((tx + spread * math.cos(a), 0.0, tz + spread * 0.55 * math.sin(a))) for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)]
+    hull = cv2.convexHull(np.array([hand_xy] + pts, np.float32)).reshape(-1, 2)
+    i0 = int(np.argmin([math.hypot(p[0] - hand_xy[0], p[1] - hand_xy[1]) for p in hull])); hull = np.roll(hull, -i0, axis=0)
+    return ('beam', tuple(hull[0]), [tuple(p) for p in hull[1:]], col, k, pts)
 
 # ------------------------------------------------------------------ scene objects
 class Thing:
@@ -103,9 +109,9 @@ def pose(name, t=0.0, moving=False, speed=7.0, facing=0):
         'sit':   dict(arms=((14, 20), (40, 60)), exp='idle', legs_pose='sit'),
         'sneak': dict(arms=((60 + 10 * math.sin(w), 85), (60 - 10 * math.sin(w), 85)), exp='worried', lean=10, walk=w),
         'push':  dict(arms=((80, 10), (80, 10)), exp='idle', lean=10, walk=w),
-        'crouch': dict(arms=((40, 50), (40, 50)), exp='worried', legs_pose='crouch', bob=72),
-        'hide':  dict(arms=((60, 120), (60, 120)), exp='worried', legs_pose='crouch', bob=78, lean=6),
-        'pickup': dict(arms=((14, 20), (35, -10)), exp='idle', legs_pose='crouch', bob=68, lean=12),
+        'crouch': dict(arms=((40, 50), (40, 50)), exp='worried', legs_pose='crouch', bob=115),
+        'hide':  dict(arms=((40, 60), (40, 60)), exp='worried', legs_pose='crouch', bob=120, lean=8),
+        'pickup': dict(arms=((14, 20), (35, -10)), exp='idle', legs_pose='crouch', bob=112, lean=14),
         'jump':  dict(arms=((150, 20), (150, 20)), exp='happy', legs_pose='tuck', bob=-30),
         'windup': dict(arms=((30, 30), (165, 70)), exp='smug', lean=-10),
         'throw': dict(arms=((30, 30), (95, 0)), exp='happy', lean=12),
@@ -120,7 +126,7 @@ def blend(a, b, u):
     """smoothly mix two poses (arms, lean, tilt, bob); discrete fields switch half way"""
     u = ease(max(0.0, min(1.0, u))); out = dict(b if u >= 0.5 else a)
     A = a.get('arms', ((14, 20), (14, 20))); Bm = b.get('arms', ((14, 20), (14, 20)))
-    out['arms'] = tuple(tuple(lerp(A[i][j], Bm[i][j], u) for j in range(2)) for i in range(2))
+    out['arms'] = tuple(Bm[i] if isinstance(Bm[i][0], str) or isinstance(A[i][0], str) else tuple(lerp(A[i][j], Bm[i][j], u) for j in range(2)) for i in range(2))
     for k in ('lean', 'tilt', 'bob'): out[k] = lerp(a.get(k, 0.0), b.get(k, 0.0), u)
     if (a.get('legs_pose') == 'crouch') != (b.get('legs_pose') == 'crouch'):
         out['bob'] = lerp(a.get('bob', 0.0), b.get('bob', 0.0), u); out['legs_pose'] = 'crouch' if out['bob'] > 30 else None
@@ -133,7 +139,7 @@ class Actor:
     def __init__(s, name, st, route, poses='walk', hero=False, speed=7.0, y=0.0, props=(), r=0.2, exp=None, look=None, step='floor', gain=0.4, scale=1.0):
         s.scale = scale
         s.name, s.st, s.route, s.poses, s.hero, s.speed, s.y, s.props, s.r, s.exp, s.look, s.step, s.gain = name, st, route, poses, hero, speed, y, list(props), r, exp, look, step, gain
-        s.solid = True
+        s.solid = True; s.light_from = None
     def pos(s, t):
         R = s.route
         if t <= R[0][0]: return R[0][1], R[0][2], 0.0, False
@@ -165,10 +171,25 @@ class Actor:
         if z - cam.z < 0.35: return
         feet = cam.P((x, s.y, z)); sc = cam.f / max(0.3, z - cam.z) * HUMAN_H / B.HEIGHT * s.scale
         g = cam.P((x, 0, z)); c.save(); c.translate(g[0], g[1] + 4); c.scale(sc * 130, sc * 20); c.arc(0, 0, 1, 0, 6.3); c.restore(); c.set_source_rgba(0, 0, 0.05, 0.25); c.fill()
-        p = s.pose_at(t); B.draw(c, feet[0], feet[1], sc, st=s.st, **p)
-        s._hands = list(B.HANDS); s._head = B.head_point(feet[0], feet[1], sc, p.get('bob', 0.0)); s._sc = sc; s._feet = feet
+        p = s.pose_at(t); reach = p.pop('reach', None); rw = p.pop('reach_w', 1.0)
+        if s.light_from and s.light_from(t):                       # long shadow away from a torch / lamp
+            lx, lz = s.light_from(t); dx, dz = x - lx, z - lz; L = math.hypot(dx, dz)
+            if 0.2 < L < 4.5:
+                k = (4.5 - L) / 4.5; tip = cam.P((x + dx / L * 1.6 * k, 0, z + dz / L * 1.6 * k)); a_ = cam.P((x - 0.15, 0, z)); b_ = cam.P((x + 0.15, 0, z))
+                c.move_to(*a_); c.line_to(*tip); c.line_to(*b_); c.close_path(); c.set_source_rgba(0, 0, 0.05, 0.35 * k); c.fill()
+        if reach:
+            arms = list(p.get('arms', ((14, 20), (14, 20))))
+            if rw < 0.999:                                           # where would the hands be without reaching?
+                tmp = cairo.RecordingSurface(cairo.CONTENT_COLOR_ALPHA, None); B.draw(cairo.Context(tmp), feet[0], feet[1], sc, st=s.st, **p); nat = list(B.HAND)
+            for i, wp in reach.items():
+                q = cam.P(wp)
+                if rw < 0.999 and nat[i]: q = (lerp(nat[i][0], q[0], ease(rw)), lerp(nat[i][1], q[1], ease(rw)))
+                arms[i] = ('ik', q[0], q[1])
+            p['arms'] = tuple(arms)
+        B.draw(c, feet[0], feet[1], sc, st=s.st, **p)
+        s._hands = list(B.HAND); s._head = B.head_point(feet[0], feet[1], sc, p.get('bob', 0.0)); s._sc = sc; s._feet = feet
         for (t0, t1, hi, fn) in s.props:
-            if t0 <= t < t1 and len(s._hands) > hi: fn(c, s._hands[hi][0], s._hands[hi][1], sc)
+            if t0 <= t < t1 and s._hands[hi]: fn(c, s._hands[hi][0], s._hands[hi][1], sc)
     def screen_box(s, cam, t):
         x, z, _, _ = s.pos(t)
         if z - cam.z < 0.35: return None
@@ -260,10 +281,11 @@ class FollowCam:
         s.hero, s.frac, s.sx, s.eye, s.f, s.cues, s.k, s.look_y = hero, frac, sx, eye, f, sorted(cues, key=lambda q: q[0]), stiff, look_y
         s._cache = {}
     def target(s, t):
-        fr, sx, eye = s.frac, s.sx, s.eye
+        fr, sx, eye = s.frac, s.sx, s.eye; at = None
         for (tc, d) in s.cues:
-            if t >= tc: fr, sx, eye = d.get('frac', fr), d.get('sx', sx), d.get('eye', eye)
+            if t >= tc: fr, sx, eye, at = d.get('frac', fr), d.get('sx', sx), d.get('eye', eye), d.get('at')
         x, z, _, _ = s.hero.pos(t)
+        if at: x, z = at
         d = s.f * HUMAN_H / (fr * H)                              # distance that gives that screen height
         cx = x - (sx - 0.5) * W * d / s.f
         withs = [d_ for (tc, d_) in s.cues if t >= tc][-1:] if s.cues else []
@@ -276,12 +298,24 @@ class FollowCam:
             return np.array([cx, eye, zmin - dz])
         cy = eye
         return np.array([cx, cy, z - d])
+    def looking_away(s, t):
+        """True while a cue deliberately points the camera somewhere else ('at'), plus the time it takes to come back"""
+        at_on = None
+        for (tc, d) in s.cues:
+            if t >= tc: at_on = d.get('at')
+        if at_on: return True
+        prev = [tc for (tc, d) in s.cues if t >= tc]
+        if not prev: return False
+        last = max(prev); before = [d for (tc, d) in s.cues if tc < last]
+        return bool(before and before[-1].get('at')) and t - last < 0.7
     def __call__(s, t):
         n = int(round(t * FPS))
         if 0 not in s._cache: s._cache[0] = (s.target(0), np.zeros(3))
         m = max(k for k in s._cache if k <= n) if n not in s._cache else n
         while m < n:
             p, v = s._cache[m]; dt = 1 / FPS; tgt = s.target((m + 1) / FPS); k = s.k
+            for (tc, d_) in s.cues:
+                if (m + 1) / FPS >= tc: k = d_.get('k', s.k)
             a = k * k * (tgt - p) - 2 * k * v; v = v + a * dt; p = p + v * dt
             m += 1; s._cache[m] = (p, v)
         p = s._cache[n][0]; return Cam(p[0], p[1], p[2], s.f)
@@ -294,11 +328,11 @@ def light_pass(c, cam, t, dark, lights, tint=(0.02, 0.03, 0.10)):
     mc.set_source_rgba(*tint, dark); mc.paint(); mc.set_operator(cairo.OPERATOR_DEST_OUT)
     for L in lights:
         if L[0] == 'point':
-            _, x, y, r, col, k = L; g = cairo.RadialGradient(x, y, 0, x, y, r); g.add_color_stop_rgba(0, 0, 0, 0, k); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+            _, x, y, r, col, k = L[:6]; g = cairo.RadialGradient(x, y, 0, x, y, r); g.add_color_stop_rgba(0, 0, 0, 0, k); g.add_color_stop_rgba(1, 0, 0, 0, 0)
             mc.set_source(g); mc.arc(x, y, r, 0, 6.3); mc.fill()
         else:
-            _, (x0, y0), polyg, col, k = L; cx_ = sum(p[0] for p in polyg) / len(polyg); cy_ = sum(p[1] for p in polyg) / len(polyg)
-            rx = (max(p[0] for p in polyg) - min(p[0] for p in polyg)) / 2; ry = max(4, (max(p[1] for p in polyg) - min(p[1] for p in polyg)) / 2)
+            _, (x0, y0), polyg, col, k, ell = L; cx_ = sum(p[0] for p in ell) / len(ell); cy_ = sum(p[1] for p in ell) / len(ell)
+            rx = (max(p[0] for p in ell) - min(p[0] for p in ell)) / 2; ry = max(4, (max(p[1] for p in ell) - min(p[1] for p in ell)) / 2)
             g = cairo.LinearGradient(x0, y0, cx_, cy_); g.add_color_stop_rgba(0, 0, 0, 0, k * 0.5); g.add_color_stop_rgba(1, 0, 0, 0, k * 0.15)
             mc.set_source(g); mc.move_to(x0, y0); [mc.line_to(*p) for p in polyg]; mc.close_path(); mc.fill()
             mc.save(); mc.translate(cx_, cy_); mc.scale(1, ry / rx); g = cairo.RadialGradient(0, 0, 0, 0, 0, rx * 1.15)
@@ -307,21 +341,27 @@ def light_pass(c, cam, t, dark, lights, tint=(0.02, 0.03, 0.10)):
     c.save(); c.set_operator(cairo.OPERATOR_ADD)
     for L in lights:
         if L[0] == 'point':
-            _, x, y, r, col, k = L; g = cairo.RadialGradient(x, y, 0, x, y, r * 0.8); g.add_color_stop_rgba(0, *col, 0.22 * k); g.add_color_stop_rgba(1, *col, 0)
+            _, x, y, r, col, k = L[:6]; g = cairo.RadialGradient(x, y, 0, x, y, r * 0.8); g.add_color_stop_rgba(0, *col, 0.22 * k); g.add_color_stop_rgba(1, *col, 0)
             c.set_source(g); c.arc(x, y, r, 0, 6.3); c.fill()
+            if len(L) > 6 and L[6]:                          # shiny-floor reflection streak under the light
+                fx_, fy_ = L[6]; c.save(); c.translate(fx_, fy_); c.scale(r * 0.12, r * 0.6)
+                g = cairo.RadialGradient(0, 0, 0, 0, 0, 1); g.add_color_stop_rgba(0, *col, 0.25 * k); g.add_color_stop_rgba(1, *col, 0); c.set_source(g); c.arc(0, 0, 1, 0, 6.3); c.fill(); c.restore()
         else:
-            _, (x0, y0), polyg, col, k = L; cx_ = sum(p[0] for p in polyg) / len(polyg); cy_ = sum(p[1] for p in polyg) / len(polyg)
+            _, (x0, y0), polyg, col, k, ell = L; cx_ = sum(p[0] for p in ell) / len(ell); cy_ = sum(p[1] for p in ell) / len(ell)
             g = cairo.LinearGradient(x0, y0, cx_, cy_); g.add_color_stop_rgba(0, *col, 0.30 * k); g.add_color_stop_rgba(1, *col, 0.04 * k)
             c.set_source(g); c.move_to(x0, y0); [c.line_to(*p) for p in polyg]; c.close_path(); c.fill()
     c.restore()
 
-def point_light(cam, p, radius_m, col, k=1.0):
-    q = cam.P(p); return ('point', q[0], q[1], cam.f * radius_m / max(0.3, p[2] - cam.z), col, k)
+def point_light(cam, p, radius_m, col, k=1.0, reflect=False):
+    q = cam.P(p); fl = cam.P((p[0], 0.0, p[2] - 0.6)) if reflect else None
+    return ('point', q[0], q[1], cam.f * radius_m / max(0.3, p[2] - cam.z), col, k, fl)
 
 def torch_beam(cam, hand_xy, target, spread=0.55, col=(1.0, 0.95, 0.75), k=1.0, n=14):
     """cone from the hand (screen) to an ellipse on the floor around world target (x,z)"""
-    tx, tz = target; pts = [cam.P((tx + spread * math.cos(a), 0.0, tz + spread * 0.55 * math.sin(a))) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
-    return ('beam', hand_xy, pts, col, k)
+    tx, tz = target; pts = [cam.P((tx + spread * math.cos(a), 0.0, tz + spread * 0.55 * math.sin(a))) for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)]
+    hull = cv2.convexHull(np.array([hand_xy] + pts, np.float32)).reshape(-1, 2)
+    i0 = int(np.argmin([math.hypot(p[0] - hand_xy[0], p[1] - hand_xy[1]) for p in hull])); hull = np.roll(hull, -i0, axis=0)
+    return ('beam', tuple(hull[0]), [tuple(p) for p in hull[1:]], col, k, pts)
 
 # ------------------------------------------------------------------ scene
 class Scene:
@@ -359,8 +399,9 @@ class Scene:
                     bx = b.aabb(t)
                     if ax[0] < bx[2] and bx[0] < ax[2] and ax[1] < bx[3] and bx[1] < ax[3]:
                         problems.append((t, 'BUMPS INTO', a.name, b.name))
+            away = getattr(s.cam, 'looking_away', lambda t: False)(t)
             for a in s.actors:
-                if not a.hero: continue
+                if not a.hero or away: continue
                 sb = a.screen_box(cam, t)
                 if sb is None: problems.append((t, 'HERO BEHIND CAMERA', a.name, '')); continue
                 hgt = (sb[3] - sb[1]) / H
@@ -425,6 +466,9 @@ _fi = [0]
 def step_sound(kind):
     _fi[0] += 1
     if kind == 'snow': return snd("footstep dirt %d" % (3 + _fi[0] % 2), 0, 0.4)
+    if kind == 'heavy':                                   # bigger person: same foley pitched down + a touch longer
+        x = snd("walking foley", FOOT[_fi[0] % len(FOOT)] - 0.05, 0.32); n = int(len(x) / 0.78)
+        return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
     return snd("walking foley", FOOT[_fi[0] % len(FOOT)] - 0.05, 0.32)
 
 def mix(scene, dur, path):
@@ -434,7 +478,7 @@ def mix(scene, dur, path):
     for (name, a, g) in scene.ambience: put(0, snd(name, a, dur), g)
     for ev in scene.sound_events(dur):
         t, what, g = ev[:3]
-        if what in ('floor', 'snow'): put(t - 0.04, step_sound(what), g)
+        if what in ('floor', 'snow', 'heavy'): put(t - 0.04, step_sound(what), g)
         elif callable(what): put(t, what(), g)
         else: put(t, snd(what) if isinstance(what, str) else snd(*what), g)
     buf = buf[:int(dur * SR)]; buf /= max(1.0, np.abs(buf).max() / 0.89)
