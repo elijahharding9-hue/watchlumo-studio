@@ -108,7 +108,7 @@ def starface(c, x, y, r, lt, exp="happy", shades=True):
         for sg in (-1, 1): A.ell(x + sg * r * .27, y - r * .06, r * .22, r * .15, OLC, ol=False)
         c.set_source_rgb(*OLC); c.set_line_width(r * .05); c.move_to(x - r * .1, y - r * .1); c.line_to(x + r * .1, y - r * .1); c.stroke()
 
-def naut(c, x, y, s, lt, arm=1, look=0, exp="happy"):
+def naut(c, x, y, s, lt, arm=1, look=0, exp="happy", face_rot=0.0):
     """astronaut (moonleave style) with a visor that shows a little face"""
     c.save(); c.translate(x, y); c.scale(s, s); A = Art(c, 9, OLC); wh = (1, 1, 1); g = H_("#c9d2e0")
     A.poly([(-105, -430), (105, -430), (105, -210), (-105, -210)], g, smooth=True)
@@ -119,7 +119,9 @@ def naut(c, x, y, s, lt, arm=1, look=0, exp="happy"):
     A.poly([(-46, -320), (46, -320), (46, -250), (-46, -250)], g, smooth=False)
     for i, cc in enumerate(("#e23b3b", "#3fa7ff", "#ffd23f")): A.ell(-26 + i * 26, -286, 8, 8, H_(cc), ol=False)
     A.ell(0, -520, 138, 130, wh); A.ell(8, -516, 102, 92, H_("#2a3566"))
-    c.save(); c.arc(8, -516, 100, 0, 6.3); c.clip(); A2 = Art(c, 5, OLC); A2.ell(8 + look * 20, -500, 80, 84, ME["skin"]); cface(c, 8 + look * 26, -505, 66, exp, lt, (look, 0), seed=5); c.restore()
+    c.save(); c.arc(8, -516, 100, 0, 6.3); c.clip(); c.translate(8, -516); c.rotate(-face_rot); c.translate(-8, 516); A2 = Art(c, 5, OLC)
+    A2.ell(8, -500, 84, 88, ME["skin"]); A2.shape(lambda q: (q.move_to(-76, -540), q.curve_to(-60, -610, 76, -610, 92, -540), q.curve_to(40, -575, -20, -575, -76, -540), q.close_path()), H_("#6b3e22"))
+    cface(c, 8 + look * 8, -498, 62, exp, lt, (look, 0), seed=5); c.restore()
     c.set_source_rgba(1, 1, 1, .5); c.save(); c.translate(-36, -566); c.rotate(-.6); c.scale(40, 14); c.new_path(); c.arc(0, 0, 1, 0, 6.3); c.restore(); c.fill(); c.restore()
 def jetflame(c, x, y, s, lt, k=1.0):
     c.save(); c.set_operator(12)
@@ -252,10 +254,10 @@ def S_fly(c, lt, k):
         c.move_to(px, sy); c.line_to(px - sp * .06, sy); c.set_source_rgba(1, 1, 1, .5 + .4 * par); c.set_line_width(2 + 2 * par); c.set_line_cap(1); c.stroke()
     brake = cl((lt - (T_SEE - 16.5 - .5)) / .6); y = 1180 + 30 * math.sin(lt * 3)
     c.save(); c.translate(x, y); c.rotate(-1.15 * (1 - ease(brake))); jetflame(c, -40, -260, .9, lt, 1 - .9 * brake) if brake < 1 else None
-    naut(c, 0, 0, .9, lt, 1, look=math.sin(lt * 5) if brake > .5 else 1, exp="happy" if brake < .5 else "unsure"); c.restore()
+    naut(c, 0, 0, .9, lt, 1, look=.6 * math.sin(lt * 5) if brake > .5 else .3, exp="happy" if brake < .5 else "unsure", face_rot=-1.15 * (1 - ease(brake))); c.restore()
 def U_fly(c, lt):
     if lt > T_SEE - 16.5 - .2:
-        for i in range(3): kq = back(cl((lt - (T_SEE - 16.5 - .2) - i * .12) / .3), 1.6); outline_text(c, "?", 640 + i * 110, 640 - (i % 2) * 60, 150 * kq, "#ffd23f", 14) if kq > 0 else None
+        for i in range(3): kq = back(cl((lt - (T_SEE - 16.5 - .2) - i * .12) / .3), 1.6); outline_text(c, "?", 760 + i * 100, 470 - (i % 2) * 60, 140 * kq, "#ffd23f", 14) if kq > 0 else None
 
 def S_black(c, lt, k):
     space(c, 1.0); c.arc(560, 860, 520, 0, 6.3); c.set_source_rgb(*H_("#04050f")); c.fill()
@@ -356,8 +358,9 @@ SH = [(0.0, "hook", S_hook, U_hook), (5.20, "failed", S_failed, U_failed), (7.30
       (31.00, "what", S_what, U_what), (END - 0.40, "loop", None, None)]
 CUES = [
     (0.00, dict(x=560, y=880, z=1.0, rot=0, cut=True)), (0.05, dict(x=600, y=930, z=1.08, k=.9)),                      # slow push on Jake + fridge
-    (2.50, dict(x=420, y=1250, z=1.3, rot=-2, k=3.5)),                                                                  # onto Jake shivering
-    (T_FRIDGE - .45, dict(x=740, y=1080, z=1.75, rot=2, k=4.5)),                                                         # into the fridge: the star!
+    (1.60, dict(x=330, y=1180, z=2.0, rot=-3, cut=True)), (1.65, dict(x=330, y=1150, z=2.2, rot=-1, k=1.5)),            # CUT: close-up, Jake shivering
+    (2.90, dict(x=720, y=1200, z=2.3, rot=2, cut=True)), (2.95, dict(x=730, y=1150, z=2.05, rot=0, k=1.5)),            # CUT: inside the fridge, the star + 3C
+    (T_FRIDGE - .2, dict(x=700, y=1040, z=1.45, rot=-2, k=5)),                                                          # pull out as it waves hi
     (5.20, dict(x=360, y=860, z=1.35, rot=-3, cut=True)), (5.25, dict(x=520, y=960, z=1.05, rot=0, k=2.2)),             # the big star, swing down to the failed one
     (T_FAILED - .05, dict(x=760, y=1180, z=1.4, rot=3, k=6)),
     (7.30, dict(x=540, y=900, z=1.6, cut=True)), (7.35, dict(x=540, y=1100, z=1.0, k=3)),                                 # out of the lab screen
@@ -376,7 +379,8 @@ CUES = [
     (31.00, dict(x=540, y=1150, z=1.0, cut=True)), (31.05, dict(x=540, y=850, z=1.15, k=1.0)),
 ]
 CAM = SpringCam(CUES)
-CAP = R.caps(WORDS, 0); SKIP = {CAP[0][0], CAP[1][0]} if len(CAP) > 1 else set()
+HOOK_CUTS = [1.60, 2.90]
+CAP = R.caps(WORDS, 0); SKIP = set()
 N.WORDS, N.CAP, N.SKIP, N.END = WORDS, CAP, SKIP, END
 
 def frame(i):
@@ -387,14 +391,15 @@ def frame(i):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); c.set_line_join(1)
     c.translate(W / 2, H / 2); c.rotate(math.radians(v.rot)); c.scale(v.z, v.z); c.translate(-v.x, -v.y)
     fn(c, lt, 0); c.identity_matrix(); ui(c, lt)
-    if name == "hook": title(c, lt)
+    if name == "hook" and (lt < 1.6 or t_scene != t): title(c, lt)
     elif t_scene == t: N.caption(c, t)
     s.flush(); img = np.ndarray((H, W, 4), np.uint8, buffer=s.get_data()).copy()
-    nxt = [q[0] for q in SH if q[0] > t]
+    nxt = [q for q in ([q[0] for q in SH] + HOOK_CUTS) if q > t]; nxt.sort()
     if nxt and nxt[0] - t < .12 and name not in ("heat",):                    # whip blur into every cut
         k = 1 - (nxt[0] - t) / .12; img = cv2.blur(img, (int(1 + 60 * k), 1))
-    if lt < .1 and name not in ("hook", "thermal") and t_scene == t:
-        k = 1 - lt / .1; img = cv2.blur(img, (int(1 + 60 * k), 1))
+    lc = min([t - q for q in [x[0] for x in SH] + HOOK_CUTS if q <= t] or [9])
+    if lc < .1 and name not in ("thermal",) and t_scene == t and t > .2:
+        k = 1 - lc / .1; img = cv2.blur(img, (int(1 + 60 * k), 1))
     return img
 
 # ======================================================== render (2 s segments on every core, cached) + sound
