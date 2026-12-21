@@ -122,6 +122,7 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
     if tq:   # three-quarter: body turned toward the viewer's right, so it reads narrower
         ctx.translate(cx, 0); ctx.scale(0.82, 1); ctx.translate(-cx, 0)
     legs = (pose or {}).get("legs")
+    walk_feet = {}
     drop = 0
     shorts = st.get("shorts")          # swim shorts / shorts: bare legs (+ bare feet if st["barefoot"])
     if shorts:
@@ -153,6 +154,16 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
         ctx.save(); ctx.translate(*ft); ctx.rotate(math.radians(-55))
         A.poly([(-30, -34), (8, -36), (46, -10), (46, 4), (-40, 4), (-40, -16)], shoe, smooth=True)
         A.poly([(-42, -4), (48, -4), (48, 10), (-42, 10)], sole); ctx.restore()
+    elif legs == "walk":
+        # front/3q walk: each foot lifts and swings in turn, knee bends; the other leg stays planted
+        ph = (pose or {}).get("walkph", 0.0)
+        for sg, col, off in ((1, dark(pants, 0.88), 0.0), (-1, pants, math.pi)):
+            lift = max(0.0, math.sin(ph + off)); fwd = math.cos(ph + off)
+            fy_ = g - 18 - lift * st["leg"] * 0.38
+            fx_ = cx + sg * (42 + 6 * fwd)
+            kn = (cx + sg * (38 + 22 * lift), hipL[1] + (fy_ - hipL[1]) * 0.5 - lift * 18)
+            A.limb([(cx + sg * 30, hipL[1]), kn, (fx_, fy_)], lw * 1.0, col)
+            walk_feet[sg] = (fx_, -lift * st["leg"] * 0.38)
     else:
         # back leg (relaxed, knee in, foot out)
         # relaxed leg: knee drifts in a little, foot steps out
@@ -182,8 +193,10 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
     for fx, f in (((cx - 58, -1),) if legs == "kick" else () if back else (((cx + 62, 1), (cx - 34, 1)) if tq else ((cx + 58, 1), (cx - 58, -1)))):
         sh_ = [(-30, -34), (8, -36), (46, -10), (46, 4), (-40, 4), (-40, -16)]
         so_ = [(-42, -4), (48, -4), (48, 10), (-42, 10)]
-        A.poly([(fx + f * x - (12 * f), g + y) for x, y in sh_], shoe, smooth=True)
-        A.poly([(fx + f * x - (12 * f), g + y) for x, y in so_], sole)
+        sg_ = 1 if fx > cx else -1; gy = g
+        if walk_feet: fx = walk_feet[sg_][0] + sg_ * 16; gy = g + walk_feet[sg_][1]
+        A.poly([(fx + f * x - (12 * f), gy + y) for x, y in sh_], shoe, smooth=True)
+        A.poly([(fx + f * x - (12 * f), gy + y) for x, y in so_], sole)
     ctx.save(); ctx.translate(0, drop)    # everything above the hips sits lower when sitting/crouching
     if st.get("hstyle") == "long":      # back hair sits behind the body
         bhx, bhy = cx + 4, body_top - hr * 0.86
