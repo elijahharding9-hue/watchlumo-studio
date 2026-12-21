@@ -8,7 +8,7 @@ INK = (0.09, 0.08, 0.13)
 def hx(h, k=1.0):
     h = h.lstrip('#'); return tuple(min(1, int(h[i:i + 2], 16) / 255 * k) for i in (0, 2, 4))
 
-JAKE = dict(top='#F07A22', top_d='#C9561A', hair='#6B3E22', hair_d='#4E2B16', skin='#FFFFFF', shoe='#F4F4F4', sole='#D0D6DE',
+JAKE = dict(top='#F07A22', top_d='#C9561A', hair='#6B3E22', hair_d='#4E2B16', skin='#F5C9A3', shoe='#F4F4F4', sole='#D0D6DE',
             legs='#1B1F2E', string='#FFFFFF')
 LEG, BODY_H, BODY_W, HEAD_R = 160, 150, 118, 100
 LW = 11            # stick limb width
@@ -32,8 +32,9 @@ def shoe(c, x, y, facing, st, tilt=0.0):
         c.curve_to(40 * facing, -4, 36 * facing, 4, 28 * facing, 4); c.close_path(); stroke_fill(c, hx(st['shoe']), 6)
     c.restore()
 
+SKIN = ['#F5C9A3']   # set per character in draw(); real skin tone, never plain white (owner, 21 Dec)
 def hand(c, x, y):
-    c.arc(x, y, 13, 0, 6.3); stroke_fill(c, (1, 1, 1), 6)
+    c.arc(x, y, 13, 0, 6.3); stroke_fill(c, hx(SKIN[0]), 6)
 
 def arm(c, sh, a1, a2, L1=78, L2=74):
     """angles in degrees from straight down, + = towards screen right."""
@@ -125,6 +126,8 @@ def draw(c, x, fy, sc, facing=0, walk=None, arms=((8, 10), (8, 10)), exp='idle',
          tilt=0.0, lean=0.0, bob=0.0, squash=1.0, st=JAKE, legs_pose=None):
     """facing: 0 front, 1 three-quarter/side to the right, -1 to the left. walk: phase (radians) or None.
     arms: ((upper, fore) viewer-left, (upper, fore) viewer-right) in degrees from down (+ = outward)."""
+    SKIN[0] = st.get('skin') or '#F5C9A3'
+    if SKIN[0].upper() in ('#FFFFFF', '#FFF'): SKIN[0] = '#F5C9A3'
     HANDS.clear()
     c.save(); c.translate(x, fy); c.scale(sc, sc)
     hipY = -LEG + bob; bodyTop = hipY - BODY_H * squash
@@ -196,9 +199,9 @@ def draw(c, x, fy, sc, facing=0, walk=None, arms=((8, 10), (8, 10)), exp='idle',
     # head
     hcx, hcy = 0 + facing * 6, bodyTop - HEAD_R * 0.72
     c.save(); c.translate(hcx, hcy + HEAD_R * 0.7); c.rotate(math.radians(tilt)); c.translate(-hcx, -(hcy + HEAD_R * 0.7))
-    c.save(); c.translate(hcx, hcy); c.scale(1.0, 0.93); c.arc(0, 0, HEAD_R, 0, 6.3); c.restore(); stroke_fill(c, (1, 1, 1), 8)
+    c.save(); c.translate(hcx, hcy); c.scale(1.0, 0.93); c.arc(0, 0, HEAD_R, 0, 6.3); c.restore(); stroke_fill(c, hx(SKIN[0]), 8)
     if facing:   # ear on the far side hidden; near ear
-        c.arc(hcx - facing * HEAD_R * 0.86, hcy + 8, 16, 0, 6.3); stroke_fill(c, (1, 1, 1), 6)
+        c.arc(hcx - facing * HEAD_R * 0.86, hcy + 8, 16, 0, 6.3); stroke_fill(c, hx(SKIN[0]), 6)
     if st.get('hat'): santa_hat(c, hcx, hcy, HEAD_R, facing, st)
     elif st.get('cap'): cap(c, hcx, hcy, HEAD_R, facing, st)
     else: hair(c, hcx, hcy, HEAD_R, facing, st)
