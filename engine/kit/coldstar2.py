@@ -40,7 +40,7 @@ class SpringCam:
 # ======================================================== characters & props
 def cface(c, x, y, r, exp, lt, look=(0, 0), seed=0):
     """big cartoon face for the star / sun / dwarf (eyes, brows, mouth)."""
-    A = Art(c, max(4, r * .05), OLC); bl = ((lt + seed) % 3.1) < .11 and exp not in ("shocked", "scared")
+    A = Art(c, max(4, r * .05), OLC); bl = ((lt + seed + 1.3) % 3.1) < .11 and exp not in ("shocked", "scared")
     for sg in (-1, 1):
         ex, ey = x + sg * r * .34, y - r * .12
         if bl: c.set_source_rgb(*OLC); c.set_line_width(r * .05); c.move_to(ex - r * .13, ey); c.line_to(ex + r * .13, ey); c.stroke(); continue
@@ -180,12 +180,25 @@ POINT = dict(L=(20, 10, False), R=(120, 120, False)); CLIP = dict(L=(35, -83, Tr
 WOW = dict(L=(150, 168, False), R=(150, 168, False))
 
 # ======================================================== shots: (t0, name, draw(c, lt, k), ui(c, lt), cam cues relative to t0)
-def S_hook(c, lt, k):
-    arms = ((10, 0), (100 + 25 * math.sin(lt * 10), 0)) if lt > T_FRIDGE - .1 else ((10, 0), (10, 0))
-    kitchen_night(c, lt, 1.0, "shiver" if lt < T_FRIDGE - .1 else "happy", arms)
-    exp = "shocked" if lt < 1.3 or lt > 3.2 else "scared"
-    if lt >= 2.6: G.thermo(c, 640, 1420, .45, .18); tag(c, "3\u00b0C", 640, 1570, 60, lt - 2.6, "#ffffff", "#3fa7ff")
-    njake(c, 300, 1830, 1.05, lt, exp, L=(20, 10, False), R=(95, 40, False) if lt < 1.3 else (60, -40, True), shake=2.5 if 1.3 < lt < 3.2 else 0, mul=(.92, .9, .95))
+EARTH_ = (200, 1700, 130); STAR_ = (770, 1090, 150)
+def S_far(c, lt, k):                     # About seven light years away, there's a star...
+    space(c, .9); ex, ey, er = EARTH_; sx, sy, sr = STAR_
+    earth(c, ex, ey, er, lt, 12, False, "happy")
+    q = ease(cl((lt - .3) / 1.3)); c.set_dash([34, 26]); c.set_line_width(12); c.set_source_rgba(1, 1, 1, .85); c.set_line_cap(1)
+    pts = [(ex + (sx - ex) * u + 260 * math.sin(math.pi * u), ey + (sy - ey) * u) for u in [x / 40 * q for x in range(41)]]
+    c.move_to(*pts[0]); [c.line_to(*p_) for p_ in pts[1:]]; c.stroke(); c.set_dash([])
+    dwarf(c, sx + 5 * math.sin(lt * 24), sy, sr, lt, "shiver", beanie=1.0, scarf=1.0, frost=.6, arms=((10, 4 * math.sin(lt * 30)), (10, -4 * math.sin(lt * 30))))
+def U_far(c, lt):
+    if .45 < lt < 2.2: tag(c, "7 LIGHT YEARS", 540, 1330, 78, lt - .45, "#1d1b33", "#ffd23f")
+def S_shiv(c, lt, k):                    # ...as cold...
+    space(c, .7); dwarf(c, 540 + 8 * math.sin(lt * 40), 1000, 330, lt, "shiver", beanie=1.0, scarf=1.0, frost=.6 + .4 * cl(lt / .7), arms=((10, 0), (10, 0)))
+    G.icicles(c, 330, 750, 1280, 90, 7, 9); G.thermo(c, 900, 1280, .5, .5 - .32 * cl(lt / .6)); tag(c, "3\u00b0C", 900, 1440, 60, lt - .35, "#ffffff", "#3fa7ff")
+def S_hook(c, lt, k):                    # ...as the inside of your fridge. (he opens it: there it is)
+    op = ease(cl((lt - .1) / .4)); wv = lt > T_FRIDGE - 3.3 - .05
+    arms = ((10, 0), (100 + 25 * math.sin(lt * 10), 0)) if wv else ((10, 0), (10, 0))
+    kitchen_night(c, lt, max(.001, op), "happy" if wv else "shiver", arms)
+    if lt >= .6: G.thermo(c, 640, 1420, .45, .18); tag(c, "3\u00b0C", 640, 1570, 60, lt - .6, "#ffffff", "#3fa7ff")
+    njake(c, 300, 1830, 1.05, lt, "shocked" if op > .5 else "unsure", L=(20, 10, False), R=(95, 40, False), mul=(.92, .9, .95))
 def U_hook(c, lt): pass
 def title(c, lt=1.0):
     outline_text(c, "A STAR AS COLD", 540, 520, 112, "#ffffff", 24); outline_text(c, "AS YOUR FRIDGE", 540, 680, 124, "#ffd23f", 26)
@@ -352,15 +365,16 @@ def U_what(c, lt):
     pass
 def U_none(c, lt): pass
 
-SH = [(0.0, "hook", S_hook, U_hook), (5.20, "failed", S_failed, U_failed), (7.30, "lab1", S_lab1, U_lab1), (9.45, "formed", S_formed, U_formed),
+SH = [(0.0, "far", S_far, U_far), (2.56, "shiv", S_shiv, U_none), (3.30, "hook", S_hook, U_hook), (5.20, "failed", S_failed, U_failed), (7.30, "lab1", S_lab1, U_lab1), (9.45, "formed", S_formed, U_formed),
       (12.95, "cool", S_cool, U_cool), (16.50, "fly", S_fly, U_fly), (19.25, "black", S_black, U_black), (20.60, "heat", S_heat, U_none),
       (21.95, "thermal", S_thermal, U_none), (22.80, "map", S_map, U_map), (25.35, "lab2", S_lab2, U_lab2), (28.35, "hide", S_hide, U_none),
       (31.00, "what", S_what, U_what), (END - 0.40, "loop", None, None)]
 CUES = [
-    (0.00, dict(x=560, y=880, z=1.0, rot=0, cut=True)), (0.05, dict(x=600, y=930, z=1.08, k=.9)),                      # slow push on Jake + fridge
-    (1.60, dict(x=330, y=1180, z=2.0, rot=-3, cut=True)), (1.65, dict(x=330, y=1150, z=2.2, rot=-1, k=1.5)),            # CUT: close-up, Jake shivering
-    (2.90, dict(x=720, y=1200, z=2.3, rot=2, cut=True)), (2.95, dict(x=730, y=1150, z=2.05, rot=0, k=1.5)),            # CUT: inside the fridge, the star + 3C
-    (T_FRIDGE - .2, dict(x=700, y=1040, z=1.45, rot=-2, k=5)),                                                          # pull out as it waves hi
+    (0.00, dict(x=540, y=1080, z=1.0, rot=0, cut=True)), (0.05, dict(x=580, y=1040, z=1.04, k=1.2)),                # Earth ... dashed line ... the star
+    (0.95, dict(x=700, y=1150, z=1.5, rot=-3, k=3)), (1.85, dict(x=770, y=1080, z=2.0, rot=0, k=5)),                    # fly along the line to it
+    (2.56, dict(x=540, y=1040, z=1.0, cut=True)), (2.6, dict(x=540, y=1010, z=1.18, rot=2, k=2)),                      # CUT: shivering close-up
+    (3.30, dict(x=420, y=1150, z=1.5, rot=-2, cut=True)), (3.65, dict(x=640, y=1050, z=1.3, rot=0, k=3.5)),            # CUT: he opens the fridge
+    (T_FRIDGE - .2, dict(x=700, y=1040, z=1.45, rot=-2, k=4)),
     (5.20, dict(x=360, y=860, z=1.35, rot=-3, cut=True)), (5.25, dict(x=520, y=960, z=1.05, rot=0, k=2.2)),             # the big star, swing down to the failed one
     (T_FAILED - .05, dict(x=760, y=1180, z=1.4, rot=3, k=6)),
     (7.30, dict(x=540, y=900, z=1.6, cut=True)), (7.35, dict(x=540, y=1100, z=1.0, k=3)),                                 # out of the lab screen
@@ -379,7 +393,7 @@ CUES = [
     (31.00, dict(x=540, y=1150, z=1.0, cut=True)), (31.05, dict(x=540, y=850, z=1.15, k=1.0)),
 ]
 CAM = SpringCam(CUES)
-HOOK_CUTS = [1.60, 2.90]
+HOOK_CUTS = []
 CAP = R.caps(WORDS, 0); SKIP = set()
 N.WORDS, N.CAP, N.SKIP, N.END = WORDS, CAP, SKIP, END
 
@@ -391,14 +405,14 @@ def frame(i):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); c.set_line_join(1)
     c.translate(W / 2, H / 2); c.rotate(math.radians(v.rot)); c.scale(v.z, v.z); c.translate(-v.x, -v.y)
     fn(c, lt, 0); c.identity_matrix(); ui(c, lt)
-    if name == "hook" and (lt < 1.6 or t_scene != t): title(c, lt)
+    if name == "far" and (lt < 1.45 or t_scene != t): title(c, lt)
     elif t_scene == t: N.caption(c, t)
     s.flush(); img = np.ndarray((H, W, 4), np.uint8, buffer=s.get_data()).copy()
     nxt = [q for q in ([q[0] for q in SH] + HOOK_CUTS) if q > t]; nxt.sort()
     if nxt and nxt[0] - t < .12 and name not in ("heat",):                    # whip blur into every cut
         k = 1 - (nxt[0] - t) / .12; img = cv2.blur(img, (int(1 + 60 * k), 1))
     lc = min([t - q for q in [x[0] for x in SH] + HOOK_CUTS if q <= t] or [9])
-    if lc < .1 and name not in ("thermal",) and t_scene == t and t > .2:
+    if lc < .1 and name not in ("thermal", "far") and t_scene == t and t > .2:
         k = 1 - lc / .1; img = cv2.blur(img, (int(1 + 60 * k), 1))
     return img
 
