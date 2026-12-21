@@ -119,3 +119,8 @@ Every new scene must pass these BEFORE it is shown:
 - Contact beats: hands on the pouch with both hands (squeeze), water grows out of the straw.
 - Earth must look ROUND: big circle with a visibly curved edge inside the window, layered atmosphere rim, clouds,
   city lights at night; sunrise light goes on faces/window only - never a full-screen white-out.
+
+## Owner's standard (21 Dec 2026)
+"It doesn't have to be perfect - it has to SHOW what's happening so people understand it." Readability beats polish:
+every beat must be obvious at a glance (what he holds, what he does, where the sound comes from). Don't burn time on
+polish nobody will notice; never skip anything that makes a beat unreadable.
