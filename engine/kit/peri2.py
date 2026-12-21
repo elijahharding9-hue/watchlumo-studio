@@ -84,7 +84,7 @@ def room_bg(c, cam, t):
             c.set_source_rgb(*INK); c.show_text(str(num))
             if num == 3:
                 BAR['cal3'] = q
-                u = max(0.0, min(1.0, (t - (T_PERI + 0.9)) / 0.4))
+                u = max(0.0, min(1.0, (t - 7.85) / 0.4))
                 if u > 0:
                     c.arc(q[0], q[1], fs * 0.95, -math.pi / 2, -math.pi / 2 + 2 * math.pi * u); c.set_source_rgb(0.9, 0.12, 0.12); c.set_line_width(max(4, fs * 0.14)); c.stroke()
     # radiator + planet poster
@@ -152,7 +152,7 @@ DESK = Thing('desk', DX0, DZ0, DX1, DZ1, desk_draw, 0, DH + 0.9)
 WX, WZ = 0.0, 4.6            # in front of the window
 CX, CZ = -1.55, 5.45         # at the calendar
 DKX, DKZ = 1.1, 4.05        # at the desk
-JR = [(0, WX, WZ), (T_PERI + 0.05, WX, WZ), (T_PERI + 0.95, CX, CZ), (12.0, CX, CZ), (14.5, DKX, DKZ), (T_SPIN + 0.6, DKX, DKZ), (34.5, WX, WZ), (DUR + 1, WX, WZ)]
+JR = [(0, WX, WZ), (6.95, WX, WZ), (7.75, CX, CZ), (12.0, CX, CZ), (14.5, DKX, DKZ), (T_SPIN + 0.6, DKX, DKZ), (34.5, WX, WZ), (DUR + 1, WX, WZ)]
 def chest(t, dx=0.0, dy=0.0):
     x, z, _, _ = JAKE.pos(t); return (x + dx, 0.62 + dy, z - 0.14)
 def rub(t, p, k=1.0):
@@ -177,8 +177,8 @@ def jposes(t, moving, facing):
         return dict(pose('idle', t), facing=0, arms=((40, 40), (40, 40)), exp='worried', look=(0, 0.4), tilt=sh)
     if t < T_SPACE + 0.5:                                                               # taps JAN 3 on the calendar
         x, z, _, _ = JAKE.pos(t); p = dict(pose('idle', t), facing=-1, arms=((14, 20), (14, 20)), exp='shock', look=(-1, -0.6), tilt=sh * 0.5)
-        tap = 0.03 * max(0, math.sin((t - T_PERI - 0.9) * 14))
-        p['reach'] = {0: (CAL[0] + 0.25, CAL[1] - 0.45, RZ - 0.06 - tap)}; p['reach_w'] = min(1, (t - T_PERI - 0.95) / 0.2); return p
+        tap = 0.03 * max(0, math.sin((t - 7.8) * 14))
+        p['reach'] = {0: (CAL[0] + 0.25, CAL[1] - 0.45, RZ - 0.06 - tap)}; p['reach_w'] = min(1, max(0, (t - 7.72) / 0.2)); return p
     if t < T_LEAN: return dict(pose('idle', t), facing=1, arms=((14, 20), (14, 20)), exp='idle', tilt=sh)
     if t < T_LOW:                                                                       # points at the top half of the globe
         return dict(pose('idle', t), facing=1, arms=((14, 20), (128, 10)), exp='idle', look=(1, -0.6), tilt=sh * 0.5)
@@ -261,8 +261,8 @@ def room_overlay(c, cam, t, sc_):
         c.move_to(x1, y1); c.line_to(g[0] + 30, g[1] - 20 + bob); c.set_source_rgb(1, 0.82, 0.25); c.set_line_width(9 * k); c.stroke()
         outline_text(c, "US", x1, y1 - 45, 64 * k, "#ffd23f", 8)
         outline_text(c, "SUN", BAR['globe'][0] - 280, BAR['globe'][1] - 40, 52 * k, "#ffffff", 7)
-    if T_PERI + 0.9 < t < T_SPACE and 'cal3' in BAR:
-        q = BAR['cal3']; burst(c, q[0], q[1], min(1, (t - T_PERI - 0.9) / 0.4), r=110, col="#ffd23f")
+    if 7.85 < t < 8.6 and 'cal3' in BAR:
+        q = BAR['cal3']; burst(c, q[0], q[1], min(1, (t - 7.85) / 0.4), r=110, col="#ffd23f")
 def darkness(t):
     if T_LOW - 0.1 < t < T_SPIN + 0.2: return 0.62 * min(1, (t - T_LOW + 0.1) / 0.2) * min(1, (T_SPIN + 0.2 - t) / 0.3)
     return 0.0
@@ -283,9 +283,9 @@ CAM = FollowCam(JAKE, frac=0.48, sx=0.5, eye=1.0, f=1100, stiff=4.0, cues=[
     (T_SUN - 0.1, {'at': (0.15, 5.4, 1.15), 'frac': 0.34, 'eye': 0.6, 'k': 5.0}),           # crane up to the sun in the window
     (T_JULYB - 0.15, dict(frac=0.32, sx=0.42, eye=1.0, k=5.0)),                             # room for the thought bubble
     (T_JUMP - 0.1, dict(frac=0.47, sx=0.42, eye=0.95, k=6.0)),                                # the jumpers (full body, hems visible)
-    (T_PERI + 0.05, dict(frac=0.34, sx=0.55, eye=0.8, k=4.0)),                               # follows him to the calendar
-    (T_PERI + 0.9, {'at': (-1.45, 5.3, 1.0), 'frac': 0.36, 'eye': 0.65, 'k': 5.0}),          # calendar + Jake
-    (T_SPACE - 0.45, {'at': (0.15, 5.4, 1.2), 'frac': 0.45, 'eye': 0.65, 'k': 6.0}),         # swing to the window sun (zoom through)
+    (6.95, dict(frac=0.36, sx=0.55, eye=0.9, k=5.0)),                                        # follows him to the calendar
+    (7.4, {'at': (-1.45, 5.3, 1.0), 'frac': 0.36, 'eye': 0.75, 'k': 5.0}),                   # calendar + Jake
+    (8.3, {'at': (-1.6, 5.6, 1.45), 'frac': 0.6, 'eye': 0.5, 'k': 5.0}),                     # push in on the circled 3 (we dive into it)
     (12.0, dict(frac=0.30, sx=0.5, eye=0.8, k=3.0)),
     (T_BACK - 0.3, {'at': (GX - 0.1, GZ, GY - 0.25), 'frac': 0.62, 'eye': 0.3, 'k': 9.0}),  # out of the pin: globe close-up
     (T_LEAN + 0.25, {'at': (1.35, 4.5, 0.25), 'frac': 0.29, 'eye': 0.95, 'k': 3.0}),         # pull back: Jake, lamp, globe
@@ -486,9 +486,9 @@ def through(A, B_, fx, fy, u):
     c.set_source_surface(zoom_surf(B_, W / 2, H / 2, lerp(0.7, 1.0, ease(u))), 0, 0); c.paint()
     r = lerp(40, 1400, ease(u))                                                 # B opens as a growing circle at the dive point; A outside it zooms away
     A2 = zoom_surf(A, fx, fy, 1 + 5 * ease(u))
-    c.save(); c.rectangle(0, 0, W, H); c.arc_negative(fx + (W / 2 - fx) * ease(u), fy + (H / 2 - fy) * ease(u), r, 6.3, 0); c.clip(); c.set_source_surface(A2, 0, 0); c.paint(); c.restore()
+    c.save(); c.rectangle(0, 0, W, H); c.new_sub_path(); c.arc_negative(fx + (W / 2 - fx) * ease(u), fy + (H / 2 - fy) * ease(u), r, 6.3, 0); c.clip(); c.set_source_surface(A2, 0, 0); c.paint(); c.restore()
     return out
-TR = [(8.8, 9.25), (25.6, 26.05), (32.0, 32.45)]
+TR = [(8.85, 9.3), (25.6, 26.05), (32.0, 32.45)]
 def split(top, bot, t, wipe=0.0):
     out = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(out)
     k = ease((t - T_SPLIT) / 0.35); mid = lerp(H, H / 2, k) + (H / 2) * ease(wipe)
@@ -513,7 +513,7 @@ class Comp:
         return sorted(ev, key=lambda e: e[0])
     def draw(s, t):
         if t < TR[0][0]: surf, _ = ROOM.draw(t)
-        elif t < TR[0][1]: A, _ = ROOM.draw(t); fx, fy = BAR.get('sun', (W / 2, H * 0.4)); surf = through(A, space_frame(t), fx, fy, (t - TR[0][0]) / (TR[0][1] - TR[0][0]))
+        elif t < TR[0][1]: A, _ = ROOM.draw(t); fx, fy = BAR.get('cal3', (W / 2, H * 0.4)); surf = through(A, space_frame(t), fx, fy, (t - TR[0][0]) / (TR[0][1] - TR[0][0]))
         elif t < TR[1][0]: surf = space_frame(t)
         elif t < TR[1][1]: A = space_frame(TR[1][0]); fx, fy = BAR.get('pin', (W / 2, H / 2)); B_, _ = ROOM.draw(t); surf = through(A, B_, fx, fy, (t - TR[1][0]) / (TR[1][1] - TR[1][0]))
         elif t < TR[2][0]: surf, _ = ROOM.draw(t)
@@ -538,7 +538,7 @@ class Comp:
 def tap(): return snd('orange hit soft 1', 0, 0.25)
 EV = [(0.0, 'clothes ruffle 1', 0.25), (T_SUN - 0.1, 'woosh 2', 0.18), (T_SUN + 0.3, ('glass clink 1', 0, 0.5), 0.1),
       (T_JULYB, tap, 0.2), (T_J2 - 0.05, ('clothing movement 1', 0, 0.6), 0.4), (T_J3 - 0.05, ('clothing movement 2', 0, 0.6), 0.4),
-      (T_JUMP, tap, 0.18), (T_PERI + 0.95, ('paper handled 1', 0, 0.5), 0.35), (T_PERI, tap, 0.18),
+      (T_JUMP, tap, 0.18), (7.8, ('paper handled 1', 0, 0.5), 0.35), (T_PERI, tap, 0.18),
       (TR[0][0] - 0.1, 'woosh 1', 0.3), (T_SPACE + 0.3, tap, 0.15), (T_147, tap, 0.18), (T_JULY, 'woosh 12', 0.22), (T_FAST, 'woosh 10', 0.3),
       (T_303 - 0.2, tap, 0.18), (T_29, 'beep 2', 0.12), (T_TILT0, 'woosh 2', 0.2), (T_TILT, tap, 0.2),
       (TR[1][0] - 0.1, 'woosh 11', 0.3), (T_LEAN, tap, 0.18), (T_LOW - 0.1, 'light switch on', 0.4), (T_LOW, tap, 0.15), (T_THIN, tap, 0.15),
