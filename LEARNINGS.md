@@ -66,7 +66,26 @@ Not in Windsor yet (data lags 2-3 days): KELT-9b, Iron rain, Jupiter, Rogue plan
 | What If You Could Freeze Time? | 755 | 47.7% | 61.0% | 9.3 |
 Note: the nightly what-if series (from 14 Dec) is not in Windsor yet; score it next run.
 
+
+## FULL REVIEW 21 Dec 2026 (Windsor YT last_28d + TikTok @watchlumo + vidIQ outliers)
+YouTube last 28 days: 130.7K views, 152 subs gained (Moon alone: 41.9K views, 39 subs).
+| Video | Views | Swipe | Watch % | Likes/1K | Subs |
+|---|---|---|---|---|---|
+| Don't miss the biggest moon in 9 years (timely sky event) | 41,866 | 61% | 82% | 24.0 | 39 |
+| The Worst Thing You Could Say If It Came True (funny what-if) | 11,350 | 52% | 113% | 18.2 | 17 |
+| You've Never Actually Touched Anything | 5,332 | 60% | 75% | 9.6 | 5 |
+| Planet Where It Rains Glass | 4,556 | 59% | 81% | 16.9 | 14 |
+| everything else | ~1,000-2,900 each | | | | |
+TikTok: Longest Night Tomorrow (timely, bedroom, "what time would you fall asleep?") 52.7K views, 2.5K likes, 248 shares, 207 saves. Everything else 200-2.5K. The same Moon video that did 41.9K on YT did only 627 on TikTok (posted 6 days before the event; TikTok wants it the day before / "tomorrow").
+Outliers this month (space Shorts): "Don't miss these December sky events" lists 878K and 213K, "Final sky events of December" 28.8K at 9x, Elon 1M satellites 1.6M. Solarballs-style planet characters also break out.
+
+18. **THE WINNING FORMULA (data, 21 Dec):** a REAL date coming up + "you" at home + a sky/space thing + a question to answer in comments. Moon (YT 41.9K) and Longest Night (TikTok 52.7K) are 10-40x everything else. Post it 1 day before the event ("TOMORROW..."), on both platforms the same day.
+19. **Second best: funny personal what-if with a payoff** ("Worst thing you could say if it came true" 11.4K, 113% watch = rewatches).
+20. **Upcoming dates to hit:** New Year's Eve/first sunrise of 2027; Quadrantids night of 3/4 Jan 2027 (up to ~80/hr, dark sky); perihelion 3 Jan (scheduled); Wolf Moon 22 Jan = only supermoon of 2027; Jupiter opposition 11 Feb.
+21. **Thumbnail = first frame (owner, 21 Dec).**
+
 ## Log
+- 2026-12-21: full review (see FULL REVIEW). Timely sky events win by 10-40x; funny what-ifs second; obscure facts ~1K.
 - 2026-11-30: First self-review. Windsor confirmed as the WatchLumo channel. Glass Planet still leads on every metric that matters (swipe score and subs). The three facts videos have high Watch % but a weak swipe score, so their hooks fail and not their middles. Set rules 1-5 above.
 
 15. **LOCKED STYLE (owner, 2 Dec 2026: "that style is now it, keep it"):** the "Sun Never Set" look. Calm documentary narration (Daniel voice 8GmsjNWRZ3Rk8VmRpvBZ, eleven_v4), 1:30-2:00 "What if ___?" story following ONE named character through time (Stickadox-style arc: hook question → big one-word card → "imagine waking up" → fun → problems escalate → science twist → years later, old character + grandchild → ending question for comments). Visuals: engine/sun_v2.py (built on sun_full.py + sun_demo.py): warm graded flat-illustration sets built once at 2x, slow camera moves, front-view characters from person() (hair, hoodie, jeans, trainers, hands, simple faces), sparing navy pill labels, big Poppins word cards, bottom phrase subtitles, soft whooshes only. A full 1:43 video cost about 7% of the weekly Pro limit.
