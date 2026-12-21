@@ -55,7 +55,11 @@ def room_bg(c, cam, t):
         c.rectangle(rx - w_ * 0.05, ry + w_ * 0.05, w_ * 0.04, w_ * 0.05); c.set_source_rgb(1, 0.85, 0.4); c.fill()
     c.restore(); c.rectangle(a[0], a[1], w_, b[1] - a[1]); c.set_source_rgb(*INK); c.set_line_width(8); c.stroke()
     m, n = cam.P(((x0 + x1) / 2, y1, RZ - 0.01)), cam.P(((x0 + x1) / 2, y0, RZ - 0.01)); c.move_to(*m); c.line_to(*n); c.set_line_width(7); c.stroke()
-    for sx in (x0 - 0.36, x1 + 0.08): quad(c, cam, sx, y0 - 0.25, sx + 0.28, y1 + 0.18, RZ - 0.03, hx("#C0504D"), lw=4)
+    for sx in (x0 - 0.36, x1 + 0.08):                                                               # curtains with folds + tie-back
+        quad(c, cam, sx, y0 - 0.25, sx + 0.28, y1 + 0.18, RZ - 0.03, hx("#C0504D"), lw=4)
+        for k in (0.09, 0.19):
+            q1, q2 = cam.P((sx + k, y1 + 0.16, RZ - 0.035)), cam.P((sx + k + 0.01, y0 - 0.23, RZ - 0.035)); c.move_to(*q1); c.line_to(*q2)
+            c.set_source_rgba(0.45, 0.1, 0.12, 0.3); c.set_line_width(max(2, cam.f * 0.018 / (RZ - cam.z))); c.stroke()
     # moonlight patch on the floor
     p1, p2, p3, p4 = cam.P((x0, y1, RZ)), cam.P((x1, y1, RZ)), cam.P((x1 + 0.5, 0.002, 3.4)), cam.P((x0 + 0.2, 0.002, 3.4))
     c.move_to(*p1); c.line_to(*p2); c.line_to(*p3); c.line_to(*p4); c.close_path(); c.set_source_rgba(0.75, 0.82, 1, 0.08); c.fill()
@@ -131,7 +135,7 @@ def jposes(t, moving, facing):
     if t < T_WHO - 0.05:
         return dict(pose('idle', t), facing=0, arms=((0, 0), (0, 0)), exp='idle', blink=True, look=(0, 0), rot=-math.pi / 2)
     u = ease((t - T_WHO + 0.05) / 0.3)
-    return dict(pose('sit', t), facing=0, bob=150, arms=((40, 60), (40, 60)), exp='worried', look=(0, 0), rot=-1.3 * (1 - u), tilt=-6 * u)
+    return dict(pose('sit', t), facing=0, bob=150, arms=((40, 60), (40, 60)), exp='worried', look=((-1 if (t - T_WHO) % 1.4 < 0.7 else 1) if t > T_WHO + 0.6 else 0, 0), rot=-1.3 * (1 - u), tilt=-6 * u)
 JAKE = Actor('Jake', JST, [(0, JX, JZ), (DUR + 1, JX, JZ)], poses=jposes, hero=True, step=None)
 JAKE.yoff = jake_y
 
@@ -164,9 +168,11 @@ def draw_spider(c, cam, t):
     if t < T_NOBODY - 0.6:                                                                            # silk thread to the ceiling
         top = cam.P((x, CEIL, z)); c.move_to(p[0], p[1] - s); c.line_to(*top); c.set_source_rgba(1, 1, 1, 0.8); c.set_line_width(2.5); c.stroke()
     running = T_AWAY <= t < T_WHICH - 0.2 or (T_NOBODY - 0.6 <= t < T_NOBODY) or (T_NEVER - 0.3 <= t < T_NEVER + 0.5)
+    spider_glyph(c, p[0], p[1], s, t, mood, held, running)
+def spider_glyph(c, px, py, s, t, mood, held, running):
     ph = t * (28 if running else 3)
     shiver = (2.5 * math.sin(t * 60) * s / 40) if mood == 'scared' else 0
-    c.save(); c.translate(p[0] + shiver, p[1])
+    c.save(); c.translate(px + shiver, py)
     for side in (-1, 1):                                                                              # 8 legs
         for k in range(4):
             a0 = math.radians(-35 + k * 24); sw = math.sin(ph + k * 1.6 + (0 if side > 0 else math.pi)) * (0.35 if running else 0.08)
@@ -191,10 +197,10 @@ def draw_spider(c, cam, t):
         c.move_to(s * 1.1, s * 0.4); c.line_to(s * 1.9, s * 1.3); c.set_source_rgb(*INK); c.set_line_width(s * 0.25); c.stroke()
         c.arc(s * 1.0, s * 0.25, s * 0.55, 0, 6.3); c.set_source_rgba(0.8, 0.95, 1, 0.5); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(s * 0.15); c.stroke()
     if held == 'sign':                                                                               # "TOO SCARY" sign on a stick
-        c.move_to(s * 1.2, s * 0.2); c.line_to(s * 1.2, -s * 2.0); c.set_source_rgb(*hx("#8A6038")); c.set_line_width(s * 0.18); c.stroke()
-        c.rectangle(s * 0.1, -s * 3.4, s * 2.4, s * 1.5); c.set_source_rgb(1, 1, 1); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(s * 0.12); c.stroke()
-        c.select_font_face("Poppins", 0, 1); c.set_font_size(s * 0.52)
-        for j, w in enumerate(("TOO", "SCARY")): e = c.text_extents(w); c.move_to(s * 1.3 - e[4] / 2, -s * 2.75 + j * s * 0.62); c.set_source_rgb(0.85, 0.15, 0.15); c.show_text(w)
+        c.move_to(s * 1.2, s * 0.2); c.line_to(s * 1.2, -s * 2.2); c.set_source_rgb(*hx("#8A6038")); c.set_line_width(s * 0.18); c.stroke()
+        c.rectangle(-s * 0.4, -s * 4.3, s * 3.4, s * 2.1); c.set_source_rgb(1, 1, 1); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(s * 0.12); c.stroke()
+        c.select_font_face("Poppins", 0, 1); c.set_font_size(s * 0.78)
+        for j, w in enumerate(("TOO", "SCARY")): e = c.text_extents(w); c.move_to(s * 1.3 - e[4] / 2, -s * 3.4 + j * s * 0.9); c.set_source_rgb(0.85, 0.15, 0.15); c.show_text(w)
     c.restore()
 
 # ------------------------------------------------------------------ overlay: Zs, imagination, FAKE stamp, vibrations, heart, labels
@@ -218,14 +224,14 @@ def overlay(c, cam, t, sc_):
             hx_, hy_ = a._head[0], a._head[1]; s = a._sc
             n = int(min(8, max(0, (t - T_8) / 0.32 + 1))) if t >= T_8 else 0
             for i in range(8):
-                x = hx_ + (120 + i * 95) * s * 1.2; y = hy_ - (420 - i * 30) * s
+                row, col = divmod(i, 4); x = W * (0.2 + 0.2 * col) + 18 * math.sin(t * 3 + i); y = H * (0.23 + 0.12 * row) + 12 * math.sin(t * 4 + i * 2)
                 c.save(); c.translate(x, y); c.set_line_width(4)
-                c.arc(0, 0, 32 * s * 1.4, 0, 6.3); c.set_source_rgba(1, 1, 1, 0.25 * k * fade); c.fill_preserve(); c.set_dash([8, 6]); c.set_source_rgba(1, 1, 1, 0.9 * k * fade); c.stroke(); c.set_dash([])
+                c.arc(0, 0, 46, 0, 6.3); c.set_source_rgba(1, 1, 1, 0.25 * k * fade); c.fill_preserve(); c.set_dash([8, 6]); c.set_source_rgba(1, 1, 1, 0.9 * k * fade); c.stroke(); c.set_dash([])
                 for side in (-1, 1):
-                    for j in range(4): c.move_to(side * 30 * s, (-12 + j * 9) * s); c.line_to(side * 62 * s, (-30 + j * 20) * s); c.stroke()
-                if i < n: outline_text(c, str(i + 1), 0, -70 * s, 46 * s * 1.6, "#ffd23f", 6)
+                    for j in range(4): c.move_to(side * 42, -18 + j * 13); c.line_to(side * 88, -42 + j * 28); c.stroke()
+                if i < n: outline_text(c, str(i + 1), 0, -78, 70, "#ffd23f", 6)
                 c.restore()
-            c.move_to(hx_ + 120 * s * 1.2, hy_ - 420 * s); c.line_to(hx_ + 30 * s, hy_ - 40 * s); c.set_dash([14, 10]); c.set_source_rgba(1, 1, 1, 0.7 * k * fade); c.set_line_width(5); c.stroke(); c.set_dash([])
+            c.move_to(W * 0.2, H * 0.35 + 50); c.line_to(hx_ + 30 * s, hy_ - 40 * s); c.set_dash([14, 10]); c.set_source_rgba(1, 1, 1, 0.7 * k * fade); c.set_line_width(5); c.stroke(); c.set_dash([])
     if T_FAKE <= t < T_NOBODY - 0.35:                                                                 # FAKE stamp slams down
         u = min(1, (t - T_FAKE) / 0.16); sc = lerp(2.4, 1.0, ease(u)); a2 = min(1, (T_NOBODY + 0.2 - t) / 0.3)
         c.save(); c.translate(W / 2, H * 0.36); c.rotate(-0.18); c.scale(sc, sc)
@@ -247,15 +253,16 @@ def overlay(c, cam, t, sc_):
         fx, fy = a._feet; s = a._sc; hx_, hy_ = a._head
         q = cam.P((DX0 + 0.35, duvet_h(t) + 0.12, BZ0 - 0.05)); cx, cy = q[0], q[1] + 80 * s
         beat = max(0, math.sin((t - T_HEART) * 10)) ** 4; R = (70 + 40 * beat) * s
-        c.save(); c.translate(cx, cy - 80 * s); c.scale(R / 50, R / 50)
+        c.save(); c.translate(cx, cy - 210 * s); c.scale(R / 50, R / 50)
         c.move_to(0, 20); c.curve_to(-60, -20, -30, -70, 0, -40); c.curve_to(30, -70, 60, -20, 0, 20); c.close_path()
         c.set_source_rgb(0.9, 0.2, 0.25); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(6); c.stroke(); c.restore()
-        if beat > 0.5: outline_text(c, "THUMP", cx + 150 * s, cy - 330 * s, 44 * s * 2, "#ffffff", 8)
+        if beat > 0.5: outline_text(c, "THUMP", min(W - 260, max(260, cx + 200)), cy - 330 * s, 100, "#ffffff", 9)
     if T_SNORE <= t < T_TOA and hasattr(a, '_head'):                                                 # the snore blast
         hx_, hy_ = a._head; s = a._sc; u = (t - T_SNORE) % 0.6 / 0.6
         for j in range(5):
             y = hy_ + (j - 2) * 40 * s; c.move_to(hx_ + 80 * s, y); c.line_to(hx_ + (200 + 500 * u) * s, y + (j - 2) * 30 * s * u)
             c.set_source_rgba(1, 1, 1, 0.7 * (1 - u)); c.set_line_width(6); c.stroke()
+    if T_POV0 <= t < T_POV1: monster_pov(c, t)
     # ---------------- labels (few, key words only)
     if t < T_HEARD: label(c, "8 SPIDERS A YEAR?", t, -1, "#ffd23f", size=96); outline_text(c, "IN YOUR SLEEP", W / 2, 390, 60, "#ffffff", 8)
     if T_NOBODY + 0.1 <= t < T_NEVER: label(c, "SOURCE: NOBODY KNOWS", t, T_NOBODY + 0.1, "#ffffff", size=70)
@@ -266,6 +273,53 @@ def overlay(c, cam, t, sc_):
     if T_ISYOU <= t < T_WHO: label(c, "...IS YOU", t, T_ISYOU, "#ffd23f", size=110)
     if t >= T_WHO: label(c, "WHO TOLD YOU?", t, T_WHO, "#ffd23f", size=100)
 def foreground(c, cam, t): draw_spider(c, cam, t)
+
+T_POV0, T_POV1 = T_TOA + 0.25, T_AWAY - 0.05
+def monster_pov(c, t):
+    u = t - T_POV0; br = math.sin((t - T_POV0) * 2.4)            # slow giant breathing
+    zoom = 1.0 + 0.025 * u + (0.06 * ease(min(1, (t - T_MONSTER) / 0.25)) if t >= T_MONSTER else 0)
+    c.save(); c.translate(W / 2, H / 2); c.scale(zoom, zoom); c.translate(-W / 2, -H / 2)
+    g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, *hx("#0A0F2C")); g.add_color_stop_rgb(1, *hx("#1C2758")); c.set_source(g); c.paint()
+    # the giant sleeping face looming over the duvet
+    fx_, fy_, R = W * 0.5, H * (0.30 - 0.01 * br), W * 0.5 * (1 + 0.025 * br)
+    glow(c, fx_, fy_, R * 1.5, (0.7, 0.78, 1), 0.3)
+    c.arc(fx_ - R * 0.98, fy_ + R * 0.05, R * 0.2, 0, 6.3); c.arc(fx_ + R * 0.98, fy_ + R * 0.05, R * 0.2, 0, 6.3)   # ears
+    c.set_source_rgb(*hx("#E8B48C")); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(12); c.stroke()
+    c.arc(fx_, fy_, R, 0, 6.3); c.set_source_rgb(*hx("#F0BD93")); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(14); c.stroke()
+    c.save(); c.arc(fx_, fy_, R, 0, 6.3); c.clip()
+    c.arc(fx_, fy_ - R * 1.15, R * 0.75, 0, 6.3); c.set_source_rgb(*hx("#6B3E22")); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(14); c.stroke()   # hair
+    c.restore()
+    c.set_source_rgb(*INK); c.set_line_width(16); c.set_line_cap(1)
+    for ex in (-1, 1):
+        c.arc(fx_ + ex * R * 0.36, fy_ - R * 0.02, R * 0.15, 0.25, math.pi - 0.25); c.stroke()             # closed eyes
+        c.move_to(fx_ + ex * R * 0.5, fy_ - R * 0.3); c.line_to(fx_ + ex * R * 0.22, fy_ - R * 0.27); c.stroke()  # brows
+        c.arc(fx_ + ex * R * 0.55, fy_ + R * 0.25, R * 0.11, 0, 6.3); c.set_source_rgba(0.95, 0.5, 0.5, 0.45); c.fill(); c.set_source_rgb(*INK)
+    c.arc(fx_, fy_ + R * 0.16, R * 0.06, 0.3, math.pi - 0.3); c.set_line_width(10); c.stroke()            # nose
+    c.arc(fx_, fy_, R, 0, 6.3); c.set_source_rgba(0.08, 0.1, 0.35, 0.22); c.fill(); c.set_source_rgb(*INK)   # moonlit night tint
+    mo = R * (0.09 + 0.05 * max(0, br))                                                                # snoring mouth
+    c.save(); c.translate(fx_, fy_ + R * 0.5); c.scale(1, 1.25); c.arc(0, 0, mo, 0, 6.3); c.restore()
+    c.set_source_rgb(*hx("#5A1E1E")); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(10); c.stroke()
+    for j in range(4):                                                                                # breath gusts down at the spider
+        v = ((t * 1.1) + j / 4) % 1; x0 = fx_ + (j - 1.5) * 90 + v * 200; y0 = fy_ + R * 0.68 + v * H * 0.22
+        c.move_to(x0, y0); c.curve_to(x0 + 50, y0 + 30, x0 + 20, y0 + 70, x0 + 70, y0 + 110); c.set_source_rgba(1, 1, 1, 0.55 * (1 - v)); c.set_line_width(8); c.stroke()
+    for j in range(3):
+        v = ((t * 0.5) + j / 3) % 1; outline_text(c, "Z", fx_ + R * 0.62 + v * 110, fy_ - R * 0.05 - v * 110, 70 + 50 * v, "#ffffff", 10)
+    # the duvet the spider stands on (heaves with the breath)
+    hy = H * (0.80 - 0.03 * br)
+    c.move_to(0, H); c.line_to(0, hy + 40)
+    for k in range(9): c.curve_to(W * (k + 0.3) / 8, hy + 40 - 50 * math.sin(k * 1.3), W * (k + 0.7) / 8, hy + 20, W * (k + 1) / 8, hy + 30 * math.sin(k * 2.1))
+    c.line_to(W, H); c.close_path(); c.set_source_rgb(*hx("#3F86D8")); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(12); c.stroke()
+    c.restore()
+    # the tiny terrified spider (not zoomed: stays the same size, shaking with every breath)
+    sp_s = 115; sx_ = W * 0.74 + 8 * math.sin(t * 61); sy_ = hy - 0.9 * sp_s + 6 * math.sin(t * 47)
+    spider_glyph(c, sx_, sy_, sp_s, t, 'scared', None, False)
+    if t >= T_MONSTER - 0.05:
+        for j in range(3): ring(c, sx_, sy_ + sp_s * 0.9, sp_s * (1.4 + 3 * (((t * 2.2) + j / 3) % 1)), 0.7 * (1 - (((t * 2.2) + j / 3) % 1)))
+    a = min(1, (t - T_POV0) / 0.18)                                                                   # iris in
+    if a < 1:
+        c.save(); c.rectangle(0, 0, W, H); c.new_sub_path(); c.arc_negative(W * 0.74, H * 0.75, 2200 * a + 1, 6.3, 0)
+        c.set_source_rgb(*hx("#0A0F2C")); c.fill(); c.restore()
+    if t > T_POV1 - 0.15: c.set_source_rgba(0.04, 0.06, 0.17, (t - T_POV1 + 0.15) / 0.15); c.paint()
 
 def roll(t):
     if T_YOU + 1.5 <= t < T_HEART or T_SNORE <= t < T_TOA: return 0.012 * math.sin(t * 45)
@@ -279,17 +333,19 @@ CAM = FollowCam(JAKE, frac=0.30, sx=0.5, eye=0.9, f=1100, stiff=4.0, cues=[
     (T_NOT - 0.2, {'at': (JX - 0.95, JZ, 0.65), 'frac': 0.58, 'eye': 0.45, 'k': 3.0}),                          # push in
     (T_HEARD, {'at': (JX - 0.4, JZ, 0.65), 'frac': 0.36, 'eye': 0.7, 'k': 4.0}),                                # pull back for the rumour queue
     (T_NOBODY - 0.5, {'at': lambda t: (SP(t)[0], SP(t)[2], SP(t)[1]), 'frac': 0.55, 'eye': 0.25, 'k': 6.0}),   # follow the spider to the book
-    (T_NEVER - 0.2, {'at': lambda t: (SP(t)[0] - 0.2, SP(t)[2] + 0.2, SP(t)[1] - 0.1), 'frac': 0.48, 'eye': 0.35, 'k': 5.0}),
+    (T_NEVER - 0.45, {'at': (-1.0, 4.6, 0.75), 'frac': 0.34, 'eye': 0.6, 'k': 8.0}),
     (T_VIB, {'at': lambda t: (SP(t)[0], SP(t)[2], SP(t)[1] - 0.05), 'frac': 0.75, 'eye': 0.2, 'k': 5.0}),       # close-up: spider on the duvet
-    (T_YOU, {'at': lambda t: (SP(t)[0] - 0.35, SP(t)[2] + 0.15, SP(t)[1]), 'frac': 0.6, 'eye': 0.12, 'k': 4.0}),   # spider-level: the giant in the bed
-    (T_HEART - 0.1, {'at': (JX - 0.35, JZ, 0.65), 'frac': 0.4, 'eye': 0.6, 'k': 6.0}),                          # heartbeat
-    (T_CHEST - 0.1, {'at': (-0.05, 4.7, 0.65), 'frac': 0.5, 'eye': 0.35, 'k': 5.0}),                            # chest heaving, spider surfing it
-    (T_SNORE - 0.1, {'at': (JX - 0.65, JZ, 0.75), 'frac': 0.52, 'eye': 0.5, 'k': 7.0}),                         # snore blast
+    (T_YOU, {'at': lambda t: (SP(t)[0] - 0.28, SP(t)[2] + 0.15, SP(t)[1]), 'frac': 0.6, 'eye': 0.12, 'k': 4.0}),   # spider-level: the giant in the bed
+    (T_HEART - 0.1, {'at': (DX0 + 0.4, BZ0 + 0.1, 0.8), 'frac': 0.5, 'eye': 0.9, 'k': 8.0}),                 # heartbeat close-up                          # heartbeat
+    (T_CHEST - 0.1, {'at': (-0.2, 4.6, 0.85), 'frac': 0.7, 'eye': 0.05, 'k': 7.0}),
+    (T_CHEST + 1.15, {'at': (JX - 0.4, JZ, 0.6), 'frac': 0.34, 'eye': 1.6, 'k': 6.0}),                            # chest heaving, spider surfing it
+    (T_SNORE - 0.1, {'at': (JX - 1.15, JZ, 0.75), 'frac': 0.75, 'eye': 0.4, 'k': 8.0}),                         # snore blast
     (T_TOA - 0.1, {'at': lambda t: (SP(t)[0] - 0.35, SP(t)[2] + 0.1, SP(t)[1] + 0.12), 'frac': 0.5, 'eye': 0.1, 'k': 5.0}),  # spider's eye view of the monster
     (T_AWAY - 0.1, {'at': lambda t: (SP(t)[0], SP(t)[2], max(0.2, SP(t)[1] - 0.05)), 'frac': 0.6, 'eye': 0.25, 'k': 6.0}),   # chase the runaway
     (T_WHICH - 0.1, {'at': (2.75, RZ - 0.35, SH[2] + 0.55), 'frac': 0.95, 'eye': 0.2, 'k': 5.0}),                # peeking from the bookshelf
-    (T_ISYOU - 0.45, {'at': (JX - 0.9, JZ, 0.6), 'frac': 0.55, 'eye': 0.45, 'k': 10.0}),                         # whip back to Jake
-    (T_WHO - 0.2, {'at': (JX, JZ, 0.7), 'frac': 0.46, 'eye': 0.9, 'k': 6.0})])                          # he sits up: who told you?
+    (T_ISYOU - 0.45, {'at': (JX - 1.15, JZ, 0.6), 'frac': 0.55, 'eye': 0.45, 'k': 10.0}),                         # whip back to Jake
+    (T_WHO - 0.2, {'at': (JX, JZ, 0.7), 'frac': 0.46, 'eye': 0.9, 'k': 6.0}),
+    (T_WHO + 1.0, {'at': (JX, JZ, 0.8), 'frac': 0.62, 'eye': 0.85, 'k': 1.2})])                          # he sits up: who told you?
 
 # ------------------------------------------------------------------ sound: REAL recordings only, quiet
 def tap(): return snd('orange hit soft 1', 0, 0.25)
@@ -301,7 +357,7 @@ def heartbeat():
     return out
 EV = [(0.0, 'clothes ruffle 1', 0.18), (T_NOT, tap, 0.18), (T_HEARD, 'woosh 2', 0.2), (T_8, ('plastic scamper 1', 0, 2.4), 0.18),
       (T_FAKE, 'punch soft thud 2', 0.6), (T_FAKE + 0.02, 'wood hit 1', 0.35), (T_NOBODY - 0.6, ('plastic scamper 2', 0, 0.6), 0.2), (T_NOBODY + 0.1, ('book handled 1', 0, 1.2), 0.3),
-      (T_NEVER - 0.3, ('plastic scamper 2', 0, 0.7), 0.2), (T_VIB, ('plastic scamper 2', 0, 0.5), 0.12), (T_VIB, tap, 0.15),
+      (T_NEVER - 0.3, ('plastic scamper 2', 0, 0.7), 0.2), (T_VIB, ('plastic scamper 2', 0, 0.5), 0.12), (T_VIB, tap, 0.15), (T_VIB + 0.9, tap, 0.12), (T_VIB + 1.7, tap, 0.12), (T_YOU, ('plastic scamper 2', 0, 0.4), 0.15), (T_TOA + 0.25, 'woosh 2', 0.22),
       (T_QUAKE - 0.3, ('rock 1 low', 0, 0.85), 0.25), (T_QUAKE + 0.4, ('rock 5 low', 0, 0.78), 0.22), (T_QUAKE - 0.2, tap, 0.15),
       (T_HEART, heartbeat, 0.3), (T_CHEST, ('clothes ruffle 2', 0, 2.0), 0.35), (T_SNORE, ('rock 1 low', 0, 0.85), 0.35), (T_SNORE + 0.5, ('rock 5 low', 0, 0.78), 0.4),
       (T_MONSTER, tap, 0.15), (T_AWAY, ('plastic scamper 1', 0, 2.5), 0.3), (T_WHICH, ('book handled 1', 0, 1.0), 0.3), (T_WHICH, tap, 0.15),
