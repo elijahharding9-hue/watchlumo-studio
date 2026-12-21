@@ -13,8 +13,9 @@ from fx import outline_text, react, sparkles, burst
 from dogvid import bubble, label
 
 KID55 = dict(B.JAKE, top='#3F7CC4', top_d='#2F5F99', hair='#C98B3E')
-SX0, SX1 = S.SX0, S.SX1
-RUN = 1.5 / 11
+SX0, SX1 = S.SX0, 6.1
+NST, SXA, SXB = 14, 3.0, 5.6
+RUN = (SXB - SXA) / NST
 
 # ---------------- upstairs bedroom (room25 room minus its bed/desk, offset to sit above the living room)
 import inspect, room25 as R
@@ -75,26 +76,26 @@ def stairwell(c, cam, t):
     poly(c, cam, [(SX0, 0, -3), (SX1, 0, -3), (SX1, 0, 5), (SX0, 0, 5)], hx("#6B4A33"))
     for i in range(16):      # wallpaper stripes
         x = SX0 + i * 0.15; poly(c, cam, [(x, 0, 4.99), (x + 0.05, 0, 4.99), (x + 0.05, 5.6, 4.99), (x, 5.6, 4.99)], hx("#35467A"), ol=False)
-    for (px, py, col) in ((3.3, 3.9, "#F2C94C"), (3.9, 3.3, "#5FA8D3"), (4.35, 2.3, "#E57562")):
+    for (px, py, col) in ((3.5, 3.9, "#F2C94C"), (4.4, 3.0, "#5FA8D3"), (5.3, 2.0, "#E57562")):
         poly(c, cam, [(px - 0.22, py - 0.28, 4.98), (px + 0.22, py - 0.28, 4.98), (px + 0.22, py + 0.28, 4.98), (px - 0.22, py + 0.28, 4.98)], hx("#F4F1EA"), lw=4)
         poly(c, cam, [(px - 0.16, py - 0.22, 4.975), (px + 0.16, py - 0.22, 4.975), (px + 0.16, py + 0.22, 4.975), (px - 0.16, py + 0.22, 4.975)], hx(col), lw=3)
-    box(c, cam, SX0, 2.7, 2.5, 3.0, 2.9, 3.6, "#8A5E3C", 4)
-    for k in range(11):      # each step: riser + tread, alternating tones so they read as steps
-        x0 = 3.0 + k * RUN; ytop = 2.9 * (1 - (k + 1) / 11)
-        box(c, cam, x0, max(0, ytop - 0.26), 2.55, x0 + RUN + 0.005, ytop, 3.55, "#B07A48" if k % 2 else "#9C6B3E", 3)
+    box(c, cam, SX0, 2.7, 2.3, 3.0, 2.9, 3.8, "#8A5E3C", 4)
+    for k in range(NST):      # each step: riser + tread, alternating tones so they read as steps
+        x0 = SXA + k * RUN; ytop = 2.9 * (1 - (k + 1) / NST)
+        box(c, cam, x0, max(0, ytop - 0.26), 2.3, x0 + RUN + 0.005, ytop, 3.8, "#B07A48" if k % 2 else "#9C6B3E", 3)
     p = cam.P((2.7, 3.3, 4.95)); glow(c, p[0], p[1], cam.f * 0.9 / max(0.3, 4.9 - cam.z), hx("#FFC870"), 0.28)
 
 def banister(c, cam):
-    for k in range(0, 12, 2):
-        x = 3.0 + k * RUN; y = 2.9 * (1 - k / 11)
-        a = cam.P((x, y, 2.5)); b = cam.P((x, y + 0.85, 2.5)); c.move_to(*a); c.line_to(*b)
-    a = cam.P((2.5, 3.75, 2.5)); b = cam.P((3.0, 3.75, 2.5)); e = cam.P((4.5, 0.85, 2.5)); c.move_to(*a); c.line_to(*b); c.line_to(*e)
+    for k in range(0, NST + 1, 2):
+        x = SXA + k * RUN; y = 2.9 * (1 - k / NST)
+        a = cam.P((x, y, 2.32)); b = cam.P((x, y + 0.55, 2.32)); c.move_to(*a); c.line_to(*b)
+    a = cam.P((2.5, 3.45, 2.32)); b = cam.P((3.0, 3.45, 2.32)); e = cam.P((SXB, 0.55, 2.32)); c.move_to(*a); c.line_to(*b); c.line_to(*e)
     c.set_source_rgb(*hx("#5A3A26")); c.set_line_width(cam.f * 0.035 / max(0.3, 2.5 - cam.z)); c.set_line_cap(1); c.stroke()
 
 def step_y(x):
     if x < 3.0: return 2.9
-    if x >= 4.5: return 0.0
-    k = int((x - 3.0) / RUN); return 2.9 * (1 - (k + 1) / 11)
+    if x >= SXB: return 0.0
+    k = int((x - SXA) / RUN); return 2.9 * (1 - (k + 1) / NST)
 
 def living_back(c, cam, t):
     S.living.__wrapped__(c, cam, t) if hasattr(S.living, '__wrapped__') else None
@@ -252,7 +253,7 @@ def story_cam(t):
 
 # ---------------- room camera + cast
 KEYS = [(0.0, 0.2, 3.58, 2.2, 1100), (2.7, 0.24, 3.58, 2.45, 1100), (3.5, 0.9, 3.8, 1.5, 1100), (4.5, 2.1, 3.9, 0.6, 1100),
-        (5.1, 3.35, 3.6, -0.4, 1100), (5.6, 3.4, 3.4, -0.5, 1100), (6.5, 3.7, 1.8, -0.6, 1080), (T(7.6), 0.45, 1.15, -0.5, 1080),
+        (5.1, 3.5, 3.5, -0.5, 1100), (5.8, 4.0, 3.0, -0.7, 1100), (6.6, 4.5, 1.7, -0.8, 1080), (T(7.6), 0.45, 1.15, -0.5, 1080),
         (T(8.3), 0.35, 1.2, 0.0, 1100), (T(9.6), 0.5, 1.15, -0.2, 1100), (T(11.4), 0.3, 1.25, 0.6, 1150), (T(12.3), 0.4, 1.2, 0.3, 1150),
         (T(13.9), 0.3, 1.25, 0.6, 1150), (T(31.4), 0.3, 1.25, 0.6, 1150), (T(32.2), 0.45, 1.15, -0.2, 1100), (T(34.3), 0.35, 1.25, 0.6, 1150),
         (T(36.4), 0.45, 1.15, 0.55, 1150), (END, 0.45, 1.15, 0.25, 1120)]
@@ -290,10 +291,10 @@ def cast(t):
     elif t < 7.45:
         u = (t - 4.95) / 2.5; ph = 2 * math.pi * (t - 4.95) / 1.0
         if u < 0.72:
-            x = lerp(2.95, 4.55, u / 0.72); jx, jy, jz = x, step_y(x) + 0.03 * abs(math.sin(ph)), 3.05
+            x = lerp(2.95, SXB + 0.05, u / 0.72); jx, jy, jz = x, step_y(x) + 0.03 * abs(math.sin(ph)), 3.05
             jp = dict(facing=1, walk=ph, arms=((50, 70), (50, 70)), lean=8, exp='worried', look=(1, 0.5))
         else:
-            v = (u - 0.72) / 0.28; jx, jy, jz = lerp(4.55, 2.6, v), 0, lerp(3.05, 2.9, v)
+            v = (u - 0.72) / 0.28; jx, jy, jz = lerp(SXB + 0.05, 2.6, v), 0, lerp(3.05, 2.9, v)
             jp = dict(facing=-1, walk=ph, arms=((50, 70), (50, 70)), lean=-8, exp='worried', look=(-1, 0))
     else:
         jx, jy, jz = 1.0, 0, 2.55
@@ -402,6 +403,7 @@ def room_frame(t):
     return surf, c, cam, Sd
 
 def frame(t):
+    t = t / S.TEMPO
     # newspaper: Santa lifts it (12.4-14.3), camera pushes into it, the story moves, then pulls back out (31.0-31.6)
     surf, c, cam, Sd = room_frame(t)
     z_in = ease((t - T(13.9)) / 0.6) * (1 - ease((t - T(31.0)) / 0.6))
@@ -456,14 +458,14 @@ def sounds():
     return buf
 
 if __name__ == "__main__":
-    out = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/You Just Caught Santa v3.mp4"
+    out = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/You Just Caught Santa v4.mp4"
     if out.endswith('.png'):
         cv2.imwrite(out, frame(float(sys.argv[2]))); sys.exit()
     from scipy.io import wavfile
-    wavfile.write('/tmp/santa_fx.wav', S.SR, sounds())
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/home/claude/santa/vo.wav', '-i', '/tmp/santa_fx.wav', '-filter_complex',
-                    '[0]loudnorm=I=-15:TP=-1.5,apad,atrim=0:%s[v];[1]volume=1.6[f];[v][f]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89' % END, '-ar', '48000', '/tmp/santa_mix.wav'], check=True)
+    wavfile.write('/tmp/santa_fx0.wav', S.SR, sounds()); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/santa_fx0.wav', '-af', 'atempo=%f' % (1 / S.TEMPO), '/tmp/santa_fx.wav'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/home/claude/santa/vo10.wav', '-i', '/tmp/santa_fx.wav', '-filter_complex',
+                    '[0]loudnorm=I=-15:TP=-1.5,apad,atrim=0:%s[v]' % (END * S.TEMPO) + ';[1]volume=1.6[f];[v][f]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89', '-ar', '48000', '/tmp/santa_mix.wav'], check=True)
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
-                          '-i', '/tmp/santa_mix.wav', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-t', str(END), out], stdin=subprocess.PIPE)
-    for i in range(int(END * FPS)): p.stdin.write(frame(i / FPS).tobytes())
+                          '-i', '/tmp/santa_mix.wav', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-t', str(END * S.TEMPO), out], stdin=subprocess.PIPE)
+    for i in range(int(END * S.TEMPO * FPS)): p.stdin.write(frame(i / FPS).tobytes())
     p.stdin.close(); p.wait(); print('ok', out)
