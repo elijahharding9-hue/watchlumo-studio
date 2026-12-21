@@ -257,7 +257,7 @@ def S_fly(c, lt, k):
     naut(c, 0, 0, .9, lt, 1, look=.6 * math.sin(lt * 5) if brake > .5 else .3, exp="happy" if brake < .5 else "unsure", face_rot=-1.15 * (1 - ease(brake))); c.restore()
 def U_fly(c, lt):
     if lt > T_SEE - 16.5 - .2:
-        for i in range(3): kq = back(cl((lt - (T_SEE - 16.5 - .2) - i * .12) / .3), 1.6); outline_text(c, "?", 760 + i * 100, 470 - (i % 2) * 60, 140 * kq, "#ffd23f", 14) if kq > 0 else None
+        for i in range(3): kq = back(cl((lt - (T_SEE - 16.5 - .2) - i * .12) / .3), 1.6); outline_text(c, "?", 780 + i * 95, 700 - (i % 2) * 70, 130 * kq, "#ffd23f", 14) if kq > 0 else None
 
 def S_black(c, lt, k):
     space(c, 1.0); c.arc(560, 860, 520, 0, 6.3); c.set_source_rgb(*H_("#04050f")); c.fill()
