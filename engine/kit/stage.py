@@ -24,14 +24,58 @@ from dogvid import label, ease, lerp
 
 HUMAN_H = 1.25          # world height of a bean character (m)
 
+# ------------------------------------------------------------------ lighting
+def light_pass(c, cam, t, dark, lights, tint=(0.02, 0.03, 0.10)):
+    """darken the frame, then cut light out of the dark and add a coloured glow.
+    lights: ('point', sx, sy, r_px, col, k) | ('beam', (x0,y0), [(x,y)...polygon], col, k)"""
+    m = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); mc = cairo.Context(m)
+    mc.set_source_rgba(*tint, dark); mc.paint(); mc.set_operator(cairo.OPERATOR_DEST_OUT)
+    for L in lights:
+        if L[0] == 'point':
+            _, x, y, r, col, k = L; g = cairo.RadialGradient(x, y, 0, x, y, r); g.add_color_stop_rgba(0, 0, 0, 0, k); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+            mc.set_source(g); mc.arc(x, y, r, 0, 6.3); mc.fill()
+        else:
+            _, (x0, y0), polyg, col, k = L; cx_ = sum(p[0] for p in polyg) / len(polyg); cy_ = sum(p[1] for p in polyg) / len(polyg)
+            rx = (max(p[0] for p in polyg) - min(p[0] for p in polyg)) / 2; ry = max(4, (max(p[1] for p in polyg) - min(p[1] for p in polyg)) / 2)
+            g = cairo.LinearGradient(x0, y0, cx_, cy_); g.add_color_stop_rgba(0, 0, 0, 0, k * 0.5); g.add_color_stop_rgba(1, 0, 0, 0, k * 0.15)
+            mc.set_source(g); mc.move_to(x0, y0); [mc.line_to(*p) for p in polyg]; mc.close_path(); mc.fill()
+            mc.save(); mc.translate(cx_, cy_); mc.scale(1, ry / rx); g = cairo.RadialGradient(0, 0, 0, 0, 0, rx * 1.15)
+            g.add_color_stop_rgba(0, 0, 0, 0, k * 0.9); g.add_color_stop_rgba(1, 0, 0, 0, 0); mc.set_source(g); mc.arc(0, 0, rx * 1.15, 0, 6.3); mc.fill(); mc.restore()
+    c.set_source_surface(m, 0, 0); c.paint()
+    c.save(); c.set_operator(cairo.OPERATOR_ADD)
+    for L in lights:
+        if L[0] == 'point':
+            _, x, y, r, col, k = L; g = cairo.RadialGradient(x, y, 0, x, y, r * 0.8); g.add_color_stop_rgba(0, *col, 0.22 * k); g.add_color_stop_rgba(1, *col, 0)
+            c.set_source(g); c.arc(x, y, r, 0, 6.3); c.fill()
+        else:
+            _, (x0, y0), polyg, col, k = L; cx_ = sum(p[0] for p in polyg) / len(polyg); cy_ = sum(p[1] for p in polyg) / len(polyg)
+            g = cairo.LinearGradient(x0, y0, cx_, cy_); g.add_color_stop_rgba(0, *col, 0.30 * k); g.add_color_stop_rgba(1, *col, 0.04 * k)
+            c.set_source(g); c.move_to(x0, y0); [c.line_to(*p) for p in polyg]; c.close_path(); c.fill()
+    c.restore()
+
+def point_light(cam, p, radius_m, col, k=1.0):
+    q = cam.P(p); return ('point', q[0], q[1], cam.f * radius_m / max(0.3, p[2] - cam.z), col, k)
+
+def torch_beam(cam, hand_xy, target, spread=0.55, col=(1.0, 0.95, 0.75), k=1.0, n=14):
+    """cone from the hand (screen) to an ellipse on the floor around world target (x,z)"""
+    tx, tz = target; pts = [cam.P((tx + spread * math.cos(a), 0.0, tz + spread * 0.55 * math.sin(a))) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
+    return ('beam', hand_xy, pts, col, k)
+
 # ------------------------------------------------------------------ scene objects
 class Thing:
     """A solid (or not) object with a floor footprint (x0,z0)-(x1,z1) and height y0..y1. draw(c, cam, t)."""
     def __init__(s, name, x0, z0, x1, z1, draw, y0=0.0, y1=1.0, solid=True):
         s.name, s.x0, s.z0, s.x1, s.z1, s.y0, s.y1, s.draw_fn, s.solid = name, x0, z0, x1, z1, y0, y1, draw, solid
-    def aabb(s, t): return s.x0, s.z0, s.x1, s.z1
+    move = None; owner = None
+    def aabb(s, t):
+        if s.move: dx, dz = s.move(t); return s.x0 + dx, s.z0 + dz, s.x1 + dx, s.z1 + dz
+        return s.x0, s.z0, s.x1, s.z1
     def draw(s, c, cam, t): s.draw_fn(c, cam, t)
-    def screen_box(s, cam):
+    def screen_box(s, cam, t=0.0):
+        if s.move:
+            dx, dz = s.move(t); pts = [cam.P((x + dx, y, z + dz)) for x in (s.x0, s.x1) for y in (s.y0, s.y1) for z in (s.z0, s.z1) if z + dz - cam.z > 0.05]
+            if not pts: return None
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]; return min(xs), min(ys), max(xs), max(ys)
         pts = [cam.P((x, y, z)) for x in (s.x0, s.x1) for y in (s.y0, s.y1) for z in (s.z0, s.z1) if z - cam.z > 0.05]
         if not pts: return None
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]; return min(xs), min(ys), max(xs), max(ys)
@@ -57,10 +101,30 @@ def pose(name, t=0.0, moving=False, speed=7.0, facing=0):
         'shock': dict(arms=((130, 30), (130, 30)), exp='shock'),
         'cheer': dict(arms=((155 + 10 * math.sin(t * 8), 15), (155 - 10 * math.sin(t * 8), 15)), exp='happy', bob=-12 * abs(math.sin(t * 8))),
         'sit':   dict(arms=((14, 20), (40, 60)), exp='idle', legs_pose='sit'),
+        'sneak': dict(arms=((60 + 10 * math.sin(w), 85), (60 - 10 * math.sin(w), 85)), exp='worried', lean=10, walk=w),
+        'push':  dict(arms=((80, 10), (80, 10)), exp='idle', lean=10, walk=w),
+        'crouch': dict(arms=((40, 50), (40, 50)), exp='worried', legs_pose='crouch', bob=72),
+        'hide':  dict(arms=((60, 120), (60, 120)), exp='worried', legs_pose='crouch', bob=78, lean=6),
+        'pickup': dict(arms=((14, 20), (35, -10)), exp='idle', legs_pose='crouch', bob=68, lean=12),
+        'jump':  dict(arms=((150, 20), (150, 20)), exp='happy', legs_pose='tuck', bob=-30),
+        'windup': dict(arms=((30, 30), (165, 70)), exp='smug', lean=-10),
+        'throw': dict(arms=((30, 30), (95, 0)), exp='happy', lean=12),
+        'relief': dict(arms=((14, 20), (14, 20)), exp='happy', tilt=-6),
     }
     p = dict(P[name]); p['facing'] = facing
     if moving and 'walk' not in p: p['walk'] = w
     return p
+
+BLEND = 0.22
+def blend(a, b, u):
+    """smoothly mix two poses (arms, lean, tilt, bob); discrete fields switch half way"""
+    u = ease(max(0.0, min(1.0, u))); out = dict(b if u >= 0.5 else a)
+    A = a.get('arms', ((14, 20), (14, 20))); Bm = b.get('arms', ((14, 20), (14, 20)))
+    out['arms'] = tuple(tuple(lerp(A[i][j], Bm[i][j], u) for j in range(2)) for i in range(2))
+    for k in ('lean', 'tilt', 'bob'): out[k] = lerp(a.get(k, 0.0), b.get(k, 0.0), u)
+    if (a.get('legs_pose') == 'crouch') != (b.get('legs_pose') == 'crouch'):
+        out['bob'] = lerp(a.get('bob', 0.0), b.get('bob', 0.0), u); out['legs_pose'] = 'crouch' if out['bob'] > 30 else None
+    return out
 
 # ------------------------------------------------------------------ actors
 class Actor:
@@ -84,10 +148,15 @@ class Actor:
         x, z, dx, moving = s.pos(t)
         facing = 1 if dx > 0.01 else (-1 if dx < -0.01 else 0)
         if callable(s.poses): p = s.poses(t, moving, facing)
+        elif isinstance(s.poses, str):
+            name = 'walk' if (moving and s.poses == 'idle') else s.poses; p = pose(name, t, moving, s.speed, facing)
         else:
-            name = s.poses if isinstance(s.poses, str) else [n for (t0, n) in s.poses if t >= t0][-1] if any(t >= t0 for t0, _ in s.poses) else s.poses[0][1]
+            idx = max([i for i, (t0, n) in enumerate(s.poses) if t >= t0] or [0]); t0, name = s.poses[idx]
             if moving and name == 'idle': name = 'walk'
             p = pose(name, t, moving, s.speed, facing)
+            if idx > 0 and t - t0 < BLEND:
+                pn = s.poses[idx - 1][1]; pn = 'walk' if pn == 'idle' and moving else pn
+                p = blend(pose(pn, t, moving, s.speed, facing), p, (t - t0) / BLEND)
         if s.exp: p['exp'] = s.exp(t) if callable(s.exp) else s.exp
         if s.look: p['look'] = s.look(t) if callable(s.look) else s.look
         return p
@@ -197,6 +266,14 @@ class FollowCam:
         x, z, _, _ = s.hero.pos(t)
         d = s.f * HUMAN_H / (fr * H)                              # distance that gives that screen height
         cx = x - (sx - 0.5) * W * d / s.f
+        withs = [d_ for (tc, d_) in s.cues if t >= tc][-1:] if s.cues else []
+        others = withs[0].get('with', []) if withs else []
+        if others:                                                   # two-shot: fit hero + others with a margin
+            xs = [x] + [o.pos(t)[0] for o in others]; zs = [z] + [o.pos(t)[1] for o in others]
+            span = max(xs) - min(xs) + 1.0; zmin = min(zs)
+            dz = max(d, span * s.f / W * 1.05)
+            cx = (max(xs) + min(xs)) / 2; d = dz + (z - zmin); z = zmin + 0 * z
+            return np.array([cx, eye, zmin - dz])
         cy = eye
         return np.array([cx, cy, z - d])
     def __call__(s, t):
@@ -209,9 +286,47 @@ class FollowCam:
             m += 1; s._cache[m] = (p, v)
         p = s._cache[n][0]; return Cam(p[0], p[1], p[2], s.f)
 
+# ------------------------------------------------------------------ lighting
+def light_pass(c, cam, t, dark, lights, tint=(0.02, 0.03, 0.10)):
+    """darken the frame, then cut light out of the dark and add a coloured glow.
+    lights: ('point', sx, sy, r_px, col, k) | ('beam', (x0,y0), [(x,y)...polygon], col, k)"""
+    m = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); mc = cairo.Context(m)
+    mc.set_source_rgba(*tint, dark); mc.paint(); mc.set_operator(cairo.OPERATOR_DEST_OUT)
+    for L in lights:
+        if L[0] == 'point':
+            _, x, y, r, col, k = L; g = cairo.RadialGradient(x, y, 0, x, y, r); g.add_color_stop_rgba(0, 0, 0, 0, k); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+            mc.set_source(g); mc.arc(x, y, r, 0, 6.3); mc.fill()
+        else:
+            _, (x0, y0), polyg, col, k = L; cx_ = sum(p[0] for p in polyg) / len(polyg); cy_ = sum(p[1] for p in polyg) / len(polyg)
+            rx = (max(p[0] for p in polyg) - min(p[0] for p in polyg)) / 2; ry = max(4, (max(p[1] for p in polyg) - min(p[1] for p in polyg)) / 2)
+            g = cairo.LinearGradient(x0, y0, cx_, cy_); g.add_color_stop_rgba(0, 0, 0, 0, k * 0.5); g.add_color_stop_rgba(1, 0, 0, 0, k * 0.15)
+            mc.set_source(g); mc.move_to(x0, y0); [mc.line_to(*p) for p in polyg]; mc.close_path(); mc.fill()
+            mc.save(); mc.translate(cx_, cy_); mc.scale(1, ry / rx); g = cairo.RadialGradient(0, 0, 0, 0, 0, rx * 1.15)
+            g.add_color_stop_rgba(0, 0, 0, 0, k * 0.9); g.add_color_stop_rgba(1, 0, 0, 0, 0); mc.set_source(g); mc.arc(0, 0, rx * 1.15, 0, 6.3); mc.fill(); mc.restore()
+    c.set_source_surface(m, 0, 0); c.paint()
+    c.save(); c.set_operator(cairo.OPERATOR_ADD)
+    for L in lights:
+        if L[0] == 'point':
+            _, x, y, r, col, k = L; g = cairo.RadialGradient(x, y, 0, x, y, r * 0.8); g.add_color_stop_rgba(0, *col, 0.22 * k); g.add_color_stop_rgba(1, *col, 0)
+            c.set_source(g); c.arc(x, y, r, 0, 6.3); c.fill()
+        else:
+            _, (x0, y0), polyg, col, k = L; cx_ = sum(p[0] for p in polyg) / len(polyg); cy_ = sum(p[1] for p in polyg) / len(polyg)
+            g = cairo.LinearGradient(x0, y0, cx_, cy_); g.add_color_stop_rgba(0, *col, 0.30 * k); g.add_color_stop_rgba(1, *col, 0.04 * k)
+            c.set_source(g); c.move_to(x0, y0); [c.line_to(*p) for p in polyg]; c.close_path(); c.fill()
+    c.restore()
+
+def point_light(cam, p, radius_m, col, k=1.0):
+    q = cam.P(p); return ('point', q[0], q[1], cam.f * radius_m / max(0.3, p[2] - cam.z), col, k)
+
+def torch_beam(cam, hand_xy, target, spread=0.55, col=(1.0, 0.95, 0.75), k=1.0, n=14):
+    """cone from the hand (screen) to an ellipse on the floor around world target (x,z)"""
+    tx, tz = target; pts = [cam.P((tx + spread * math.cos(a), 0.0, tz + spread * 0.55 * math.sin(a))) for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
+    return ('beam', hand_xy, pts, col, k)
+
 # ------------------------------------------------------------------ scene
 class Scene:
-    def __init__(s, background, things, actors, cam, overlay=None, foreground=None, ambience=(), sfx_events=(), name='scene'):
+    def __init__(s, background, things, actors, cam, overlay=None, foreground=None, ambience=(), sfx_events=(), name='scene', darkness=0.0, lights=None):
+        s.darkness, s.lights = darkness, lights; s.must_see = []
         s.background, s.things, s.actors, s.cam, s.overlay, s.foreground = background, things, actors, cam, overlay, foreground
         s.ambience, s.sfx_events, s.name = list(ambience), list(sfx_events), name
     def draw(s, t):
@@ -223,6 +338,7 @@ class Scene:
             else: it.draw(c, cam, t)
         if s.foreground: s.foreground(c, cam, t)
         s._order = order; s._cam = cam
+        if s.darkness > 0: light_pass(c, cam, t, s.darkness, s.lights(c, cam, t, s) if s.lights else [])
         if s.overlay: s.overlay(c, cam, t, s)
         return surf, c
 
@@ -234,7 +350,7 @@ class Scene:
             for a in s.actors:
                 ax = a.aabb(t)
                 for th in s.things:
-                    if not th.solid: continue
+                    if not th.solid or th.owner is a: continue
                     bx = th.aabb(t)
                     if ax[0] < bx[2] and bx[0] < ax[2] and ax[1] < bx[3] and bx[1] < ax[3]:
                         problems.append((t, 'WALKS THROUGH', a.name, th.name))
@@ -248,20 +364,31 @@ class Scene:
                 sb = a.screen_box(cam, t)
                 if sb is None: problems.append((t, 'HERO BEHIND CAMERA', a.name, '')); continue
                 hgt = (sb[3] - sb[1]) / H
-                if hgt < hero_min: problems.append((t, 'HERO TOO SMALL (%.0f%% of screen)' % (hgt * 100), a.name, ''))
+                if hgt < hero_min: problems.append((t, 'HERO TOO SMALL', a.name, '%.0f%%' % (hgt * 100)))
                 if sb[0] < margin or sb[2] > W - margin or sb[3] > H - margin: problems.append((t, 'HERO CUT OFF', a.name, ''))
                 if sb[1] < top_safe: problems.append((t, 'HERO UNDER THE TOP LABEL', a.name, ''))
                 # face covered: anything drawn after the hero whose screen box covers the head
                 order = depth_order(s.things + s.actors, cam, t); i = order.index(a)
                 hx_, hy_ = (sb[0] + sb[2]) / 2, sb[1] + (sb[3] - sb[1]) * 0.18
                 for it in order[i + 1:]:
-                    bb = it.screen_box(cam) if isinstance(it, Thing) else it.screen_box(cam, t)
+                    if getattr(it, 'see_through', False): continue
+                    bb = it.screen_box(cam, t)
                     if bb and bb[0] < hx_ < bb[2] and bb[1] < hy_ < bb[3]: problems.append((t, 'FACE COVERED', a.name, getattr(it, 'name', '?')))
+        for (t0, t1, a) in s.must_see:
+            for k in range(int(t0 / step), int(t1 / step) + 1):
+                t = k * step; cam = s.cam(t); sb = a.screen_box(cam, t)
+                if sb is None or sb[2] < 0 or sb[0] > W or (sb[0] < 0 or sb[2] > W): problems.append((t, 'SHOULD BE ON SCREEN', a.name, ''))
         # merge into ranges
         merged = {}
         for (t, kind, a, b) in problems:
-            key = (kind, a, b); merged.setdefault(key, []).append(t)
-        rep = ['%-34s %-10s %-14s %5.2fs-%5.2fs' % (k[0], k[1], k[2], min(v), max(v)) for k, v in merged.items()]
+            key = (kind, a, b if not b.endswith('%') else ''); merged.setdefault(key, []).append(t)
+        rep = []
+        for k, v in merged.items():                       # report each continuous stretch separately
+            v = sorted(v); a0 = prev = v[0]
+            for x in v[1:] + [None]:
+                if x is None or x - prev > step * 1.5:
+                    rep.append('%-26s %-10s %-14s %5.2fs-%5.2fs' % (k[0], k[1], k[2], a0, prev)); a0 = x
+                if x is not None: prev = x
         if verbose: print('CHECK %s: %s' % (s.name, 'CLEAN' if not rep else '%d problem(s)' % len(rep))); [print('  ' + r) for r in rep]
         return rep
 
