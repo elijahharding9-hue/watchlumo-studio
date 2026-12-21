@@ -199,6 +199,23 @@ class Actor:
         s._hands = list(B.HAND); s._head = hp; s._sc = sc; s._feet = feet
         for (t0, t1, hi, fn) in s.props:
             if t0 <= t < t1 and s._hands[hi]: fn(c, s._hands[hi][0], s._hands[hi][1], sc)
+    def head_at(s, cam, t):
+        """real head centre on screen (sitting, lying, falling all handled) - used by the face check"""
+        x, z, _, _ = s.pos(t)
+        if z - cam.z < 0.35: return None
+        p = s.pose_at(t); feet = cam.P((x, s.yat(t), z)); sc = cam.f / max(0.3, z - cam.z) * HUMAN_H / B.HEIGHT * s.scale
+        if s.drawer:
+            fx = p.get('facing', 0) or 0; return (feet[0] + fx * 70 * sc * 1.4, feet[1] - (190 + p.get('hop', 0)) * sc * 1.1)
+        hx_, hy_ = B.head_point(0, 0, sc, p.get('bob', 0.0)); r = p.get('rot', 0.0)
+        return (feet[0] + hx_ * math.cos(r) - hy_ * math.sin(r), feet[1] + hx_ * math.sin(r) + hy_ * math.cos(r))
+    def body_box(s, cam, t):
+        """tight box around what is really drawn (for overlap checks)"""
+        hd = s.head_at(cam, t)
+        if hd is None: return None
+        x, z, _, _ = s.pos(t); f = cam.P((x, s.yat(t), z)); sc = cam.f / max(0.3, z - cam.z) * s.scale
+        if s.drawer: w = 0.62 * sc; return (min(f[0], hd[0]) - w / 2, hd[1] - 0.22 * sc, max(f[0], hd[0]) + w / 2, f[1])
+        R = 100 * sc * HUMAN_H / B.HEIGHT; xs = [f[0], hd[0]]; ys = [f[1], hd[1]]
+        return (min(xs) - R * 1.2, min(ys) - R * 1.1, max(xs) + R * 1.2, max(ys) + 4)
     def screen_box(s, cam, t):
         x, z, _, _ = s.pos(t)
         if z - cam.z < 0.35: return None
@@ -379,7 +396,7 @@ def torch_beam(cam, hand_xy, target, spread=0.55, col=(1.0, 0.95, 0.75), k=1.0, 
 # ------------------------------------------------------------------ scene
 class Scene:
     def __init__(s, background, things, actors, cam, overlay=None, foreground=None, ambience=(), sfx_events=(), name='scene', darkness=0.0, lights=None):
-        s.darkness, s.lights = darkness, lights; s.must_see = []
+        s.darkness, s.lights = darkness, lights; s.must_see = []; s.allow_overlap = []
         s.background, s.things, s.actors, s.cam, s.overlay, s.foreground = background, things, actors, cam, overlay, foreground
         s.ambience, s.sfx_events, s.name = list(ambience), list(sfx_events), name
     def draw(s, t):
@@ -422,13 +439,25 @@ class Scene:
                 if hgt < hero_min: problems.append((t, 'HERO TOO SMALL', a.name, '%.0f%%' % (hgt * 100)))
                 if sb[0] < margin or sb[2] > W - margin or sb[3] > H - margin: problems.append((t, 'HERO CUT OFF', a.name, ''))
                 if sb[1] < top_safe: problems.append((t, 'HERO UNDER THE TOP LABEL', a.name, ''))
-                # face covered: anything drawn after the hero whose screen box covers the head
+                # face covered: anything drawn after the hero whose (real) box covers the (real) head
                 order = depth_order(s.things + s.actors, cam, t); i = order.index(a)
-                hx_, hy_ = (sb[0] + sb[2]) / 2, sb[1] + (sb[3] - sb[1]) * 0.18
+                hd = a.head_at(cam, t)
+                if hd is None: continue
+                hx_, hy_ = hd
                 for it in order[i + 1:]:
                     if getattr(it, 'see_through', False): continue
-                    bb = it.screen_box(cam, t)
-                    if bb and bb[0] < hx_ < bb[2] and bb[1] < hy_ < bb[3]: problems.append((t, 'FACE COVERED', a.name, getattr(it, 'name', '?')))
+                    bb = it.body_box(cam, t) if isinstance(it, Actor) else it.screen_box(cam, t)
+                    if bb and bb[0] < hx_ < bb[2] and bb[1] < hy_ < bb[3]:
+                        problems.append((t, 'FACE COVERED', a.name, getattr(it, 'name', '?')))          # never allowed
+                # bodies piled on top of each other (two characters' beats must not overlap on screen)
+                ab = a.body_box(cam, t)
+                for b in s.actors:
+                    if b is a or not ab: continue
+                    bb = b.body_box(cam, t)
+                    if not bb: continue
+                    ix = max(0, min(ab[2], bb[2]) - max(ab[0], bb[0])); iy = max(0, min(ab[3], bb[3]) - max(ab[1], bb[1]))
+                    if ix * iy > 0.3 * (ab[2] - ab[0]) * (ab[3] - ab[1]) and not any(t0 <= t <= t1 and c_ is b for (t0, t1, c_) in s.allow_overlap):
+                        problems.append((t, 'PILED ON (overlap >30%)', a.name, b.name))
         for (t0, t1, a) in s.must_see:
             for k in range(int(t0 / step), int(t1 / step) + 1):
                 t = k * step; cam = s.cam(t); sb = a.screen_box(cam, t)

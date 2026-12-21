@@ -65,7 +65,7 @@ def face(c, hcx, hcy, R, look, exp, facing, blink, st):
     off = {0: 0.0, 1: 0.28, -1: -0.28}[facing] * R
     ex = 0.33 * R; ey = -0.05 * R
     lx, ly = look[0] * 0.07 * R, look[1] * 0.06 * R
-    sizes = dict(shock=(0.17, 0.07), idle=(0.13, 0.065), happy=(0.13, 0.065), worried=(0.14, 0.06), smug=(0.13, 0.065))
+    sizes = dict(shock=(0.17, 0.07), idle=(0.13, 0.065), happy=(0.13, 0.065), worried=(0.14, 0.06), smug=(0.13, 0.065), angry=(0.13, 0.07), scared=(0.16, 0.05))
     er, pr = [v * R for v in sizes.get(exp, sizes['idle'])]
     for s in (-1, 1):
         x = hcx + off + s * ex * (0.8 if (facing and s == -facing) else 1.0); y = hcy + ey
@@ -75,11 +75,12 @@ def face(c, hcx, hcy, R, look, exp, facing, blink, st):
         else:
             c.save(); c.translate(x, y); c.scale(1, 1.12); c.arc(0, 0, er, 0, 6.3); c.restore(); stroke_fill(c, (1, 1, 1), 6)
             c.arc(x + lx, y + ly, pr, 0, 6.3); c.set_source_rgb(*INK); c.fill()
-        # brows
-        by = y - er * 1.6 - (0.06 * R if exp == 'shock' else 0)
-        tilt = {'shock': -0.05, 'worried': 0.12, 'smug': -0.1, 'happy': 0.0}.get(exp, 0.0) * R * (-s)
-        if exp == 'smug' and s == 1: tilt = 0.08 * R
-        c.move_to(x - er * 1.0, by + tilt); c.line_to(x + er * 1.0, by - tilt)
+        # brows: (inner_dy, outer_dy, arch) in R units, negative = up.  inner end is the one nearer the nose.
+        BR = {'idle': (0, 0, 0), 'happy': (-0.03, -0.03, -0.05), 'shock': (-0.13, -0.11, -0.07), 'worried': (-0.13, 0.03, 0),
+              'angry': (0.08, -0.06, 0), 'smug': (0, 0, 0) if s == -1 else (-0.08, -0.12, -0.03), 'scared': (-0.15, -0.02, -0.03)}
+        di, do, ar = BR.get(exp, BR['idle'])
+        by = y - er * 1.6; xi, xo = x - s * er * 1.0, x + s * er * 1.0
+        c.move_to(xo, by + do * R); c.curve_to(xo + (xi - xo) * 0.33, by + (do + ar * 2) * R, xo + (xi - xo) * 0.66, by + (di + ar * 2) * R, xi, by + di * R)
         c.set_source_rgb(*INK); c.set_line_width(9); c.set_line_cap(1); c.stroke()
     mx, my = hcx + off * 1.1, hcy + 0.42 * R
     c.new_path()
@@ -90,6 +91,11 @@ def face(c, hcx, hcy, R, look, exp, facing, blink, st):
     elif exp == 'smug':
         c.move_to(mx - 0.14 * R, my); c.curve_to(mx - 0.02 * R, my + 0.08 * R, mx + 0.1 * R, my + 0.02 * R, mx + 0.17 * R, my - 0.07 * R)
         c.set_source_rgb(*INK); c.set_line_width(7); c.set_line_cap(1); c.stroke()
+    elif exp == 'angry':
+        c.move_to(mx - 0.13 * R, my + 0.05 * R); c.curve_to(mx - 0.05 * R, my - 0.04 * R, mx + 0.05 * R, my - 0.04 * R, mx + 0.13 * R, my + 0.05 * R)
+        c.set_source_rgb(*INK); c.set_line_width(7); c.set_line_cap(1); c.stroke()
+    elif exp == 'scared':
+        c.save(); c.translate(mx, my + 2); c.scale(1.3, 0.55); c.arc(0, 0, 0.1 * R, 0, 6.3); c.restore(); stroke_fill(c, hx('#5A1E24'), 6)
     elif exp == 'worried':
         c.move_to(mx - 0.13 * R, my + 0.04 * R); c.curve_to(mx - 0.04 * R, my - 0.05 * R, mx + 0.04 * R, my + 0.05 * R, mx + 0.13 * R, my - 0.02 * R)
         c.set_source_rgb(*INK); c.set_line_width(7); c.set_line_cap(1); c.stroke()
