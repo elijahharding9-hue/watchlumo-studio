@@ -1,0 +1,338 @@
+"""stage.py - WatchLumo 2.5D engine v2.
+
+What it fixes (owner feedback Dec 2026):
+  * DEPTH: every solid object and character is registered; each frame they are sorted so whatever is really in
+    front gets drawn in front (no more people walking 'on' the baggage belt or 'inside' shelves).
+  * PATHS: characters walk routes planned with A* around solid objects (+ checked every frame).
+  * CAMERA: a follow camera keeps the hero a set size on screen (never tiny, never cut off), with shot cues
+    (push in on reactions, pull out for reveals) and spring smoothing.
+  * CHECKS: every frame is tested before render: overlaps (actor/object, actor/actor), hero size, hero cut off,
+    hero face covered by something in front. Render refuses to finish until the report is clean (unless forced).
+  * SOUND: footsteps come from the walk cycle itself (a step every time a foot lands); objects/actions add
+    their own events; ambience per scene. Real recordings from the FilmCow library (/home/claude/sfx48).
+  * POSES: a small pose library (idle, walk, run, wave, point, reach, carry, phone, shock, cheer) and props
+    held in the hands (they follow the hand every frame).
+"""
+import sys, math, heapq, subprocess
+sys.path.insert(0, "/home/claude/kit")
+import cairocffi as cairo, numpy as np, cv2
+from room25 import Cam, poly, box, glow, hx, INK, W, H, FPS
+import bean as B
+from polish import grade, bloom
+from fx import outline_text, react
+from dogvid import label, ease, lerp
+
+HUMAN_H = 1.25          # world height of a bean character (m)
+
+# ------------------------------------------------------------------ scene objects
+class Thing:
+    """A solid (or not) object with a floor footprint (x0,z0)-(x1,z1) and height y0..y1. draw(c, cam, t)."""
+    def __init__(s, name, x0, z0, x1, z1, draw, y0=0.0, y1=1.0, solid=True):
+        s.name, s.x0, s.z0, s.x1, s.z1, s.y0, s.y1, s.draw_fn, s.solid = name, x0, z0, x1, z1, y0, y1, draw, solid
+    def aabb(s, t): return s.x0, s.z0, s.x1, s.z1
+    def draw(s, c, cam, t): s.draw_fn(c, cam, t)
+    def screen_box(s, cam):
+        pts = [cam.P((x, y, z)) for x in (s.x0, s.x1) for y in (s.y0, s.y1) for z in (s.z0, s.z1) if z - cam.z > 0.05]
+        if not pts: return None
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]; return min(xs), min(ys), max(xs), max(ys)
+
+def box_thing(name, x0, y0, z0, x1, y1, z1, col, lw=4, solid=True, extra=None):
+    def d(c, cam, t):
+        box(c, cam, x0, y0, z0, x1, y1, z1, col, lw)
+        if extra: extra(c, cam, t)
+    return Thing(name, x0, z0, x1, z1, d, y0, y1, solid)
+
+# ------------------------------------------------------------------ poses (return kwargs for bean.draw)
+def pose(name, t=0.0, moving=False, speed=7.0, facing=0):
+    w = t * speed
+    P = {
+        'idle':  dict(arms=((14, 20), (14, 20)), exp='idle', tilt=2 * math.sin(t * 1.3)),
+        'walk':  dict(arms=((25 + 20 * math.sin(w), 35), (25 - 20 * math.sin(w), 35)), exp='idle', lean=4, walk=w),
+        'run':   dict(arms=((40 + 45 * math.sin(w), 95), (40 - 45 * math.sin(w), 95)), exp='happy', lean=14, walk=w, bob=-8 * abs(math.sin(w))),
+        'wave':  dict(arms=((14, 20), (150 + 18 * math.sin(t * 9), 25)), exp='happy'),
+        'point': dict(arms=((14, 20), (95, 0)), exp='shock'),
+        'reach': dict(arms=((14, 20), (160, 10)), exp='idle'),
+        'carry': dict(arms=((60, 60), (60, 60)), exp='idle'),
+        'phone': dict(arms=((14, 20), (40, 150)), exp='happy', tilt=-6),
+        'shock': dict(arms=((130, 30), (130, 30)), exp='shock'),
+        'cheer': dict(arms=((155 + 10 * math.sin(t * 8), 15), (155 - 10 * math.sin(t * 8), 15)), exp='happy', bob=-12 * abs(math.sin(t * 8))),
+        'sit':   dict(arms=((14, 20), (40, 60)), exp='idle', legs_pose='sit'),
+    }
+    p = dict(P[name]); p['facing'] = facing
+    if moving and 'walk' not in p: p['walk'] = w
+    return p
+
+# ------------------------------------------------------------------ actors
+class Actor:
+    """route: list of (t, x, z) keyframes (use plan() to build them around obstacles). poses: list of (t, name) or fn(t)->dict.
+    props: list of (t0, t1, hand_index, draw_fn(c, x, y, sc))  -> prop drawn at that hand while t0<=t<t1."""
+    def __init__(s, name, st, route, poses='walk', hero=False, speed=7.0, y=0.0, props=(), r=0.2, exp=None, look=None, step='floor', gain=0.4, scale=1.0):
+        s.scale = scale
+        s.name, s.st, s.route, s.poses, s.hero, s.speed, s.y, s.props, s.r, s.exp, s.look, s.step, s.gain = name, st, route, poses, hero, speed, y, list(props), r, exp, look, step, gain
+        s.solid = True
+    def pos(s, t):
+        R = s.route
+        if t <= R[0][0]: return R[0][1], R[0][2], 0.0, False
+        for (t0, x0, z0), (t1, x1, z1) in zip(R, R[1:]):
+            if t0 <= t <= t1:
+                u = (t - t0) / max(1e-6, t1 - t0); dx = x1 - x0
+                return x0 + (x1 - x0) * u, z0 + (z1 - z0) * u, dx, (abs(dx) + abs(z1 - z0)) > 1e-4
+        return R[-1][1], R[-1][2], 0.0, False
+    def aabb(s, t):
+        x, z, _, _ = s.pos(t); return x - s.r, z - s.r * 0.6, x + s.r, z + s.r * 0.6
+    def pose_at(s, t):
+        x, z, dx, moving = s.pos(t)
+        facing = 1 if dx > 0.01 else (-1 if dx < -0.01 else 0)
+        if callable(s.poses): p = s.poses(t, moving, facing)
+        else:
+            name = s.poses if isinstance(s.poses, str) else [n for (t0, n) in s.poses if t >= t0][-1] if any(t >= t0 for t0, _ in s.poses) else s.poses[0][1]
+            if moving and name == 'idle': name = 'walk'
+            p = pose(name, t, moving, s.speed, facing)
+        if s.exp: p['exp'] = s.exp(t) if callable(s.exp) else s.exp
+        if s.look: p['look'] = s.look(t) if callable(s.look) else s.look
+        return p
+    def draw(s, c, cam, t):
+        x, z, _, _ = s.pos(t)
+        if z - cam.z < 0.35: return
+        feet = cam.P((x, s.y, z)); sc = cam.f / max(0.3, z - cam.z) * HUMAN_H / B.HEIGHT * s.scale
+        g = cam.P((x, 0, z)); c.save(); c.translate(g[0], g[1] + 4); c.scale(sc * 130, sc * 20); c.arc(0, 0, 1, 0, 6.3); c.restore(); c.set_source_rgba(0, 0, 0.05, 0.25); c.fill()
+        p = s.pose_at(t); B.draw(c, feet[0], feet[1], sc, st=s.st, **p)
+        s._hands = list(B.HANDS); s._head = B.head_point(feet[0], feet[1], sc, p.get('bob', 0.0)); s._sc = sc; s._feet = feet
+        for (t0, t1, hi, fn) in s.props:
+            if t0 <= t < t1 and len(s._hands) > hi: fn(c, s._hands[hi][0], s._hands[hi][1], sc)
+    def screen_box(s, cam, t):
+        x, z, _, _ = s.pos(t)
+        if z - cam.z < 0.35: return None
+        sc = cam.f / (z - cam.z); f = cam.P((x, s.y, z)); h = HUMAN_H * sc * s.scale; w = 0.55 * sc * s.scale
+        return f[0] - w / 2, f[1] - h, f[0] + w / 2, f[1]
+
+# ------------------------------------------------------------------ depth sort
+def in_front(a, b, cam, t):
+    """True if a must be drawn after b (a is nearer the camera)."""
+    ax0, az0, ax1, az1 = a.aabb(t); bx0, bz0, bx1, bz1 = b.aabb(t)
+    if az1 <= bz0 + 1e-6: return True
+    if bz1 <= az0 + 1e-6: return False
+    if ax1 <= bx0 + 1e-6: return cam.x < bx0      # a left of b: a is nearer if camera is left of b's edge
+    if bx1 <= ax0 + 1e-6: return not (cam.x < ax0)
+    return (az0 + az1) < (bz0 + bz1)               # overlapping footprints: nearer centre in front
+
+def depth_order(items, cam, t):
+    n = len(items); after = [[] for _ in range(n)]; indeg = [0] * n
+    for i in range(n):
+        for j in range(i + 1, n):
+            if in_front(items[i], items[j], cam, t): after[j].append(i); indeg[i] += 1
+            else: after[i].append(j); indeg[j] += 1
+    far = sorted(range(n), key=lambda k: -(items[k].aabb(t)[1] + items[k].aabb(t)[3]))
+    ready = [k for k in far if indeg[k] == 0]; out = []
+    while ready:
+        k = ready.pop(0); out.append(items[k])
+        for j in after[k]:
+            indeg[j] -= 1
+            if indeg[j] == 0: ready.append(j)
+    if len(out) < n: out += [items[k] for k in far if items[k] not in out]
+    return out
+
+# ------------------------------------------------------------------ A* planning on a floor grid
+def plan(things, start, goal, t0, speed=1.1, r=0.25, bounds=(-7, -2, 7, 9), cell=0.1, waypoints=()):
+    """Route from start (x,z) to goal (x,z) [through optional waypoints] avoiding solid things -> [(t,x,z), ...]"""
+    bx0, bz0, bx1, bz1 = bounds; nx, nz = int((bx1 - bx0) / cell) + 1, int((bz1 - bz0) / cell) + 1
+    block = np.zeros((nx, nz), bool)
+    for th in things:
+        if not th.solid: continue
+        x0, z0, x1, z1 = th.aabb(0)
+        i0, i1 = int((x0 - r - bx0) / cell), int((x1 + r - bx0) / cell) + 1; j0, j1 = int((z0 - r - bz0) / cell), int((z1 + r - bz0) / cell) + 1
+        block[max(0, i0):max(0, min(nx, i1)), max(0, j0):max(0, min(nz, j1))] = True
+    def astar(a, b):
+        A = (int(round((a[0] - bx0) / cell)), int(round((a[1] - bz0) / cell))); Bc = (int(round((b[0] - bx0) / cell)), int(round((b[1] - bz0) / cell)))
+        block[A] = block[Bc] = False
+        openq = [(0, A)]; g = {A: 0}; came = {}
+        while openq:
+            _, cur = heapq.heappop(openq)
+            if cur == Bc: break
+            for dx, dz, cst in ((1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414), (-1, -1, 1.414)):
+                nb = (cur[0] + dx, cur[1] + dz)
+                if not (0 <= nb[0] < nx and 0 <= nb[1] < nz) or block[nb]: continue
+                ng = g[cur] + cst
+                if ng < g.get(nb, 1e9):
+                    g[nb] = ng; came[nb] = cur; heapq.heappush(openq, (ng + math.hypot(nb[0] - Bc[0], nb[1] - Bc[1]), nb))
+        if Bc not in came and Bc != A: raise ValueError("no path %s -> %s" % (a, b))
+        path = [Bc]
+        while path[-1] != A: path.append(came[path[-1]])
+        pts = [(bx0 + p[0] * cell, bz0 + p[1] * cell) for p in reversed(path)]
+        # string-pull: drop points while the straight line stays clear
+        out = [pts[0]]; i = 0
+        while i < len(pts) - 1:
+            j = len(pts) - 1
+            while j > i + 1:
+                ok = True
+                for u in np.linspace(0, 1, 20):
+                    x = pts[i][0] + (pts[j][0] - pts[i][0]) * u; z = pts[i][1] + (pts[j][1] - pts[i][1]) * u
+                    if block[int(round((x - bx0) / cell)), int(round((z - bz0) / cell))]: ok = False; break
+                if ok: break
+                j -= 1
+            out.append(pts[j]); i = j
+        return out
+    seq = [start] + list(waypoints) + [goal]; pts = [start]
+    for a, b in zip(seq, seq[1:]): pts += astar(a, b)[1:]
+    route = [(t0, pts[0][0], pts[0][1])]; tt = t0
+    for a, b in zip(pts, pts[1:]):
+        tt += math.hypot(b[0] - a[0], b[1] - a[1]) / speed; route.append((tt, b[0], b[1]))
+    return route
+
+def hold(route, t):
+    """extend a route by standing still until t"""
+    return route + [(t, route[-1][1], route[-1][2])] if t > route[-1][0] else route
+
+# ------------------------------------------------------------------ follow camera
+class FollowCam:
+    """Keeps actor `hero` at screen height frac*H, at screen x position sx (0..1).
+    cues: list of (t, dict(frac=, sx=, eye=, f=)) -> framing changes; spring smoothing (critically damped)."""
+    def __init__(s, hero, frac=0.30, sx=0.5, eye=1.3, f=1100, cues=(), stiff=4.0, look_y=0.62):
+        s.hero, s.frac, s.sx, s.eye, s.f, s.cues, s.k, s.look_y = hero, frac, sx, eye, f, sorted(cues, key=lambda q: q[0]), stiff, look_y
+        s._cache = {}
+    def target(s, t):
+        fr, sx, eye = s.frac, s.sx, s.eye
+        for (tc, d) in s.cues:
+            if t >= tc: fr, sx, eye = d.get('frac', fr), d.get('sx', sx), d.get('eye', eye)
+        x, z, _, _ = s.hero.pos(t)
+        d = s.f * HUMAN_H / (fr * H)                              # distance that gives that screen height
+        cx = x - (sx - 0.5) * W * d / s.f
+        cy = eye
+        return np.array([cx, cy, z - d])
+    def __call__(s, t):
+        n = int(round(t * FPS))
+        if 0 not in s._cache: s._cache[0] = (s.target(0), np.zeros(3))
+        m = max(k for k in s._cache if k <= n) if n not in s._cache else n
+        while m < n:
+            p, v = s._cache[m]; dt = 1 / FPS; tgt = s.target((m + 1) / FPS); k = s.k
+            a = k * k * (tgt - p) - 2 * k * v; v = v + a * dt; p = p + v * dt
+            m += 1; s._cache[m] = (p, v)
+        p = s._cache[n][0]; return Cam(p[0], p[1], p[2], s.f)
+
+# ------------------------------------------------------------------ scene
+class Scene:
+    def __init__(s, background, things, actors, cam, overlay=None, foreground=None, ambience=(), sfx_events=(), name='scene'):
+        s.background, s.things, s.actors, s.cam, s.overlay, s.foreground = background, things, actors, cam, overlay, foreground
+        s.ambience, s.sfx_events, s.name = list(ambience), list(sfx_events), name
+    def draw(s, t):
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf); cam = s.cam(t)
+        s.background(c, cam, t)
+        order = depth_order(s.things + s.actors, cam, t)
+        for it in order:
+            if isinstance(it, Actor): it.draw(c, cam, t)
+            else: it.draw(c, cam, t)
+        if s.foreground: s.foreground(c, cam, t)
+        s._order = order; s._cam = cam
+        if s.overlay: s.overlay(c, cam, t, s)
+        return surf, c
+
+    # ---------------- automatic checks
+    def check(s, dur, step=1 / 15, hero_min=0.18, margin=30, top_safe=320, verbose=True):
+        problems = []
+        for k in range(int(dur / step) + 1):
+            t = k * step; cam = s.cam(t)
+            for a in s.actors:
+                ax = a.aabb(t)
+                for th in s.things:
+                    if not th.solid: continue
+                    bx = th.aabb(t)
+                    if ax[0] < bx[2] and bx[0] < ax[2] and ax[1] < bx[3] and bx[1] < ax[3]:
+                        problems.append((t, 'WALKS THROUGH', a.name, th.name))
+                for b in s.actors:
+                    if b is a or b.name < a.name: continue
+                    bx = b.aabb(t)
+                    if ax[0] < bx[2] and bx[0] < ax[2] and ax[1] < bx[3] and bx[1] < ax[3]:
+                        problems.append((t, 'BUMPS INTO', a.name, b.name))
+            for a in s.actors:
+                if not a.hero: continue
+                sb = a.screen_box(cam, t)
+                if sb is None: problems.append((t, 'HERO BEHIND CAMERA', a.name, '')); continue
+                hgt = (sb[3] - sb[1]) / H
+                if hgt < hero_min: problems.append((t, 'HERO TOO SMALL (%.0f%% of screen)' % (hgt * 100), a.name, ''))
+                if sb[0] < margin or sb[2] > W - margin or sb[3] > H - margin: problems.append((t, 'HERO CUT OFF', a.name, ''))
+                if sb[1] < top_safe: problems.append((t, 'HERO UNDER THE TOP LABEL', a.name, ''))
+                # face covered: anything drawn after the hero whose screen box covers the head
+                order = depth_order(s.things + s.actors, cam, t); i = order.index(a)
+                hx_, hy_ = (sb[0] + sb[2]) / 2, sb[1] + (sb[3] - sb[1]) * 0.18
+                for it in order[i + 1:]:
+                    bb = it.screen_box(cam) if isinstance(it, Thing) else it.screen_box(cam, t)
+                    if bb and bb[0] < hx_ < bb[2] and bb[1] < hy_ < bb[3]: problems.append((t, 'FACE COVERED', a.name, getattr(it, 'name', '?')))
+        # merge into ranges
+        merged = {}
+        for (t, kind, a, b) in problems:
+            key = (kind, a, b); merged.setdefault(key, []).append(t)
+        rep = ['%-34s %-10s %-14s %5.2fs-%5.2fs' % (k[0], k[1], k[2], min(v), max(v)) for k, v in merged.items()]
+        if verbose: print('CHECK %s: %s' % (s.name, 'CLEAN' if not rep else '%d problem(s)' % len(rep))); [print('  ' + r) for r in rep]
+        return rep
+
+    # ---------------- automatic sound
+    def sound_events(s, dur):
+        ev = list(s.sfx_events)
+        for a in s.actors:
+            if a.y > 0.05: continue
+            prev = None
+            for k in range(int(dur * FPS)):
+                t = k / FPS; _, _, _, moving = a.pos(t)
+                p = a.pose_at(t); w = p.get('walk')
+                if w is None or not moving: prev = None; continue
+                ph = math.floor(w / math.pi)
+                if prev is not None and ph != prev:
+                    tt = k / FPS
+                    ev.append((tt, a.step, a.gain * (1.0 if a.hero else 0.45)))
+                prev = ph
+        return sorted(ev, key=lambda e: e[0])
+
+# ------------------------------------------------------------------ audio
+from scipy.io import wavfile
+SR = 48000; LIB = "/home/claude/sfx48/"
+_cache = {}
+def snd(name, a=0.0, d=None):
+    if name not in _cache:
+        sr, x = wavfile.read(LIB + name + ".wav"); x = x.astype(np.float32); x /= max(1e-6, np.abs(x).max()); _cache[name] = x
+    x = _cache[name]; i = int(a * SR); j = len(x) if d is None else min(len(x), i + int(d * SR)); y = x[i:j].copy()
+    f = min(len(y) // 4, int(0.02 * SR))
+    if f > 0: y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
+    return y
+FOOT = [23.93, 24.47, 24.99, 25.55, 26.17, 26.72, 33.74, 34.47, 35.1, 35.72, 36.33, 37.03]
+_fi = [0]
+def step_sound(kind):
+    _fi[0] += 1
+    if kind == 'snow': return snd("footstep dirt %d" % (3 + _fi[0] % 2), 0, 0.4)
+    return snd("walking foley", FOOT[_fi[0] % len(FOOT)] - 0.05, 0.32)
+
+def mix(scene, dur, path):
+    buf = np.zeros(int((dur + 1) * SR), np.float32)
+    def put(at, s, g):
+        i = max(0, int(at * SR)); j = min(len(buf), i + len(s)); buf[i:j] += s[:j - i] * g
+    for (name, a, g) in scene.ambience: put(0, snd(name, a, dur), g)
+    for ev in scene.sound_events(dur):
+        t, what, g = ev[:3]
+        if what in ('floor', 'snow'): put(t - 0.04, step_sound(what), g)
+        elif callable(what): put(t, what(), g)
+        else: put(t, snd(what) if isinstance(what, str) else snd(*what), g)
+    buf = buf[:int(dur * SR)]; buf /= max(1.0, np.abs(buf).max() / 0.89)
+    wavfile.write(path, SR, buf)
+
+# ------------------------------------------------------------------ render
+def finish_frame(surf):
+    img = np.frombuffer(surf.get_data(), np.uint8).reshape(H, W, 4)[:, :, :3].copy()
+    return bloom(grade(img, 1.08), 232, 0.18)
+
+def render(scene, dur, out, force=False):
+    rep = scene.check(dur)
+    if rep and not force: raise SystemExit('fix the check report first (or force=True)')
+    mix(scene, dur, '/tmp/stage_fx.wav')
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
+                          '-i', '/tmp/stage_fx.wav', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-t', str(dur), out], stdin=subprocess.PIPE)
+    for i in range(int(dur * FPS)):
+        surf, c = scene.draw(i / FPS); p.stdin.write(finish_frame(surf).tobytes())
+    p.stdin.close(); p.wait(); print('ok', out)
+
+def contact_sheet(scene, dur, path, every=0.5, cols=6, w=180):
+    ts = list(np.arange(0, dur, every)); rows = (len(ts) + cols - 1) // cols; hh = int(w * H / W)
+    sheet = np.zeros((rows * (hh + 22), cols * w, 3), np.uint8)
+    for k, t in enumerate(ts):
+        surf, c = scene.draw(t); im = cv2.resize(finish_frame(surf), (w, hh), interpolation=cv2.INTER_AREA)
+        r, q = divmod(k, cols); sheet[r * (hh + 22):r * (hh + 22) + hh, q * w:(q + 1) * w] = im
+        cv2.putText(sheet, '%.1fs' % t, (q * w + 4, r * (hh + 22) + hh + 16), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
+    cv2.imwrite(path, sheet)
