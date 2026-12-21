@@ -138,7 +138,7 @@ def people(c, t, v):
         if f < 1: S.parrot(c, px, py, .8 - .3 * f, t, 1.0 if 0 < y5 < .45 else .2, -1 if f > 0 else 1)
     n = 6 + int(34 * ease(cl((t - T_EVERY + .2) / 1.4)))                         # the dish tower
     S.dish_tower(c, 6350, FY - 330, 1.1, n if t > 18.5 else 6, t, 1.0 if t < 24.8 else .3)
-    walker(c, "mom", AUNT, 6700, fy, 1.0, t, "smug", 0, POINTR if 18.7 < t < 24.5 else P0, 9)
+    walker(c, "mom", AUNT, 6700, fy, 1.0, t, "smug", 0, dict(L=(88, 90, False), R=(20, 10, False)) if 18.7 < t < 24.5 else P0, 9)
     for i, px_ in enumerate((7100, 7500, 7900)):                                  # PARTY! signs as he runs past
         k = t - (T_THREE + i * .25)
         if k > 0: S.party(c, px_, 1050, .7, k, ("#e23b3b", "#3fa7ff", "#35a36a")[i])
