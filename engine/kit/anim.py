@@ -30,7 +30,7 @@ def actor(c, kind, st, x, fy, sc, track, t, seed=0):
     TR = 0.28                                           # pose change time
     k = back(min(1, kt / TR), 1.4) if kt < TR else 1.0   # overshoot then settle
     pose = {side: _arm(P0.get(side), P1.get(side), k) for side in ("L", "R")}
-    for key in ("legs",):
+    for key in ("legs", "walkph"):
         if key in P1: pose[key] = P1[key]
     d = cur[1]
     exp = d.get("exp", "idle")
