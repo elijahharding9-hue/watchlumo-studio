@@ -649,8 +649,9 @@ def finish_frame(surf):
     img = np.frombuffer(surf.get_data(), np.uint8).reshape(H, W, 4)[:, :, :3].copy()
     return bloom(grade(img, 1.08), 232, 0.18)
 
+_RSCENE = [None]
 def _render_seg(args):
-    scene, i, f0, f1, path = args
+    i, f0, f1, path = args; scene = _RSCENE[0]
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-g', str(FPS), path], stdin=subprocess.PIPE)
     for k in range(f0, f1):
@@ -671,7 +672,7 @@ def render(scene, dur, out, force=False, jobs=None, only=None, seg=2.0):
     else:
         todo = [i for i in range(n) if not os.path.exists(paths[i]) or any(t0 < (i + 1) * seg and t1 > i * seg for (t0, t1) in only)]
     jobs = jobs or os.cpu_count() or 2
-    work = [(scene, i, i * sf, min(nf, (i + 1) * sf), paths[i]) for i in todo]
+    work = [(i, i * sf, min(nf, (i + 1) * sf), paths[i]) for i in todo]; _RSCENE[0] = scene     # inherited by the forked workers (no pickling)
     print('rendering %d of %d segments on %d cores' % (len(work), n, jobs))
     with mp.get_context('fork').Pool(jobs) as pool:
         for i in pool.imap_unordered(_render_seg, work): pass
