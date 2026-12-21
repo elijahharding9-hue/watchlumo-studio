@@ -80,8 +80,6 @@ def background(c, cam, t):
     for (x, col) in ((-1.4, "#E24A3B"), (-0.6, "#F2C94C")): quad(c, cam, x - 0.25, UP + 1.3, x + 0.25, UP + 1.9, 4.99, col, lw=4)       # posters
     poly(c, cam, [(-2.1, UP + 0.004, 3.5), (-0.9, UP + 0.004, 3.5), (-0.9, UP + 0.004, 4.4), (-2.1, UP + 0.004, 4.4)], hx("#7A5CCF"), lw=3)   # rug
     box(c, cam, -1.4, UP, 4.5, -0.5, UP + 0.75, 4.95, "#B9865A", 4); box(c, cam, -1.2, UP + 0.75, 4.75, -0.95, UP + 1.0, 4.9, "#3A3A44", 3)   # desk + lamp
-    quad(c, cam, -0.05, UP, 0.75, UP + 2.15, 4.99, "#26355C", lw=5)                                              # doorway to the landing
-    poly(c, cam, [(0.75, UP, 4.98), (0.75, UP + 2.15, 4.98), (1.05, UP + 2.0, 4.6), (1.05, UP + 0.1, 4.6)], hx("#C88B55"), lw=4)   # open door
     # stair wall picture frames (go down with the stairs)
     a = cam.P((SX0 - 0.1, UP + 0.5, 4.96)); b = cam.P((SX1 - 0.7, 0.5 + 0.8 * RISE / RUN, 4.96)); stick_line(c, a, b, "#7A4E30", cam.f * 0.035 / max(0.3, 4.96 - cam.z))   # wall handrail
     for i, col in enumerate(("#F2C94C", "#5FA8D3", "#E57562", "#9BCF7A")):
@@ -144,16 +142,31 @@ def duvet_draw(c, cam, t):
         x = x0 + 0.2 + i * 0.25; a, b = cam.P((x, y1, 4.3)), cam.P((x + 0.04, UP + 0.45, 4.3)); c.move_to(*a); c.line_to(*b)
     c.set_source_rgba(*hx("#2E5FA8"), 0.9); c.set_line_width(4); c.stroke()
 DUVET = Thing('duvet', -3.2, 4.28, BED_X1, 4.3, duvet_draw, UP, UP + 0.9); DUVET.solid = False; DUVET.see_through = True
-DOORX = 0.3
+DOORX, HINGE_Z, OPEN_Z = 0.3, 4.75, 3.7       # bedroom wall (x=0.3) with a real door: hinge at the back, swings into the bedroom
+def door_ang(t):
+    if t < 4.68: return 0.0
+    if t < 4.98: return 0.55 * ease((t - 4.68) / 0.3)                            # Jake pulls it open
+    return 0.55 + 0.95 * (1 - math.exp(-(t - 4.98) * 6))                       # ...lets go, it swings the rest of the way
+def door_pt(t, r): a = door_ang(t); return (DOORX - r * math.sin(a), HINGE_Z - r * math.cos(a))
 def doorwall_draw(c, cam, t):
-    return
-    box(c, cam, DOORX - 0.05, UP + 2.1, 3.7, DOORX + 0.05, UP + 2.7, 4.85, "#3B5A8C", 4)
-DOORWALL = Thing('door wall', DOORX - 0.06, 1.0, DOORX + 0.06, 3.7, doorwall_draw, UP, UP + 0.35)
-THINGS = [STAIRS, DOGBED, BED, DUVET]
+    box(c, cam, DOORX - 0.06, UP, HINGE_Z + 0.03, DOORX + 0.06, UP + 2.7, 5.0, "#6A86B8", 4)                   # wall behind the hinge
+    box(c, cam, DOORX - 0.06, UP + 2.15, OPEN_Z, DOORX + 0.06, UP + 2.7, HINGE_Z + 0.03, "#6A86B8", 4)          # header over the door
+    for (a_, b_) in (((DOORX - 0.065, UP + 2.15, OPEN_Z), (DOORX - 0.065, UP + 2.15, HINGE_Z)), ((DOORX - 0.065, UP, HINGE_Z), (DOORX - 0.065, UP + 2.15, HINGE_Z))):
+        stick_line(c, cam.P(a_), cam.P(b_), "#F4F1EA", cam.f * 0.04 / max(0.3, a_[2] - cam.z))                  # white door-frame trim
+    tx, tz = door_pt(t, 1.05)                                                                                    # the door leaf
+    poly(c, cam, [(DOORX, UP, HINGE_Z), (tx, UP, tz), (tx, UP + 2.1, tz), (DOORX, UP + 2.1, HINGE_Z)], hx("#C88B55"), lw=5)
+    for (y0, y1) in ((UP + 0.25, UP + 0.95), (UP + 1.15, UP + 1.9)):                                           # door panels
+        pts = [(DOORX + (tx - DOORX) * f, y, HINGE_Z + (tz - HINGE_Z) * f) for (f, y) in ((0.18, y0), (0.82, y0), (0.82, y1), (0.18, y1))]
+        poly(c, cam, pts, hx("#B37A47"), lw=3)
+    hx_, hz_ = door_pt(t, 0.9); p = cam.P((hx_, UP + 0.6, hz_)); c.arc(*p, cam.f * 0.035 / max(0.3, hz_ - cam.z), 0, 6.3)
+    c.set_source_rgb(*hx("#F2C94C")); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(3); c.stroke()
+DOORWALL = Thing('door wall', DOORX - 0.06, OPEN_Z, DOORX + 0.06, 5.0, doorwall_draw, UP, UP + 2.7); DOORWALL.solid = False
+DOORBACK = Thing('wall', DOORX - 0.06, HINGE_Z + 0.03, DOORX + 0.06, 5.0, lambda c, cam, t: None, UP, UP + 2.7)
+THINGS = [STAIRS, DOGBED, BED, DUVET, DOORWALL, DOORBACK]
 
 # ------------------------------------------------------------------ Jake
 S = lambda k: SX0 + k * RUN
-JR = [(0, -2.35, 4.45), (2.35, -2.35, 4.45), (2.351, -2.9, 4.45), (2.6, -2.9, 4.45), (2.85, -2.6, 4.05), (3.05, -2.45, 3.8), (3.2, -2.45, 3.8), (4.2, -0.3, ZW), (4.7, 0.85, ZW), (T_CREAK, S(8), ZW),
+JR = [(0, -2.35, 4.45), (2.35, -2.35, 4.45), (2.351, -2.9, 4.45), (2.6, -2.9, 4.45), (2.85, -2.6, 4.05), (3.05, -2.45, 3.8), (3.2, -2.45, 3.8), (4.6, -0.02, 3.6), (5.05, -0.02, 3.6), (5.4, 0.1, 4.2), (5.9, 0.9, ZW), (T_CREAK, S(8), ZW),
       (9.4, S(8), ZW), (T_DOG, S(10), ZW), (T_SLIP, S(10), ZW), (T_LAND, 4.95, ZW), (DUR + 1, 4.95, ZW)]
 def jake_y(t):
     if t < 2.35: return 0.55
@@ -169,7 +182,10 @@ def jake_poses(t, moving, facing):
     if t < 2.85: return dict(pose('sit', t), facing=0, bob=150, arms=((30, 30), (30, 30)), exp='worried', look=(1, 0.4))    # swings legs off the edge
     if t < 3.05: return dict(pose('jump', t), facing=1, exp='worried', look=(1, 0.2))                                      # hops down
     if t < 3.2: return dict(pose('crouch', t), facing=1, exp='worried', look=(1, 0.3), bob=60)
-    if t < T_CREAK: p = pose('sneak', t, True, 7, 1); p['exp'] = 'worried'; p['look'] = (1, 0.5 if t > 4.6 else 0.2); return p
+    if 4.6 <= t < 5.05:                                             # hand on the handle, pulls the door open
+        hx_, hz_ = door_pt(t, 0.9); p = dict(pose('idle', t), facing=1, exp='worried', look=(1, 0.2), lean=-6 * ease((t - 4.68) / 0.3))
+        p['reach'] = {1: (hx_, UP + 0.6, hz_)}; p['reach_w'] = min(1, (t - 4.6) / 0.08) if t < 4.98 else max(0, 1 - (t - 4.98) / 0.07); return p
+    if t < T_CREAK: p = pose('sneak', t, True, 7, 1); p['exp'] = 'worried'; p['look'] = (1, 0.5 if t > 5.9 else 0.2); return p
     if t < 9.4: return dict(pose('shock', t), facing=0, arms=((45, 70), (45, 70)), exp='scared', look=(0, 0))     # freeze, stares at us
     if t < T_DOG: p = pose('sneak', t, moving, 7, 1); p['exp'] = 'worried'; return p
     if t < T_SLIP: return dict(pose('shock', t), facing=1, look=(1, 0.6), lean=-12)
@@ -220,7 +236,7 @@ CAM = FollowCam(JAKE, frac=0.34, sx=0.5, eye=1.0, f=1100, stiff=3.2, cues=[
     (0.0, {'at': (5.9, 4.0, 0.0), 'frac': 0.36, 'eye': 0.7}),                    # open on the dog knocking the bowl
     (0.65, {'at': BEDCAM, 'frac': 0.34, 'eye': 0.75, 'k': 7.0}),                   # crane up to Jake asleep upstairs
     (2.3, dict(frac=0.32, sx=0.45, eye=1.0, k=4.0)),
-    (4.0, dict(frac=0.31, sx=0.38, eye=1.05, k=4.0)),
+    (4.2, dict(frac=0.31, sx=0.3, eye=1.05, k=4.0)), (5.4, dict(frac=0.31, sx=0.42, eye=1.05, k=4.0)),
     (T_CREAK, dict(frac=0.52, sx=0.5, eye=0.8, k=7.0)),                          # CREAK: snap close
     (9.4, dict(frac=0.31, sx=0.4, eye=1.0, k=3.5)),
     (T_DOG - 0.4, {'frac': 0.33, 'eye': 0.95, 'with': [DOG], 'k': 4.5}),
@@ -280,8 +296,9 @@ def bark():
     return np.concatenate([y, np.zeros(int(0.07 * SR)), y * 0.85]).astype(np.float32)
 def tick(): n = int(0.015 * SR); return (np.sin(np.arange(n) * 2 * np.pi * 2600 / SR) * np.linspace(1, 0, n)).astype(np.float32)
 def taps(): return snd("wood hit 2", 0, 0.3)
-EV = [(T_CLANK, ('metal cup on metal tray 1', 0, 0.8), 0.7), (T_CLANK + 0.04, ('metal hit floor small 1', 0, 1.0), 0.6),
-      (2.35, ('sheets rustling', 0, 0.6), 0.5), (2.72, ('punch soft thud 1', 0, 0.3), 0.45), (4.1, lambda: (__import__('santavid').stair_creak() * 0.6).astype(np.float32), 0.6),
+EV = [(4.7, lambda: (__import__('santavid').stair_creak() * 0.5).astype(np.float32), 0.5), (4.66, ('switch press 1', 0, 0.3), 0.3),
+      (T_CLANK, ('metal cup on metal tray 1', 0, 0.8), 0.7), (T_CLANK + 0.04, ('metal hit floor small 1', 0, 1.0), 0.6),
+      (2.35, ('sheets rustling', 0, 0.6), 0.5), (2.72, ('punch soft thud 1', 0, 0.3), 0.45), 
       (T_CREAK, lambda: (__import__('santavid').stair_creak() * 1.0).astype(np.float32), 1.3), (T_CREAK + 0.05, ('wood hit 1', 0, 0.2), 0.45),
       (T_DOG, bark, 0.55), (T_DOG + 0.45, bark, 0.45), (T_SLIP - 0.02, 'swoosh 1', 0.55), (T_LAND - 0.05, ('body fall 2', 0, 1.0), 0.75), (T_LIGHT, 'light switch on', 0.9),
       (T_LIGHT - 0.9, ('cold storage fan', 3, 3.0), 0.0)]
@@ -292,6 +309,7 @@ for k in range(6): EV.append((T_LIGHT + 0.6 + k * 0.42, taps, 0.35))            
 for k in range(5): EV.append((k * 1.0 + 0.5, tick, 0.12))                                                   # bedroom clock
 SCENE = Scene(background, THINGS, ACTORS, CAM, overlay=overlay, ambience=[('ventilation hum', 0, 0.06), ('cold storage fan', 2, 0.07)], sfx_events=EV,
               name='house v2', darkness=darkness, lights=lights)
+SCENE.wipes = [(5.15, 5.75, DOORWALL)]                 # walking through the doorway: the wall wipes past
 SCENE.allow_overlap = [(T_LAND + 0.5, T_LIGHT - 0.8, DOG)]           # the lick is a contact beat
 SCENE.must_see = [(0.2, 0.6, DOG), (T_DOG + 0.1, T_SLIP, DOG), (T_LAND + 0.5, T_LIGHT - 1.0, DOG), (T_LIGHT + 0.3, DUR, MUMA), (T_LIGHT + 0.8, DUR, DOG)]
 
