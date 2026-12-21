@@ -131,6 +131,10 @@ def draw(c, x, fy, sc, facing=0, walk=None, arms=((8, 10), (8, 10)), exp='idle',
             kn = (hip[0] + math.sin(a) * LEG * 0.5 * (facing or 1) + 12 * knee_b * (facing or 1), hip[1] + math.cos(a) * LEG * 0.5)
             ft = (hip[0] + math.sin(a) * LEG * (facing or 1), hip[1] + math.cos(a) * LEG - (14 * knee_b if facing else 22 * max(0, math.sin(walk + k * math.pi))))
             stick(c, [hip, kn, ft]); shoe(c, ft[0], ft[1], facing, st)
+    elif legs_pose == 'float':                       # zero-g: knees drift forward, feet trail back
+        for s_ in (1, -1):
+            hip = (s_ * 20, hipY); kn = (s_ * 26 + (facing or 0) * 30, hipY + LEG * 0.5); ft = (s_ * 24 - (facing or 0) * 40, hipY + LEG * 0.9)
+            stick(c, [hip, kn, ft]); shoe(c, ft[0], ft[1], facing, st)
     elif legs_pose in ('crouch', 'tuck'):
         fy0 = 0 if legs_pose == 'crouch' else hipY + LEG * 0.75
         for s_ in (1, -1):

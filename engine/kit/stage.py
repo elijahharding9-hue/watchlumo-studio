@@ -154,6 +154,8 @@ def pose(name, t=0.0, moving=False, speed=7.0, facing=0):
         'windup': dict(arms=((30, 30), (165, 70)), exp='smug', lean=-10),
         'throw': dict(arms=((30, 30), (95, 0)), exp='happy', lean=12),
         'relief': dict(arms=((14, 20), (14, 20)), exp='happy', tilt=-6),
+        'float': dict(arms=((70 + 12 * math.sin(t * 1.7), 40), (70 - 12 * math.sin(t * 1.9), 40)), exp='happy', legs_pose='float', tilt=4 * math.sin(t * 1.1), pivot='center'),
+        'glide': dict(arms=((175, 5), (175, 5)), exp='happy', legs_pose='float', pivot='center'),
     }
     p = dict(P[name]); p['facing'] = facing
     if moving and 'walk' not in p: p['walk'] = w
@@ -212,8 +214,9 @@ class Actor:
         if z - cam.z < 0.35: return
         y = s.yat(t); gy = s.ground(x, z, t) if s.ground else 0.0
         feet = cam.P((x, y, z)); sc = cam.f / max(0.3, z - cam.z) * HUMAN_H / B.HEIGHT * s.scale
-        g = cam.P((x, gy, z)); c.save(); c.translate(g[0], g[1] + 4); c.scale(sc * 130, sc * 20); c.arc(0, 0, 1, 0, 6.3); c.restore(); c.set_source_rgba(0, 0, 0.05, 0.25); c.fill()
-        p = s.pose_at(t); reach = p.pop('reach', None); rw = p.pop('reach_w', 1.0); rot = p.pop('rot', 0.0)
+        g = cam.P((x, gy, z))
+        if not getattr(s, 'noshadow', False): c.save(); c.translate(g[0], g[1] + 4); c.scale(sc * 130, sc * 20); c.arc(0, 0, 1, 0, 6.3); c.restore(); c.set_source_rgba(0, 0, 0.05, 0.25); c.fill()
+        p = s.pose_at(t); reach = p.pop('reach', None); rw = p.pop('reach_w', 1.0); rot = p.pop('rot', 0.0); pivot = p.pop('pivot', 'feet')
         if s.drawer:                                                # custom character (dog, cat...)
             s.drawer(c, feet, sc, t, p); s._sc = sc; s._feet = feet; s._hands = [None, None]
             fx = p.get('facing', 0) or 0; s._head = (feet[0] + fx * 70 * sc * 1.4, feet[1] - (190 + p.get('hop', 0)) * sc * 1.1)
@@ -235,7 +238,10 @@ class Actor:
                 arms[i] = ('ik', q[0], q[1])
             p['arms'] = tuple(arms)
         if rot:
-            c.save(); c.translate(*feet); c.rotate(rot); B.draw(c, 0, 0, sc, st=s.st, **p); hp = c.user_to_device(*B.head_point(0, 0, sc, p.get('bob', 0.0))); c.restore()
+            c.save(); c.translate(*feet)
+            if pivot == 'center': c.translate(0, -B.HEIGHT * sc * 0.5); c.rotate(rot); c.translate(0, B.HEIGHT * sc * 0.5)
+            else: c.rotate(rot)
+            B.draw(c, 0, 0, sc, st=s.st, **p); hp = c.user_to_device(*B.head_point(0, 0, sc, p.get('bob', 0.0))); c.restore()
         else:
             B.draw(c, feet[0], feet[1], sc, st=s.st, **p); hp = B.head_point(feet[0], feet[1], sc, p.get('bob', 0.0))
         s._hands = list(B.HAND); s._head = hp; s._sc = sc; s._feet = feet
@@ -251,6 +257,9 @@ class Actor:
         if s.drawer:
             fx = p.get('facing', 0) or 0; return (feet[0] + fx * 70 * sc * 1.4, feet[1] - (190 + p.get('hop', 0)) * sc * 1.1)
         hx_, hy_ = B.head_point(0, 0, sc, p.get('bob', 0.0)); r = p.get('rot', 0.0)
+        if p.get('pivot') == 'center':
+            cy = -B.HEIGHT * sc * 0.5; hy_ -= cy
+            return (feet[0] + hx_ * math.cos(r) - hy_ * math.sin(r), feet[1] + cy + hx_ * math.sin(r) + hy_ * math.cos(r))
         return (feet[0] + hx_ * math.cos(r) - hy_ * math.sin(r), feet[1] + hx_ * math.sin(r) + hy_ * math.cos(r))
     def body_box(s, cam, t):
         """tight box around what is really drawn (for overlap checks)"""
@@ -264,7 +273,14 @@ class Actor:
         x, z, _, _ = s.pos(t)
         if z - cam.z < 0.35: return None
         sc = cam.f / (z - cam.z); f = cam.P((x, s.yat(t), z)); h = HUMAN_H * sc * s.scale * (0.62 if s.drawer else 1.0); w = 0.55 * sc * s.scale
-        return f[0] - w / 2, f[1] - h, f[0] + w / 2, f[1]
+        if s.drawer: return f[0] - w / 2, f[1] - h, f[0] + w / 2, f[1]
+        p = s.pose_at(t); r = p.get('rot', 0.0)
+        if not r: return f[0] - w / 2, f[1] - h, f[0] + w / 2, f[1]
+        py = -h / 2 if p.get('pivot') == 'center' else 0.0                      # rotate the box with the body
+        pts = []
+        for (dx, dy) in ((-w / 2, 0), (w / 2, 0), (-w / 2, -h), (w / 2, -h)):
+            dy2 = dy - py; pts.append((f[0] + dx * math.cos(r) - dy2 * math.sin(r), f[1] + py + dx * math.sin(r) + dy2 * math.cos(r)))
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]; return min(xs), min(ys), max(xs), max(ys)
 
 # ------------------------------------------------------------------ depth sort
 def in_front(a, b, cam, t):
@@ -520,7 +536,7 @@ class Scene:
                 if not a.hero or away: continue
                 sb = a.screen_box(cam, t)
                 if sb is None: problems.append((t, 'HERO BEHIND CAMERA', a.name, '')); continue
-                hgt = (sb[3] - sb[1]) / H
+                hgt = max(sb[3] - sb[1], (sb[2] - sb[0]) * (0.9 if a.pose_at(t).get('rot') else 0)) / H
                 if hgt < hero_min: problems.append((t, 'HERO TOO SMALL', a.name, '%.0f%%' % (hgt * 100)))
                 if sb[0] < margin or sb[2] > W - margin or sb[3] > H - margin: problems.append((t, 'HERO CUT OFF', a.name, ''))
                 if sb[1] < top_safe: problems.append((t, 'HERO UNDER THE TOP LABEL', a.name, ''))
@@ -566,7 +582,7 @@ class Scene:
     def sound_events(s, dur):
         ev = list(s.sfx_events)
         for a in s.actors:
-            if a.y > 0.05 or a.drawer: continue
+            if a.y > 0.05 or a.drawer or a.step is None: continue
             prev = None
             for k in range(int(dur * FPS)):
                 t = k / FPS; _, _, _, moving = a.pos(t)

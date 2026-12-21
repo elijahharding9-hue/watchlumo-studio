@@ -96,3 +96,14 @@ Every new scene must pass these BEFORE it is shown:
 - Props must fit the bean scale: snowman 1.5 m (head at 1.3) so a 1.25 m kid can reach it with a hop.
 - Hats sit ABOVE the brows (offset up 0.42 R) or they cover the eyes.
 - Benches / street furniture away from the routes and away from the camera side, or they cover legs.
+
+## Round 5 (space station / zero-g) - new skills + lessons
+- Floating actors: step=None (no footsteps), noshadow=True, Actor.yoff for height, poses 'float'/'glide' with
+  bean legs_pose 'float' (knees forward, feet trailing) - straight legs read as standing.
+- pivot='center' rotates the body round its middle (somersaults, upside-down); screen/body boxes + head_at follow the
+  rotation, and 'too small' uses the long side of a rotated body.
+- Upside-down on a ceiling = feet at the ceiling height (yoff ~2.3) + rot pi.
+- Fast moves (glides, dashes) need the camera ahead of them (sx 0.3 for moving right) and k 6-7, or he leaves frame.
+- No big dark boxes near the camera at floor level (treadmill read as a black slab).
+- Earth window: huge circle below the frame, atmosphere rim glow, city lights on the night side, sunrise = orange band
+  then the sun bursts over the limb + a soft white flash.
