@@ -106,3 +106,4 @@
 - 2026-12-21 | You Woke Up On Venus (Venus surface, one-take engine v2) | YT+TikTok Sun 27 Dec 12:30 | vidIQ YT 1dab8ba3, TT 5e50735d
 - 2026-12-21 | Closer to the Sun Than Any Day This Year. Still Freezing. (perihelion v3, vidIQ script, new style) | YT+TikTok Sat 2 Jan 12:30 | vidIQ YT 084a8f07 (old oLSf0cor3tc private), TT d1aabcd7
 - 2026-12-27 18:30 — You've Actually Never Swallowed a Spider in Your Sleep (myth-buster, bedroom, cute spider; v2 engine)
+- 2026-12-28 12:30 — There's a Star as Cold as Your Fridge (WISE 0855 brown dwarf; FIRST hybrid-style video: old look + spring camera) | owner schedules himself
