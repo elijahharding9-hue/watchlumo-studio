@@ -141,3 +141,7 @@ polish nobody will notice; never skip anything that makes a beat unreadable.
 - Rooms need a ceiling (no black band at the top). Hands/props near the desk: put the actor in FRONT of the furniture (smaller z) or the desk covers the hand.
 - Earth's night side must face AWAY from the sun (pass the direction TO the sun).
 - Review = the FULL 0.5 s sheet of the final mp4 + the audio level table. Never a handful of stills.
+
+## Thumbnail rule (owner, 21 Dec 2026)
+- Every video's FIRST frame (and the matching last frame) must work as the thumbnail: hero big and centred, clear face, the hook text big at the top, the key image (sun, planet...) in shot, no motion blur or half-finished transition. The owner picks it as the thumbnail after posting.
+- Check it: export frame 0 as a still and look at it like a thumbnail before sending.
