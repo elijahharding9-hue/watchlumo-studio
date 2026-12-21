@@ -1,0 +1,1 @@
+Real SFX: FilmCow Royalty Free SFX Library (https://filmcow.itch.io/filmcow-sfx), mirrored at github.com/mcdoolz/filmcow-recorded-sounds. Converted to 48k mono in /home/claude/sfx48 (re-fetch with git sparse checkout).
