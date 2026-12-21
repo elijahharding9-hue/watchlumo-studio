@@ -124,3 +124,11 @@ Every new scene must pass these BEFORE it is shown:
 "It doesn't have to be perfect - it has to SHOW what's happening so people understand it." Readability beats polish:
 every beat must be obvious at a glance (what he holds, what he does, where the sound comes from). Don't burn time on
 polish nobody will notice; never skip anything that makes a beat unreadable.
+
+## Speed (21 Dec 2026, after the Venus video)
+- render() now splits the video into 2 s segments and renders them on every CPU core at once (cached in /tmp/segs/<scene>/).
+  Venus (38 s, 1137 frames): about 1 min for a full render.
+- Fixing one moment: re-render only the segments around it (render(..., only=[(t0, t1)]), or `ONLY=30.5,31.5 python3 venus.py out.mp4`)
+  -> about 5 s, then the cached segments are stitched back together. Never re-render the whole video for a small fix.
+- Don't sleep a fixed 5 minutes waiting for a render: run it in the foreground (it finishes in about a minute).
+- Always pass -y to ffmpeg (a missing -y hangs on the overwrite prompt).

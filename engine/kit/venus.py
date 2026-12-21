@@ -424,4 +424,7 @@ if __name__ == "__main__":
     if out == 'check': SCENE.check(DUR); sys.exit()
     if out == 'sheet': contact_sheet(SCENE, DUR, '/tmp/venus_sheet.png', every=float(sys.argv[2]) if len(sys.argv) > 2 else 0.75, cols=8); sys.exit()
     if out.endswith('.png'): surf, c = SCENE.draw(float(sys.argv[2])); cv2.imwrite(out, finish_frame(surf)); sys.exit()
-    render(SCENE, DUR, out, force='--force' in sys.argv)
+    only = None
+    import os
+    if os.environ.get('ONLY'): a_, b_ = os.environ['ONLY'].split(','); only = [(float(a_), float(b_))]     # ONLY=30.5,31.5 -> patch just that bit
+    render(SCENE, DUR, out, force='--force' in sys.argv, only=only)
