@@ -415,3 +415,9 @@ Owner was losing hope because we kept swapping topics/formats. Locked:
 - Never Slept (21 Dec 12:30): 1,094 views, 6 likes after ~7h, a normal start. Year 3026 (18:30): 208 views, 3 likes, 1 comment after ~1h.
 - vidIQ post list: no failed posts. All TikToks 20-21 Dec completed; 22-27 Dec TikToks scheduled.
 - To check: Venus has two YouTube uploads (R-bHA_SeOdE from 15:41, not readable now so private or deleted; xVyLwCFm08o from 17:40, ready). HISTORY lists the older vidIQ post 1dab8ba3, so make sure only one goes public on 27 Dec.
+
+## 46. WORD-MATCH PASS (owner, 21 Dec 2026): EVERY LINE'S PICTURE MUST MATCH ITS WORDS
+Cold star v3 opened on the kitchen/fridge while the voice said "About seven light years away, there's a star" - the owner caught it.
+The self-review checked bugs only. From now on the pre-send review has TWO passes:
+1. Bug pass (0.5 s sheet: cut-offs, faces, overlaps, audio levels).
+2. Word-match pass: list every caption phrase with its time and write what is on screen during it. If the picture doesn't show what's being said AT THAT MOMENT, fix it. The thumbnail never overrides this - find a frame 1 that is both the craziest image AND matches line 1.
