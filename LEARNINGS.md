@@ -421,3 +421,8 @@ Cold star v3 opened on the kitchen/fridge while the voice said "About seven ligh
 The self-review checked bugs only. From now on the pre-send review has TWO passes:
 1. Bug pass (0.5 s sheet: cut-offs, faces, overlaps, audio levels).
 2. Word-match pass: list every caption phrase with its time and write what is on screen during it. If the picture doesn't show what's being said AT THAT MOMENT, fix it. The thumbnail never overrides this - find a frame 1 that is both the craziest image AND matches line 1.
+
+## 47. NO SET-TO-SET CUTS (owner, 21 Dec 2026)
+Say YES v1 cut from set to set with people standing still = "the old style fully". The owner wants the new engine's feel: ONE continuous world
+(rooms/places laid side by side), the camera follows the character through it, people walk/run/do things, props move (pancakes flip, parrot flies, tower grows),
+and the only cut is the loop back to frame 1. Template: engine/kit/sayyes2.py (world strip + kfl() travel keys + walker() + keyframed follow camera).
