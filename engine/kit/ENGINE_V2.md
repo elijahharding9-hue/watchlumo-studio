@@ -44,3 +44,14 @@ Every new scene must pass these BEFORE it is shown:
 10. Fill dead space at the top: ceiling fixtures, overstock on shelves, security camera; keep labels clear of signs.
 11. Life: blinking LED, flickering tube (+ its buzz), mop bucket, sale signs.
 12. Sound: bigger characters use step='heavy'; tension drone under the threat; heartbeat thumps with the heart icon.
+
+## Round 3 (stairs/house) - new skills + lessons
+- Scene ground: Actor.ground = fn(x,z,t) -> feet height (stairs, upstairs floors). stair_y eases each step down so feet
+  land on treads. FollowCam eye is relative to the hero's ground height (bug found: camera stayed downstairs).
+- Thing.floor = True (stairs, rugs): never counted as a collision and always drawn under actors standing on it.
+- Pose 'rot' (radians) rotates the whole body about the feet (slips, falls, slides).
+- Sitting ON THE FLOOR needs bob=150 (hips at the ground); 'sit' alone looks like standing on short legs.
+- Folded arms = IK both hands to the chest (reach), not arm angles (angles read as waving).
+- Custom characters: Actor.drawer = fn(c, feet, sc, t, pose) (the dog). Dogs ~0.6 x a person or they vanish on screen.
+- Lights can switch: Scene(darkness=fn(t)). Step sounds can depend on where you are: Actor.step = fn(t) ('creak' on stairs).
+- Dark house props near the camera (toys on the floor) read as floating squares: keep small props back against walls.
