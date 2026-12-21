@@ -72,7 +72,7 @@ def tree(c, cam, t, x, z):
         box(c, cam, x + dx, 0, z - 0.55 - i * 0.05, x + dx + w, h, z - 0.25 - i * 0.05, col, 4)
         box(c, cam, x + dx + w / 2 - 0.03, 0, z - 0.56 - i * 0.05, x + dx + w / 2 + 0.03, h + 0.005, z - 0.24 - i * 0.05, "#F4F1EA", 2)
 
-def living(c, cam, t):
+def living(c, cam, t, tbl=True):
     RX, RZ, RH = 2.4, 5.0, 2.7
     poly(c, cam, [(-RX, 0, RZ), (RX, 0, RZ), (RX, RH, RZ), (-RX, RH, RZ)], hx("#33467A"))
     poly(c, cam, [(-RX, RH, -3), (RX, RH, -3), (RX, RH, RZ), (-RX, RH, RZ)], hx("#2A3A66"))
@@ -118,9 +118,10 @@ def living(c, cam, t):
     box(c, cam, -2.35, 0, 2.6, -1.85, 0.42, 4.0, "#7A4E8E"); box(c, cam, -2.35, 0.42, 2.6, -2.05, 0.95, 4.0, "#6A4180")
     poly(c, cam, [(-1.2, 0.006, 1.8), (1.2, 0.006, 1.8), (1.2, 0.006, 3.6), (-1.2, 0.006, 3.6)], hx("#C0392B"), lw=4)
     poly(c, cam, [(-1.0, 0.008, 2.0), (1.0, 0.008, 2.0), (1.0, 0.008, 3.4), (-1.0, 0.008, 3.4)], hx("#2E8B57"), ol=False, a=0.6)
-    box(c, cam, -0.55, 0, 2.55, 0.55, 0.38, 3.15, "#9C6B3E")
-    box(c, cam, -0.25, 0.38, 2.75, 0.15, 0.4, 3.0, "#F4F1EA", 3)                          # plate
-    box(c, cam, 0.28, 0.38, 2.8, 0.4, 0.6, 2.92, "#F4F1EA", 3)                            # milk
+    if tbl:
+        box(c, cam, -0.55, 0, 2.55, 0.55, 0.38, 3.15, "#9C6B3E")
+        box(c, cam, -0.25, 0.38, 2.75, 0.15, 0.4, 3.0, "#F4F1EA", 3)                          # plate
+        box(c, cam, 0.28, 0.38, 2.8, 0.4, 0.6, 2.92, "#F4F1EA", 3)                            # milk
 
 def cookie(c, x, y, r, bite=0.0):
     c.arc(x, y, r, 0, 6.3); c.set_source_rgb(*hx("#D9A35E")); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke()
