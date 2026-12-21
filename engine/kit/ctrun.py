@@ -45,3 +45,9 @@ def go(g):
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     for i in range(f0, f1): p.stdin.write(frame(i).tobytes())
     p.stdin.close(); p.wait()
+
+# side.py does `from run import run_leg` (the old side-view run cycle in kit/run.py): expose it here too,
+# because the flat videos alias `run` to this module.
+import importlib.util as _ilu
+_sp = _ilu.spec_from_file_location("kit_run_cycle", "/home/claude/kit/run.py"); _m = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_m)
+run_leg = _m.run_leg
