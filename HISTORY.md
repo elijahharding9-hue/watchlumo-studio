@@ -105,3 +105,4 @@
 - 2026-12-20: TONIGHT moon (owner's script, 3D on owner's PC, EEVEE 20 min) scheduled YouTube Wed 23 Dec 12:30 (vidIQ post 7d9705d4). TikTok via vidIQ post f1f0aad6, Wed 12:30. File: media/moon-tonight.mp4
 - 2026-12-21 | You Woke Up On Venus (Venus surface, one-take engine v2) | YT+TikTok Sun 27 Dec 12:30 | vidIQ YT 1dab8ba3, TT 5e50735d
 - 2026-12-21 | Closer to the Sun Than Any Day This Year. Still Freezing. (perihelion v3, vidIQ script, new style) | YT+TikTok Sat 2 Jan 12:30 | vidIQ YT 084a8f07 (old oLSf0cor3tc private), TT d1aabcd7
+- 2026-12-27 18:30 — You've Actually Never Swallowed a Spider in Your Sleep (myth-buster, bedroom, cute spider; v2 engine)
