@@ -24,6 +24,44 @@ from dogvid import label, ease, lerp
 
 HUMAN_H = 1.25          # world height of a bean character (m)
 
+# ------------------------------------------------------------------ helpers for outdoor scenes
+def footfalls(actor, dur):
+    """(time, x, z, side) of every footstep, from the walk cycle"""
+    out = []; prev = None
+    for k in range(int(dur * FPS)):
+        t = k / FPS; x, z, _, moving = actor.pos(t); w = actor.pose_at(t).get('walk')
+        if w is None or not moving: prev = None; continue
+        ph = math.floor(w / math.pi)
+        if prev is not None and ph != prev: out.append((t, x, z, ph % 2))
+        prev = ph
+    return out
+def footprint_decals(actors, dur, col=(0.62, 0.68, 0.82)):
+    cache = {a.name: footfalls(a, dur) for a in actors}
+    def draw(c, cam, t, scene):
+        for a in actors:
+            for (tt, x, z, side) in cache[a.name]:
+                if tt > t or z - cam.z < 0.3: continue
+                age = t - tt; al = max(0.0, 0.55 - age * 0.04)
+                if al <= 0: continue
+                p = cam.P((x, 0.002, z + (0.06 if side else -0.06))); r = cam.f * 0.07 / (z - cam.z)
+                c.save(); c.translate(*p); c.scale(r, r * 0.35); c.arc(0, 0, 1, 0, 6.3); c.restore(); c.set_source_rgba(*col, al); c.fill()
+    return draw
+def arc_pos(p0, p1, t0, t1, t, h=0.6):
+    """thrown object: straight line + parabola height h, returns world point or None"""
+    if not (t0 <= t <= t1): return None
+    u = (t - t0) / (t1 - t0); return (lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u) + 4 * h * u * (1 - u), lerp(p0[2], p1[2], u))
+def snowfall(wind_x, n=260, seed=4, spread=7.0, top=5.5, size=0.028):
+    """wind_x(t) -> horizontal drift integral (m). Flakes live in a box around the camera, so it's endless."""
+    rng = np.random.default_rng(seed); X = rng.uniform(-spread, spread, n); Y = rng.uniform(0, top, n); Z = rng.uniform(0.6, 9, n); V = rng.uniform(0.5, 1.0, n); P = rng.uniform(0, 6.3, n)
+    def draw(c, cam, t):
+        dx = wind_x(t)
+        for i in range(n):
+            z = cam.z + Z[i]; y = (Y[i] - V[i] * t) % top
+            x = cam.x + ((X[i] + dx * (0.6 + 0.4 * V[i]) + 0.15 * math.sin(t * 2 + P[i]) + spread) % (2 * spread) - spread)
+            p = cam.P((x, y, z)); r = max(1.6, cam.f * size / (z - cam.z))
+            c.arc(*p, r, 0, 6.3); c.set_source_rgba(1, 1, 1, 0.85 if Z[i] > 1.5 else 0.6); c.fill()
+    return draw
+
 # ------------------------------------------------------------------ lighting
 def light_pass(c, cam, t, dark, lights, tint=(0.02, 0.03, 0.10)):
     """darken the frame, then cut light out of the dark and add a coloured glow.
@@ -177,7 +215,11 @@ class Actor:
         g = cam.P((x, gy, z)); c.save(); c.translate(g[0], g[1] + 4); c.scale(sc * 130, sc * 20); c.arc(0, 0, 1, 0, 6.3); c.restore(); c.set_source_rgba(0, 0, 0.05, 0.25); c.fill()
         p = s.pose_at(t); reach = p.pop('reach', None); rw = p.pop('reach_w', 1.0); rot = p.pop('rot', 0.0)
         if s.drawer:                                                # custom character (dog, cat...)
-            s.drawer(c, feet, sc, t, p); s._head = (feet[0], feet[1] - 330 * sc * 0.55); s._sc = sc; s._feet = feet; s._hands = [None, None]; return
+            s.drawer(c, feet, sc, t, p); s._sc = sc; s._feet = feet; s._hands = [None, None]
+            fx = p.get('facing', 0) or 0; s._head = (feet[0] + fx * 70 * sc * 1.4, feet[1] - (190 + p.get('hop', 0)) * sc * 1.1)
+            for (t0, t1, hi, fn) in s.props:
+                if t0 <= t < t1 and hi == 'head': fn(c, s._head[0], s._head[1], sc, 0.0)
+            return
         if s.light_from and s.light_from(t):                       # long shadow away from a torch / lamp
             lx, lz = s.light_from(t); dx, dz = x - lx, z - lz; L = math.hypot(dx, dz)
             if 0.2 < L < 4.5:
@@ -198,7 +240,9 @@ class Actor:
             B.draw(c, feet[0], feet[1], sc, st=s.st, **p); hp = B.head_point(feet[0], feet[1], sc, p.get('bob', 0.0))
         s._hands = list(B.HAND); s._head = hp; s._sc = sc; s._feet = feet
         for (t0, t1, hi, fn) in s.props:
-            if t0 <= t < t1 and s._hands[hi]: fn(c, s._hands[hi][0], s._hands[hi][1], sc)
+            if not (t0 <= t < t1): continue
+            if hi == 'head': fn(c, s._head[0], s._head[1], sc, p.get('rot', 0.0))
+            elif s._hands[hi]: fn(c, s._hands[hi][0], s._hands[hi][1], sc)
     def head_at(s, cam, t):
         """real head centre on screen (sitting, lying, falling all handled) - used by the face check"""
         x, z, _, _ = s.pos(t)
@@ -315,6 +359,7 @@ class FollowCam:
             if t >= tc: fr, sx, eye, at = d.get('frac', fr), d.get('sx', sx), d.get('eye', eye), d.get('at')
         x, z, _, _ = s.hero.pos(t)
         gy = s.hero.ground(x, z, t) if (s.hero.ground and not at) else 0.0
+        if callable(at): at = at(t)                                   # follow a moving thing (a thrown hat, a ball...)
         if at: x, z = at[0], at[1]; gy = at[2] if len(at) > 2 else 0.0
         d = s.f * HUMAN_H / (fr * H)                              # distance that gives that screen height
         cx = x - (sx - 0.5) * W * d / s.f
@@ -349,6 +394,44 @@ class FollowCam:
             a = k * k * (tgt - p) - 2 * k * v; v = v + a * dt; p = p + v * dt
             m += 1; s._cache[m] = (p, v)
         p = s._cache[n][0]; return Cam(p[0], p[1], p[2], s.f)
+
+# ------------------------------------------------------------------ helpers for outdoor scenes
+def footfalls(actor, dur):
+    """(time, x, z, side) of every footstep, from the walk cycle"""
+    out = []; prev = None
+    for k in range(int(dur * FPS)):
+        t = k / FPS; x, z, _, moving = actor.pos(t); w = actor.pose_at(t).get('walk')
+        if w is None or not moving: prev = None; continue
+        ph = math.floor(w / math.pi)
+        if prev is not None and ph != prev: out.append((t, x, z, ph % 2))
+        prev = ph
+    return out
+def footprint_decals(actors, dur, col=(0.62, 0.68, 0.82)):
+    cache = {a.name: footfalls(a, dur) for a in actors}
+    def draw(c, cam, t, scene):
+        for a in actors:
+            for (tt, x, z, side) in cache[a.name]:
+                if tt > t or z - cam.z < 0.3: continue
+                age = t - tt; al = max(0.0, 0.55 - age * 0.04)
+                if al <= 0: continue
+                p = cam.P((x, 0.002, z + (0.06 if side else -0.06))); r = cam.f * 0.07 / (z - cam.z)
+                c.save(); c.translate(*p); c.scale(r, r * 0.35); c.arc(0, 0, 1, 0, 6.3); c.restore(); c.set_source_rgba(*col, al); c.fill()
+    return draw
+def arc_pos(p0, p1, t0, t1, t, h=0.6):
+    """thrown object: straight line + parabola height h, returns world point or None"""
+    if not (t0 <= t <= t1): return None
+    u = (t - t0) / (t1 - t0); return (lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u) + 4 * h * u * (1 - u), lerp(p0[2], p1[2], u))
+def snowfall(wind_x, n=260, seed=4, spread=7.0, top=5.5, size=0.028):
+    """wind_x(t) -> horizontal drift integral (m). Flakes live in a box around the camera, so it's endless."""
+    rng = np.random.default_rng(seed); X = rng.uniform(-spread, spread, n); Y = rng.uniform(0, top, n); Z = rng.uniform(0.6, 9, n); V = rng.uniform(0.5, 1.0, n); P = rng.uniform(0, 6.3, n)
+    def draw(c, cam, t):
+        dx = wind_x(t)
+        for i in range(n):
+            z = cam.z + Z[i]; y = (Y[i] - V[i] * t) % top
+            x = cam.x + ((X[i] + dx * (0.6 + 0.4 * V[i]) + 0.15 * math.sin(t * 2 + P[i]) + spread) % (2 * spread) - spread)
+            p = cam.P((x, y, z)); r = max(1.6, cam.f * size / (z - cam.z))
+            c.arc(*p, r, 0, 6.3); c.set_source_rgba(1, 1, 1, 0.85 if Z[i] > 1.5 else 0.6); c.fill()
+    return draw
 
 # ------------------------------------------------------------------ lighting
 def light_pass(c, cam, t, dark, lights, tint=(0.02, 0.03, 0.10)):
@@ -396,16 +479,18 @@ def torch_beam(cam, hand_xy, target, spread=0.55, col=(1.0, 0.95, 0.75), k=1.0, 
 # ------------------------------------------------------------------ scene
 class Scene:
     def __init__(s, background, things, actors, cam, overlay=None, foreground=None, ambience=(), sfx_events=(), name='scene', darkness=0.0, lights=None):
-        s.darkness, s.lights = darkness, lights; s.must_see = []; s.allow_overlap = []
+        s.darkness, s.lights = darkness, lights; s.must_see = []; s.allow_overlap = []; s.decals = None; s.weather = None
         s.background, s.things, s.actors, s.cam, s.overlay, s.foreground = background, things, actors, cam, overlay, foreground
         s.ambience, s.sfx_events, s.name = list(ambience), list(sfx_events), name
     def draw(s, t):
         surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf); cam = s.cam(t)
         s.background(c, cam, t)
+        if s.decals: s.decals(c, cam, t, s)
         order = depth_order(s.things + s.actors, cam, t)
         for it in order:
             if isinstance(it, Actor): it.draw(c, cam, t)
             else: it.draw(c, cam, t)
+        if s.weather: s.weather(c, cam, t)
         if s.foreground: s.foreground(c, cam, t)
         s._order = order; s._cam = cam
         dk = s.darkness(t) if callable(s.darkness) else s.darkness
@@ -453,7 +538,7 @@ class Scene:
                 # bodies piled on top of each other (two characters' beats must not overlap on screen)
                 ab = a.body_box(cam, t)
                 for b in s.actors:
-                    if b is a or not ab: continue
+                    if b is a or not ab or abs(b.pos(t)[1] - a.pos(t)[1]) > 1.2: continue      # people far behind are background
                     bb = b.body_box(cam, t)
                     if not bb: continue
                     ix = max(0, min(ab[2], bb[2]) - max(ab[0], bb[0])); iy = max(0, min(ab[3], bb[3]) - max(ab[1], bb[1]))

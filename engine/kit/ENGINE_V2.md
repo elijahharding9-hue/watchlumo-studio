@@ -85,3 +85,14 @@ Every new scene must pass these BEFORE it is shown:
 - Leaving a room = a REAL door he opens: wall with a door leaf (hinge at the back so it swings away from his path),
   hand IK on the handle while he pulls, then it swings open on its own. Walking through the side wall is a deliberate
   'wipe' (scene.wipes) - the only time a wall may pass over the hero.
+
+## Round 4 (outdoors / weather / crowd) - new skills + lessons
+- snowfall(wind_x) weather layer (endless flakes around the camera, wind gusts move them), footprint_decals() from the
+  walk cycle, arc_pos() for thrown things, breath puffs, head props (props hand index 'head'), hats on dogs too.
+- FollowCam 'at' can be a FUNCTION of t -> the camera chases a flying object (needs k ~10 to keep up with fast things).
+- Crowd lanes must not cross: give each walker its own lane (z) and keep dogs/leash walkers in their own lane.
+- 'PILED ON' only counts people within 1.2 m in depth; people far behind are background.
+- Two-shots: keep the pair within ~2 m or the hero gets too small (check flags it).
+- Props must fit the bean scale: snowman 1.5 m (head at 1.3) so a 1.25 m kid can reach it with a hop.
+- Hats sit ABOVE the brows (offset up 0.42 R) or they cover the eyes.
+- Benches / street furniture away from the routes and away from the camera side, or they cover legs.
