@@ -55,3 +55,16 @@ Every new scene must pass these BEFORE it is shown:
 - Custom characters: Actor.drawer = fn(c, feet, sc, t, pose) (the dog). Dogs ~0.6 x a person or they vanish on screen.
 - Lights can switch: Scene(darkness=fn(t)). Step sounds can depend on where you are: Actor.step = fn(t) ('creak' on stairs).
 - Dark house props near the camera (toys on the floor) read as floating squares: keep small props back against walls.
+
+## Round 3 review -> fixes
+- Start in the character's real situation (asleep in bed at 3 AM) - owner said this on Santa too. Lying = pose rot=-pi/2,
+  Actor.yoff for height above the floor, bed = floor Thing, duvet = see-through Thing just in front of him.
+- Every sound must come from something we SEE: open on the dog knocking the bowl (CLANK), then crane the camera up.
+- Never exempt something from the face check by marking it see-through to pass. Move it instead (handrail -> on the wall).
+- A wall/door between the camera and the path will cover the face: use dollhouse cut-away walls (low) + thin door frames.
+- Stairs read when tread tops are LIGHT and risers DARK, with a bright nosing line.
+- Night: give the hero a soft key light that follows him; never let the main character go muddy.
+- Slips must read: feet fly up (rot back + arms flail, 0.2 s) THEN bump down with "bump" pops + thuds per step.
+- Contact beats need contact: the lick shows a tongue on his cheek, not just a dog nearby.
+- Adults Actor(scale=1.22). A late entrance needs to be seen: backlight the doorway they come through.
+- Camera moves through walls/floors go black: don't draw a cut-away slab when the camera is past it (cam.z > its z).
