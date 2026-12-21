@@ -649,15 +649,36 @@ def finish_frame(surf):
     img = np.frombuffer(surf.get_data(), np.uint8).reshape(H, W, 4)[:, :, :3].copy()
     return bloom(grade(img, 1.08), 232, 0.18)
 
-def render(scene, dur, out, force=False):
+def _render_seg(args):
+    scene, i, f0, f1, path = args
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
+                          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-g', str(FPS), path], stdin=subprocess.PIPE)
+    for k in range(f0, f1):
+        surf, c = scene.draw(k / FPS); p.stdin.write(finish_frame(surf).tobytes())
+    p.stdin.close(); p.wait(); return i
+
+def render(scene, dur, out, force=False, jobs=None, only=None, seg=2.0):
+    """Renders in 2 s segments on every CPU core at once, cached in /tmp/segs/<scene name>/.
+    only=[(t0, t1), ...] re-renders just the segments touching those times (a quick fix) and reuses the rest."""
+    import os, multiprocessing as mp
     rep = scene.check(dur)
     if rep and not force: raise SystemExit('fix the check report first (or force=True)')
     mix(scene, dur, '/tmp/stage_fx.wav')
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
-                          '-i', '/tmp/stage_fx.wav', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-t', str(dur), out], stdin=subprocess.PIPE)
-    for i in range(int(dur * FPS)):
-        surf, c = scene.draw(i / FPS); p.stdin.write(finish_frame(surf).tobytes())
-    p.stdin.close(); p.wait(); print('ok', out)
+    d = '/tmp/segs/' + ''.join(ch if ch.isalnum() else '_' for ch in scene.name); os.makedirs(d, exist_ok=True)
+    nf = int(dur * FPS); sf = int(seg * FPS); n = (nf + sf - 1) // sf
+    paths = [os.path.join(d, 'seg_%03d.mp4' % i) for i in range(n)]
+    if only is None: todo = list(range(n))
+    else:
+        todo = [i for i in range(n) if not os.path.exists(paths[i]) or any(t0 < (i + 1) * seg and t1 > i * seg for (t0, t1) in only)]
+    jobs = jobs or os.cpu_count() or 2
+    work = [(scene, i, i * sf, min(nf, (i + 1) * sf), paths[i]) for i in todo]
+    print('rendering %d of %d segments on %d cores' % (len(work), n, jobs))
+    with mp.get_context('fork').Pool(jobs) as pool:
+        for i in pool.imap_unordered(_render_seg, work): pass
+    with open(os.path.join(d, 'list.txt'), 'w') as f: f.writelines("file '%s'\n" % q for q in paths)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(d, 'list.txt'), '-i', '/tmp/stage_fx.wav',
+                    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', str(dur), out], check=True)
+    print('ok', out)
 
 def contact_sheet(scene, dur, path, every=0.5, cols=6, w=180):
     ts = list(np.arange(0, dur, every)); rows = (len(ts) + cols - 1) // cols; hh = int(w * H / W)
