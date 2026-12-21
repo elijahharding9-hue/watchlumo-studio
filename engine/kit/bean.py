@@ -167,6 +167,15 @@ def draw(c, x, fy, sc, facing=0, walk=None, arms=((8, 10), (8, 10)), exp='idle',
         i, sh = (0, shL) if facing > 0 else (1, shR); _arm(c, sh, arms[i], i)
     # bean body (hoodie)
     w = BODY_W * (0.82 if facing else 1.0) / 2 * st.get('bw', 1.0)
+    lay = st.get('layers') or []                     # jumpers worn UNDER the top one: their hems peek out below (innermost = longest)
+    for i, col in enumerate(lay):
+        k = len(lay) - i; yb = hipY + 12 + 16 * k
+        c.new_path(); c.move_to(-w * (0.66 + 0.03 * k), hipY - 30); c.line_to(w * (0.66 + 0.03 * k), hipY - 30)
+        c.curve_to(w * (0.7 + 0.03 * k), yb - 4, w * (0.6 + 0.03 * k), yb, w * (0.55 + 0.03 * k), yb)
+        c.line_to(-w * (0.55 + 0.03 * k), yb); c.curve_to(-w * (0.6 + 0.03 * k), yb, -w * (0.7 + 0.03 * k), yb - 4, -w * (0.66 + 0.03 * k), hipY - 30); c.close_path()
+        stroke_fill(c, hx(col), 6)
+        for j in range(-3, 4):                       # knit ribbing so it reads as a jumper hem
+            c.move_to(j * w * 0.15, yb - 12); c.line_to(j * w * 0.15, yb - 2); c.set_source_rgba(0, 0, 0, 0.35); c.set_line_width(3); c.stroke()
     c.new_path(); c.move_to(-w * 0.86, bodyTop + 20)
     c.curve_to(-w * 0.9, bodyTop - 8, w * 0.9, bodyTop - 8, w * 0.86, bodyTop + 20)
     c.curve_to(w * 1.12, hipY - 40, w * 1.05, hipY + 6, w * 0.6, hipY + 12)

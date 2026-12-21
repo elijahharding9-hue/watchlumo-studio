@@ -132,3 +132,12 @@ polish nobody will notice; never skip anything that makes a beat unreadable.
   -> about 5 s, then the cached segments are stitched back together. Never re-render the whole video for a small fix.
 - Don't sleep a fixed 5 minutes waiting for a render: run it in the foreground (it finishes in about a minute).
 - Always pass -y to ffmpeg (a missing -y hangs on the overwrite prompt).
+
+## Lessons from the perihelion video (v1 was rejected, 21 Dec 2026)
+- SOUND: real recordings only. Never a generated hum/wind/waves/"chatter". FX bus 0.5 and check every 3 s window: FX at least 12 dB under the voice.
+- No shot may hold still for more than ~1.5 s: the character acts on every line (rub arms, turn, point, pull on a jumper...) and the camera keeps moving.
+- If the script states a fact about the character (e.g. "three jumpers"), SHOW it: bean st['layers'] (hems peek out) + bw puffiness + numbered tags.
+- FollowCam cue k must stay <= 10: k=30/50 makes the spring blow up (black frames).
+- Rooms need a ceiling (no black band at the top). Hands/props near the desk: put the actor in FRONT of the furniture (smaller z) or the desk covers the hand.
+- Earth's night side must face AWAY from the sun (pass the direction TO the sun).
+- Review = the FULL 0.5 s sheet of the final mp4 + the audio level table. Never a handful of stills.
