@@ -114,14 +114,14 @@ def draw(c, x, fy, sc, facing=0, walk=None, arms=((8, 10), (8, 10)), exp='idle',
         for s_ in (1, -1):
             hip = (s_ * 20, hipY); ft = (s_ * 30, 0); stick(c, [hip, ((hip[0] + ft[0]) / 2, (hip[1] + ft[1]) / 2), ft]); shoe(c, ft[0] + (facing * 8), 0, facing, st)
     c.save(); c.translate(0, hipY); c.rotate(math.radians(lean)); c.translate(0, -hipY)
-    shL = (-BODY_W * 0.46, bodyTop + 38); shR = (BODY_W * 0.46, bodyTop + 38)
+    bw_ = st.get('bw', 1.0); shL = (-BODY_W * 0.46 * bw_, bodyTop + 38); shR = (BODY_W * 0.46 * bw_, bodyTop + 38)
     if facing: shL, shR = (shL[0] * 0.7 + facing * 8, shL[1]), (shR[0] * 0.7 + facing * 8, shR[1])
     back_arm, front_arm = ((0, shL), (1, shR)) if facing >= 0 else ((1, shR), (0, shL))
     if facing:   # far arm behind the body
         i, sh = (0, shL) if facing > 0 else (1, shR); a1, a2 = arms[i]
         arm(c, sh, (-a1 if i == 0 else a1), (-a2 if i == 0 else a2))
     # bean body (hoodie)
-    w = BODY_W * (0.82 if facing else 1.0) / 2
+    w = BODY_W * (0.82 if facing else 1.0) / 2 * st.get('bw', 1.0)
     c.new_path(); c.move_to(-w * 0.86, bodyTop + 20)
     c.curve_to(-w * 0.9, bodyTop - 8, w * 0.9, bodyTop - 8, w * 0.86, bodyTop + 20)
     c.curve_to(w * 1.12, hipY - 40, w * 1.05, hipY + 6, w * 0.6, hipY + 12)
@@ -132,8 +132,17 @@ def draw(c, x, fy, sc, facing=0, walk=None, arms=((8, 10), (8, 10)), exp='idle',
     c.line_to(w * 0.75, hipY + 8); c.curve_to(w * 1.05, hipY - 30, w * 1.05, bodyTop + 30, w * 0.6, bodyTop + 6); c.close_path()
     c.set_source_rgba(*hx(st['top_d']), 0.55); c.fill(); c.restore()
     px = facing * w * 0.25
-    c.rectangle(px - w * 0.5, hipY - 52, w * 1.0, 34); stroke_fill(c, hx(st['top_d']), 5)
-    for s_ in (-1, 1):
+    if st.get('belt'):      # santa / uniform: belt + buckle + fur trim, no hoodie pocket
+        c.rectangle(-w * 1.02, hipY - 58, w * 2.04, 26); stroke_fill(c, hx(st['belt']), 5)
+        c.rectangle(px - 18, hipY - 62, 36, 34); stroke_fill(c, hx('#F2C94C'), 5)
+        if st.get('trim'):
+            c.move_to(-w * 0.62, hipY + 12); c.line_to(w * 0.62, hipY + 12); c.set_source_rgb(*INK); c.set_line_width(30); c.set_line_cap(1); c.stroke()
+            c.move_to(-w * 0.62, hipY + 12); c.line_to(w * 0.62, hipY + 12); c.set_source_rgb(1, 1, 1); c.set_line_width(18); c.stroke()
+            c.move_to(px, bodyTop + 4); c.line_to(px, hipY - 60); c.set_source_rgb(*INK); c.set_line_width(26); c.stroke()
+            c.move_to(px, bodyTop + 4); c.line_to(px, hipY - 60); c.set_source_rgb(1, 1, 1); c.set_line_width(14); c.stroke()
+    else:
+        c.rectangle(px - w * 0.5, hipY - 52, w * 1.0, 34); stroke_fill(c, hx(st['top_d']), 5)
+    for s_ in ((-1, 1) if not st.get('belt') else ()):
         c.move_to(px + s_ * 12, bodyTop + 14); c.line_to(px + s_ * 14, bodyTop + 52)
         c.set_source_rgb(*INK); c.set_line_width(8); c.set_line_cap(1); c.stroke()
         c.move_to(px + s_ * 12, bodyTop + 14); c.line_to(px + s_ * 14, bodyTop + 52)
@@ -148,9 +157,43 @@ def draw(c, x, fy, sc, facing=0, walk=None, arms=((8, 10), (8, 10)), exp='idle',
     c.save(); c.translate(hcx, hcy); c.scale(1.0, 0.93); c.arc(0, 0, HEAD_R, 0, 6.3); c.restore(); stroke_fill(c, (1, 1, 1), 8)
     if facing:   # ear on the far side hidden; near ear
         c.arc(hcx - facing * HEAD_R * 0.86, hcy + 8, 16, 0, 6.3); stroke_fill(c, (1, 1, 1), 6)
-    hair(c, hcx, hcy, HEAD_R, facing, st)
+    if st.get('hat'): santa_hat(c, hcx, hcy, HEAD_R, facing, st)
+    elif st.get('cap'): cap(c, hcx, hcy, HEAD_R, facing, st)
+    else: hair(c, hcx, hcy, HEAD_R, facing, st)
+    if st.get('cheeks'):
+        for s_ in (-1, 1):
+            c.save(); c.translate(hcx + s_ * HEAD_R * 0.55 + facing * 20, hcy + HEAD_R * 0.3); c.scale(1, 0.6); c.arc(0, 0, HEAD_R * 0.17, 0, 6.3); c.restore(); c.set_source_rgba(1, 0.45, 0.45, 0.6); c.fill()
     face(c, hcx, hcy + 10, HEAD_R, look, exp, facing, blink, st)
+    if st.get('beard'): beard(c, hcx, hcy + 10, HEAD_R, facing, exp)
     c.restore(); c.restore(); c.restore()
+
+def santa_hat(c, hcx, hcy, R, facing, st):
+    off = facing * R * 0.15
+    c.new_path(); c.move_to(hcx - R * 0.98, hcy - R * 0.35)
+    c.curve_to(hcx - R * 0.9, hcy - R * 1.3, hcx + R * 0.3, hcy - R * 1.6, hcx + R * 1.25 + off, hcy - R * 1.05)
+    c.curve_to(hcx + R * 0.8, hcy - R * 1.0, hcx + R * 0.95, hcy - R * 0.7, hcx + R * 0.98, hcy - R * 0.35); c.close_path()
+    stroke_fill(c, hx('#D62F2F'), 7)
+    c.arc(hcx + R * 1.28 + off, hcy - R * 1.02, R * 0.2, 0, 6.3); stroke_fill(c, (1, 1, 1), 6)
+    c.save(); c.translate(hcx, hcy - R * 0.38); c.scale(1.0, 0.2); c.arc(0, 0, R * 1.04, 0, 6.3); c.restore(); stroke_fill(c, (1, 1, 1), 6)
+    c.save(); c.translate(hcx, hcy - R * 0.38); c.rectangle(-R * 1.02, -R * 0.18, R * 2.04, R * 0.3); c.restore(); stroke_fill(c, (1, 1, 1), 6)
+
+def cap(c, hcx, hcy, R, facing, st):
+    c.new_path(); c.move_to(hcx - R * 0.95, hcy - R * 0.3)
+    c.curve_to(hcx - R * 0.95, hcy - R * 1.2, hcx + R * 0.95, hcy - R * 1.2, hcx + R * 0.95, hcy - R * 0.3); c.close_path()
+    stroke_fill(c, hx(st.get('capcol', '#3B5B3B')), 7)
+    c.save(); c.translate(hcx + facing * R * 0.3, hcy - R * 0.3); c.scale(1.0, 0.22); c.arc(0, 0, R * 1.15, 0, 6.3); c.restore(); stroke_fill(c, hx(st.get('capcol2', '#2C462C')), 6)
+    c.arc(hcx, hcy - R * 0.75, R * 0.14, 0, 6.3); stroke_fill(c, hx('#F2C94C'), 5)
+
+def beard(c, hcx, hcy, R, facing, exp):
+    off = facing * R * 0.2; my = hcy + R * 0.42
+    c.new_path(); c.move_to(hcx - R * 0.95, hcy + R * 0.1)
+    c.curve_to(hcx - R * 1.02, hcy + R * 0.8, hcx - R * 0.4, hcy + R * 1.2, hcx + off, hcy + R * 1.18)
+    c.curve_to(hcx + R * 0.4, hcy + R * 1.2, hcx + R * 1.02, hcy + R * 0.8, hcx + R * 0.95, hcy + R * 0.1)
+    c.curve_to(hcx + R * 0.6, hcy + R * 0.5, hcx + off + R * 0.3, my + R * 0.18, hcx + off, my + R * 0.18)
+    c.curve_to(hcx + off - R * 0.3, my + R * 0.18, hcx - R * 0.6, hcy + R * 0.5, hcx - R * 0.95, hcy + R * 0.1)
+    c.close_path(); stroke_fill(c, (1, 1, 1), 7)
+    for s_ in (-1, 1):   # moustache
+        c.save(); c.translate(hcx + off + s_ * R * 0.2, my - R * 0.08); c.rotate(s_ * 0.25); c.scale(1.0, 0.5); c.arc(0, 0, R * 0.24, 0, 6.3); c.restore(); stroke_fill(c, (1, 1, 1), 6)
 
 def head_point(x, fy, sc, bob=0.0):
     return (x, fy + sc * (-LEG + bob - BODY_H - HEAD_R * 0.72))
