@@ -68,3 +68,17 @@ Every new scene must pass these BEFORE it is shown:
 - Contact beats need contact: the lick shows a tongue on his cheek, not just a dog nearby.
 - Adults Actor(scale=1.22). A late entrance needs to be seen: backlight the doorway they come through.
 - Camera moves through walls/floors go black: don't draw a cut-away slab when the camera is past it (cam.z > its z).
+
+## Round 3 second review -> fixes (owner: "this has to be the last fix")
+- FACES: bean brows were inverted - 'worried' and 'smug' read ANGRY. Brows now defined as (inner, outer, arch).
+  New expressions: 'scared' (raised brows, wide eyes, flat open mouth) and 'angry'. Use scared for fright, worried for
+  sneaking, angry for telling-off. Always render a face strip after touching face code.
+- CHECKS: face check uses the REAL head (head_at: sitting/lying/rotated) and real body boxes; new 'PILED ON' check
+  (two characters overlapping >30% on screen). Contact beats go in scene.allow_overlap, but FACE COVERED is never allowed.
+- Contact props: the bowl sits at the dog's nose and the dog shoves it.
+- Getting out of bed = lie -> sit bolt upright (duvet flies off) -> legs over the edge -> hop down. Never rotate a
+  standing body up from lying (looks like flying). Thrown-back duvet lies FLAT.
+- Floors/ceilings: don't draw a floor's top when the camera is below it (dark wedges). Lit rooms need a light ceiling.
+- Wall handrail at body height (0.5 m over the treads) and it must END before where the hero ends up.
+- No small loose props near the camera in dark rooms; rugs stay back and small.
+- Beats must not stack: landing burst, dog, "bump" text each get their own space and time.
