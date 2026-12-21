@@ -107,3 +107,15 @@ Every new scene must pass these BEFORE it is shown:
 - No big dark boxes near the camera at floor level (treadmill read as a black slab).
 - Earth window: huge circle below the frame, atmosphere rim glow, city lights on the night side, sunrise = orange band
   then the sun bursts over the limb + a soft white flash.
+
+## Round 5 review -> fixes (space v2)
+- Zero-g kit: st['zero_g']=True -> hair floats up in tufts; zg() adds a slow drift-spin round the body centre to any pose;
+  loose objects drift; Scene.roll(t) slowly rolls the whole picture (zoomed so no corners show; checks include the zoom).
+- A space station is a TUNNEL: octagonal cross-section, back half + front-lower panels drawn (no black void under it),
+  every panel packed with kit, hatch rings between modules, a porthole. No flat 'office floor' horizon.
+- Glide/somersault heights: with pivot='center' the body centre is 0.62 m above the 'feet' y - plan clearances with that.
+- Checks now cover EVERY important character's face (not just the hero) and every pair for pile-ups
+  (that's how 'Jake glides through the commander's head' slipped past before). Crowd extras: Actor.important=False.
+- Contact beats: hands on the pouch with both hands (squeeze), water grows out of the straw.
+- Earth must look ROUND: big circle with a visibly curved edge inside the window, layered atmosphere rim, clouds,
+  city lights at night; sunrise light goes on faces/window only - never a full-screen white-out.

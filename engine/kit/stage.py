@@ -495,7 +495,7 @@ def torch_beam(cam, hand_xy, target, spread=0.55, col=(1.0, 0.95, 0.75), k=1.0, 
 # ------------------------------------------------------------------ scene
 class Scene:
     def __init__(s, background, things, actors, cam, overlay=None, foreground=None, ambience=(), sfx_events=(), name='scene', darkness=0.0, lights=None):
-        s.darkness, s.lights = darkness, lights; s.must_see = []; s.allow_overlap = []; s.decals = None; s.weather = None
+        s.darkness, s.lights = darkness, lights; s.must_see = []; s.allow_overlap = []; s.decals = None; s.weather = None; s.roll = None
         s.background, s.things, s.actors, s.cam, s.overlay, s.foreground = background, things, actors, cam, overlay, foreground
         s.ambience, s.sfx_events, s.name = list(ambience), list(sfx_events), name
     def draw(s, t):
@@ -512,6 +512,11 @@ class Scene:
         dk = s.darkness(t) if callable(s.darkness) else s.darkness
         if dk > 0.01: light_pass(c, cam, t, dk, s.lights(c, cam, t, s) if s.lights else [])
         if s.overlay: s.overlay(c, cam, t, s)
+        r = s.roll(t) if s.roll else 0.0
+        if abs(r) > 1e-4:
+            out = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); oc = cairo.Context(out)
+            oc.translate(W / 2, H / 2); oc.rotate(r); k = 1.0 + abs(math.sin(r)) * 1.9; oc.scale(k, k); oc.translate(-W / 2, -H / 2)
+            oc.set_source_surface(surf, 0, 0); oc.paint(); return out, oc
         return surf, c
 
     # ---------------- automatic checks
@@ -538,27 +543,33 @@ class Scene:
                 if sb is None: problems.append((t, 'HERO BEHIND CAMERA', a.name, '')); continue
                 hgt = max(sb[3] - sb[1], (sb[2] - sb[0]) * (0.9 if a.pose_at(t).get('rot') else 0)) / H
                 if hgt < hero_min: problems.append((t, 'HERO TOO SMALL', a.name, '%.0f%%' % (hgt * 100)))
+                rr = s.roll(t) if s.roll else 0.0; kz = 1.0 + abs(math.sin(rr)) * 1.9
+                if kz > 1.0: sb = tuple(W / 2 + (v - W / 2) * kz if i % 2 == 0 else H / 2 + (v - H / 2) * kz for i, v in enumerate(sb))
                 if sb[0] < margin or sb[2] > W - margin or sb[3] > H - margin: problems.append((t, 'HERO CUT OFF', a.name, ''))
                 if sb[1] < top_safe: problems.append((t, 'HERO UNDER THE TOP LABEL', a.name, ''))
-                # face covered: anything drawn after the hero whose (real) box covers the (real) head
-                order = depth_order(s.things + s.actors, cam, t); i = order.index(a)
+            # faces + pile-ups for EVERY character (the hero and the cast)
+            order = depth_order(s.things + s.actors, cam, t)
+            for a in s.actors:
+                if not getattr(a, 'important', True): continue                 # crowd extras may pass behind each other
                 hd = a.head_at(cam, t)
-                if hd is None: continue
-                hx_, hy_ = hd
+                if hd is None or not (0 < hd[0] < W and 0 < hd[1] < H): continue
+                i = order.index(a); hx_, hy_ = hd
                 for it in order[i + 1:]:
-                    if getattr(it, 'see_through', False): continue
+                    if getattr(it, 'see_through', False) or it is a: continue
+                    if isinstance(it, Actor) and abs(it.pos(t)[1] - a.pos(t)[1]) > 1.2 and not a.hero: continue
                     bb = it.body_box(cam, t) if isinstance(it, Actor) else it.screen_box(cam, t)
                     if bb and bb[0] < hx_ < bb[2] and bb[1] < hy_ < bb[3]:
-                        if any(t0 <= t <= t1 and w is it for (t0, t1, w) in getattr(s, 'wipes', [])): continue   # a wall wiping past while he walks through a doorway
-                        problems.append((t, 'FACE COVERED', a.name, getattr(it, 'name', '?')))          # never allowed otherwise
-                # bodies piled on top of each other (two characters' beats must not overlap on screen)
+                        if any(t0 <= t <= t1 and w is it for (t0, t1, w) in getattr(s, 'wipes', [])): continue
+                        if not a.hero and any(t0 <= t <= t1 and (c_ is it or c_ is a) for (t0, t1, c_) in s.allow_overlap): continue   # contact beat (hero's face: never)
+                        problems.append((t, 'FACE COVERED', a.name, getattr(it, 'name', '?')))
                 ab = a.body_box(cam, t)
                 for b in s.actors:
-                    if b is a or not ab or abs(b.pos(t)[1] - a.pos(t)[1]) > 1.2: continue      # people far behind are background
+                    if b is a or not ab or b.name < a.name or abs(b.pos(t)[1] - a.pos(t)[1]) > 1.2 or not getattr(b, 'important', True): continue
                     bb = b.body_box(cam, t)
                     if not bb: continue
                     ix = max(0, min(ab[2], bb[2]) - max(ab[0], bb[0])); iy = max(0, min(ab[3], bb[3]) - max(ab[1], bb[1]))
-                    if ix * iy > 0.3 * (ab[2] - ab[0]) * (ab[3] - ab[1]) and not any(t0 <= t <= t1 and c_ is b for (t0, t1, c_) in s.allow_overlap):
+                    small = min((ab[2] - ab[0]) * (ab[3] - ab[1]), (bb[2] - bb[0]) * (bb[3] - bb[1]))
+                    if ix * iy > 0.3 * small and not any(t0 <= t <= t1 and (c_ is b or c_ is a) for (t0, t1, c_) in s.allow_overlap):
                         problems.append((t, 'PILED ON (overlap >30%)', a.name, b.name))
         for (t0, t1, a) in s.must_see:
             for k in range(int(t0 / step), int(t1 / step) + 1):

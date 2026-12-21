@@ -191,7 +191,7 @@ for i, (lane, x0, sp, d) in enumerate(((6.68, -13, 1.0, 1), (6.98, 12, 0.9, -1),
     x1 = x0 + d * sp * (DUR + 2)
     a = Actor('walker%d' % i, NPC(*cols[i], scale=1.0), [(-1, x0, lane), (DUR + 1, x1, lane)], poses='walk', speed=6.5, step='snow', gain=0.25, scale=1.15 if i % 2 else 1.08)
     a.props = [(-1, 99, 'head', head_hat(["#F2C94C", "#3E9B5A", "#E24A3B", "#F4F1EA", "#3F7CC4", "#E57AA8"][i]))] if i % 2 == 0 else []
-    CROWD.append(a)
+    a.important = False; CROWD.append(a)
 WALKER = NPC('#1F3A6B', '#5A2E1A')
 WR = [(0, 3.5, 6.3), (8.2, -5.7, 6.3), (DUR + 1, -5.7, 6.3)]
 WALKERA = Actor('dog walker', WALKER, WR, poses=lambda t, m, f: (dict(pose('walk', t, True, 6, -1), arms=((25, 35), (60, 30)), exp='happy') if m else

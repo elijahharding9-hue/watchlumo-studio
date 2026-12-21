@@ -110,6 +110,14 @@ def hair(c, hcx, hcy, R, facing, st):
     c.curve_to(hcx + R * 0.7, hcy - R * 0.42, hcx + off + R * 0.3, hcy - R * 0.5, hcx + off + R * 0.05, hcy - R * 0.32)   # fringe swoop
     c.curve_to(hcx + off - R * 0.2, hcy - R * 0.62, hcx - R * 0.7, hcy - R * 0.5, hcx - R * 0.98, hcy - R * 0.05)
     c.close_path(); stroke_fill(c, hx(st['hair']), 7)
+    if st.get('zero_g'):                             # zero gravity: hair floats up in tufts
+        ph = st.get('zg_t', 0.0)
+        for i, a0 in enumerate((-0.75, -0.4, -0.05, 0.3, 0.65)):
+            bx, by = hcx + math.sin(a0) * R * 0.92, hcy - math.cos(a0) * R * 0.92; sway = 0.18 * math.sin(ph * 2.2 + i)
+            tx, ty = bx + math.sin(a0 * 1.4 + sway) * R * 0.55, by - math.cos(a0 * 1.4 + sway) * R * 0.55
+            c.move_to(bx - R * 0.14, by + R * 0.05); c.curve_to(bx - R * 0.1, by - R * 0.2, tx - R * 0.05, ty + R * 0.12, tx, ty)
+            c.curve_to(tx + R * 0.05, ty + R * 0.12, bx + R * 0.1, by - R * 0.2, bx + R * 0.14, by + R * 0.05); c.close_path(); stroke_fill(c, hx(st['hair']), 6)
+        return
     c.move_to(hcx + R * 0.1, hcy - R * 1.02); c.curve_to(hcx + R * 0.2, hcy - R * 1.3, hcx + R * 0.45, hcy - R * 1.25, hcx + R * 0.5, hcy - R * 1.12)
     c.curve_to(hcx + R * 0.4, hcy - R * 1.05, hcx + R * 0.3, hcy - R * 1.0, hcx + R * 0.1, hcy - R * 1.02); stroke_fill(c, hx(st['hair']), 6)   # tuft
 
