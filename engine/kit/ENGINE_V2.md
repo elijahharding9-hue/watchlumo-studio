@@ -82,3 +82,6 @@ Every new scene must pass these BEFORE it is shown:
 - Wall handrail at body height (0.5 m over the treads) and it must END before where the hero ends up.
 - No small loose props near the camera in dark rooms; rugs stay back and small.
 - Beats must not stack: landing burst, dog, "bump" text each get their own space and time.
+- Leaving a room = a REAL door he opens: wall with a door leaf (hinge at the back so it swings away from his path),
+  hand IK on the handle while he pulls, then it swings open on its own. Walking through the side wall is a deliberate
+  'wipe' (scene.wipes) - the only time a wall may pass over the hero.

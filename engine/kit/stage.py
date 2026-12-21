@@ -448,7 +448,8 @@ class Scene:
                     if getattr(it, 'see_through', False): continue
                     bb = it.body_box(cam, t) if isinstance(it, Actor) else it.screen_box(cam, t)
                     if bb and bb[0] < hx_ < bb[2] and bb[1] < hy_ < bb[3]:
-                        problems.append((t, 'FACE COVERED', a.name, getattr(it, 'name', '?')))          # never allowed
+                        if any(t0 <= t <= t1 and w is it for (t0, t1, w) in getattr(s, 'wipes', [])): continue   # a wall wiping past while he walks through a doorway
+                        problems.append((t, 'FACE COVERED', a.name, getattr(it, 'name', '?')))          # never allowed otherwise
                 # bodies piled on top of each other (two characters' beats must not overlap on screen)
                 ab = a.body_box(cam, t)
                 for b in s.actors:
