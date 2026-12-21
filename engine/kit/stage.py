@@ -72,7 +72,7 @@ class Thing:
     """A solid (or not) object with a floor footprint (x0,z0)-(x1,z1) and height y0..y1. draw(c, cam, t)."""
     def __init__(s, name, x0, z0, x1, z1, draw, y0=0.0, y1=1.0, solid=True):
         s.name, s.x0, s.z0, s.x1, s.z1, s.y0, s.y1, s.draw_fn, s.solid = name, x0, z0, x1, z1, y0, y1, draw, solid
-    move = None; owner = None
+    move = None; owner = None; floor = False
     def aabb(s, t):
         if s.move: dx, dz = s.move(t); return s.x0 + dx, s.z0 + dz, s.x1 + dx, s.z1 + dz
         return s.x0, s.z0, s.x1, s.z1
@@ -139,7 +139,10 @@ class Actor:
     def __init__(s, name, st, route, poses='walk', hero=False, speed=7.0, y=0.0, props=(), r=0.2, exp=None, look=None, step='floor', gain=0.4, scale=1.0):
         s.scale = scale
         s.name, s.st, s.route, s.poses, s.hero, s.speed, s.y, s.props, s.r, s.exp, s.look, s.step, s.gain = name, st, route, poses, hero, speed, y, list(props), r, exp, look, step, gain
-        s.solid = True; s.light_from = None
+        s.solid = True; s.light_from = None; s.ground = None; s.drawer = None; s.yoff = None
+    def yat(s, t):
+        x, z, _, _ = s.pos(t); g = s.ground(x, z, t) if s.ground else 0.0
+        return g + (s.yoff(t) if s.yoff else s.y)
     def pos(s, t):
         R = s.route
         if t <= R[0][0]: return R[0][1], R[0][2], 0.0, False
@@ -169,9 +172,12 @@ class Actor:
     def draw(s, c, cam, t):
         x, z, _, _ = s.pos(t)
         if z - cam.z < 0.35: return
-        feet = cam.P((x, s.y, z)); sc = cam.f / max(0.3, z - cam.z) * HUMAN_H / B.HEIGHT * s.scale
-        g = cam.P((x, 0, z)); c.save(); c.translate(g[0], g[1] + 4); c.scale(sc * 130, sc * 20); c.arc(0, 0, 1, 0, 6.3); c.restore(); c.set_source_rgba(0, 0, 0.05, 0.25); c.fill()
-        p = s.pose_at(t); reach = p.pop('reach', None); rw = p.pop('reach_w', 1.0)
+        y = s.yat(t); gy = s.ground(x, z, t) if s.ground else 0.0
+        feet = cam.P((x, y, z)); sc = cam.f / max(0.3, z - cam.z) * HUMAN_H / B.HEIGHT * s.scale
+        g = cam.P((x, gy, z)); c.save(); c.translate(g[0], g[1] + 4); c.scale(sc * 130, sc * 20); c.arc(0, 0, 1, 0, 6.3); c.restore(); c.set_source_rgba(0, 0, 0.05, 0.25); c.fill()
+        p = s.pose_at(t); reach = p.pop('reach', None); rw = p.pop('reach_w', 1.0); rot = p.pop('rot', 0.0)
+        if s.drawer:                                                # custom character (dog, cat...)
+            s.drawer(c, feet, sc, t, p); s._head = (feet[0], feet[1] - 330 * sc * 0.55); s._sc = sc; s._feet = feet; s._hands = [None, None]; return
         if s.light_from and s.light_from(t):                       # long shadow away from a torch / lamp
             lx, lz = s.light_from(t); dx, dz = x - lx, z - lz; L = math.hypot(dx, dz)
             if 0.2 < L < 4.5:
@@ -186,20 +192,26 @@ class Actor:
                 if rw < 0.999 and nat[i]: q = (lerp(nat[i][0], q[0], ease(rw)), lerp(nat[i][1], q[1], ease(rw)))
                 arms[i] = ('ik', q[0], q[1])
             p['arms'] = tuple(arms)
-        B.draw(c, feet[0], feet[1], sc, st=s.st, **p)
-        s._hands = list(B.HAND); s._head = B.head_point(feet[0], feet[1], sc, p.get('bob', 0.0)); s._sc = sc; s._feet = feet
+        if rot:
+            c.save(); c.translate(*feet); c.rotate(rot); B.draw(c, 0, 0, sc, st=s.st, **p); hp = c.user_to_device(*B.head_point(0, 0, sc, p.get('bob', 0.0))); c.restore()
+        else:
+            B.draw(c, feet[0], feet[1], sc, st=s.st, **p); hp = B.head_point(feet[0], feet[1], sc, p.get('bob', 0.0))
+        s._hands = list(B.HAND); s._head = hp; s._sc = sc; s._feet = feet
         for (t0, t1, hi, fn) in s.props:
             if t0 <= t < t1 and s._hands[hi]: fn(c, s._hands[hi][0], s._hands[hi][1], sc)
     def screen_box(s, cam, t):
         x, z, _, _ = s.pos(t)
         if z - cam.z < 0.35: return None
-        sc = cam.f / (z - cam.z); f = cam.P((x, s.y, z)); h = HUMAN_H * sc * s.scale; w = 0.55 * sc * s.scale
+        sc = cam.f / (z - cam.z); f = cam.P((x, s.yat(t), z)); h = HUMAN_H * sc * s.scale * (0.62 if s.drawer else 1.0); w = 0.55 * sc * s.scale
         return f[0] - w / 2, f[1] - h, f[0] + w / 2, f[1]
 
 # ------------------------------------------------------------------ depth sort
 def in_front(a, b, cam, t):
     """True if a must be drawn after b (a is nearer the camera)."""
     ax0, az0, ax1, az1 = a.aabb(t); bx0, bz0, bx1, bz1 = b.aabb(t)
+    ov = ax0 < bx1 and bx0 < ax1 and az0 < bz1 and bz0 < az1
+    if ov and getattr(b, 'floor', False) and isinstance(a, Actor): return True
+    if ov and getattr(a, 'floor', False) and isinstance(b, Actor): return False
     if az1 <= bz0 + 1e-6: return True
     if bz1 <= az0 + 1e-6: return False
     if ax1 <= bx0 + 1e-6: return cam.x < bx0      # a left of b: a is nearer if camera is left of b's edge
@@ -285,7 +297,8 @@ class FollowCam:
         for (tc, d) in s.cues:
             if t >= tc: fr, sx, eye, at = d.get('frac', fr), d.get('sx', sx), d.get('eye', eye), d.get('at')
         x, z, _, _ = s.hero.pos(t)
-        if at: x, z = at
+        gy = s.hero.ground(x, z, t) if (s.hero.ground and not at) else 0.0
+        if at: x, z = at[0], at[1]; gy = at[2] if len(at) > 2 else 0.0
         d = s.f * HUMAN_H / (fr * H)                              # distance that gives that screen height
         cx = x - (sx - 0.5) * W * d / s.f
         withs = [d_ for (tc, d_) in s.cues if t >= tc][-1:] if s.cues else []
@@ -295,8 +308,8 @@ class FollowCam:
             span = max(xs) - min(xs) + 1.0; zmin = min(zs)
             dz = max(d, span * s.f / W * 1.05)
             cx = (max(xs) + min(xs)) / 2; d = dz + (z - zmin); z = zmin + 0 * z
-            return np.array([cx, eye, zmin - dz])
-        cy = eye
+            return np.array([cx, eye + gy, zmin - dz])
+        cy = eye + gy
         return np.array([cx, cy, z - d])
     def looking_away(s, t):
         """True while a cue deliberately points the camera somewhere else ('at'), plus the time it takes to come back"""
@@ -378,7 +391,8 @@ class Scene:
             else: it.draw(c, cam, t)
         if s.foreground: s.foreground(c, cam, t)
         s._order = order; s._cam = cam
-        if s.darkness > 0: light_pass(c, cam, t, s.darkness, s.lights(c, cam, t, s) if s.lights else [])
+        dk = s.darkness(t) if callable(s.darkness) else s.darkness
+        if dk > 0.01: light_pass(c, cam, t, dk, s.lights(c, cam, t, s) if s.lights else [])
         if s.overlay: s.overlay(c, cam, t, s)
         return surf, c
 
@@ -390,7 +404,7 @@ class Scene:
             for a in s.actors:
                 ax = a.aabb(t)
                 for th in s.things:
-                    if not th.solid or th.owner is a: continue
+                    if not th.solid or th.owner is a or th.floor: continue
                     bx = th.aabb(t)
                     if ax[0] < bx[2] and bx[0] < ax[2] and ax[1] < bx[3] and bx[1] < ax[3]:
                         problems.append((t, 'WALKS THROUGH', a.name, th.name))
@@ -437,7 +451,7 @@ class Scene:
     def sound_events(s, dur):
         ev = list(s.sfx_events)
         for a in s.actors:
-            if a.y > 0.05: continue
+            if a.y > 0.05 or a.drawer: continue
             prev = None
             for k in range(int(dur * FPS)):
                 t = k / FPS; _, _, _, moving = a.pos(t)
@@ -446,7 +460,7 @@ class Scene:
                 ph = math.floor(w / math.pi)
                 if prev is not None and ph != prev:
                     tt = k / FPS
-                    ev.append((tt, a.step, a.gain * (1.0 if a.hero else 0.45)))
+                    ev.append((tt, a.step(tt) if callable(a.step) else a.step, a.gain * (1.0 if a.hero else 0.45)))
                 prev = ph
         return sorted(ev, key=lambda e: e[0])
 
@@ -466,6 +480,10 @@ _fi = [0]
 def step_sound(kind):
     _fi[0] += 1
     if kind == 'snow': return snd("footstep dirt %d" % (3 + _fi[0] % 2), 0, 0.4)
+    if kind == 'creak':
+        import santavid as SV
+        st = step_sound('floor'); cr = SV.stair_creak().astype(np.float32)[:int(0.5 * SR)]; n = max(len(st), len(cr))
+        out = np.zeros(n, np.float32); out[:len(st)] += st; out[:len(cr)] += cr * 0.8; return out
     if kind == 'heavy':                                   # bigger person: same foley pitched down + a touch longer
         x = snd("walking foley", FOOT[_fi[0] % len(FOOT)] - 0.05, 0.32); n = int(len(x) / 0.78)
         return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
@@ -478,7 +496,7 @@ def mix(scene, dur, path):
     for (name, a, g) in scene.ambience: put(0, snd(name, a, dur), g)
     for ev in scene.sound_events(dur):
         t, what, g = ev[:3]
-        if what in ('floor', 'snow', 'heavy'): put(t - 0.04, step_sound(what), g)
+        if what in ('floor', 'snow', 'heavy', 'creak'): put(t - 0.04, step_sound(what), g)
         elif callable(what): put(t, what(), g)
         else: put(t, snd(what) if isinstance(what, str) else snd(*what), g)
     buf = buf[:int(dur * SR)]; buf /= max(1.0, np.abs(buf).max() / 0.89)
