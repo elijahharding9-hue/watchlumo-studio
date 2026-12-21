@@ -1,0 +1,3 @@
+- WISE 0855-0714: coldest known brown dwarf, ~276 K (3 C); ~2.2 pc; announced NASA April 2014: https://en.wikipedia.org/wiki/WISE_0855%E2%88%920714
+- JWST NIRSpec best fit Teff 285 K: Luhman et al. 2024, AJ 167, 5 https://eprints.whiterose.ac.uk/id/eprint/206433
+- Fourth closest system; very faint at visible wavelengths, brightest in infrared: https://www.universetoday.com/165878/brrr-jwst-looks-at-the-coldest-brown-dwarf/
