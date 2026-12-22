@@ -7,7 +7,9 @@ Reports, as time ranges:
   CAPTION   the caption box covers a face or a party hat
   LABEL     a label / pill / pop text covers a face
   EDGE      a face is partly cut off by the frame edge (camera not whipping)
-  FACELESS  more than 5 s with no face on screen (people swipe; cut to a reaction)
+  FACELESS  (info only) more than 5 s with no face; fine for graphic stretches the owner likes, but keep them moving
+  SAFE      a label sits where the YouTube/TikTok buttons and title cover it (right column, bottom 22%)
+  SMALL     label text too small to read on a phone
   POSE      a character holds the same pose + expression for more than 3.5 s
   LOOP      the last frame does not match frame 1
   HOLD      picture nearly frozen for 2 s or more (with --mp4)
@@ -114,6 +116,13 @@ def check_frame(i):
             elif f["hat"] and inter(cap, f["hat"]) / area(f["hat"]) > .2: out.append(("CAPTION", "caption box over a %s's hair / head top" % f["kind"]))
         for nm, lb in REC["labels"]:
             if vis > .3 and inter(lb, fb) / area(fb) > .10: out.append(("LABEL", "%s over a %s face" % (nm, f["kind"])))
+    if not wh:
+        for nm, lb in REC["labels"]:
+            if nm == "draw_bubs": continue
+            cx_, cy_ = (lb[0] + lb[2]) / 2, (lb[1] + lb[3]) / 2; hh = lb[3] - lb[1]
+            if inter(lb, (0, 0, W, H)) / area(lb) < .5: continue
+            if cy_ > 1500 or (lb[2] > 960 and 820 < cy_ < 1750): out.append(("SAFE", "%s at y=%d x=%d sits under the app's buttons/title (keep labels x<930, y<1480)" % (nm, cy_, cx_)))
+            if hh < 46: out.append(("SMALL", "%s text only %d px tall (min ~46)" % (nm, hh)))
     cap = REC["caption"]
     if cap and not ui and not wh:
         for hb in REC["hats"]:
@@ -166,6 +175,8 @@ if __name__ == "__main__":
         r = subprocess.run([sys.executable, hc, MP4, "6"], capture_output=True, text=True).stdout if hc else ""
         for ln in r.splitlines():
             if "-" in ln and "s" in ln and ln.strip()[:1].isdigit(): lines.append("HOLD     %s  picture nearly frozen" % ln.strip())
+    info = [l for l in lines if l.startswith("FACELESS")]; lines = [l for l in lines if not l.startswith("FACELESS")]
     print("AUTOCHECK %s: %d issue line(s)" % (MOD, len(lines)))
     for l in lines: print("  " + l)
+    for l in info: print("  (info) " + l)
     sys.exit(1 if lines else 0)
