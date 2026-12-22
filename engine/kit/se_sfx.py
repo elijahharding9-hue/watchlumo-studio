@@ -7,7 +7,7 @@ def ev(t, name, g, a=0.0, d=None): E.append((t, (name, a, d), g))
 # billboard street
 ev(0.0, "ambience - car sedan idling", .08, 0, 2.95); ev(0.15, "el laugh", .14); ev(0.5, "mouse click 1", .12); ev(1.1, "mouse click 1", .1); ev(1.5, "woosh 12", .12); ev(1.55, "clicky button 1", .12); ev(1.7, "el snicker", .12); ev(2.1, "mouse click 1", .1)
 # 7 a.m.
-ev(2.95, "woosh 21", .2); ev(3.0, "sheets rustling", .14); ev(3.57, "old phone ring 1", .24, 0, 1.1); ev(4.6, "body get up 1", .2); ev(4.75, "phone ring", .14, 0, .45)
+ev(1.6, "woosh 11", .14); ev(3.28, "woosh 21", .2); ev(3.35, "sheets rustling", .14); ev(3.57, "old phone ring 1", .24, 0, 1.1); ev(4.6, "body get up 1", .2); ev(4.75, "phone ring", .14, 0, .45)
 ev(5.3, "woosh 13", .14); ev(5.35, "beep 3", .2); ev(5.75, "plastic panel open 1", .2)
 for i in range(8): ev(6.35 + i * .08, "clicky button 2", .08)
 for i in range(4): ev(7.15 + i * .25, "switch press 1", .07)
@@ -45,7 +45,7 @@ ev(39.2, "ding 2", .08); ev(40.44, "punch soft thud 2", .3); ev(40.46, "ding 2",
 for i in range(10): ev(41.7 + i * .13, "clicky button 2", .05)
 ev(43.0, "clicky button 1", .22); ev(43.15, "air duster 1", .2, 0, .6)
 # 6:59 -> 7:00 -> billboard
-ev(44.35, "woosh 21", .16); ev(44.45, "sheets rustling", .1); ev(45.75, "woosh 22", .14); ev(46.4, "old phone ring 1", .22, 0, .45); ev(46.5, "woosh 23", .2)
+ev(44.35, "woosh 21", .16); ev(44.45, "sheets rustling", .1); ev(45.75, "woosh 22", .14); ev(46.42, "old phone ring 1", .22, 0, .4); ev(46.8, "woosh 23", .2)
 
 if __name__ == "__main__":
     hyb.mix_sfx(E, 47.45, "/tmp/se_fx.wav"); print("fx ok", len(E))
