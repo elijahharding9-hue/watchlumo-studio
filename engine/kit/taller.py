@@ -35,7 +35,7 @@ PJ = ME
 SHORT = 1 - 55 / 694                                                  # cartoon "shrunk" scale
 CBOY, CK1, CK2, BAGX = 2450, 2150, 2750, 3060
 ASTX = 4400; ASTRO = guy(9, moutfit="tee", beard=None, top=H_("#2f5aa8"), pants=H_("#2f5aa8"), shoe=H_("#2a2d3a"))
-TW1, TW2 = 5970, 6220; TWIN_A = ASTRO; TWIN_B = guy(9, moutfit="tee", beard=None, top=H_("#e2734a"), pants=H_("#2a2d3a"))
+TW1, TW2 = 5950, 6260; TWIN_A = ASTRO; TWIN_B = guy(9, moutfit="tee", beard=None, top=H_("#e2734a"), pants=H_("#2a2d3a"))
 KCHART = 7820; KBOY, KMUM = KCHART, KCHART - 350; MUMK = dict(MUMK, top=H_("#7b5cff"))
 
 def boy_top(sc, fy=FY + 20): return fy - 694 * sc          # head top of the kid at scale sc (calibrated)
@@ -136,7 +136,9 @@ def space(c, t):
     c.save(); c.arc(wx, wy, 140, 0, 6.3); c.clip(); c.set_source_rgb(.03, .04, .1); c.paint()
     for i in range(14): c.set_source_rgba(1, 1, 1, .9); c.new_path(); c.arc(wx - 120 + (i * 67) % 240, wy - 120 + (i * 41) % 160, 3 + i % 3, 0, 6.3); c.fill()
     A.ell(wx + 60, wy + 170, 230, 230, H_("#2a6fd6")); A.ell(wx + 20, wy + 120, 80, 50, H_("#35a36a")); c.restore()
-    if t < 38.7: A.shape(lambda q: rrect(q, x0 + 470, 690, x0 + 750, 780, 16), H_("#1d1b33")); text(c, "GRAVITY: 0", x0 + 610, 750, 40, H_("#35e08a")); c.new_path()
+    if 37.1 < t < 38.7:
+        g = back(min(1.0, (t - 37.1) / .25), 1.6); c.save(); c.translate(x0 + 610, 735); c.scale(g, g); c.translate(-x0 - 610, -735)
+        A.shape(lambda q: rrect(q, x0 + 470, 690, x0 + 750, 780, 16), H_("#1d1b33")); text(c, "GRAVITY: 0", x0 + 610, 750, 40, H_("#35e08a")); c.new_path(); c.restore()
     for i in range(4):                                                            # floating stuff
         u = t * .3 + i; bx_, by_ = ((x0 + 330, 1560), (x0 + 1300, 1010), (x0 + 1650, 1150), (x0 + 1290, 1560))[i]; fx, fy_ = bx_ + 30 * math.sin(u), by_ + 60 * math.sin(u * 1.3 + i)
         c.save(); c.translate(fx, fy_); c.rotate(u); A.shape(lambda q: rrect(q, -30, -18, 30, 18, 8), H_(("#ffd23f", "#e23b3b", "#7b5cff", "#2bb5a5")[i])); c.restore()
@@ -197,11 +199,13 @@ def lying(c, t, exp, ox=0):
     A.poly([(nb - 110, FY - 300 - b), (nb + 370, FY - 270), (nb + 378, FY - 48), (nb - 118, FY - 48)], H_("#3fa7ff"), smooth=False)
     A.poly([(nb - 110, FY - 300 - b), (nb - 40, FY - 298 - b), (nb - 46, FY - 48), (nb - 118, FY - 48)], (1, 1, 1), smooth=False)
 def ghost(c, t, x):
-    c.push_group(); A_(c, "kid", ME, x - 170, FY + 20, 1.0, t, "happy", P0, 1); c.pop_group_to_source(); c.paint_with_alpha(.42)
-def chart_boy(c, t, ox, sc, exp, pose, marks=True, gap=0.0, plus=0.0, jy=0.0, st=PJ, bx=0.0, **kw):
-    fy = FY + 20; x = CHARTX + ox
+    c.push_group(); A_(c, "kid", ME, x - 135, FY + 20, 1.0, t, "happy", P0, 1); c.pop_group_to_source(); c.paint_with_alpha(.42)
+def chart_boy(c, t, ox, sc, exp, pose, marks=True, gap=0.0, plus=0.0, jy=0.0, st=PJ, bx=0.0, f1=False, **kw):
+    fy = FY + 20; x = CHARTX + ox; lab = not (3.95 < t < 6.05)                    # the crash zoom would show cut-off labels
     if marks:
-        mark(c, x, boy_top(1.0), "7AM", 1.0 if t < 1 or ox else cl((t - .2) / .3)); mark(c, x, boy_top(SHORT), "NOW", 1.0 if t < 1 or ox else cl((t - .5) / .3), "#e23b3b")
+        mark(c, x, boy_top(1.0), "7AM" if lab else "", 1.0 if t < 1 or ox else cl((t - .2) / .3))
+        if f1: mark(c, x, boy_top(SHORT), "", 1.0, "#e23b3b", 70)                # frame 1: NOW line only under the real kid
+        else: mark(c, x, boy_top(SHORT), "NOW" if lab else "", 1.0 if t < 1 or ox else cl((t - .5) / .3), "#e23b3b")
     A_(c, "kid", st, x + bx, fy + jy, sc, t, exp, pose, 1, **kw)
     if gap > 0: bracket(c, x + 200, boy_top(1.0), boy_top(SHORT), gap); BUBS.append(("q", x + 200, boy_top(1.0), 0, 0, "2 cm", min(1.0, gap), 58, "#ff5a5a", ""))
     if plus > 0: BUBS.append(("q", x + 200, boy_top(1.0), 0, 0, "+2 cm", min(1.0, plus), 58, "#4be08f", ""))
@@ -209,8 +213,7 @@ def bed_people(c, t, ox):
     x = CHARTX + ox
     if t < 6.0 or t > 51.2:                                                       # frame 1 / loop end: shrunk at the chart
         if t < 1.3 or t > 51.2:
-            ghost(c, t, CHARTX + ox); sk = SHORT + .035 * (1 - ease(cl(t / 1.2))) if t < 1.3 else SHORT + .035
-            chart_boy(c, t, ox, sk, "shocked", P0, shake=1.6, gap=1.0, bx=60)
+            ghost(c, t, CHARTX + ox); chart_boy(c, t, ox, SHORT, "shocked", P0, shake=1.6, gap=1.0, bx=60, f1=True)
         else: chart_boy(c, t, ox, SHORT, "unsure", HEADPAT, gap=(t - 4.0) / .3 if t > 4.0 else 0, bx=60 * (1 - ease(cl((t - 1.3) / .4))))
         return
     if 13.08 <= t < 16.72:                                                        # morning: alarm, out of bed, gravity
@@ -249,12 +252,16 @@ def class_people(c, t, fy):
         return
     A_(c, "kid", KIDS[2], CBOY, sfy, 1.0, t, "idle", dict(P0, legs="sit"), 43); desk(c, CBOY)
     if t < 20.76:                                                                 # hauls the giant bag off the hook
-        STRAP = dict(L=(-8, 15, False), R=(-8, 15, False)); u = ease(cl((t - 19.3) / .35)); f2 = fy + 18 * u + JY(t, 19.3, -30, .35)
+        STRAP = dict(L=(-40, 100, False), R=(-40, 100, False)); u = ease(cl((t - 19.3) / .35)); f2 = fy + 18 * u + JY(t, 19.3, -30, .35)
         A = Art(c, 8, OLC); bt = f2 - 560 - 200 * u                           # giant backpack swings up onto his back
-        A.shape(lambda q: rrect(q, BAGX - 200, bt, BAGX + 200, bt + 520, 60), H_("#7b5cff")); A.shape(lambda q: rrect(q, BAGX - 230, bt + 120, BAGX - 170, bt + 330, 24), H_("#6a4ee0")); A.shape(lambda q: rrect(q, BAGX + 170, bt + 120, BAGX + 230, bt + 330, 24), H_("#6a4ee0"))
-        c.save(); squash(c, BAGX, f2, 1 - .04 * u); A_(c, "kid", ME, BAGX, f2, 1.0, t, "scared", STRAP, 1, shake=2.2, lean=int(5 * math.sin(t * 6)) * u)
-        hh = hand("kid", ME, STRAP, f2, 1.0, BAGX)
-        for sx in (-1, 1): A.limb([(BAGX + sx * 82, f2 - 405), (BAGX + sx * 96, f2 - 262)], 22, H_("#4b36b0"))
+        sway = 14 * math.sin((t - 19.3) * 7) * u; bx_ = BAGX + sway; f2 += 10 * abs(math.sin((t - 19.3) * 7)) * u; tilt = .05 * math.sin((t - 19.3) * 7) * u
+        c.save(); c.translate(bx_, f2); c.rotate(tilt); c.translate(-bx_, -f2)
+        A.limb([(bx_ - 70, bt + 4), (bx_, bt - 50), (bx_ + 70, bt + 4)], 18, H_("#4b36b0"))
+        A.shape(lambda q: rrect(q, bx_ - 200, bt, bx_ + 200, bt + 520, 60), H_("#7b5cff")); A.shape(lambda q: rrect(q, bx_ - 150, bt + 40, bx_ + 150, bt + 150, 30), H_("#6a4ee0"))
+        c.restore(); c.save(); squash(c, bx_, f2, 1 - .05 * u); A_(c, "kid", ME, bx_, f2, 1.0, t, "scared", STRAP, 1, shake=2.2)
+        hh = hand("kid", ME, STRAP, f2, 1.0, bx_)
+        for sx in (-1, 1): h_ = hh["L" if sx < 0 else "R"]; A.limb([(bx_ + sx * 82, f2 - 405), (h_[0], h_[1] - 8), (bx_ + sx * 96, f2 - 262)], 22, H_("#4b36b0"))
+        for s_ in ("L", "R"): A.ell(hh[s_][0], hh[s_][1], 24, 26, ME["skin"])
         c.restore()
         SP(BAGX, fy - 830, 0, "HEAVY!", min(1.0, (t - 19.5) / .3), 60, "#e23b3b")
         return
@@ -269,7 +276,7 @@ def class_people(c, t, fy):
 def float_astro(c, t, x, fy, sc, exp, pose, rot):
     cy = fy - 420 * sc; c.save(); c.translate(x, cy); c.rotate(rot); c.translate(-x, -cy); A_(c, "man", ASTRO, x, fy, sc, t, exp, pose, 9); c.restore()
 def space_people(c, t, fy):
-    lift = ease(cl((t - 36.85) / 1.1)); ffy = FY + 20 - 420 * lift + 22 * math.sin((t - 36.85) * 2.2) * lift
+    lift = ease(cl((t - 36.62) / .95)); ffy = FY + 20 - 420 * lift + 22 * math.sin((t - 36.85) * 2.2) * lift
     if t < 38.64:
         arm = 40 * lift; float_astro(c, t, ASTX, ffy, 1.0, "shocked" if 36.8 < t < 37.6 else "happy", dict(L=(arm, 60 * lift, False), R=(arm, 60 * lift, False)), .2 * math.sin((t - 36.85) * 1.1) * lift)
         if lift > .05: floaters(c, t, ASTX, ffy - 450)
@@ -290,7 +297,8 @@ def home_people(c, t, fy):
     if not t > 43.9: return
     if t < 45.6:
         jy = JY(t, 44.1, 70, .45)
-        A_(c, "man", TWIN_A, TW1, fy + jy, 1.06, t, "happy", dict(L=(150, 30, False), R=(15, 30, False)), 5); A_(c, "man", TWIN_B, TW2, fy, 1.0, t, "happy", dict(L=(15, 30, False), R=(150, 30, False)), 6, hop=int(10 * abs(math.sin(t * 8))))
+        A_(c, "man", TWIN_B, TW2, fy, 1.0, t, "happy", dict(L=(-5, 5, False), R=(10, 15, False)), 6, hop=int(10 * abs(math.sin(t * 8))))
+        A_(c, "man", TWIN_A, TW1, fy + jy, 1.06, t, "happy", dict(L=(70, 160 + 18 * math.sin(t * 12), False), R=(10, 15, False)), 5)
         SP(TW1 - 60, fy - 960, 0, "I'M BACK!", min(1.0, (t - 44.3) / .4), 56, "#ffd23f"); return
     tip = 16 * ease(cl((t - 46.3) / .25)) * (1 - ease(cl((t - 47.55) / .2))) + (3 * math.sin(t * 40) if 46.55 < t < 47.5 else 0)
     A_(c, "man", TWIN_A, TW1, fy, 1.06, t, "smug", dict(L=(15, 30, False), R=(15, 30, False)), 5, lean=-4 * ease(cl((t - 45.8) / .4)))
