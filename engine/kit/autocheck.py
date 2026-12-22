@@ -162,7 +162,8 @@ if __name__ == "__main__":
     if d > 8: hits.append((END, "LOOP", "last frame differs from frame 1 (mean diff %.1f)" % d))
     lines = ranges([h for h in hits if h[1] not in ("FACELESS", "POSE", "LOOP")], STEP) + ["%-8s %s" % (h[1], h[2]) for h in sorted(hits) if h[1] in ("FACELESS", "POSE", "LOOP")]
     if MP4:
-        r = subprocess.run([sys.executable, "/home/claude/tools/holdcheck.py", MP4, "6"], capture_output=True, text=True).stdout
+        hc = next((q for q in ("/home/claude/tools/holdcheck.py", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "holdcheck.py")) if os.path.exists(q)), None)
+        r = subprocess.run([sys.executable, hc, MP4, "6"], capture_output=True, text=True).stdout if hc else ""
         for ln in r.splitlines():
             if "-" in ln and "s" in ln and ln.strip()[:1].isdigit(): lines.append("HOLD     %s  picture nearly frozen" % ln.strip())
     print("AUTOCHECK %s: %d issue line(s)" % (MOD, len(lines)))
