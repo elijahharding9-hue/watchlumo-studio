@@ -196,7 +196,7 @@ LABTOILET, BENCHX, DISH_T, DISH_P, WOMX = -1950, -1250, -1130, -1400, -1680
 COUNTER, SEATX, MATX, TOILET2, SINK2, SOFA = 1700, 2200, 3000, 3750, 4290, 5100
 def bath(c, t, shine):
     room(c, *BATH, "#cfeaf5", "#a9d8ea", "#e9e4da"); tiles(c, BATH[0], BATH[1], 1000, FY, "#ffffff", .45); ceiling(c, *BATH, "#2a3a4a")
-    P.plant(c, 1180, FY, 1.1); divider(c, BATH[0], "#bfe3f7"); roll(c, TOILET1 - 290, 1330); shelf_(c, 900, 960)
+    P.plant(c, 1180, FY, 1.1); divider(c, BATH[0], "#bfe3f7"); roll(c, TOILET1 - 290, 1330); shelf_(c, 1060, 1000)
     A = Art(c, 7, OLC); A.limb([(-70, 1120), (60, 1120)], 10, H_("#9aa0aa")); A.poly([(-50, 1120), (40, 1120), (40, 1400), (-50, 1400)], H_("#ff9fb0"), smooth=False)   # towel
     toilet(c, TOILET1, FY, 1.0, shine)
     if shine and (t < 4.7 or t > 47.0 or T_CLEANS < t < 15.8): sparkles(c, TOILET1 + 20, FY - 420, t, 6, 220, 1.1, 2)   # behind him

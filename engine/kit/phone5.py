@@ -19,13 +19,13 @@ MUMX, COUNTER = 6700, 6880
 SEATX = 7450
 DROPX, MATX, RUNX, LIFTX = 8400, 8420, 8820, 99999
 TOILET2, SINK2 = 10100, 10640
-CROWD = [(11400, "mom", 31), (11700, "kid", 62), (12000, "mom", 44), (12300, "kid", 66)]
+CROWD = [(11450, "mom", 31), (11700, "kid", 62), (11950, "mom", 44), (12200, "kid", 66)]
 TEEN3X = 12620; POLEX = TEEN3X + 185
 MHOLD = dict(L=(20, 10, False), R=(-20, 100, True))          # mum holding a phone (hand ~ x+162, fy-482)
 MCOUNTER = dict(L=(20, 10, False), R=(15, 30, False))        # mum's hand at counter height (x+180, fy-324)
 MANBENCH = dict(L=(20, 10, False), R=(60, -15, False))       # man's hand at bench height (approx x+175, fy-418)
 THUMBUP = dict(L=(20, 10, False), R=(30, 180, False))
-TEEN = random_casual("kid", 61, ME); TEEN2 = random_casual("kid", 72, ME); TEEN3 = random_casual("kid", 83, ME); DROPPER = random_casual("kid", 91, ME)
+TEEN = random_casual("kid", 61, ME); TEEN2 = dict(random_casual("kid", 72, ME), top=H_("#35a36a")); TEEN3 = random_casual("kid", 83, ME); DROPPER = random_casual("kid", 91, ME)
 MUMK = random_casual("mom", 12, MUM); RUNNER = random_casual("mom", 25, MUM); LIFTER = guy(9)
 CROWD_ST = {s: random_casual(k, s, ME if k == "kid" else MUM) for _, k, s in CROWD}
 
@@ -40,7 +40,6 @@ def lab(c, t, ox):
     x0, x1 = LAB[0] + ox, LAB[1] + ox
     room(c, x0, x1, "#f6f9fd", "#e1e9f2", "#d5dde6"); ceiling(c, x0, x1, "#24304a"); tiles(c, x0, x1, FY, FY + 600, "#aebccc", .6); divider(c, x0, "#f6f9fd")
     sign(c, BENCHX + ox, 1060, "LAB"); A = Art(c, 7, OLC)
-    A.poly([(x1 - 150, 1040), (x1 - 30, 1240), (x1 - 270, 1240)], H_("#ffd23f"), smooth=False); text(c, "!", x1 - 150, 1225, 90, OLC)
     A.poly([(x0 + 60, 1180), (x0 + 300, 1180), (x0 + 300, 1200), (x0 + 60, 1200)], H_("#b07a45"), smooth=False)
     for i, col in enumerate(("#3fa7ff", "#ff5a9f", "#5fd35f")): flask(c, x0 + 100 + i * 80, 1180, .55, col)
     bench(c, BENCHX + ox, 1430, 600); microscope(c, BENCHX + ox + 230, 1430, .9)
@@ -135,13 +134,13 @@ def world(c, t, v):
 # ======================================================== camera: lands on each line, flies between
 CAMK = [  # t, x, y, z
     (0, 560, 1213, 1.55), (0.5, 560, 1200, 1.85), (2.6, 560, 1200, 1.95), (3.2, 470, 1260, 1.2), (4.55, 470, 1260, 1.2),
-    (5.25, 2400, 1320, 1.45), (6.3, 2400, 1320, 1.45), (6.8, 3420, 1400, 1.5), (7.5, 3420, 1400, 1.5), (8.1, 2810, 1330, 1.4), (10.7, 2810, 1330, 1.45),
+    (5.25, 2400, 1250, 1.45), (6.3, 2400, 1250, 1.45), (6.8, 3420, 1300, 1.5), (7.5, 3420, 1300, 1.5), (8.1, 2860, 1330, 1.4), (10.7, 2860, 1330, 1.45),
     (11.35, 4180, 1260, 1.2), (13.6, 4260, 1260, 1.2), (14.1, 4830, 1290, 1.85), (15.4, 4830, 1290, 1.9),
     (17.2, 6800, 1330, 1.3), (18.5, 6810, 1330, 1.3), (19.0, 7660, 1360, 1.15), (19.75, 7660, 1360, 1.15), (20.15, 8600, 1330, 1.05), (21.0, 8620, 1330, 1.05),
     (21.9, 10130, 1230, 1.2), (23.0, 10130, 1230, 1.2), (23.6, 10190, 1370, 2.3), (24.3, 10190, 1370, 2.3), (24.9, 10130, 1150, 1.2), (27.6, 10130, 1160, 1.3),
     (28.4, 10550, 1280, 1.3), (29.5, 10590, 1290, 1.35), (30.0, 10650, 1300, 1.6), (30.9, 10650, 1300, 1.6), (31.5, 10560, 1260, 1.3),
-    (32.4, 11850, 1250, 1.05), (36.4, 11850, 1250, 1.1), (37.1, TEEN3X + 80, 1320, 2.3), (38.5, TEEN3X + 80, 1320, 2.3), (39.0, TEEN3X + 120, 1360, 1.6), (40.1, TEEN3X + 120, 1360, 1.6),
-    (40.85, BENCHX + DXL - 170, 1300, 1.25), (43.5, BENCHX + DXL - 170, 1300, 1.3), (44.1, TROLLEY + DXL - 60, 1380, 1.7), (45.6, TROLLEY + DXL - 60, 1380, 1.7),
+    (32.4, 11825, 1200, 1.0), (36.4, 11825, 1200, 1.02), (37.1, TEEN3X + 80, 1280, 2.3), (38.5, TEEN3X + 80, 1280, 2.3), (39.0, TEEN3X + 120, 1360, 1.6), (40.1, TEEN3X + 120, 1360, 1.6),
+    (40.85, BENCHX + DXL - 250, 1300, 1.25), (43.5, BENCHX + DXL - 250, 1300, 1.28), (44.1, TROLLEY + DXL - 60, 1230, 1.5), (45.6, TROLLEY + DXL - 60, 1230, 1.5),
     (46.6, JE + 60, 1213, 1.35), (47.6, JE + 60, 1213, 1.4), (END - .35, JE + 60, 1213, 1.55), (END, JE + 60, 1213, 1.55)]
 class Cam:
     def __call__(s, t):
@@ -273,7 +272,7 @@ def people(c, t, v):
         if T_SCI2 < t < T_WIPE: zz(c, px + 40, py - 70, t)
         A_(c, "mom", SCI2, WOMX + DXL, fy, .98, t, "happy", dict(L=(20, 10, False), R=(70, 60, False)) if 40.5 < t < 43.5 else P0, 4)
         petri(c, DISH_T + DXL, 1400, 1.0, 1, t, 1.0, "TOILET"); petri(c, DISH_P + DXL, 1400, 1.0, 10, t, 1.0, "PHONE")
-        if 42.2 < t < 46: tag(c, "MOSTLY HARMLESS", BENCHX + DXL, 1200, 52, cl((t - 42.3) / .25), "#ffffff", "#35a36a")
+        if 42.2 < t < T_WIPE - .2: tag(c, "MOSTLY HARMLESS", BENCHX + DXL - 120, 1200, 50, cl((t - 42.3) / .25), "#ffffff", "#35a36a")
         if wipe:
             h = hand("man", SCI1, mp, fy, 1.0, MANX + DXL)["R"]; A = Art(c, 6, OLC)
             A.shape(lambda q: rrect(q, h[0] - 58, h[1] - 34, h[0] + 58, h[1] + 30, 14), (1, 1, 1)); c.set_source_rgba(.55, .8, 1, .9); c.set_line_width(5)
@@ -344,7 +343,7 @@ def boy_loo(c, t, fy):
 def S_world(c, lt): v = CAM(lt); world(c, lt, v); people(c, lt, v)
 def U_world(c, lt):
     if 24.55 < lt < 27.6: icons_ui(c, lt - 24.55, 8 if lt > 25.4 else int(cl((lt - 24.65) / .75) * 8), lt)
-    if T_TWO - .4 < lt < 36.9: counter_ui(c, 2600 * ease(cl((lt - T_TWO + .4) / 2.0)), 540, 690, lt - T_TWO + .4)
+    if T_TWO - .4 < lt < 36.9: counter_ui(c, 2600 * ease(cl((lt - T_TWO + .4) / 2.0)), 540, 640, lt - T_TWO + .4)
 SH = [(0.0, "world", S_world, U_world), (END - .35, "loop", None, None)]
 _base = CC.make_frame(SH, CAM, END, lambda c, t: None, title, "world", 2.4, no_whip=("world",))
 def frame(i):
