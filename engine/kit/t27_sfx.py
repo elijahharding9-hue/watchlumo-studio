@@ -9,6 +9,7 @@ def boom(t, g=1.0): ev(t - .35, "slide whistle 2", .06 * g); ev(t, "rock 5 low",
 ev(0.0, "peri waves", .06, 0, 3.1); ev(0.15, "el laugh", .14); ev(0.0, "bag of tortilla chips 1", .05, 0, 3.0)
 for t in (0.35, 1.0, 1.6, 2.3): boom(t, .9)
 ev(1.7, "party blower 1", .1)
+ev(1.55, "woosh 12", .14); ev(0.7, "glass clink 1", .08); ev(1.2, "mouth sounds", .06)
 ev(3.16, "woosh 11", .16); ev(3.2, "air duster 1", .1, 0, .6); ev(4.1, "clicky button 1", .14); ev(5.7, "ding 2", .12); ev(6.4, "woosh 12", .16)
 for i in range(6): ev(7.1 + i * .12, "switch press 1", .07)
 ev(7.84, "glass ding 2", .2); ev(7.9, "ding 1", .12); ev(8.32, "ding 2", .14); ev(8.4, "el ooh", .12)

@@ -154,6 +154,7 @@ def isle(c, t):
         g = .85 + .15 * math.sin(t * 6)
         if not 50.6 < t < 52.55: bigtext(c, "2027", ISX, 715, int(205 * g) if f1 else 205, "#ffd23f", 16)
     elif 3.0 < t < 15: fw_loop(c, t, [ISX - 300, ISX + 300, CLKX + 200], 520, 1.4, 200, 3)
+    if f1: return                                                                 # frame 1 / loop: just the party (clock + calendar come later)
     # clock post
     A.shape(lambda q: rrect(q, CLKX - 16, 900, CLKX + 16, 1640, 6), H_("#5a6070")); A.ell(CLKX, 860, 120, 120, H_("#fff6e6"))
     sweep = ease(cl((t - 7.2) / .7)); m = -math.pi / 2 - .6 * (1 - sweep) if t < 9 else -math.pi / 2
@@ -167,11 +168,11 @@ def isle(c, t):
     text(c, "JAN 1" if (t > 11.33 or t < 3 or t > 50) else "DEC 31", CALX, 1010, 38, (1, 1, 1)); c.new_path()
 def home(c, t):
     x0, x1 = HOME; room(c, x0, x1, "#fff1d6", "#ffe1b0", "#c98f5e"); ceiling(c, x0, x1); divider(c, x0, "#3a3d70")
-    P.window(c, x0 + 260, 1000, 1.05); A = Art(c, 7, OLC)
+    P.window(c, x0 + 110, 1000, 1.05); A = Art(c, 7, OLC)
     A.shape(lambda q: rrect(q, TBX - 200, 700, TBX + 200, 990, 10), H_("#9fd6ff")); c.set_source_rgb(*OLC); c.set_line_width(10); c.new_path(); c.move_to(TBX, 700); c.line_to(TBX, 990); c.move_to(TBX - 200, 845); c.line_to(TBX + 200, 845); c.stroke()
     A.shape(lambda q: rrect(q, TBX - 760, 1390, TBX + 760, 1420, 6), H_("#b07a45")); A.shape(lambda q: rrect(q, TBX - 740, 1420, TBX + 740, 1800, 6), H_("#e8c38f"))
     for dx in range(-700, 700, 175): A.shape(lambda q, dx=dx: rrect(q, TBX + dx + 12, 1440, TBX + dx + 160, 1780, 8), H_("#f2d4a6"))
-    A.shape(lambda q: rrect(q, TBX - 560, 1290, TBX - 460, 1390, 18), H_("#e23b3b")); A.limb([(TBX - 460, 1310), (TBX - 430, 1340), (TBX - 460, 1370)], 10, OLC)
+    A.shape(lambda q: rrect(q, TBX - 450, 1290, TBX - 350, 1390, 18), H_("#e23b3b")); A.limb([(TBX - 350, 1310), (TBX - 320, 1340), (TBX - 350, 1370)], 10, OLC)
     A.shape(lambda q: rrect(q, TBX + 470, 1320, TBX + 560, 1390, 10), H_("#c96b3a"))
     for a in (-.6, 0, .6): c.save(); c.translate(TBX + 515, 1320); c.rotate(a); A.ell(0, -45, 22, 48, H_("#3fa35a")); c.restore()
     cx_ = TBX - 250; A.shape(lambda q: rrect(q, cx_ - 85, 1020, cx_ + 85, 1215, 12), (1, 1, 1)); A.shape(lambda q: rrect(q, cx_ - 85, 1020, cx_ + 85, 1068, 12), H_("#e23b3b"))
@@ -499,14 +500,31 @@ def caption(c, t):
 TITLE_UNTIL = 3.1
 SH = [(0.0, "world", S_world, U_world), (END - .35, "loop", None, None)]
 _base = CC.make_frame(SH, CAM, END, lambda c, t: None, title, "world", TITLE_UNTIL, no_whip=("world",))
+SPLIT_T = 1.57                                                                    # frame 1 / loop: split screen, them in 2027 / you in 2026
+def render_view(t, cx, cy, z, sy):
+    import types
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, CC.W, CC.H); c = cairo.Context(s); c.set_line_join(1)
+    c.translate(540, sy); c.scale(z, z); c.translate(-cx, -cy); V = types.SimpleNamespace(x=cx, y=cy, z=z, rot=0)
+    BUBS.clear(); world(c, t, V); people(c, t, V); s.flush()
+    return np.ndarray((CC.H, CC.W, 4), np.uint8, buffer=s.get_data()).copy()
+def split_frame(t):
+    img = render_view(t, ISX, 1150, .72, 470); img[905:] = render_view(t, TBX + 20, 1260, 1.0, 1412)[905:]
+    img = np.ascontiguousarray(img); s = cairo.ImageSurface.create_for_data(memoryview(img.reshape(-1)), cairo.FORMAT_ARGB32, CC.W, CC.H); c = cairo.Context(s)
+    c.set_source_rgb(*OLC); c.rectangle(0, 896, 1080, 18); c.fill()
+    rrect(c, 30, 790, 1050, 1030, 40); c.set_source_rgba(*H_("#10142e"), .96); c.fill()
+    outline_text(c, "SOMEONE IS ALREADY", 540, 885, 70, "#ffffff", 12); outline_text(c, "LIVING IN 2027", 540, 990, 84, "#ffd23f", 16)
+    pill(c, 540, 1078, "YOU: STILL 2026", 1.0, 44, "#ff8a8a"); pill(c, 540, 56, "KIRITIMATI", 1.0, 40, "#ffd23f")
+    s.flush(); return img
 def frame(i):
-    t = i / CC.FPS; img = _base(i)
+    t = i / CC.FPS
+    if t < SPLIT_T: return split_frame(t)
+    if t >= 52.95: return split_frame(t - END)
+    img = _base(i)
     if t < END - .35:
         a, b = CAM(max(0, t - 1 / 30)), CAM(t); sp = abs(b.x - a.x) * b.z
         if sp > 25 and not any(p <= t <= q for p, q in UIS): img = cv2.blur(img, (int(min(90, sp * .6)) | 1, 1))
         img = np.ascontiguousarray(img); s = cairo.ImageSurface.create_for_data(memoryview(img.reshape(-1)), cairo.FORMAT_ARGB32, CC.W, CC.H); c = cairo.Context(s)
-        if t > 52.95: title(c)
-        elif t >= TITLE_UNTIL: caption(c, t)
+        if t >= TITLE_UNTIL: caption(c, t)
         s.flush()
     return img
 
