@@ -25,11 +25,10 @@ POSE = {
     "HANDS_UP":   dict(L=(110, 160, True), R=(110, 160, True)),     # whoa / surprised
     "FISTS_UP":   dict(L=(70, 175, True), R=(70, 175, True)),       # yes! / tense
     "CHEEKS":     dict(L=(25, 165, True), R=(25, 165, True)),       # hands up by the face: shock (never over it)
-    "HEAD_HANDS": dict(L=(180, 180, True), R=(180, 180, True)),     # hands on top of head: panic
     "HIPS":       dict(L=(55, -40, True), R=(55, -40, True)),       # hands on hips
     "SHRUG":      dict(L=(45, 100, True), R=(45, 100, True)),       # palms out low
     "NERVOUS":    dict(L=(40, -60, True), R=(40, -60, True)),       # hands together in front
-    "CROSSED":    dict(L=(-40, 80, True), R=(-40, 80, True)),       # arms crossed
+    # (no CROSSED / HEAD_HANDS: on this rig they read as broken Z-arms and teddy-bear ears, reviewer 22 Dec)
     "REACH":      dict(L=(80, 80, False), R=(80, 80, False)),       # arms wide
     "POINT_R":    dict(L=(20, 10, False), R=(90, 90, False)),       # point at something screen-right (only at a real thing)
     "HEART":      dict(L=(20, 10, False), R=(-30, 150, True)),      # hand on chest
@@ -84,7 +83,7 @@ def party_hat(c, x, top, col="#e23b5a", s=1.0, tilt=0.0):
     for k in (.35, .65): c.new_path(); c.move_to(x - 46 * s * (1 - k) + 6 * s * k - 4, top + 22 * s - 132 * s * k); c.line_to(x + 46 * s * (1 - k) + 6 * s * k + 4, top + 22 * s - 132 * s * k); c.stroke()
     A.ell(x + 6 * s, top - 112 * s, 16 * s, 16 * s, H_("#ffd23f")); c.restore()
 
-def act(c, kind, st, x, fy, sc, t, exp, pose, seed=0, jump=None, bounce=0, look_at=None, hat=None, hat_s=1.0, shadow_w=None, view="front", **kw):
+def act(c, kind, st, x, fy, sc, t, exp, pose, seed=0, jump=None, bounce=0, look_at=None, hat=None, hat_s=1.0, shadow_w=None, view="front", face=None, **kw):
     """Draw one acted character. jump=(t0, height) for a jump with squash; bounce=amp for party hopping;
     look_at=(wx, wy) turns the eyes; hat=colour adds a party hat that wobbles with the motion."""
     lift, sq = 0.0, 0.0
@@ -93,9 +92,13 @@ def act(c, kind, st, x, fy, sc, t, exp, pose, seed=0, jump=None, bounce=0, look_
     if shadow_w is not False: shadow(c, x, fy, (shadow_w or 120) * sc * (1 - min(.5, lift / 300)), .22 * (1 - min(.6, lift / 200)))
     y = fy - lift; ht = HEAD.get(kind, 694) * sc
     st2 = look_dict(st, (x, y - ht + 150 * sc), look_at) if (look_at and view == "front") else st
+    if face in ("left", "right") and view == "front": view = "3q"                  # head and body turned toward someone (3/4 view)
+    flip = face == "left"
+    if flip: c.save(); c.translate(x, 0); c.scale(-1, 1); c.translate(-x, 0)
     with squash(c, x, y, sq):
-        A_(c, kind, st2, x, y, sc, t, fix_exp(exp), pose, seed, view=view, **kw)
+        A_(c, kind, st2 if not flip else dict(st2, look=(-st2.get("look", (0, 0))[0], st2.get("look", (0, 0))[1])), x, y, sc, t, fix_exp(exp), pose, seed, view=view, **kw)
         if hat: party_hat(c, x + 6 * sc, y - ht, hat, sc * hat_s, .12 * math.sin(t * 9 + seed) * (1 + lift / 60))
+    if flip: c.restore()
     return y
 
 def face_box(kind, x, fy, sc):
