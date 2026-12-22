@@ -459,4 +459,4 @@ and the only cut is the loop back to frame 1. Template: engine/kit/sayyes2.py (w
     - One idea = one place. Stay in the same set/framing for the whole idea (often 3-6 s) and keep it alive with ACTION inside the shot (a reaction, a gesture, a push-in, something entering). Cut or fly to a new place only when the script moves to a new idea.
     - Something must still move every ~1.5-2 s (never a frozen picture), but that's motion, not a new location.
     - Fewer, bigger things on screen: one focal point per moment, labels only for the key word or number.
-    - Fewer locations per video (2-4 sets), each clearly established before we use it.
+    - (owner 22 Dec: "if it's 10 places it's 10 places") The number of places follows the script: if the script goes to 10 places, show 10. What matters is that each place is clearly established and stays on screen for its whole idea, not how many there are.
