@@ -432,3 +432,12 @@ and the only cut is the loop back to frame 1. Template: engine/kit/sayyes2.py (w
 49. (22 Dec 2026, owner) Still ONE continuous world with no cuts, but the camera is the star, NOT the boy. The camera FLIES through a run of rooms/places (whip-pans and fly-throughs, like swiping between settings) and lands on whoever is doing the line: scientists mid-swab, a packed gym with someone dropping their phone on the floor, strangers on a bus, etc. The main character does NOT have to be in every beat (or at all). Don't make the hero walk/run between places to "justify" a location change.
 
 50. (22 Dec 2026, owner: "the start is the same scene for 5 seconds… it's every vid") HOLD RULE: no framing may be held longer than ~2 s, and something NEW must happen at least every 1.5 s (a new action, a reaction, a push-in to a close-up, a new character). Every script line gets its own beat/shot. Before sending, measure it: list every stretch where the camera framing and character poses stay the same for >2 s (frame-diff check) and fix each one. Speech bubbles must come from the PHONE (tail to the phone), never above a person's head, or it reads as them talking. Props never on faces.
+
+51. (22 Dec 2026, owner: "this is great now") TEMPLATE VIDEO = engine/kit/readaloud2.py + ra_sfx.py ("What if your phone read every message out loud?"). Why it works, copy all of it:
+    - ~40 beats in 44 s: every script line gets its own action + its own framing (close / medium / wide / crash zoom / POV inside the phone). Nothing held >2 s (engine/tools/holdcheck.py must say "no holds").
+    - Everyone on screen is DOING something (filming him, stirring, typing, dropping chalk, flinching), not standing.
+    - Show the words literally: "forty messages" = 40 bubbles pile on the bed; "can't turn it down" = slider springs back; "clears its throat" = phone face coughs.
+    - Story escalates embarrassing -> worse -> worst (mum, group chat, crush), then a twist that flips it wholesome (real accessibility feature).
+    - Bubbles come out of phones, drawn in screen space (never cut off, never under the caption).
+    - Full sound design: foley for every action, ambience beds per place, quiet laughs (~16 dB under voice), FX bus ~14 dB under voice. Laughs/ooh via ElevenLabs sfx -> fetch-audio.
+    - Loop: last frame = frame 1. 2-3 fresh-eyes reviewer rounds before the owner sees it.
