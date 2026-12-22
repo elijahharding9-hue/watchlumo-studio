@@ -1,0 +1,3 @@
+- 10x more bacteria than a toilet seat; 17,000 bacterial gene copies; 2,617 touches/day: https://www.ualberta.ca/en/folio/2017/09/is-your-cell-phone-really-10-times-dirtier-than-a-toilet-seat.html ; https://time.com/4908654/cell-phone-bacteria/ ; University of Arizona study via https://gulfnews.com/uae/health/reality-check-your-phone-is-gross-1.2086193
+- 80% of 18-24s use phone on toilet (survey): https://www.inc.com/bill-murphy-jr/youre-probably-reading-this-article-in-one-specific-place-according-to-a-new-survey-please-wash-your-hands.html
+- Not clear most are pathogens (hedge): UAlberta piece above
