@@ -36,6 +36,11 @@ POSE = {
     "HUG_L":      dict(L=(70, 160, False), R=(40, 30, False)),      # left partner of a side hug (inner arm round the other)
     "HUG_R":      dict(L=(40, 30, False), R=(70, 160, False)),      # right partner
 }
+# Expressions the rig can draw. Anything else draws a BLANK face, so act() maps common words onto these.
+EXPS = {"idle", "happy", "unsure", "smug", "shocked", "tired", "sad", "angry", "scared", "sleep"}
+EXP_ALIAS = {"bored": "unsure", "worried": "scared", "nervous": "scared", "annoyed": "angry", "surprised": "shocked", "excited": "happy",
+             "laugh": "happy", "love": "happy", "proud": "happy", "suspicious": "smug", "embarrassed": "scared", "confused": "unsure", "panic": "scared"}
+def fix_exp(e): return e if e in EXPS else EXP_ALIAS.get(e, "idle")
 def mirror(p):
     q = dict(p); q["L"], q["R"] = p["R"], p["L"]; return q
 POSE["POINT_L"] = mirror(POSE["POINT_R"]); POSE["WAVE_L"] = mirror(POSE["WAVE"]); POSE["FIST_PUMP_L"] = mirror(POSE["FIST_PUMP"])
@@ -89,7 +94,7 @@ def act(c, kind, st, x, fy, sc, t, exp, pose, seed=0, jump=None, bounce=0, look_
     y = fy - lift; ht = HEAD.get(kind, 694) * sc
     st2 = look_dict(st, (x, y - ht + 150 * sc), look_at) if (look_at and view == "front") else st
     with squash(c, x, y, sq):
-        A_(c, kind, st2, x, y, sc, t, exp, pose, seed, view=view, **kw)
+        A_(c, kind, st2, x, y, sc, t, fix_exp(exp), pose, seed, view=view, **kw)
         if hat: party_hat(c, x + 6 * sc, y - ht, hat, sc * hat_s, .12 * math.sin(t * 9 + seed) * (1 + lift / 60))
     return y
 
