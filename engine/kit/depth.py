@@ -65,3 +65,21 @@ def grade(img, mode="night", vignette=.18):
         v = _VIG[(h, w)]
         for ch in range(3): out[:, :, ch] = (out[:, :, ch].astype(np.float32) * v).astype(np.uint8)
     return out
+
+def spotlight(img, x, y, r, k=1.0, dim=.45):
+    """Focus pull for a key reveal: everything outside a soft circle at (x, y) dims (k 0..1 fades it in/out)."""
+    if k <= 0: return img
+    h, w = img.shape[:2]; yy, xx = np.mgrid[0:h // 4, 0:w // 4].astype(np.float32)
+    d = np.hypot(xx * 4 - x, yy * 4 - y); m = np.clip((d - r) / (r * .6), 0, 1)
+    m = cv2.resize(1 - dim * k * m, (w, h)).astype(np.float32); out = img.copy()
+    for ch in range(3): out[:, :, ch] = (img[:, :, ch].astype(np.float32) * m).astype(np.uint8)
+    return out
+
+def punch(img, t, t0, amt=.07, d=.28, shake=14):
+    """Twist / reveal hit: a quick zoom punch with a little shake on the whole frame, easing out over d seconds."""
+    u = t - t0
+    if not 0 <= u < d: return img
+    k = (1 - u / d) ** 2; z = 1 + amt * k; h, w = img.shape[:2]
+    dx, dy = shake * k * math.sin(u * 90), shake * k * math.cos(u * 70)
+    M_ = np.float32([[z, 0, (1 - z) * w / 2 + dx], [0, z, (1 - z) * h / 2 + dy]])
+    return cv2.warpAffine(img, M_, (w, h), borderMode=cv2.BORDER_REFLECT)
