@@ -10,6 +10,7 @@ Reports, as time ranges:
   FACELESS  (info only) more than 5 s with no face; fine for graphic stretches the owner likes, but keep them moving
   SAFE      a label sits where the YouTube/TikTok buttons and title cover it (right column, bottom 22%)
   SMALL     label text too small to read on a phone
+  BADFACE   a character drawn with an expression the rig can't draw (blank face)
   POSE      a character holds the same pose + expression for more than 3.5 s
   LOOP      the last frame does not match frame 1
   HOLD      picture nearly frozen for 2 s or more (with --mp4)
@@ -27,7 +28,7 @@ import y3026
 from acting import FACE, HEAD
 cairo = y3026.cairo
 W, H = 1080, 1920
-REC = {"faces": [], "labels": [], "caption": None, "hats": []}
+REC = {"faces": [], "labels": [], "caption": None, "hats": [], "badface": []}
 
 def _dev_box(c, x0, y0, x1, y1):
     pts = [c.user_to_device(x, y) for x, y in ((x0, y0), (x1, y0), (x0, y1), (x1, y1))]
@@ -38,6 +39,7 @@ def A_rec(c, kind, st, x, fy, sc, lt, exp, *a, **kw):
     r = ORIG_A(c, kind, st, x, fy, sc, lt, exp, *a, **kw)
     pose = a[0] if a else kw.get("pose"); seed = a[1] if len(a) > 1 else kw.get("seed", 0)
     view = a[2] if len(a) > 2 else kw.get("view", "front"); mul = a[3] if len(a) > 3 else kw.get("mul")
+    if view == "front" and exp not in ("idle", "happy", "unsure", "smug", "shocked", "tired", "sad", "angry", "scared", "sleep"): REC["badface"].append((kind, exp))
     if view == "front" and mul is None and kind in FACE:
         ft, fb, hw = FACE[kind]; ht = HEAD[kind]
         face = _dev_box(c, x - hw * sc, fy - ft * sc, x + hw * sc, fy - fb * sc); hat = _dev_box(c, x - hw * sc, fy - (ht + 10) * sc, x + hw * sc, fy - ft * sc)   # hair / top of head
@@ -100,16 +102,19 @@ def in_ui(t): return any(p <= t <= q for p, q in getattr(M, "UIS", ()))
 def whipping(t):
     if not hasattr(M, "CAM"): return False
     a, b = M.CAM(max(0, t - 1 / 30)), M.CAM(t); return abs(b.x - a.x) * b.z > 25 or abs(b.z - a.z) > .02
+def moving(t):                                                               # pans / pushes: faces entering and leaving the frame is fine
+    if not hasattr(M, "CAM"): return False
+    a, b = M.CAM(max(0, t - 1 / 30)), M.CAM(t); return abs(b.x - a.x) * b.z > 4 or abs(b.z - a.z) > .004
 
 def check_frame(i):
-    t = i / 30; REC["faces"] = []; REC["labels"] = []; REC["caption"] = None; REC["hats"] = []
-    M.frame(i); out = []; seen = []; ui = in_ui(t); wh = whipping(t)
+    t = i / 30; REC["faces"] = []; REC["labels"] = []; REC["caption"] = None; REC["hats"] = []; REC["badface"] = []
+    M.frame(i); out = []; seen = []; ui = in_ui(t); wh = whipping(t); mv = moving(t)
     for f in REC["faces"]:
         fb = f["face"]; vis = inter(fb, (0, 0, W, H)) / area(fb); big = (fb[3] - fb[1]) > 50
         if ui and f["kind"] != "inset": continue
         if vis > .6 and big: seen.append((f["key"], f["pose"]))
         if wh: continue
-        if .12 < vis < .8 and big and not wh and f["kind"] != "inset": out.append(("EDGE", "%s face cut by the %s edge" % (f["kind"], "left" if fb[0] < 0 else "right" if fb[2] > W else "top" if fb[1] < 0 else "bottom")))
+        if .12 < vis < .8 and big and not wh and not mv and f["kind"] != "inset": out.append(("EDGE", "%s face cut by the %s edge" % (f["kind"], "left" if fb[0] < 0 else "right" if fb[2] > W else "top" if fb[1] < 0 else "bottom")))
         cap = REC["caption"]
         if cap and vis > .3:
             if inter(cap, fb) / area(fb) > .08: out.append(("CAPTION", "caption box over a %s face" % f["kind"]))
@@ -123,6 +128,7 @@ def check_frame(i):
             if inter(lb, (0, 0, W, H)) / area(lb) < .5: continue
             if cy_ > 1500 or (lb[2] > 960 and 820 < cy_ < 1750): out.append(("SAFE", "%s at y=%d x=%d sits under the app's buttons/title (keep labels x<930, y<1480)" % (nm, cy_, cx_)))
             if hh < 46: out.append(("SMALL", "%s text only %d px tall (min ~46)" % (nm, hh)))
+    for kind, e in set(REC["badface"]): out.append(("BADFACE", "%s drawn with expression '%s' = BLANK FACE (use acting.fix_exp)" % (kind, e)))
     cap = REC["caption"]
     if cap and not ui and not wh:
         for hb in REC["hats"]:
