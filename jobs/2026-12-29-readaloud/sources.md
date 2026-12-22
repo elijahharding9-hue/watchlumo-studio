@@ -1,0 +1,3 @@
+- Screen readers VoiceOver (iPhone) and TalkBack (Android) read text including messages aloud for blind / low-vision users: https://afb.org/blog/entry/your-phone-can-talk ; https://sc.edu/about/offices_and_divisions/digital-accessibility/about/smartphone_accessibility/ ; https://equalentry.com/?p=2463
+- VoiceOver announces incoming texts even when locked: https://applevis.com/comment/71928
+- Siri can announce notifications / read messages: https://www.aarp.org/personal-technology/tech-guru-read-texts-aloud/
