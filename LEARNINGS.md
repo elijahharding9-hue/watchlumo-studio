@@ -454,3 +454,9 @@ and the only cut is the loop back to frame 1. Template: engine/kit/sayyes2.py (w
 61. TWIST MOMENT: the "but here's the weird part" beat gets a visual hit so viewers feel the turn: depth.punch() (zoom punch + shake) on the frame, a sound hit (slide whistle + thud), and a new location or colour. Key reveals can use depth.spotlight() to dim everything except the thing being explained.
 62. VISUAL LANGUAGE stays consistent inside a video: one colour per meaning (e.g. gold = 2027/good, red = 2026/problem, blue = still waiting), one sound per meaning (ding = fact lands, whoosh = travel, pop = label, thud = impact), and screen direction (time/travel flows left to right, the same place keeps the same side). Viewers follow without thinking.
 63. VOICE CLARITY: final mix via engine/kit/mixdown.py (high-pass 80 Hz, +2.5 dB at 3 kHz, gentle 2.5:1 compression, loudnorm -15, FX at 0.85, limiter level=disabled) so every word is clear on phone speakers. Ends ~-14 LUFS, -1.4 dBTP.
+64. (22 Dec 2026, owner: "some vids are really hard to follow with all the changes in visuals") PACING FOR CLARITY, overrides the "new framing every 2 s" part of rule 50:
+    - Don't cram. Let the script be as long as it needs for viewers to keep up: 45-75 s is normal, hard cap ~1:30. No voice speed-up; leave short pauses after key facts and before the twist.
+    - One idea = one place. Stay in the same set/framing for the whole idea (often 3-6 s) and keep it alive with ACTION inside the shot (a reaction, a gesture, a push-in, something entering). Cut or fly to a new place only when the script moves to a new idea.
+    - Something must still move every ~1.5-2 s (never a frozen picture), but that's motion, not a new location.
+    - Fewer, bigger things on screen: one focal point per moment, labels only for the key word or number.
+    - Fewer locations per video (2-4 sets), each clearly established before we use it.
