@@ -110,7 +110,9 @@ def side_head(ctx, A, hx, hy, st, exp="idle"):
         ctx.close_path(); ctx.set_source_rgba(*dark(sk, 0.7), 0.42); ctx.fill(); ctx.restore()
     side_hair_front(A, hx, hy, hr, style, hc)
     if not shoulder:
-        A.ell(hx - hr * 0.2, hy + hr * 0.16, hr * 0.16, hr * 0.21, sk)            # ear
+        if st.get("c_ear"):                                                         # small C-shaped ear at the back (opt-in)
+            A.ell(hx - hr * 0.3, hy + hr * 0.2, hr * 0.1, hr * 0.15, sk); ctx.set_source_rgb(*dark(sk, 0.6)); ctx.set_line_width(3); ctx.arc(hx - hr * 0.3, hy + hr * 0.2, hr * 0.05, -1.2, 1.2); ctx.stroke()
+        else: A.ell(hx - hr * 0.2, hy + hr * 0.16, hr * 0.16, hr * 0.21, sk)            # ear
     A.ell(hx + hr * 0.98, hy + hr * 0.24, hr * 0.1, hr * 0.09, sk)            # nose
     er = hr * st["eye"]; ex, ey = hx + hr * 0.5, hy + hr * 0.04
     def stroke(fn, w=5, col=MOUTH):
