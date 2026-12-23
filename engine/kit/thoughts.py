@@ -98,7 +98,7 @@ F1 = (HX, 1250, 1.07)
 CAMK = [(0, *F1), (3.0, HX, 1245, 1.11),
         (3.32, HX, -900, .9), (3.6, MAPX, -1650, 1.0), (8.5, MAPX, -1650, 1.13), (8.82, HX, 1180, 1.7), (11.25, HX, 1185, 1.78),   # crane up to the map, back down to you
         (11.55, 640, 1300, 1.2), (14.3, 680, 1310, 1.28), (14.6, 800, 1380, 1.55), (16.75, 820, 1390, 1.63),                         # bedroom
-        (17.0, 1150, 1280, 1.0), (20.3, 1160, 1285, 1.05), (20.55, 1190, 1300, 1.2), (23.05, 1200, 1300, 1.25),                       # cutaway, mom
+        (17.0, 1130, 1280, .98), (20.3, 1140, 1290, 1.09), (20.55, 1150, 1300, 1.1), (23.05, 1155, 1300, 1.14),                       # cutaway, mom
         (23.3, 2080, 1280, 1.1), (26.4, 2090, 1280, 1.14), (26.65, 2110, 1300, 1.26), (28.3, 2130, 1300, 1.3),                         # hall door
         (28.55, 4700, 1290, 1.12), (31.9, 4710, 1290, 1.16), (32.1, 4700, 1290, 1.3), (35.7, 4710, 1290, 1.36),                         # bus stop
         (35.95, 5980, 1270, .95), (39.3, 5990, 1270, .99), (39.55, 6140, 1140, 1.35), (42.0, 6140, 1140, 1.39), (42.25, 5980, 1280, .97), (44.8, 5960, 1295, 1.05),   # class
@@ -143,7 +143,7 @@ def floor_circle(c, x, y, rx, ry, t, k=1.0, col=AMBER, core=False):
     gr = cairo.RadialGradient(0, 0, rx * .2, 0, 0, rx); gr.add_color_stop_rgba(0, r, g, b, 0); gr.add_color_stop_rgba(.82, r, g, b, .10 * k); gr.add_color_stop_rgba(1, r, g, b, .22 * k)
     c.set_source(gr); c.arc(0, 0, rx, 0, 2 * math.pi); c.fill()
     for lw, a in ((26, .16), (12, .35), (5, .9)):
-        c.set_source_rgba(r, g, b, a * k); c.set_line_width(lw * rx / ry * .35 + lw * .3); c.new_path(); c.arc(0, 0, rx, 0, 2 * math.pi); c.stroke()
+        c.set_source_rgba(r, g, b, min(1, a * k)); c.set_line_width((lw * rx / ry * .35 + lw * .3) * (1.5 if core else 1)); c.new_path(); c.arc(0, 0, rx, 0, 2 * math.pi); c.stroke()
     if core: c.set_source_rgba(1, .97, .85, .85 * k); c.set_line_width(3 * rx / ry * .35 + 2); c.new_path(); c.arc(0, 0, rx, 0, 2 * math.pi); c.stroke()
     p = (t * .6) % 1                                                                    # pulse travelling outwards
     c.set_source_rgba(r, g, b, .45 * k * (1 - p)); c.set_line_width(8); c.new_path(); c.arc(0, 0, rx * (.35 + .65 * p), 0, 2 * math.pi); c.stroke()
@@ -163,6 +163,11 @@ def burger(c, s=1.0):
     A.shape(lambda q: (q.move_to(-60, 36), q.line_to(60, 36), q.curve_to(60, 58, -60, 58, -60, 36), q.close_path()), H_("#d79a4a"))
     for sx, sy in ((-26, -28), (6, -36), (30, -24)): c.set_source_rgb(1, .95, .8); c.arc(sx, sy, 4, 0, 6.3); c.fill()
     c.restore()
+def closed_eyes(c):
+    c.set_source_rgba(.17, .14, .19, 1); c.set_line_width(7); c.set_line_cap(1)
+    for sx in (-48, 48):
+        c.new_path(); c.arc(sx, -8, 32, .25, math.pi - .25); c.stroke()
+        for a in (.7, 1.57, 2.44): c.move_to(sx + 32 * math.cos(a), -8 + 32 * math.sin(a)); c.line_to(sx + 44 * math.cos(a), -8 + 44 * math.sin(a)); c.stroke()
 def secret(c, s=1.0):
     c.save(); c.scale(s, s)
     for i, w in enumerate((130, 96, 120)): c.set_source_rgb(.12, .1, .14); rr(c, -70, -44 + i * 30, -70 + w, -26 + i * 30, 6); c.fill()
@@ -231,8 +236,7 @@ def bus_stop(c, x):
     A.poly([(x + 60, FY - 880), (x + 220, FY - 880), (x + 220, FY - 420), (x + 60, FY - 420)], H_("#d9d2c2"), smooth=False)   # ad panel
     text(c, "CITY", x + 140, FY - 700, 46, H_("#3f5d7a")); text(c, "MUSEUM", x + 140, FY - 640, 34, H_("#3f5d7a"))
     P.bench(c, x + 40, FY + 10, 1.6, "#5a5a60")
-    A.poly([(x - 330, FY - 1100), (x - 310, FY - 1100), (x - 310, FY + 40), (x - 330, FY + 40)], H_("#3a4048"), smooth=False)
-    A.ell(x - 320, FY - 1140, 70, 70, H_("#c0453a")); text(c, "BUS", x - 320, FY - 1122, 46, H_("#ffffff"))
+    text(c, "BUS", x + 140, FY - 560, 46, H_("#c0453a"))
 
 def map_view(c, t):
     """Overhead map of the street with you in the middle and the circle of everyone who can hear you."""
@@ -269,19 +273,25 @@ def map_view(c, t):
         a = math.atan2(MAPY - y, MAPX - x) if inside else math.atan2(vy, vx)          # people inside turn to face you
         if inside:
             g = cairo.RadialGradient(x, y, 10, x, y, 70); g.add_color_stop_rgba(0, *H_(AMBER), .55); g.add_color_stop_rgba(1, *H_(AMBER), 0); c.set_source(g); c.arc(x, y, 70, 0, 6.3); c.fill()
-        c.save(); c.translate(x, y); c.rotate(a + math.pi / 2)
-        c.set_source_rgba(0, 0, 0, .2); c.save(); c.translate(7, 9); c.scale(1, .55); c.arc(0, 0, 48, 0, 6.3); c.restore(); c.fill()
-        sw = 10 * math.sin(t * 7 + px)                                                # arms swinging as they walk
-        for sg in (-1, 1): c.set_source_rgb(*tuple(v * .85 for v in cc)); c.arc(sg * 44, sg * sw * .4, 13, 0, 6.3); c.fill_preserve(); c.set_source_rgba(.17, .14, .19, 1); c.set_line_width(3); c.stroke()
-        c.set_source_rgb(*cc); c.save(); c.scale(1, .52); c.arc(0, 0, 46, 0, 6.3); c.restore(); c.fill_preserve(); c.set_source_rgba(.17, .14, .19, 1); c.set_line_width(3); c.stroke()
-        c.set_source_rgb(*hcol); c.arc(0, -2, 22, 0, 6.3); c.fill_preserve(); c.set_source_rgba(.17, .14, .19, 1); c.set_line_width(3); c.stroke()
-        c.restore()
-    c.set_source_rgba(0, 0, 0, .2); c.save(); c.translate(MAPX + 10, MAPY + 12); c.scale(1, .56); c.arc(0, 0, 70, 0, 6.3); c.restore(); c.fill()    # you
-    c.set_source_rgb(*HERO["top"]); c.save(); c.translate(MAPX, MAPY); c.scale(1, .52); c.arc(0, 0, 66, 0, 6.3); c.restore(); c.fill_preserve(); c.set_source_rgba(.17, .14, .19, 1); c.set_line_width(4); c.stroke()
-    c.set_source_rgb(*HERO["hair"]); c.arc(MAPX, MAPY - 2, 32, 0, 6.3); c.fill_preserve(); c.set_source_rgba(.17, .14, .19, 1); c.set_line_width(4); c.stroke()
-MAPPEOPLE = [(-600, -260, 22, 0, "#6a7f99"), (-330, 240, 14, -2, "#9a5a6a"), (260, -330, -8, 3, "#5a7d6a"), (380, 230, -14, -1, "#8a7a5a"),
-             (-130, 400, 3, -5, "#5a6b8a"), (640, 40, -24, 0, "#7a5a8a"), (-700, 60, 28, 0, "#4a6a7a"), (20, -300, -6, 2, "#a0574a"), (560, -460, -18, 6, "#6b6f78")]
+        topdown(c, x, y, a, cc, hcol, t + px, 1.25)
+    topdown(c, MAPX, MAPY, -math.pi / 2, HERO["top"], HERO["hair"], 0, 1.8)                                        # you
+MAPPEOPLE = [(-600, -260, 22, 0, "#6a7f99"), (-330, 220, 14, -2, "#9a5a6a"), (260, -330, -8, 3, "#5a7d6a"), (380, 210, -14, -1, "#8a7a5a"),
+             (-120, 250, 6, -3, "#5a6b8a"), (640, 40, -24, 0, "#7a5a8a"), (-700, 60, 28, 0, "#4a6a7a"), (20, -300, -6, 2, "#a0574a"), (560, -460, -18, 6, "#6b6f78")]
 
+def topdown(c, x, y, a, cc, hcol, ph, s=1.0, skin=(.88, .66, .52)):
+    """A person seen from straight above: shoulders, two arms with hands, a little of the feet, head with a hair parting."""
+    c.save(); c.translate(x, y); c.rotate(a + math.pi / 2); c.scale(s, s); OL_ = (.17, .14, .19)
+    c.set_source_rgba(0, 0, 0, .18); rr(c, -40, -12, 52, 34, 22); c.fill()
+    sw = 9 * math.sin(ph * 7)
+    for sg in (-1, 1):                                                         # feet peeking out in front / behind
+        c.set_source_rgb(.25, .25, .28); rr(c, sg * 14 - 8, -30 + sg * sw * .6, sg * 14 + 8, -16 + sg * sw * .6, 6); c.fill()
+    for sg in (-1, 1):                                                         # arms + hands
+        c.set_source_rgb(*tuple(v * .86 for v in cc)); rr(c, sg * 40 - 10, -10 - sg * sw, sg * 40 + 10, 22 - sg * sw, 9); c.fill_preserve(); c.set_source_rgba(*OL_, 1); c.set_line_width(2.5); c.stroke()
+        c.set_source_rgb(*skin); c.arc(sg * 40, -14 - sg * sw, 7, 0, 6.3); c.fill_preserve(); c.stroke()
+    c.set_source_rgb(*cc); rr(c, -36, -14, 36, 18, 15); c.fill_preserve(); c.set_source_rgba(*OL_, 1); c.set_line_width(3); c.stroke()      # shoulders
+    c.set_source_rgb(*hcol); c.arc(0, 0, 17, 0, 6.3); c.fill_preserve(); c.set_source_rgba(*OL_, 1); c.set_line_width(2.5); c.stroke()     # head
+    c.set_source_rgba(1, 1, 1, .25); c.set_line_width(3); c.move_to(-2, -14); c.line_to(2, 12); c.stroke()                              # hair parting
+    c.restore()
 def on_switch(c, x, y, t, t0):
     k = ease((t - t0) / .3)
     if k <= 0 or t > 10.15: return
@@ -299,7 +309,7 @@ def bedroom(c, t):
     room(c, BED0 - 200, WALLX, "#d8c6ad", "#c3ab8c", "#7a5a43")
     glow(c, 340, 1100, 520, "#ffe3b0", .45)
     P.window(c, 340, 1110, 1.25, "day", "#6d7f8f")
-    P.picture(c, 1000, 880, 1.0, "landscape", "#5a4636")
+    pass
     c.save(); c.translate(1280, 0); c.scale(-1, 1); P.bed(c, 640, FY + 20, 2.0, "#5a6b7d", "#ece6da", "#8a9aa6", "#6a4a36", made=False); c.restore()
 
 def lying_hero(c, t, exp):
@@ -495,11 +505,12 @@ def people(c, t, v):
             ex = "sleep" if not (19.55 < t < 20.3) else "tired"
             lying_hero(c, t, ex)
             if t > 15.0: rings(c, 950, FY - 382, t, 15.0, AMBER, k=ease((t - 15.0) / .4), r0=30, grow=170 if t > 20.6 else 110, ang=-8)
+            if t > 21.2: card(c, 800, FY - 690, cl((t - 21.2) / .25), 230, 140, closed_eyes, bg=(1, .88, .45))
         wall_slab(c)
         # mom in the hall
         if t < 23.3:
             mpose = POSE["STIFF"] if t < 18.7 else (POSE["IDLE"] if t < 20.6 else POSE["HIPS"]); mexp = "shocked" if t < 18.7 else ("idle" if t < 20.6 else "smug")
-            act(c, "mom", MOM, 1460, 1900, 1.0, t, mexp, mpose, 5, face="left")
+            act(c, "mom", MOM, 1460, 1900, 1.0, t, mexp, mpose, 5, face="left", jump=(17.3, 22) if t < 18.2 else ((19.0, 14) if t < 19.8 else None))
             if 17.25 < t < 18.75: shout(c, 1460 - 95, 1900 - 690, t)
         else:
             act(c, "mom", MOM, 1850, 1880, .98, t, "smug" if t < 26.6 else "angry", POSE["POINT_R"] if t < 25.0 else POSE["HIPS"], 5, face="right")
@@ -519,6 +530,9 @@ def people(c, t, v):
             act(c, "man", HERO, 4500, 1930, 1.0, t, hexp, hpose, 8, face="right")
             hx, hy = head_top("man", 4500, 1930, 1.0)
             if t > 30.9: rings(c, hx, hy, t, 30.9, AMBER, k=ease((t - 30.9) / .4), r0=40, grow=120)
+            if t > 32.95:
+                gs = [g for g, t0 in (("Dan?", 33.05), ("Dave?", 33.68), ("D...?", 34.36)) if t >= t0]
+                card(c, hx + 235, hy - 120, cl((t - 32.95) / .25), 220, 180, lambda q, gs=gs: [text(q, g, 0, -46 + 50 * j, 46, H_("#c0602a") if j == 2 else H_("#2a2230")) for j, g in enumerate(gs)], bg=(1, .88, .45))
     if hi > CL0 and lo < CL1 and 35.6 < t < 45.3:
         tpose = POSE["IDLE"] if t < 42.2 else POSE["HIPS"]; texp = "happy" if t < 38.0 else ("idle" if t < 40.2 else ("happy" if t < 42.2 else "smug"))
         act(c, "mom", TEACH, 6330, 1880, .98, t, texp, tpose, 9, face="left")
@@ -527,7 +541,7 @@ def people(c, t, v):
         class_desk(c)
         hx, hy = head_top("man", 5640, 2070, 1.0)
         if t > 37.3: rings(c, hx, hy, t, 37.3, AMBER, k=ease((t - 37.3) / .4), r0=40, grow=110)
-        card(c, hx + 10, hy - 200, cl((t - 37.6) / .3) * (1 - cl((t - 39.2) / .25)), 210, 150, lambda q: burger(q, 1.1))
+        card(c, hx + 10, hy - 200, max(cl((t - 37.6) / .3) * (1 - cl((t - 39.2) / .25)), cl((t - 42.35) / .3) * (1 - cl((t - 44.4) / .25))), 210, 150, lambda q: burger(q, 1.1))
     if hi > SH0 and lo < SH1 and 44.8 < t < 51.1:
         cexp = "happy" if t < 48.7 else "shocked"
         act(c, "man", CASH, 7000, 1880, .98, t, cexp, POSE["IDLE"], 12, face="right")
@@ -581,26 +595,23 @@ def timer(c, t):
     c.set_source_rgb(*H_("#ffcf6a")); c.move_to(-96, 20); c.show_text(txt); c.restore()
 def labels(c, t):
     """Key words only (rule 59: x<930, y<1480)."""
-    if 3.7 < t < 8.6: tag(c, 540, 1080, "YOU", cl((t - 3.8) / .3), 50, AMBER)
+    if 3.7 < t < 8.6: tag(c, 540, 1100, "YOU", cl((t - 3.8) / .3), 50, AMBER)
     if 5.9 < t < 8.6: tag(c, 760, 760, "10 STEPS", cl((t - 6.3) / .3), 56, AMBER)
     if 8.87 < t < 10.6:
         c.save(); c.translate(250, 640); c.scale(.85, .85); on_switch(c, 0, 0, t, 8.95); c.restore()
     if 11.9 < t < 15.0: tag(c, 600, 420, "6,000+ THOUGHTS A DAY", cl((t - 12.2) / .3), 56, "#ffffff")
     if 15.1 < t < 17.0: tag(c, 600, 420, "THOUGHT #1", cl((t - 15.2) / .3), 64, AMBER)
     if 23.6 < t < 28.5: tag(c, 540, 470, "MOST PEOPLE: 1-2 LIES A DAY", cl((t - 24.0) / .3), 52, "#ffffff")
-    if 26.62 < t < 28.5: stamp(c, 340, 600, "ALL CAUGHT", t - 26.62)
-    if 32.9 < t < 36.0:
-        for i, (nm, t0) in enumerate((("DAN?", 33.05), ("DAVE?", 33.68), ("D...?", 34.36))):
-            tag(c, 235 + i * 300, 470, nm, cl((t - t0) / .25), 60, AMBER if i == 2 else "#ffffff")
+    if 26.62 < t < 28.5: stamp(c, 300, 600, "ALL CAUGHT", t - 26.62)
     if 46.9 < t < 48.7:
         n = sum(1 for d in PIN_T if t >= d); txt = "PIN: " + " ".join(PIN_D[i] if i < n else "_" for i in range(4))
         card(c, 470, 470, cl((t - 46.9) / .25), 520, 150, lambda q: text(q, txt, 0, 26, 76, H_("#2a2230")), bg=(1, .88, .45))
     if 56.13 < t < 61.59: tag(c, 540, 200, "1987 STUDY", cl((t - 56.3) / .3), 56, "#ffffff")
 def stamp(c, x, y, txt, u):
-    k = ease(u / .18); s = 1.8 - .8 * k
+    k = ease(u / .18); s = (1.8 - .8 * k) * .8
     if k <= 0: return
     c.save(); c.translate(x, y); c.rotate(-.12); c.scale(s, s); c.select_font_face("Poppins", 0, 1); c.set_font_size(84); e = c.text_extents(txt)
-    rr(c, -e[2] / 2 - 30, -70, e[2] / 2 + 30, 34, 14); c.set_source_rgba(.75, .16, .14, .92 * k); c.set_line_width(12); c.stroke()
+    rr(c, -e[2] / 2 - 30, -70, e[2] / 2 + 30, 34, 14); c.set_source_rgba(.97, .94, .88, .95 * k); c.fill_preserve(); c.set_source_rgba(.75, .16, .14, .92 * k); c.set_line_width(12); c.stroke()
     c.set_source_rgba(.75, .16, .14, k); c.move_to(-e[2] / 2 - e[0], 6); c.show_text(txt); c.restore()
 def U_world(c, lt): labels(c, lt); timer(c, lt)
 
