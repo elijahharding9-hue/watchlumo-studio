@@ -199,7 +199,7 @@ def meteors(c, v, t, box=None):
         if box and not (box[0] < x < box[2] and box[1] < y < box[3]): continue
         if not box and not (x0 < x < x1 and y0 < y < y1): continue
         meteor(c, x, y, dx, dy, L, (t - t0) / d, b * k, v.z, wm)
-FIREBALLS = [(-.8, 1.9, 4380, -760, -.66, .75, 2300, 2.3), (.85, 1.3, 2900, -520, .78, .62, 1500, 1.7), (35.28, 1.1, 3950, 1000, -.88, -.47, 760, 1.0)]
+FIREBALLS = [(.95, 1.45, 4380, -760, -.66, .75, 2300, 2.3), (1.55, 1.0, 2900, -420, .78, .62, 1300, 1.5), (35.28, 1.1, 3950, 1000, -.88, -.47, 760, 1.0)]
 def fireballs(c, t):
     for t0, d, x, y, dx, dy, L, big in FIREBALLS:
         u = (t - t0) / d
@@ -569,7 +569,43 @@ def stamp(c, x, y, txt, u):
     rr(c, -e[2] / 2 - 30, -70, e[2] / 2 + 30, 34, 14); c.set_source_rgba(.97, .94, .88, .95 * k); c.fill_preserve(); c.set_source_rgba(.75, .16, .14, .92 * k); c.set_line_width(12); c.stroke()
     c.set_source_rgba(.75, .16, .14, k); c.move_to(-e[2] / 2 - e[0], 6); c.show_text(txt); c.restore()
 def U_world(c, lt):
-    pov_phone(c, lt); labels(c, lt)
+    calendar_hook(c, lt); pov_phone(c, lt); labels(c, lt)
+
+CW = [("MON", "28", 0), ("TUE", "29", 0), ("WED", "30", 0), ("THU", "31", 0), ("FRI", "1", 1), ("SAT", "2", 1), ("SUN", "3", 1)]
+def calendar_hook(c, t):
+    """'This Sunday night': a calendar, Sunday the 3rd already night, circled and pointed at (pulsing); then we zoom into it."""
+    if t < 1.25: a, z = 1 - ease((t - .95) / .3), 1 + 3.2 * ease((t - .95) / .3) ** 1.6
+    elif t > 49.3: a, z = ease((t - 49.3) / .3), 1.0
+    else: return
+    if a <= 0: return
+    tt = 0 if t > 49.3 else t; pulse = .5 - .5 * math.cos(tt * 7)
+    X0, X1, Y0 = 90, 990, 560; cw = (X1 - X0) / 7; sx, sy = X0 + cw * 6.5, Y0 + 300           # SUN 3 cell centre
+    c.save(); c.translate(sx, sy); c.scale(z, z); c.translate(-sx, -sy); c.push_group()
+    c.set_source_rgba(0, 0, 0, .35); rr(c, X0 + 14, Y0 + 18, X1 + 14, Y0 + 718, 30); c.fill()
+    rr(c, X0, Y0, X1, Y0 + 700, 30); c.set_source_rgb(.95, .93, .88); c.fill()
+    c.save(); rr(c, X0, Y0, X1, Y0 + 700, 30); c.clip(); c.set_source_rgb(.62, .2, .18); c.rectangle(X0, Y0, X1 - X0, 100); c.fill(); c.restore()
+    text(c, "JANUARY 2027", (X0 + X1) / 2, Y0 + 70, 58, (1, .97, .92))
+    c.set_source_rgba(.4, .35, .35, .25); c.set_line_width(3)
+    for k in range(1, 7): c.move_to(X0 + cw * k, Y0 + 165); c.line_to(X0 + cw * k, Y0 + 690); c.stroke()
+    c.move_to(X0 + 10, Y0 + 445); c.line_to(X1 - 10, Y0 + 445); c.stroke()
+    for i, (dn, num, cur) in enumerate(CW):
+        cx = X0 + cw * (i + .5)
+        text(c, dn, cx, Y0 + 145, 32, (.35, .3, .32) if i < 6 else (.62, .2, .18))
+        if i == 6:                                                                     # Sunday is night
+            c.set_source_rgb(.07, .09, .22); rr(c, cx - cw / 2 + 8, Y0 + 168, cx + cw / 2 - 8, Y0 + 436, 18); c.fill()
+            for (ox, oy) in ((-32, -60), (28, -96), (38, -10), (-18, 50), (-40, 10)): c.set_source_rgba(1, 1, .9, .6 + .4 * math.sin(tt * 9 + ox)); c.arc(cx + ox, Y0 + 300 + oy, 3.2, 0, 6.3); c.fill()
+            c.set_source_rgb(1, .95, .8); c.arc(cx + 26, Y0 + 212, 22, 0, 6.3); c.fill(); c.set_source_rgb(.07, .09, .22); c.arc(cx + 36, Y0 + 206, 20, 0, 6.3); c.fill()   # crescent
+            for k_ in range(2):
+                p = ((tt * 1.4 + k_ * .5) % 1); c.set_source_rgba(1, 1, 1, 1 - p); c.set_line_width(4); c.set_line_cap(1)
+                c.move_to(cx - 20 + 70 * p, Y0 + 250 + 120 * p + k_ * 60); c.line_to(cx - 50 + 70 * p, Y0 + 232 + 120 * p + k_ * 60); c.stroke()
+        text(c, num, cx, Y0 + 340, 84, (.74, .72, .72) if not cur else ((1, 1, 1) if i == 6 else (.2, .18, .22)))
+        text(c, str(4 + i), cx, Y0 + 600, 60, (.45, .42, .44))
+    c.set_source_rgb(.9, .15, .12); c.set_line_width(12); c.set_line_cap(1); c.new_path()      # red marker ring round Sunday, pulsing
+    c.save(); c.translate(sx, sy + 4); c.scale(1 + .06 * pulse, (1 + .06 * pulse) * 1.55); c.arc(0, 0, 70, 0, 2 * math.pi); c.restore(); c.stroke()
+    c.pop_group_to_source(); c.paint_with_alpha(a); c.restore()
+    c.save(); c.translate(sx - 150 - 18 * pulse, sy + 330 + 18 * pulse); c.rotate(-1.0)         # arrow pointing at it, bobbing
+    c.set_source_rgba(.9, .15, .12, a); c.move_to(-150, -22); c.line_to(40, -22); c.line_to(40, -58); c.line_to(125, 0); c.line_to(40, 58); c.line_to(40, 22); c.line_to(-150, 22); c.close_path(); c.fill_preserve()
+    c.set_source_rgba(1, 1, 1, .9 * a); c.set_line_width(6); c.stroke(); c.restore()
 
 def title(c):
     rr(c, 40, 200, 940, 470, 40); c.set_source_rgba(.04, .06, .15, .9); c.fill()

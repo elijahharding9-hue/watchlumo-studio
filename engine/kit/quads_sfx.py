@@ -7,8 +7,8 @@ E = []
 def ev(t, name, g, a=0.0, d=None): E.append((t, (name, a, d), g))
 WIND = "peri winter wind"
 # frame 1: the hill, shooting stars, a fireball
-ev(0.0, WIND, .06, 0, 3.9); ev(0.0, "peri space hum", .03, 0, 3.9); ev(0.05, "swoosh 1", .05); ev(1.0, "woosh 23", .04)
-ev(2.0, "woosh 22", .11); ev(2.25, "rock 5 low", .1); ev(3.1, "swoosh 1", .04)
+ev(0.0, WIND, .06, 0, 3.9); ev(0.0, "peri space hum", .03, 0, 3.9); ev(0.02, "ding 2", .06); ev(0.1, "paper handled 2", .05)
+ev(0.9, "woosh 11", .1); ev(0.98, "woosh 22", .12); ev(1.25, "rock 5 low", .11); ev(1.6, "woosh 23", .06); ev(2.1, "woosh 13", .07); ev(3.1, "swoosh 1", .04)
 # to town, into the window, the sleeper
 ev(3.85, "woosh 11", .12); ev(4.5, "woosh 12", .08); ev(4.95, "woosh 13", .1)
 ev(5.0, "ventilation hum", .025, 0, 8.4); ev(5.3, "sheets rustling", .06, 0, 1.4)
@@ -45,6 +45,6 @@ for t in (42.0, 42.8, 43.5): ev(t, "swoosh 1", .04)
 ev(44.25, "clothes ruffle 1", .08); ev(44.8, "clothing movement 1", .07); ev(45.6, "clothes ruffle 2", .06); ev(45.78, "clicky button 2", .08)
 ev(46.4, "beep 3", .04); ev(47.75, "clicky button 1", .06); ev(48.2, "clothing movement 2", .05); ev(48.42, "switch press 1", .09); ev(48.5, "beep 1", .05)
 # back to frame 1
-ev(48.85, "woosh 12", .1); ev(49.0, WIND, .05, 0, 1.0)
+ev(48.85, "woosh 12", .1); ev(49.0, WIND, .05, 0, 1.0); ev(49.4, "paper handled 2", .04)
 if __name__ == "__main__":
     hyb.mix_sfx(E, 50.0, "/tmp/quads_fx.wav"); print("fx ok", len(E))
