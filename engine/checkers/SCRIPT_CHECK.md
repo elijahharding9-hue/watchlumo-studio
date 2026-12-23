@@ -1,0 +1,55 @@
+# SCRIPT CHECK v3 (WatchLumo script checker)
+
+A separate reviewer that has NOT written the script scores it, rewrites the weak lines, and a second fresh reviewer checks the rewrite. Repeat until the score stops going up (max 3 loops). The owner only sees the final script.
+
+Inputs: the script (plain, one sentence per line), its planned length, the topic/premise, and the date it posts (for timely hooks).
+Output: a scorecard, line-by-line notes, the rewritten script, and a one-line "why this will hold people".
+
+## How Shorts are judged (what the numbers mean)
+- **Stayed to watch** (viewed vs swiped away) = the hook score. It is decided by frame 1 + the title + the first spoken line in about 1-2 seconds. If it is weak, nothing later can save the video.
+- **Average view %** (length-adjusted) = the hold + rewatch score. Over 100% means people watched it again; that comes from loops, fast reveals, dense surprises and a payoff worth seeing twice.
+- A cliff in the first 2 s = hook failed. A steady slide = pacing drags. A mid-video drop = the middle broke the promise of the hook.
+- Shorts get a first test audience of roughly 1,000 viewers; the two numbers above decide whether it goes further. On our channel almost every Short gets ~1K, so the score has to beat our own averages: stayed ~54%, average view ~75% at ~45 s.
+
+## The scorecard (0-10 each; weight in brackets)
+1. **HOOK = TITLE + FIRST LINE (x3)** - decided in 0-2 s. Learned from our own 33 posted Shorts (see Calibration log); these beat generic advice:
+   - **Scale + a specific number wins.** A big, specific number in the title or first line ("1,000,000x", "seven times", "biggest in nine years", "three hearts, nine brains") averaged about 58% stayed vs 53% without.
+   - **True and unbelievable beats a fictional what-if.** "This man got struck by lightning seven times... and survived every single one" / "A man got hit by a falling baby... twice" / "This animal has three hearts, nine brains, and its blood is blue." Titles that start "What if" averaged about 3 points lower than statement titles.
+   - **Contradict something everyone believes** ("You've never actually seen anything with your eyes") or **contrast a huge scale with a tiny everyday moment** ("You just ran around the planet... before your toast popped").
+   - **Novelty.** Familiar tropes (freeze time, last person on Earth, sun never sets, endless rain) underperformed. If the premise is a known trope, the first line must give it a fresh, specific angle.
+   - **Stakes.** Small everyday stakes ("$1 every time someone says your name", "orders arrive 10x bigger") and first-person "my girlfriend..." stories had the lowest stayed rates. Make the stakes big or personal-and-scary in line one.
+   - Still required: the premise is clear at once (owner rule), nothing is given away that the video should pay off, and frame 1 can show it on mute. "You" is optional; third-person true stories hooked well.
+   - Also score the TITLE: a statement with a big specific number beats a "What if ...?" question.
+2. **SECOND BEAT (x2)** - 2-8 s. The rule/stakes and a reason to stay: a game ("let's see how long you last"), a countdown, a foreshadow of the ending ("and the first one gets you in trouble", "the third one is the worst"). This is where most of our videos sag.
+3. **CURIOSITY CHAIN (x2)** - a new open question or turn at least every 5-7 seconds. Use BUT/SO chaining (set up, complicate, resolve, complicate again). Foreshadow the payoff early. Flag any stretch over 7 s that only adds information without a new question, turn or escalation.
+4. **RELATABLE + SPECIFIC (x2)** - everyday moments the 13-30 audience actually lives (phone, school, work, mom, friends, money, sleep), each with one concrete detail ("Dan? Dave? It's definitely a D."). Realistic reactions to an impossible premise. No kiddy material (no slapstick, no pancakes-and-cartoons framing), no lecture tone.
+5. **REAL FACTS (x1)** - 1-3 true, checked, surprising facts, hedged if disputed, each woven into the scene and followed by a consequence for "you". A fact that just sits there is a speed bump.
+6. **ESCALATION + PEAK + PLAY-ALONG (x3)** - what our four best rewatched Shorts had (105-127% average view), each a different shape:
+   - **Joke structure:** a run of literal, escalating consequences that ends on an absurd punchline IMAGE ("...and now there's a horse at the dinner table, and it's staring at you"; "a hundred baby turtles... and they want their Moon back"). The last beat is a picture you want to see again.
+   - **Numeric reveal / play-along:** the viewer commits to a choice in the first seconds, then a number climbs until a reveal that proves most people chose wrong (the doubling-penny video).
+   - **Ominous twist:** a power escalates fast, then one more step reveals a cost nobody else can see ("Then you work out one more thing. The exact date the world ends.").
+   - Weak holders were one-pass information (true-story recaps, fact lists), serious emotional premises, and set-pieces that wander from place to place without building (every door going somewhere random had the same punchline shape but sagged in the middle).
+   - CONFIDENCE: low. Script-only HOLD predictions did not generalise in blind tests (rho about 0). Hold depends heavily on pictures and pacing, so the SHOT CHECK owns most of it. Use this item to fix obvious problems, not to forecast.
+   - Note: videos that hook FEWER people often show a higher average view %, because only the keen viewers stayed. Judge hold on the script's own merits, not by penalising a strong hook.
+7. **PAYOFF / TWIST + PERSONAL QUESTION (x2)** - the ending flips or reframes something planted earlier and lands in 8 words or fewer, then (optionally) one personal choice question tied to the premise that is fun to answer ("So be honest... which one did you pick?", "So what would YOU say first?"). A generic "let me know in the comments" or "would you keep it?" with nothing at stake adds nothing.
+8. **LOOP (x1)** - the last line runs straight into the first line (grammatically or visually), so the second watch starts without a seam.
+9. **PACE + LENGTH (x1)** - about 2.7-3.0 spoken words per second; one idea per sentence; no filler ("so basically", "you know", "imagine if"); short pause after a dense fact. Default 35-60 s; up to ~75 s only if every beat earns it. Every sentence must earn its place: if you can cut it and nothing is lost, cut it.
+10. **VOICE READY + RULES (pass/fail)** - numbers written as words, contractions, no v4 tag at the very start, no tongue-twisters; "mom" not "mum"; no UK-specific lines, WW2, gore, music, copyrighted characters; no "watch the full video", no asking for likes or subs.
+
+Total = weighted sum scaled to 100. Ship at 80+. A HOOK LINE under 7 is an automatic rewrite, whatever the total.
+
+## Rewrite rules
+- Keep the owner-approved premise and any line he wrote himself. Rewrite only what scores low, and say why.
+- Hook rewrites: write 3 candidates, score each on the impossible-claim test + "do I instantly know what this video is" + "can frame 1 show it", keep the best.
+- Never add a fact you have not checked; mark new facts "CHECK".
+- After rewriting, a different fresh reviewer scores the new version blind. Stop when it stops improving.
+
+## Calibration log
+- **Data:** 33 posted Shorts (1 Nov - 22 Dec 2026) with scripts in jobs/, YouTube analytics via vidIQ. Hook truth = stayed-to-watch (engaged/views, 43-71%). Hold truth = average view % adjusted for length (avg% = 179 - 27 ln(seconds) fitted; residual).
+- **Round 1 (v1 = generic internet rules):** a blind reviewer's HOOK ranking vs real stayed% rho = -0.09; HOLD vs real rho = -0.25. Generic rules ("say 'you'", "impossible claim", "present tense") did not predict our audience at all. It loved the sunscreen planet (real: 4th worst) and hated the moon and octopus openers (real: top 3).
+- **Round 2 (v2, rules + named examples from the same 33 videos):** hook rho +0.79, hold rho +0.62, but NOT a fair test (the reviewer pointed out the rulebook named the answers).
+- **Round 3 (v2 rules with every named example removed, fresh reviewer):** HOOK rho +0.65 (from -0.09). HOLD rho +0.02. The hook rules generalise; the hold rules do not.
+- **Split-half check:** the "big specific number in the title" effect is +5 points in both halves of the data in 98% of random splits (robust). The "What if" title penalty holds in 81% of splits (moderate).
+- **Forward test:** every new script gets a predicted hook/hold before posting (engine/checkers/predictions.json); the daily check compares them with real numbers 2-3 days later and updates this file.
+- What the data did show (feature check over all 33): big specific number in the title +5 pts stayed; "What if" title -3 pts; "you" in line one slightly negative; top holders were play-along games and funny escalations, bottom holders were one-pass facts and true-story recaps.
+

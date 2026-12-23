@@ -1,0 +1,15 @@
+{
+  "F01": {"score": 45, "why": "Bold eye pops, but abstract claim, long label, no expression"},
+  "F02": {"score": 54, "why": "Numbers over heads show claim; tiny dim figures, night scene"},
+  "F03": {"score": 22, "why": "Dark horror frame, unreadable creature, premise unclear on mute"},
+  "F04": {"score": 58, "why": "Bright, clear premise, but drawing not visibly alive yet"},
+  "F05": {"score": 86, "why": "A vs B choice with amounts, shocked face, proven title"},
+  "F06": {"score": 50, "why": "Closed door only sets up premise; nothing random shown"},
+  "F07": {"score": 28, "why": "Dark room, tiny dim figure, red glow barely reads"},
+  "F08": {"score": 80, "why": "Absurd claim mid-action, big baby face, wild true title"},
+  "F09": {"score": 37, "why": "Phone screen, no face, 10x bigger not shown"},
+  "F10": {"score": 31, "why": "Dark abstract comparison, small stick figures, philosophical title"},
+  "F11": {"score": 91, "why": "One big bright creature, clear face, number label"},
+  "F12": {"score": 66, "why": "Bright relatable split, readable faces, but two small figures"},
+  "F13": {"score": 48, "why": "Happy big face, but money everywhere makes it busy"}
+}

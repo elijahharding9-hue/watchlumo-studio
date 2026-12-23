@@ -1,0 +1,36 @@
+# WatchLumo checkers (built 23 Dec 2026, owner: "make them systems... train them all night")
+
+Two reviewer systems that are NOT the writer/builder, so the work never grades itself:
+- **SCRIPT_CHECK.md** - scores a script (title + first line hook, second beat, curiosity chain, relatable moments, facts, escalation/play-along, payoff, loop, pace, rules), rewrites the weak lines, and a second fresh reviewer re-scores. Loop until it stops improving (max 3).
+- **SHOT_CHECK.md** - checks the shot plan BEFORE building (frame 1, one idea per place with motion inside, shot sizes, reaction after every reveal, motivated camera, visual language, staging), and is the checklist for the fresh-eyes frame review AFTER building.
+
+## Where they sit in every build
+1. Script draft -> SCRIPT CHECK loop (agent, general-purpose, reads SCRIPT_CHECK.md) -> owner sees only the final script + title.
+2. Owner OKs script -> voice -> shot plan (BEATS list) -> SHOT CHECK on the plan (agent) -> fix plan -> build.
+3. autocheck.py (0 issues) -> contact sheet -> fresh-eyes reviewer with SHOT_CHECK.md as the checklist (2-3 rounds) -> render.
+4. Before posting: record the checker's predicted STAYED % and AVG VIEW % for the video in predictions.json (with the post date).
+
+## How they keep getting better (the loop)
+- **Daily check (scheduled task, NOT in the owner's chat):** pull per-video stats (vidIQ channel_analytics by video, or Windsor youtube) for videos posted 2-3 days ago; compare with predictions.json; append to data/truth.json; for every big miss (off by more than ~5 points stayed or ~15 points avg view) write one line in the Calibration log on why, and change a rule only when the same pattern shows up twice. Re-run eval.py on the blind set after any rule change so a fix doesn't break what already works.
+- **Weekly (Sunday research task):** add what's breaking out on Shorts/TikTok that week as candidate rules (marked "untested" until our own data agrees).
+- **Owner feedback:** every fix the owner asks for becomes a SHOT CHECK rule or test case.
+
+## Training results so far (23 Dec 2026 night)
+- Data: 33 posted Shorts with scripts + real numbers (data/truth.json), 13 first frames (data/f1).
+- Script HOOK prediction vs real stayed-to-watch (rank correlation, blind reviewer): v1 generic internet rules -0.09 -> v3 channel-learned rules +0.65 (names removed). HOLD from script alone stayed near 0: hold is mostly pictures and pacing, so it belongs to SHOT CHECK.
+- Frame 1 prediction vs real stayed: v1 +0.14 -> v2 +0.64 (in-sample).
+- Honest caveat: these are in-sample; the forward test (16 scheduled videos scored before posting, data/forward_predictions.json) is the real test.
+
+## Files
+- SCRIPT_CHECK.md, SHOT_CHECK.md - the rulebooks (with calibration logs)
+- eval.py - scores a blind round against the real numbers (python3 eval.py data/roundN_scores.json)
+- data/truth.json - every measured video: script, length, views, stayed %, avg view %, length-adjusted residuals
+- data/blind_scripts.md + blind_key.json - the blind test set; data/f1/ - first-frame test set
+- data/forward_scripts.md, forward_index.json, forward_predictions.json - predictions made before posting
+
+## Daily check task prompt (to create once the owner confirms the time)
+You are the WatchLumo DAILY CHECKER TRAINER. Read-only on the channel: never build, voice, schedule, post or reply. Attach elijahharding9-hue/watchlumo-studio (add_repo, access push) and pull main. Read engine/checkers/CHECKERS.md, SCRIPT_CHECK.md, SHOT_CHECK.md and engine/checkers/data/forward_index.json + forward_predictions.json + predictions.json.
+1. Get per-video YouTube stats for the last 35 days: vidIQ vidiq_channel_analytics (channel UCzejUhr-YNqRjNcxZeXGPuA, dimensions video, metrics views, engagedViews, averageViewPercentage, averageViewDuration, likes, shares, subscribersGained; 5 credits) if vidiq_balance >= 10, else Windsor youtube get_data last_28d. Map IDs to titles with vidiq_user_videos or HISTORY.md.
+2. For every video posted 2+ days ago that has a prediction and isn't in data/truth.json yet: stayed % = engagedViews/views; add it (with its script from jobs/) to data/truth.json; recompute the length-adjusted residuals.
+3. Compare prediction vs real. For misses bigger than 5 points stayed or 15 points avg view, write one dated line in the right Calibration log (SCRIPT_CHECK.md or SHOT_CHECK.md) saying what the rule got wrong. Change a rule only when the same miss pattern appears twice; after a change, run python3 engine/checkers/eval.py on the blind set with a fresh reviewer to make sure the hook correlation did not drop.
+4. Commit and push. Send one short PushNotification: how many predictions were right, the biggest surprise, any rule changed.
