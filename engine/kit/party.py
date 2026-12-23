@@ -33,7 +33,7 @@ DOORX, STAIRX, DOGX = -1720, -230, -1000                                   # hal
 CLX, CLY = 900, 790; TVX, TVY = 1510, 790                                # living: wall clock, TV centre
 FR = 1880; BR = 1770; BSC = .9                                                      # front row / back row feet
 HX, COUX, CRX = 1300, 880, 1720                                          # hero, cousin, crush (front row)
-JAMB = 2600; MOMX = 2420; UNX, AUX_, TABX, BINX = 3150, 3600, 3370, 3920   # kitchen
+JAMB = 2600; MOMX = 2420; UNX, AUX_, TABX, BINX = 3150, 3600, 3370, 4010   # kitchen
 FRX = -1230                                                                # friend in the hall
 HERO = ME; CRUSH = KIDS[4]; COUSIN = KIDS[5]; FRIEND = KIDS[1]; NBK = KIDS[0]
 HOST = guy(1); UNCLE = guy(4); AUNT = dict(MUMK, top=H_("#8e5bd6")); MOM = dict(MUMK, whair="curly", hair=H_("#2a1f1a"), top=H_("#e85d8a")); NBW = dict(MUMK, top=H_("#2bb5a5"), whair="ponytail"); NBM = guy(6); NBM2 = guy(7)
@@ -52,7 +52,7 @@ CAMK = [(0, *F1), (1.85, 1300, 1160, 1.06), (2.1, HX, 1280, 1.76), (4.5, HX, 128
         (23.38, -1300, 1250, 1.05), (24.9, -1150, 1260, 1.05), (25.3, -840, 1290, 1.0), (26.5, -820, 1300, 1.0),   # memory: hallway
         (26.72, 1300, 1160, 1.0), (28.5, 1300, 1160, 1.04),                                                     # every head turns
         (28.85, 3360, 1180, 1.22), (31.0, 3370, 1180, 1.26), (31.2, UNX, 1210, 1.6), (32.35, UNX, 1210, 1.64),
-        (32.6, 3860, 1150, 1.4), (33.4, 3850, 1150, 1.45), (33.65, 3720, 1120, 1.6), (35.95, 3730, 1120, 1.64),
+        (32.6, 3905, 1300, 1.4), (33.4, 3900, 1300, 1.45), (33.65, 3580, 1180, 1.7), (35.95, 3582, 1180, 1.74),
         (36.3, FRX + 20, 1290, 1.18), (38.3, FRX, 1290, 1.22), (38.5, FRX - 40, 1280, 1.42), (40.6, FRX - 60, 1280, 1.48),   # hall: best friend
         (40.95, 1530, 1200, 1.55), (43.6, 1533, 1200, 1.58), (43.85, 1300, 1280, 1.74), (45.2, 1300, 1280, 1.76),            # crush, yelling
         (45.4, HX, 1280, 1.78), (46.25, HX, 1280, 1.82), (46.45, 1780, 1280, 1.85), (47.7, 1782, 1280, 1.88),
@@ -81,20 +81,15 @@ def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
 def back(u, s=1.7): u -= 1; return 1 + u * u * ((s + 1) * u + s)
 def head_c(kind, x, fy, sc): return (x, fy - {"kid": 540, "man": 700, "mom": 690}[kind] * sc)
 
-def rings(c, x, y, t, t0, col="#ffd23f", rate=1.0, r0=180, grow=170, w=10, n=3, k=1.0, bars=False):
-    """A thought playing out loud: signal arcs rising from the head (above it, never across a face) + optional sound bars."""
+def rings(c, x, y, t, t0, col="#ffd23f", rate=1.0, r0=180, grow=170, w=10, n=3, k=1.0, bars=False, span=15):
+    """A thought playing out loud: solid signal arcs rising straight up from the thinker's hat (never across a face)."""
     if k <= 0 or t < t0: return
-    rr, gg, bb = H_(col); glow(c, x, y - r0 - 60, 150, col, .28 * k)                # glow ABOVE the head, never over the face
+    rr, gg, bb = H_(col); glow(c, x, y - r0 - 50, 130, col, .3 * k)
     for j in range(n):
-        p = ((t - t0) / rate + j / n) % 1; R_ = r0 + grow * p; al = (1 - p) ** .7 * k; lw = w * (1.5 - .6 * p)
-        c.set_line_cap(1); c.new_path(); c.arc(x, y, R_, math.radians(-115), math.radians(-65))
-        c.set_source_rgba(*OLC, .8 * al); c.set_line_width(lw + 8); c.stroke_preserve(); c.set_source_rgba(rr, gg, bb, al); c.set_line_width(lw); c.stroke_preserve()
-        c.set_source_rgba(1, 1, 1, .55 * al); c.set_line_width(lw * .3); c.stroke()
-    if bars:
-        for sd in (-1, 1):
-            for b in range(3):
-                h = (30 + 34 * abs(math.sin(t * 11 + b * 1.7 + sd))) * k; bx = x + sd * (r0 + 28 + b * 26)
-                c.set_source_rgba(rr, gg, bb, .9 * k); c.set_line_width(12); c.set_line_cap(1); c.new_path(); c.move_to(bx, y - h / 2); c.line_to(bx, y + h / 2); c.stroke()
+        p = ((t - t0) / rate + j / n) % 1; R_ = r0 + grow * p; al = k * (1 - .55 * p); lw = w * (1.4 - .5 * p)
+        c.set_line_cap(1); c.new_path(); c.arc(x, y, R_, math.radians(-90 - span), math.radians(-90 + span))
+        c.set_source_rgba(*OLC, al); c.set_line_width(lw + 9); c.stroke_preserve(); c.set_source_rgba(rr, gg, bb, al); c.set_line_width(lw); c.stroke_preserve()
+        c.set_source_rgba(1, 1, 1, .6 * al); c.set_line_width(lw * .3); c.stroke()
 
 def confetti(c, x0, x1, ytop, ybot, t, t0, n=80, seed=0):
     for i in range(n):
@@ -187,7 +182,7 @@ def kitchen(c, t):
     x0, x1 = KITCH; room(c, x0, x1, "#e7f1f7", "#c9dde9", "#d8d2c4"); ceiling(c, x0, x1, "#283044")
     for x in range(int(x0), int(x1), 90):
         for y in range(1300, 1520, 90): c.set_source_rgba(1, 1, 1, .5); c.rectangle(x + 4, y + 4, 82, 82); c.fill()   # tiles
-    P.kitchen_unit(c, 3560, FY, 1.0, "#2bb5a5", width=1100); P.fridge(c, 4220, FY, 1.0); P.window(c, 3300, 1000, .9, "night")
+    P.kitchen_unit(c, 3500, FY, 1.0, "#2bb5a5", width=1000); P.fridge(c, 4260, FY, 1.0); P.window(c, 3300, 1000, .9, "night")
     P.table(c, TABX, FY, 1.0, "#b07a45", w=280, h=150, cloth="#ffffff"); bowl(c, TABX + 60, FY - 168, .75, "#d9a441")             # chips
     A = Art(c, 7, OLC)                                                        # pedal bin with the store tub poking out
     A.shape(lambda q: rrect(q, BINX - 95, FY - 300, BINX + 95, FY - 6, 16), H_("#9aa3ad"))
@@ -259,7 +254,7 @@ def living_people(c, t):
     if 57.38 <= t < 62.12:                                                     # the host's thought
         e = "happy" if t < 59.5 else ("shocked" if t < 61.3 else "scared")
         act(c, "man", HOST, hostx, BR, BSC, t, e, POSE["IDLE"] if t < 59.5 else POSE["CHEEKS"], seed=12, face="left" if t > 59.4 else None, hat="#ffd23f")
-        rings(c, *head_c("man", hostx, BR, BSC), t, 57.5, "#ffd23f", .8, 300, 150)
+        rings(c, *head_c("man", hostx, BR, BSC), t, 57.5, "#ffd23f", .8, 265, 110, 14, span=8)
     # front row: cousin, crush
     for i, (st, x) in enumerate(((COUSIN, COUX), (CRUSH, CRX))):
         mm = mode_for(i + 4); vw = "back" if mm in ("count", "tv") else "front"; fc = None
@@ -285,8 +280,8 @@ def living_people(c, t):
     hero(c, t, m)
 
 def horn(c, t):
-    k = ease((t - 18.2) / .18) * (1 - ease((t - 19.3) / .25)); mx, my = COUX + 40, FR - 470 * 1.08 - 6
-    L = 30 + 215 * k; ex, ey = mx + L, my - 22 * k
+    k = ease((t - 18.2) / .18) * (1 - ease((t - 19.3) / .25)); mx, my = COUX + 44, FR - 470 * 1.08 - 24
+    L = 30 + 222 * k; ex, ey = mx + L, my - 40 * k
     c.set_line_cap(1); c.set_source_rgb(*OLC); c.set_line_width(38); c.new_path(); c.move_to(mx, my); c.line_to(ex, ey); c.stroke()
     c.set_source_rgb(*H_("#ffd23f")); c.set_line_width(26); c.new_path(); c.move_to(mx, my); c.line_to(ex, ey); c.stroke()
     c.set_source_rgb(*H_("#e23b3b")); c.set_line_width(26); c.set_dash([12, 14]); c.new_path(); c.move_to(mx, my); c.line_to(ex, ey); c.stroke(); c.set_dash([])
@@ -304,20 +299,20 @@ def hero(c, t, m):
     elif t < 22.08: exp = "unsure"; pose = POSE["SHRUG"] if t < 21.0 else POSE["HEART"]; look = (x + 200 * math.sin(t * 2), 900)
     elif t < 26.64: exp = "shocked"; pose = POSE["CHEEKS"]
     elif t < 40.78: exp = "scared"; pose = POSE["NERVOUS"]
-    elif t < 43.78: exp = "smug" if t > 41.6 else "idle"; pose = POSE["NERVOUS"]; fc = "right"
+    elif t < 43.78: exp = "unsure" if t > 41.6 else "idle"; pose = POSE["NERVOUS"]; fc = "right"
     elif t < 47.85: exp = "scared"; pose = POSE["CHEEKS"] if t < 45.8 else POSE["HANDS_UP"]; shake = 1.2
     elif t < 49.96: exp = "scared"; pose = POSE["NERVOUS"]
     elif t < 57.38: exp = "happy" if t < 55.44 else "idle"; pose = POSE["HEART"] if t > 55.44 else POSE["IDLE"]
     elif t < 63.38: exp = "unsure" if t < 59.42 else "shocked"; fc = facing(x, BACK[2][2]) if t < 62.12 else None; pose = POSE["IDLE"] if t < 59.42 else (POSE["CHEEKS"] if t < 61.24 else POSE["HANDS_UP"])
     else: exp = "scared"; pose = POSE["NERVOUS"]; shake = .6
     act(c, "kid", HERO, x, fy, sc, t, exp, pose, seed=1, jump=jmp, bounce=bnc, look_at=look if (vw == "front" and not fc) else None, hat="#e23b5a", view=vw, shake=shake, face=fc)
-    if vw == "front" and (40.9 < t < 49.96 or 55.44 < t < 57.38): blush(c, x, fy - 535 * sc, 1.0)
-    if t < 4.65 or t >= 66.08: rings(c, *hc, t, 0 if t < 4.65 else 66.08, "#ffd23f", .9, 330, 190, 16)
-    elif 20.38 <= t < 26.64: rings(c, *hc, t, 20.38, "#ffd23f", .9, 330, 190, 16, k=ease((t - 20.38) / .5))
-    elif 43.78 <= t < 49.96: rings(c, *hc, t, 43.78, "#ff4d4d", .45, 330, 180, 16)
-    if 47.85 <= t < 49.96: repeat_icon(c, x, fy - 1010, t)
+    if vw == "front" and (40.9 < t < 49.96 or 55.44 < t < 57.38 or t < 4.65 or t >= 66.08) and not fc: blush(c, x, fy - 535 * sc, 1.0)
+    if t < 4.65 or t >= 66.08: rings(c, *hc, t, 0 if t < 4.65 else 66.08, "#ffd23f", .9, 315, 170, 18)
+    elif 20.38 <= t < 26.64: rings(c, *hc, t, 20.38, "#ffd23f", .9, 315, 170, 18, k=ease((t - 20.38) / .5))
+    elif 43.78 <= t < 49.96: rings(c, *hc, t, 43.78, "#ff4d4d", .45, 315, 170, 18)
+    if 47.85 <= t < 49.96: repeat_icon(c, 1510, 1180, t)
 def repeat_icon(c, x, y, t):
-    k = back(min(1.0, max(.01, (t - 47.95) / .3))); c.save(); c.translate(x, y); c.scale(k, k); c.rotate(t * 5)
+    k = 1.5 * back(min(1.0, max(.01, (t - 47.95) / .3))); c.save(); c.translate(x, y); c.scale(k, k); c.rotate(t * 5)
     c.set_source_rgb(*OLC); c.set_line_width(26); c.new_path(); c.arc(0, 0, 56, .4, 5.6); c.stroke()
     c.set_source_rgb(*H_("#ff4d4d")); c.set_line_width(14); c.new_path(); c.arc(0, 0, 56, .4, 5.6); c.stroke()
     c.new_path(); c.move_to(56 * math.cos(5.6) + 30, 56 * math.sin(5.6) - 4); c.line_to(56 * math.cos(5.6) - 22, 56 * math.sin(5.6) - 30); c.line_to(56 * math.cos(5.6) - 12, 56 * math.sin(5.6) + 30); c.close_path(); c.fill(); c.restore()
@@ -388,7 +383,7 @@ def build_caps():
     for ph in PHRASES: n = len(ph.split()); out.append((i, i + n - 1)); i += n
     assert i == len(WORDS), (i, len(WORDS)); return out
 CAP = build_caps()
-def caption(c, t): return karaoke(c, t, WORDS, CAP, END, y=1360)
+def caption(c, t): return karaoke(c, t, WORDS, CAP, END, y=330 if (23.3 <= t < 26.64 or 33.52 <= t < 36.1) else 1360)
 
 TITLE_UNTIL = 1.9
 SH = [(0.0, "world", S_world, U_world), (END - .35, "loop", None, None)]
@@ -398,13 +393,13 @@ def frame(i):
     if t < END - .35:
         a, b = CAM(max(0, t - 1 / 30)), CAM(t); sp = abs(b.x - a.x) * b.z
         if sp > 25: img = cv2.blur(img, (int(min(90, sp * .6)) | 1, 1))
-        if 23.3 <= t < 26.64:                                                  # memory look: sepia-warm, soft edges, a white frame
+        if 23.3 <= t < 26.55:                                                  # memory look: sepia-warm, soft edges, a white frame
             img = grade(img, "warm", .4); g_ = cv2.cvtColor(img[:, :, :3], cv2.COLOR_BGR2GRAY).astype(np.float32)
             sep = np.dstack([g_ * .78, g_ * .93, np.minimum(255, g_ * 1.1 + 12)]).clip(0, 255).astype(np.uint8)
             img = img.copy(); img[:, :, :3] = cv2.addWeighted(img[:, :, :3], .55, sep, .45, 0); img = np.ascontiguousarray(img)
         for T in (14.40, 26.64, 61.24): img = punch(img, t, T)
         img = np.ascontiguousarray(img); s = cairo.ImageSurface.create_for_data(memoryview(img.reshape(-1)), cairo.FORMAT_ARGB32, CC.W, CC.H); c = cairo.Context(s)
-        if 23.3 <= t < 26.64: c.set_source_rgba(1, 1, 1, .9); c.set_line_width(28); rrect(c, 22, 22, 1058, 1898, 46); c.stroke()
+        if 23.3 <= t < 26.55: c.set_source_rgba(1, 1, 1, .9); c.set_line_width(28); rrect(c, 22, 22, 1058, 1898, 46); c.stroke()
         if t >= TITLE_UNTIL: caption(c, t)
         s.flush()
     return img
