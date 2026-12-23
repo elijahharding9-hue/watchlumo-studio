@@ -74,10 +74,12 @@ OB0, OB1 = 5300, 6700                       # observatory 1922
 EARTH = [3300, -5200]; ROCK = (5450, -5650)
 HX, HFY = 3455, 1900                        # you on the hill
 FX_, FFY = 3725, 1885                       # friend
-F1 = (3590, 1165, 1.36)
+F1 = (3600, 60, 1.0)
+HOOK2 = (3595, 1150, 1.42)                   # after the tilt: the two of them, faces lit
+HR = (3790, 40)                             # where the hook's shooting stars fan out from (looking straight up)
 RAD = (4180, 1480)                          # radiant, low in the north-east (right)
 
-CAMK = [(0, *F1), (3.8, 3595, 1140, 1.48),
+CAMK = [(0, *F1), (2.1, 3615, 20, 1.1), (2.6, *HOOK2), (3.8, 3600, 1135, 1.5),
         (4.35, H1X + 60, 1250, 1.05), (4.95, *H1WIN, 3.6),                                        # swing to town, push into the window
         (5.0, -2120, 1380, 1.6), (6.3, -2120, 1390, 1.3),                                       # CUT inside: the sleeper
         (6.55, -2405, 1460, 2.3), (7.25, -2408, 1460, 2.42),                                      # bedside clock
@@ -160,14 +162,19 @@ def _meteor_list():
         for i in range(n):
             t0 = ta + (tb - ta) * (i + R.uniform(0, 1)) / max(1, n); x = R.uniform(box[0], box[2]); y = R.uniform(box[1], box[3])
             a = math.atan2(y - radiant[1], x - radiant[0]) + R.uniform(-spread, spread) * .3
-            M.append((t0, R.uniform(.45, .8), x, y, math.cos(a), math.sin(a), R.uniform(260, 520), bright * R.uniform(.6, 1.0)))
+            M.append((t0, R.uniform(.45, .8), x, y, math.cos(a), math.sin(a), R.uniform(260, 520), bright * R.uniform(.6, 1.0), 1.0))
     hill = (2950, 250, 4250, 1350)
     def storm(ta, tb):
         n = int((tb - ta) * 26)
         for i in range(n):
             t0 = ta + (tb - ta) * (i + R.uniform(0, 1)) / n; ang = R.uniform(2.6, 3.95); r0 = R.uniform(250, 1100)
-            M.append((t0, R.uniform(.9, 1.5), RAD[0] + r0 * math.cos(ang), RAD[1] + r0 * math.sin(ang), math.cos(ang), math.sin(ang), R.uniform(240, 460), R.uniform(.7, 1.0)))
-    storm(-1.6, 3.9); storm(48.5, 50.6)                 # frame 1 / loop (same seed window shape)
+            M.append((t0, R.uniform(.9, 1.5), RAD[0] + r0 * math.cos(ang), RAD[1] + r0 * math.sin(ang), math.cos(ang), math.sin(ang), R.uniform(240, 460), R.uniform(.7, 1.0), 1.0))
+    def hook(ta, tb):
+        n = int((tb - ta) * 42)
+        for i in range(n):
+            t0 = ta + (tb - ta) * (i + R.uniform(0, 1)) / n; ang = R.uniform(0, 2 * math.pi); r0 = R.uniform(110, 1150)
+            M.append((t0, R.uniform(.75, 1.3), HR[0] + r0 * math.cos(ang), HR[1] + r0 * math.sin(ang), math.cos(ang), math.sin(ang), R.uniform(320, 640), R.uniform(.8, 1.0), 1.6))
+    hook(-1.4, 2.7); storm(1.8, 3.9); hook(48.4, 50.6)                 # frame 1 / loop (same seed window shape)
     shower(13.2, 15.25, 20.0, (3050, 200, 4150, 1300))                           # up to a hundred an hour, then over
     shower(29.9, 32.3, 1.0, hill, .28)                                          # washed out by the moon
     shower(32.3, 36.3, 5.0, hill)                                               # dark sky
@@ -176,33 +183,33 @@ def _meteor_list():
     shower(3.8, 5.1, 3.0, (300, 700, 1300, 1150), .8, (1500, 1300))             # over the town
     return M
 METEORS = _meteor_list()
-def meteor(c, x, y, dx, dy, L, u, b, z=1.0):
+def meteor(c, x, y, dx, dy, L, u, b, z=1.0, wm=1.0):
     """One streak: head at progress u (0..1) along its path, fading tail behind it, quick fade in/out."""
     a = b * math.sin(math.pi * min(1, u)) ** .6
     hx, hy = x + dx * L * u * 1.6, y + dy * L * u * 1.6; tl = L * min(1, .3 + u)
     g = cairo.LinearGradient(hx, hy, hx - dx * tl, hy - dy * tl); g.add_color_stop_rgba(0, 1, 1, .95, a); g.add_color_stop_rgba(.25, .75, .85, 1, a * .6); g.add_color_stop_rgba(1, .6, .7, 1, 0)
-    c.set_source(g); c.set_line_cap(1); c.set_line_width(9 / max(1, z ** .4)); c.new_path(); c.move_to(hx, hy); c.line_to(hx - dx * tl, hy - dy * tl); c.stroke()
-    glow(c, hx, hy, 46, "#dfe8ff", .8 * a); c.set_source_rgba(1, 1, 1, a); c.new_path(); c.arc(hx, hy, 7, 0, 6.3); c.fill()
+    c.set_source(g); c.set_line_cap(1); c.set_line_width(9 * wm / max(1, z ** .4)); c.new_path(); c.move_to(hx, hy); c.line_to(hx - dx * tl, hy - dy * tl); c.stroke()
+    glow(c, hx, hy, 46 * wm, "#dfe8ff", .8 * a); c.set_source_rgba(1, 1, 1, a); c.new_path(); c.arc(hx, hy, 7 * wm, 0, 6.3); c.fill()
 def meteors(c, v, t, box=None):
     k = 1 - .9 * glare_k(t)
     if k <= .05: return
     x0, x1 = v.x - 700 / v.z, v.x + 700 / v.z; y0, y1 = v.y - 1050 / v.z, v.y + 1050 / v.z
-    for (t0, d, x, y, dx, dy, L, b) in METEORS:
+    for (t0, d, x, y, dx, dy, L, b, wm) in METEORS:
         if not (t0 <= t < t0 + d): continue
         if box and not (box[0] < x < box[2] and box[1] < y < box[3]): continue
         if not box and not (x0 < x < x1 and y0 < y < y1): continue
-        meteor(c, x, y, dx, dy, L, (t - t0) / d, b * k, v.z)
-FIREBALLS = [(-.75, 1.7, 4350, 990, -.96, -.22, 1350), (2.1, 1.2, 4150, 1000, -.94, -.3, 1000), (35.28, 1.1, 3950, 1000, -.88, -.47, 760)]
+        meteor(c, x, y, dx, dy, L, (t - t0) / d, b * k, v.z, wm)
+FIREBALLS = [(-.8, 1.9, 4380, -760, -.66, .75, 2300, 2.3), (.85, 1.3, 2900, -520, .78, .62, 1500, 1.7), (35.28, 1.1, 3950, 1000, -.88, -.47, 760, 1.0)]
 def fireballs(c, t):
-    for t0, d, x, y, dx, dy, L in FIREBALLS:
-        u = (t - t0) / d; big = 1.4 if t0 < 0 else 1.0
+    for t0, d, x, y, dx, dy, L, big in FIREBALLS:
+        u = (t - t0) / d
         if not 0 <= u < 1: continue
         a = math.sin(math.pi * u) ** .5; hx, hy = x + dx * L * u, y + dy * L * u; tl = L * .55
         for w, al, col in ((46 * big, .18, (1, .6, .3)), (20 * big, .45, (1, .85, .55)), (8 * big, 1, (1, 1, .9))):
             g = cairo.LinearGradient(hx, hy, hx - dx * tl, hy - dy * tl); g.add_color_stop_rgba(0, *col, a * al); g.add_color_stop_rgba(1, *col, 0)
             c.set_source(g); c.set_line_cap(1); c.set_line_width(w); c.new_path(); c.move_to(hx, hy); c.line_to(hx - dx * tl, hy - dy * tl); c.stroke()
         glow(c, hx, hy, 160 * big, "#ffd9a0", .85 * a); glow(c, hx, hy, 50 * big, "#ffffff", a)
-def flash_k(t): return max([math.sin(math.pi * cl((t - t0) / d)) ** 2 * (1 if t0 > 10 else .6) for t0, d, *_ in FIREBALLS] + [0])
+def flash_k(t): return max([math.sin(math.pi * cl((t - t0) / d)) ** 2 * (1 if t0 > 10 else .5) for t0, d, *_ in FIREBALLS] + [0])
 
 # ------------------------------------------------ town
 HOUSES = [(80, 520, "#3d4258", "#2a2c3a", 1270), (H1X - 260, H1X + 330, "#4a4a5e", "#2e2a36", 1040), (1240, 1700, "#3e4a55", "#28303a", 1240), (1820, 2280, "#4a4252", "#2e2a34", 1150)]
@@ -334,7 +341,7 @@ def hill_light(t):
 def hill_people(c, t):
     acting.LIGHT = hill_light(t)
     sky_pt = (3700, 500)
-    if t < 3.9 or t > 48.9:
+    if 1.9 < t < 3.9:
         fb = 1.95 < t < 3.2
         act(c, "mom", dict(FRIEND, look=(-4, -12)), FX_, FFY, .96, t, "shocked", POSE["POINT_UP"] if fb else POSE["HEART"], 2)
         act(c, "man", dict(HERO, look=(-2, -12)), HX, HFY, 1.0, t, "shocked", POSE["CHEEKS"] if fb else POSE["POINT_UP_L"], 1)
@@ -587,7 +594,7 @@ def build_caps():
     assert i == len(WORDS), (i, len(WORDS)); return out
 CAP = build_caps()
 def caption(c, t):
-    y = 1500 if t > 43.93 else 1360
+    y = 1500 if t > 43.93 else (520 if t < 2.55 else 1360)
     c.save(); c.translate(-40, 0); r = karaoke(c, t, WORDS, CAP, END, y=y, maxw=740); c.restore(); return r
 
 TITLE_UNTIL = 1.9
