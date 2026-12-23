@@ -1,0 +1,5 @@
+# Review notes: Everyone Near You Hears Your Thoughts (grown-up look)
+- Round 1 (hook 4/10, polish 5/10): hands on heads in the twist, hero under the app buttons in class, empty "0%" chart, hidden bell in the lab, eyeball map people, stomach-ache pose, mom's arm through the wall, noodle POV finger, edge cuts. All fixed (new POCKET/CROSS_LOW/STIFF poses, shorter adult arms via arm_u/arm_f, mirrored classroom, raised lab desk, real hand).
+- Round 2 (hook 5/10, polish 6/10): hero wave on a head, map still eyeballs, teacher arm over the text, pie at 21% on "half", captions too wide, pig-like bear, dog blob, stamp, mom too young, PIN digits, timer logic. All fixed (captions maxw 740 nudged left + short chunks, blue bear card with xN, older mom, PIN thought card, timer starts at wake-up).
+- Round 3 (hook 7/10, polish 7/10): Dan/Dave guesses moved into your thought card, clearer top-down people with arms/feet, stamp on a light backing, bus sign removed from the edge, closed-eyes card for "I haven't even opened my eyes", burger back for the punchline, bedroom picture removed.
+- autocheck --mp4: 0 issues (faceless 3.0-8.9 map and 11.4-17.0 bedroom are info only).
