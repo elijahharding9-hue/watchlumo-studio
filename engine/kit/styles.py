@@ -346,7 +346,13 @@ def kid(ctx, st, exp="idle", view="front", pose=None):
 
 INKF = hexc("#1c1830"); MOUTH = hexc("#5a1620"); TONGUE = hexc("#ff7a8a")
 
+NOSE = False   # grown-up look: small nose line on front-view faces
 def face(ctx, A, hx, hy, hr, st, exp, hc):
+    if NOSE:
+        _m = ctx.get_matrix()
+        if abs(_m[0]) / max(1e-6, abs(_m[3])) > .9:   # front view only (3/4 views already draw their own nose)
+            ctx.set_source_rgba(*dark(st["skin"], 0.68), 1); ctx.set_line_width(max(3, hr * .05)); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.move_to(hx + hr * .03, hy + hr * .16); ctx.curve_to(hx - hr * .09, hy + hr * .3, hx - hr * .06, hy + hr * .36, hx + hr * .07, hy + hr * .35); ctx.stroke(); ctx.new_path()
     er = hr * st["eye"]; ey = hy + hr * 0.08; bc = dark(hc, 0.8)
     def brows(inner, outer):          # y offsets (px, + = down) for inner/outer brow ends
         for sgn in (-1, 1):

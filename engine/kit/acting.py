@@ -83,6 +83,15 @@ def party_hat(c, x, top, col="#e23b5a", s=1.0, tilt=0.0):
     for k in (.35, .65): c.new_path(); c.move_to(x - 46 * s * (1 - k) + 6 * s * k - 4, top + 22 * s - 132 * s * k); c.line_to(x + 46 * s * (1 - k) + 6 * s * k + 4, top + 22 * s - 132 * s * k); c.stroke()
     A.ell(x + 6 * s, top - 112 * s, 16 * s, 16 * s, H_("#ffd23f")); c.restore()
 
+LIGHT = None   # grown-up look: dict(x=light_world_x, shade=.2, rim=(1,.86,.62), rim_a=.55): two-tone shading + rim light on every character
+def _lit_group(c, x, y, ht):
+    L = LIGHT; pat = c.pop_group(); c.set_source(pat); c.paint()
+    side = 1 if L.get("x", 1e9) > x else -1
+    g = cairo.LinearGradient(x - side * 160, 0, x + side * 40, 0); g.add_color_stop_rgba(0, .08, .06, .16, L.get("shade", .2)); g.add_color_stop_rgba(1, .08, .06, .16, 0)
+    c.set_source(g); c.mask(pat)
+    if L.get("rim_a", 0) > 0:
+        c.push_group(); c.set_source_rgba(*L.get("rim", (1, .86, .62)), L["rim_a"]); c.mask(pat); c.set_operator(cairo.OPERATOR_DEST_OUT)
+        c.save(); c.translate(-side * L.get("rim_w", 7), 0); c.set_source(pat); c.paint(); c.restore(); c.set_operator(cairo.OPERATOR_OVER); c.pop_group_to_source(); c.paint()
 def act(c, kind, st, x, fy, sc, t, exp, pose, seed=0, jump=None, bounce=0, look_at=None, hat=None, hat_s=1.0, shadow_w=None, view="front", face=None, **kw):
     """Draw one acted character. jump=(t0, height) for a jump with squash; bounce=amp for party hopping;
     look_at=(wx, wy) turns the eyes; hat=colour adds a party hat that wobbles with the motion."""
@@ -94,11 +103,13 @@ def act(c, kind, st, x, fy, sc, t, exp, pose, seed=0, jump=None, bounce=0, look_
     st2 = look_dict(st, (x, y - ht + 150 * sc), look_at) if (look_at and view == "front") else st
     if face in ("left", "right") and view == "front": view = "3q"                  # head and body turned toward someone (3/4 view)
     flip = face == "left"
+    if LIGHT: c.push_group()
     if flip: c.save(); c.translate(x, 0); c.scale(-1, 1); c.translate(-x, 0)
     with squash(c, x, y, sq):
         A_(c, kind, st2 if not flip else dict(st2, look=(-st2.get("look", (0, 0))[0], st2.get("look", (0, 0))[1])), x, y, sc, t, fix_exp(exp), pose, seed, view=view, **kw)
         if hat: party_hat(c, x + 6 * sc, y - ht, hat, sc * hat_s, .12 * math.sin(t * 9 + seed) * (1 + lift / 60))
     if flip: c.restore()
+    if LIGHT: _lit_group(c, x, y, ht)
     return y
 
 def face_box(kind, x, fy, sc):
