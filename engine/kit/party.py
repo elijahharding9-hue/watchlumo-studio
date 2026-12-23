@@ -29,38 +29,38 @@ BEATS = [(0.0, "midnight: every head turned to you, rings round your head (frame
 
 # ======================================================== layout
 HALL = (-1900, 0); LIVING = (0, 2600); KITCH = (2600, 4400)
-DOORX, STAIRX, DOGX = -1520, -560, -820                                   # hall: front door, stairs, dog
-CLX, CLY = 900, 760; TVX, TVY = 1510, 700                                # living: wall clock, TV centre
+DOORX, STAIRX, DOGX = -1720, -230, -1000                                   # hall: front door, stairs, dog
+CLX, CLY = 900, 790; TVX, TVY = 1510, 790                                # living: wall clock, TV centre
 FR = 1880; BR = 1770; BSC = .9                                                      # front row / back row feet
 HX, COUX, CRX = 1300, 880, 1720                                          # hero, cousin, crush (front row)
 JAMB = 2600; MOMX = 2420; UNX, AUX_, TABX, BINX = 3150, 3600, 3370, 3920   # kitchen
 FRX = -1230                                                                # friend in the hall
 HERO = ME; CRUSH = KIDS[4]; COUSIN = KIDS[5]; FRIEND = KIDS[1]; NBK = KIDS[0]
-HOST = guy(1); UNCLE = guy(4); AUNT = dict(MUMK, top=H_("#8e5bd6")); MOM = dict(MUMK, whair="bun", top=H_("#e85d8a")); NBW = dict(MUMK, top=H_("#2bb5a5"), whair="ponytail"); NBM = guy(6); NBM2 = guy(7)
+HOST = guy(1); UNCLE = guy(4); AUNT = dict(MUMK, top=H_("#8e5bd6")); MOM = dict(MUMK, whair="curly", hair=H_("#2a1f1a"), top=H_("#e85d8a")); NBW = dict(MUMK, top=H_("#2bb5a5"), whair="ponytail"); NBM = guy(6); NBM2 = guy(7)
 DOGST = dict(coat="#c98a4b", patch="#f3e3c8", collar="#e23b3b", size=1.0)
 BACK = [("man", NBM2, 150, "#ff5a7a"), ("mom", NBW, 400, "#4fd1ff"), ("man", HOST, 1090, "#ffd23f"), ("man", NBM, 1960, "#7cff8a")]   # back row (x clear of the front row)
 F1 = (1300, 1160, 1.0)
 FWC = ["#ffd23f", "#ff5a7a", "#4fd1ff", "#7cff8a", "#ff9a3c", "#c79bff"]
 
-CAMK = [(0, *F1), (1.85, 1300, 1160, 1.06), (2.1, HX, 1140, 1.76), (4.5, HX, 1140, 1.8),
+CAMK = [(0, *F1), (1.85, 1300, 1160, 1.06), (2.1, HX, 1280, 1.76), (4.5, HX, 1280, 1.8),
         (4.75, 330, 1150, .8), (9.3, 1900, 1150, .8),                                                        # pan across the party
         (9.62, 1300, 1100, .95), (13.3, 1420, 1000, 1.15),                                                    # counting down at the TV
         (13.5, 1300, 1180, .95), (15.3, 1300, 1180, .98),                                                     # 3, 2, 1, jump
         (15.5, 1300, 1160, 1.0), (17.2, 1300, 1160, 1.04),                                                      # confetti
-        (17.4, 1090, 1140, 1.8), (19.6, 1095, 1140, 1.85),                                                    # party horn
-        (19.85, HX, 1140, 1.72), (21.95, HX, 1140, 1.74), (22.15, HX, 1140, 1.76), (23.15, HX, 1140, 1.8),   # voice fills the room, it's yours
-        (23.38, -1060, 1250, 1.05), (24.9, -960, 1260, 1.05), (25.3, -720, 1290, 1.0), (26.5, -700, 1300, 1.02),   # memory: hallway
+        (17.4, 1090, 1280, 1.8), (19.6, 1095, 1280, 1.85),                                                    # party horn
+        (19.85, HX, 1280, 1.72), (21.95, HX, 1280, 1.74), (22.15, HX, 1280, 1.76), (23.15, HX, 1280, 1.8),   # voice fills the room, it's yours
+        (23.38, -1300, 1250, 1.05), (24.9, -1150, 1260, 1.05), (25.3, -840, 1290, 1.0), (26.5, -820, 1300, 1.0),   # memory: hallway
         (26.72, 1300, 1160, 1.0), (28.5, 1300, 1160, 1.04),                                                     # every head turns
-        (28.85, 3360, 1180, 1.22), (31.0, 3370, 1180, 1.26), (31.2, UNX, 1100, 1.6), (32.35, UNX, 1100, 1.64),
-        (32.6, 3860, 1150, 1.4), (33.4, 3850, 1150, 1.45), (33.65, 3680, 1120, 1.6), (35.95, 3690, 1120, 1.64),
+        (28.85, 3360, 1180, 1.22), (31.0, 3370, 1180, 1.26), (31.2, UNX, 1210, 1.6), (32.35, UNX, 1210, 1.64),
+        (32.6, 3860, 1150, 1.4), (33.4, 3850, 1150, 1.45), (33.65, 3720, 1120, 1.6), (35.95, 3730, 1120, 1.64),
         (36.3, FRX + 20, 1290, 1.18), (38.3, FRX, 1290, 1.22), (38.5, FRX - 40, 1280, 1.42), (40.6, FRX - 60, 1280, 1.48),   # hall: best friend
-        (40.95, 1540, 1175, 1.55), (43.6, 1545, 1175, 1.58), (43.85, 1300, 1140, 1.74), (45.2, 1300, 1140, 1.76),            # crush, yelling
-        (45.4, HX, 1140, 1.78), (46.25, HX, 1140, 1.82), (46.45, CRX, 1140, 1.85), (47.7, CRX, 1140, 1.88),
+        (40.95, 1530, 1200, 1.55), (43.6, 1533, 1200, 1.58), (43.85, 1300, 1280, 1.74), (45.2, 1300, 1280, 1.76),            # crush, yelling
+        (45.4, HX, 1280, 1.78), (46.25, HX, 1280, 1.82), (46.45, 1780, 1280, 1.85), (47.7, 1782, 1280, 1.88),
         (47.95, 1300, 1160, 1.0), (49.8, 1300, 1160, 1.04),                                                     # out loud, on repeat
-        (50.1, 2480, 1180, 1.3), (52.5, 2490, 1180, 1.34), (52.75, 2586, 1185, 1.3), (55.3, 2586, 1175, 1.34),    # mom, height chart
+        (50.1, 2540, 1180, 1.3), (52.5, 2545, 1180, 1.34), (52.75, 2560, 1185, 1.3), (55.3, 2560, 1175, 1.34),    # mom, height chart
         (55.55, 1300, 1160, 1.0), (57.25, 1300, 1160, 1.04),                                                    # quiet
-        (57.5, 1090, 1009, 1.6), (59.3, 1090, 1005, 1.64), (59.55, 1090, 977, 1.75), (61.95, 1090, 975, 1.8),     # host, clock
-        (62.25, 1480, 880, 1.3), (63.25, 1480, 880, 1.34), (63.5, HX, 1140, 1.76), (64.7, HX, 1140, 1.8),
+        (57.5, 1090, 1200, 1.56), (59.3, 1090, 1200, 1.58), (59.55, 1090, 1205, 1.62), (61.95, 1090, 1210, 1.66),     # host, clock
+        (62.25, 1480, 1160, 1.3), (63.25, 1480, 1160, 1.34), (63.5, HX, 1280, 1.76), (64.7, HX, 1280, 1.8),
         (64.95, 1300, 1150, 1.0), (66.05, *F1), (END, *F1)]
 UIS = ()
 class Cam:
@@ -140,7 +140,7 @@ def tv(c, t):
 def clock_time(t):
     if t < 4.65 or t >= 66.08: return 12.0
     if t < 14.40: return 11 + (59 + (t - 4.65) / 9.75) / 60
-    if t < 60.4: return 12 + (t - 14.40) / 3600 * 60
+    if t < 60.4: return 12 + min(.025, (t - 14.40) / 1800)
     if t < 61.2: return 12 - ease((t - 60.4) / .8)
     if t < 64.9: return 11.0
     return 11 + ease((t - 64.9) / 1.18)
@@ -165,14 +165,14 @@ def balloons(c, x, y, t, seed=0):
     A = Art(c, 6, OLC)
     for i, (dx, dy) in enumerate(((0, 0), (-70, 60), (70, 50))):
         bx, by = x + dx + 8 * math.sin(t * 1.3 + i + seed), y + dy + 6 * math.sin(t * 1.7 + i)
-        c.set_source_rgb(*OLC); c.set_line_width(3); c.new_path(); c.move_to(bx, by + 80); c.curve_to(bx + 10, by + 200, x - 10, y + 300, x, y + 380); c.stroke()
+        c.set_source_rgb(*OLC); c.set_line_width(3); c.new_path(); c.move_to(bx, by + 80); c.curve_to(bx + 6, by + 140, x - 6, y + 180, x, y + 230); c.stroke()
         A.ell(bx, by, 62, 78, H_(FWC[(i + seed) % 6]))
 
 # ======================================================== sets
 def hall(c, t):
     x0, x1 = HALL; room(c, x0, x1, "#cfe3d4", "#a9c9b4", "#8a6a4a"); ceiling(c, x0, x1, "#24303a")
     for x in range(int(x0) + 60, int(x1), 120): c.set_source_rgba(1, 1, 1, .12); c.rectangle(x, 360, 40, FY - 360); c.fill()     # wallpaper stripes
-    P.door(c, DOORX, FY, 1.25, "#b0413e", "ajar" if t > 40.2 and t < 44 else "closed")
+    P.door(c, -1520, FY, 1.25, "#b0413e", "ajar" if t > 40.2 and t < 44 else "closed")
     A = Art(c, 7, OLC); A.limb([(-1100, 1050), (-800, 1050)], 12, H_("#8a5a30"))
     for i, (hx, col) in enumerate(((-1050, "#3a6fd6"), (-930, "#e2734a"), (-850, "#2bb5a5"))):
         A.shape(lambda q, hx=hx: rrect(q, hx - 50, 1060, hx + 50, 1330, 30), H_(col))
@@ -198,7 +198,7 @@ def jamb(c, t):
     divider(c, JAMB, "#f3e3c8"); A = Art(c, 5, OLC)                           # height chart on the door frame (kitchen side)
     for i, (h, lab) in enumerate(((470, "AGE 5"), (560, "AGE 8"), (640, "AGE 11"), (720, "NOW"))):
         y = FY - h; c.set_source_rgb(*H_("#2a6fd6" if lab != "NOW" else "#e23b3b")); c.set_line_width(7); c.new_path(); c.move_to(JAMB + 56, y); c.line_to(JAMB + 120, y); c.stroke()
-        if 52.0 < t < 56.0: tag(c, JAMB + 200, y + 14, lab, min(1.0, (t - 52.8 - i * .55) / .3), 46, "#ffd23f" if lab == "NOW" else "#ffffff")
+        if 52.0 < t < 56.0: tag(c, JAMB + 170, y + 14, lab, min(1.0, (t - 52.8 - i * .55) / .3), 46, "#ffd23f" if lab == "NOW" else "#ffffff")
 def world(c, t, v):
     lo, hi = v.x - 760 / v.z, v.x + 760 / v.z
     for (a, b), fn in ((HALL, hall), (LIVING, living), (KITCH, kitchen)):
@@ -237,19 +237,20 @@ def living_people(c, t):
         mm = mode_for(i); vw = "back" if mm in ("count", "tv") else "front"; fc = None
         jmp = (14.40 + i * .03, 70) if 13.9 < t < 15.2 else None
         exp, pose, look, bnc = "happy", POSE["IDLE"], None, 0
-        if mm == "party": pose = (POSE["WAVE"], POSE["CHEER"], POSE["HIPS"], POSE["SHRUG"])[i]; bnc = 10; look = (x + (300 if i % 2 == 0 else -300), 1000)
-        elif mm == "count": pose = POSE["FIST_PUMP"] if t < 14.40 else POSE["CHEER"]
-        elif mm == "cheer": pose = (POSE["CHEER"], POSE["FIST_PUMP"], POSE["WAVE"])[int(t * 1.1 + i) % 3]; bnc = 14; look = (x, 600)
-        elif mm == "tv": pose = POSE["CHEER"] if t < 26.64 else POSE["IDLE"]
+        if mm == "party": pose = (POSE["WAVE_L"], POSE["CHEER"], POSE["HIPS"], POSE["SHRUG"])[i]; bnc = 10; look = (x + (300 if i % 2 == 0 else -300), 1000)
+        elif mm == "count": pose = POSE["FIST_PUMP_L"] if i == 2 else (POSE["FIST_PUMP"] if t < 14.40 else POSE["CHEER"])
+        elif mm == "cheer": pose = (POSE["FIST_PUMP_L"], POSE["HIPS"], POSE["HEART"])[int(t * 1.1) % 3] if i == 2 else (POSE["CHEER"], POSE["FIST_PUMP"], POSE["WAVE"])[int(t * 1.1 + i) % 3]; bnc = 14; look = (x, 600)
+        elif mm == "tv": pose = (POSE["FIST_PUMP_L"] if i == 2 else POSE["CHEER"]) if t < 26.64 else POSE["IDLE"]
         elif mm == "stare":
-            fc = facing(x, HX); exp = "shocked"; pose = POSE["HANDS_UP"]
-            if 2.4 <= t < 4.65: pose = (POSE["CHEEKS"], POSE["HIPS"], POSE["CHEEKS"], POSE["NERVOUS"])[i]; exp = ("shocked", "smug", "shocked", "unsure")[i]
+            fc = facing(x, HX); exp = "shocked"; pose = POSE["CHEEKS"] if i == 2 else POSE["HANDS_UP"]
+            if 2.4 <= t < 4.65: pose = (POSE["CHEEKS"], POSE["HIPS"], POSE["NERVOUS"], POSE["NERVOUS"])[i]; exp = ("shocked", "smug", "shocked", "unsure")[i]
             elif 28.67 <= t < 40.78: pose = (POSE["HIPS"], POSE["NERVOUS"], POSE["HIPS"], POSE["IDLE"])[i]; exp = "unsure"
             elif 40.78 <= t < 43.78: pose = (POSE["HIPS"], POSE["NERVOUS"], POSE["HEART"], POSE["HEART"])[i]; exp = "smug"
             elif 43.78 <= t < 45.8: pose = (POSE["CHEEKS"], POSE["HANDS_UP"], POSE["CHEEKS"], POSE["SHRUG"])[i]; exp = "shocked"
+            if i == 2 and pose is POSE["HANDS_UP"]: pose = POSE["CHEEKS"]
             elif 45.8 <= t < 47.85: pose = (POSE["HIPS"], POSE["NERVOUS"], POSE["FISTS_UP"], POSE["HEART"])[i]; exp = "smug"
             elif 47.85 <= t < 66.08: pose = (POSE["HIPS"], POSE["SHRUG"], POSE["HIPS"], POSE["HIPS"])[i]; exp = ("happy", "smug", "happy", "unsure")[i]
-        elif mm == "aww": exp = "happy"; pose = POSE["HEART"]; fc = facing(x, HX)
+        elif mm == "aww": exp = "idle"; pose = POSE["HEART"]; fc = facing(x, HX)
         elif mm == "host":
             exp = "unsure" if t < 59.42 else "shocked"; fc = facing(x, hostx) if i != 2 else None
             pose = POSE["IDLE"] if t < 59.42 else (POSE["CHEEKS"], POSE["HANDS_UP"], POSE["HIPS"], POSE["CHEEKS"])[i]
@@ -258,7 +259,7 @@ def living_people(c, t):
     if 57.38 <= t < 62.12:                                                     # the host's thought
         e = "happy" if t < 59.5 else ("shocked" if t < 61.3 else "scared")
         act(c, "man", HOST, hostx, BR, BSC, t, e, POSE["IDLE"] if t < 59.5 else POSE["CHEEKS"], seed=12, face="left" if t > 59.4 else None, hat="#ffd23f")
-        if t < 59.5: rings(c, *head_c("man", hostx, BR, BSC), t, 57.5, "#ffd23f", .8, 150, 150)
+        rings(c, *head_c("man", hostx, BR, BSC), t, 57.5, "#ffd23f", .8, 300, 150)
     # front row: cousin, crush
     for i, (st, x) in enumerate(((COUSIN, COUX), (CRUSH, CRX))):
         mm = mode_for(i + 4); vw = "back" if mm in ("count", "tv") else "front"; fc = None
@@ -276,7 +277,7 @@ def living_people(c, t):
             if 28.67 <= t < 40.78: pose = (POSE["HIPS"], POSE["NERVOUS"])[i]; exp = "unsure"
             if 40.78 <= t < 66.08 and i == 0: exp = "smug" if t < 43.78 else ("shocked" if t < 47.85 else "happy"); pose = POSE["HIPS"] if t < 43.78 else POSE["CHEEKS"] if t < 47.85 else POSE["HIPS"]
             if i == 1 and 40.78 <= t < 66.08: exp = "happy" if t < 45.29 else ("shocked" if t < 47.85 else "happy"); pose = POSE["NERVOUS"] if t < 45.29 else (POSE["CHEEKS"] if t < 47.85 else POSE["HEART"])
-        elif mm == "aww": exp = "happy"; pose = POSE["HEART"]; fc = facing(x, HX)
+        elif mm == "aww": exp = "idle"; pose = POSE["HEART"]; fc = facing(x, HX)
         elif mm == "host": exp = "unsure" if t < 59.42 else "shocked"; fc = facing(x, hostx); pose = POSE["IDLE"] if t < 59.42 else (POSE["CHEEKS"], POSE["HANDS_UP"])[i]
         act(c, "kid", st, x, FR, 1.08, t, exp, pose, seed=20 + i, jump=jmp, bounce=bnc, look_at=look if (vw == "front" and not fc) else None, hat=("#ff9a3c", "#c79bff")[i], view=vw, face=fc)
         if i == 0 and 17.29 <= t < 19.78: horn(c, t)
@@ -306,14 +307,14 @@ def hero(c, t, m):
     elif t < 43.78: exp = "smug" if t > 41.6 else "idle"; pose = POSE["NERVOUS"]; fc = "right"
     elif t < 47.85: exp = "scared"; pose = POSE["CHEEKS"] if t < 45.8 else POSE["HANDS_UP"]; shake = 1.2
     elif t < 49.96: exp = "scared"; pose = POSE["NERVOUS"]
-    elif t < 57.38: exp = "happy"; pose = POSE["HEART"] if t > 55.44 else POSE["IDLE"]
+    elif t < 57.38: exp = "happy" if t < 55.44 else "idle"; pose = POSE["HEART"] if t > 55.44 else POSE["IDLE"]
     elif t < 63.38: exp = "unsure" if t < 59.42 else "shocked"; fc = facing(x, BACK[2][2]) if t < 62.12 else None; pose = POSE["IDLE"] if t < 59.42 else (POSE["CHEEKS"] if t < 61.24 else POSE["HANDS_UP"])
     else: exp = "scared"; pose = POSE["NERVOUS"]; shake = .6
     act(c, "kid", HERO, x, fy, sc, t, exp, pose, seed=1, jump=jmp, bounce=bnc, look_at=look if (vw == "front" and not fc) else None, hat="#e23b5a", view=vw, shake=shake, face=fc)
     if vw == "front" and (40.9 < t < 49.96 or 55.44 < t < 57.38): blush(c, x, fy - 535 * sc, 1.0)
-    if t < 4.65 or t >= 66.08: rings(c, *hc, t, 0 if t < 4.65 else 66.08, "#ffd23f", .9, 170, 210, 14)
-    elif 20.38 <= t < 26.64: rings(c, *hc, t, 20.38, "#ffd23f", .9, 170, 210, 14, k=ease((t - 20.38) / .5))
-    elif 43.78 <= t < 49.96: rings(c, *hc, t, 43.78, "#ff4d4d", .45, 170, 200, 15)
+    if t < 4.65 or t >= 66.08: rings(c, *hc, t, 0 if t < 4.65 else 66.08, "#ffd23f", .9, 330, 190, 16)
+    elif 20.38 <= t < 26.64: rings(c, *hc, t, 20.38, "#ffd23f", .9, 330, 190, 16, k=ease((t - 20.38) / .5))
+    elif 43.78 <= t < 49.96: rings(c, *hc, t, 43.78, "#ff4d4d", .45, 330, 180, 16)
     if 47.85 <= t < 49.96: repeat_icon(c, x, fy - 1010, t)
 def repeat_icon(c, x, y, t):
     k = back(min(1.0, max(.01, (t - 47.95) / .3))); c.save(); c.translate(x, y); c.scale(k, k); c.rotate(t * 5)
@@ -325,16 +326,10 @@ def memory(c, t):
     """23.3-26.64: you walk in with snacks, trip over the dog, chips fly."""
     fy = FY; d_exp = "happy" if t > 25.6 else "idle"; dog(c, DOGST, (DOGX + 40, fy - 4), d_exp)
     if t < 25.06:
-        u = cl((t - 23.3) / 1.76); x = -1420 + 380 * u; per, spd = SD.gait("kid", HERO, "walk"); SD.draw(c, "kid", HERO, x, abs(x) / spd, "walk", "happy", fy)
-        bowl(c, x + 120, fy - 430, .7, "#d9a441")
+        u = cl((t - 23.3) / 1.76); x = -1600 + 420 * u; per, spd = SD.gait("kid", HERO, "walk"); SD.draw(c, "kid", HERO, x, abs(x) / spd, "walk", "happy", fy)
     else:
-        u = t - 25.06; x = -1040 + 330 * ease(u / .4); ang = 1.25 * ease(u / .35)
+        u = t - 25.06; x = -1180 + 150 * ease(u / .4); ang = 1.3 * ease(u / .35)
         c.save(); c.translate(x, fy); c.rotate(ang); c.translate(-x, -fy); per, spd = SD.gait("kid", HERO, "walk"); SD.draw(c, "kid", HERO, x, 12.3, "walk", "shocked", fy); c.restore()
-        for i in range(14):                                                    # chips fly
-            a = -1.2 + i * .12; sp = 700 + (i * 61) % 300; px = x + 120 + math.cos(a) * sp * u; py = fy - 430 + math.sin(a) * sp * u + 1400 * u * u
-            if py < fy: c.save(); c.translate(px, py); c.rotate(u * 8 + i); c.set_source_rgb(*H_("#d9a441")); c.new_path(); c.move_to(-16, 10); c.line_to(16, 10); c.line_to(0, -16); c.close_path(); c.fill_preserve(); c.set_source_rgb(*OLC); c.set_line_width(3); c.stroke(); c.restore()
-        bx, by = x + 120 + 500 * u, fy - 430 - 300 * u + 1300 * u * u
-        if by < fy - 20: c.save(); c.translate(bx, by); c.rotate(u * 7); bowl(c, 0, 0, .7, "#d9a441"); c.restore()
 
 def kitchen_people(c, t):
     bowl_k = 1.0
@@ -342,7 +337,7 @@ def kitchen_people(c, t):
     act(c, "man", UNCLE, UNX, FY, 1.0, t, ue, POSE["NERVOUS"], seed=30, look_at=(UNX - 300, 1100) if t < 31.08 else (AUX_, 1100), hat="#4fd1ff", shake=.8 if 31.08 < t < 33.5 else 0)
     hp = hand("man", UNCLE, POSE["NERVOUS"], FY, 1.0, UNX); bx_ = (hp["L"][0] + hp["R"][0]) / 2; by_ = (hp["L"][1] + hp["R"][1]) / 2
     bowl(c, bx_, by_ - 10, .9, "#dfe8c8")                                     # the dip, in his hands
-    if 28.8 <= t < 33.52: rings(c, *head_c("man", UNX, FY, 1.0), t, 28.8, "#ff9a3c", 1.3, 200, 280, 14)
+    if 28.8 <= t < 33.52: rings(c, *head_c("man", UNX, FY, 1.0), t, 28.8, "#ff9a3c", 1.3, 300, 240, 16)
     ch = 0.0 if t < 33.52 else ease((t - 33.6) / 2.2)                           # aunt lowers her chip, slowly
     ae = "happy" if t < 31.08 else ("unsure" if t < 33.52 else "angry")
     pl = (-30 + 65 * ch, 150 - 120 * ch, ch < .5)
@@ -354,19 +349,18 @@ def kitchen_people(c, t):
     if 50.0 <= t < 55.44 or t < 30.0 or t > 36.2: pass
 def hall_people(c, t):
     if 23.3 <= t < 26.64: memory(c, t); return
-    dog(c, DOGST, (DOGX + 40, FY - 4), "happy")
     if 36.1 <= t < 41.0:
         k = cl((t - 39.3) / .4)
         pose = HOLD if t < 39.3 else dict(L=(70, 90, False), R=HOLD["R"] if "R" in HOLD else (20, 10, False))
-        fp = HOLD if t < 39.3 else dict(L=(55, 55, False), R=HOLD["R"])
+        ph = (12, 120, True); fp = dict(L=(20, 10, False), R=ph) if t < 39.3 else dict(L=(55, 55, False), R=ph)
         act(c, "kid", FRIEND, FRX, FY, 1.0, t, "smug" if t < 38.39 else "unsure", fp, seed=40, look_at=None if t < 39.3 else (DOORX, FY - 500), hat="#7cff8a")
         held_phone(c, t, "kid", FRIEND, FRX, FY, fp)
-        if t > 37.13: rings(c, *head_c("kid", FRX, FY, 1.0), t, 37.13, "#4fd1ff", .5, 170, 180, k=min(1.0, (t - 37.13) / .2))
+        if t > 37.13: rings(c, *head_c("kid", FRX, FY, 1.0), t, 37.13, "#4fd1ff", .5, 310, 150, 14, k=min(1.0, (t - 37.13) / .2))
         if t > 39.5: px_, py_ = hand("kid", FRIEND, fp, FY, 1.0, FRX)["R"]; SP(px_ + 190, py_ + 40, "12:05?", min(1.0, (t - 39.5) / .3), 64, "#4fd1ff")
 def mom_people(c, t):
     if 49.0 <= t < 56.0:
-        act(c, "mom", MOM, MOMX, FY, 1.0, t, "happy", POSE["HEART"] if t > 52.6 else POSE["IDLE"], seed=50, look_at=(HX, 1300), hat="#ff5a7a")
-        rings(c, *head_c("mom", MOMX, FY, 1.0), t, 50.4, "#ff8fc8", 1.4, 190, 160, 7, k=ease((t - 50.4) / .8))
+        act(c, "mom", MOM, MOMX, FY, 1.0, t, "happy", POSE["HEART"] if t > 52.6 else POSE["IDLE"], seed=50, face="left")
+        rings(c, *head_c("mom", MOMX, FY, 1.0), t, 50.4, "#ff8fc8", 1.4, 200, 150, 10, k=ease((t - 50.4) / .8))
 
 def people(c, t, v):
     lo, hi = v.x - 760 / v.z, v.x + 760 / v.z
@@ -394,9 +388,9 @@ def build_caps():
     for ph in PHRASES: n = len(ph.split()); out.append((i, i + n - 1)); i += n
     assert i == len(WORDS), (i, len(WORDS)); return out
 CAP = build_caps()
-def caption(c, t): return karaoke(c, t, WORDS, CAP, END, y=270)
+def caption(c, t): return karaoke(c, t, WORDS, CAP, END, y=1360)
 
-TITLE_UNTIL = 4.6
+TITLE_UNTIL = 1.9
 SH = [(0.0, "world", S_world, U_world), (END - .35, "loop", None, None)]
 _base = CC.make_frame(SH, CAM, END, lambda c, t: None, title, "world", TITLE_UNTIL, no_whip=("world",))
 def frame(i):

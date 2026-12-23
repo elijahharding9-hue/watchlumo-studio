@@ -39,8 +39,8 @@ def A_rec(c, kind, st, x, fy, sc, lt, exp, *a, **kw):
     r = ORIG_A(c, kind, st, x, fy, sc, lt, exp, *a, **kw)
     pose = a[0] if a else kw.get("pose"); seed = a[1] if len(a) > 1 else kw.get("seed", 0)
     view = a[2] if len(a) > 2 else kw.get("view", "front"); mul = a[3] if len(a) > 3 else kw.get("mul")
-    if view == "front" and exp not in ("idle", "happy", "unsure", "smug", "shocked", "tired", "sad", "angry", "scared", "sleep"): REC["badface"].append((kind, exp))
-    if view == "front" and mul is None and kind in FACE:
+    if view in ("front", "3q") and exp not in ("idle", "happy", "unsure", "smug", "shocked", "tired", "sad", "angry", "scared", "sleep"): REC["badface"].append((kind, exp))
+    if view in ("front", "3q") and mul is None and kind in FACE:
         ft, fb, hw = FACE[kind]; ht = HEAD[kind]
         face = _dev_box(c, x - hw * sc, fy - ft * sc, x + hw * sc, fy - fb * sc); hat = _dev_box(c, x - hw * sc, fy - (ht + 10) * sc, x + hw * sc, fy - ft * sc)   # hair / top of head
         key = (kind, seed, str(st.get("top")), str(st.get("skin")))
