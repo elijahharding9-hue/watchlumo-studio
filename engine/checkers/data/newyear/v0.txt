@@ -1,0 +1,18 @@
+TITLE: You Made 5 Resolutions. At Midnight, All 5 Come True.
+POSTS: Fri 1 Jan 2027, 08:00 UK (New Year's Day)
+LENGTH TARGET: about 60 s (Daniel voice, ~2.8 words/s)
+FACTS (checked): Lally et al. 2009 (UCL): new habits took 66 days on average to become automatic (range 18-254). Oscarsson et al. 2020 (PLOS ONE, 1,066 people): "approach" resolutions (start doing something) succeeded 58.9% vs 47.1% for "avoidance" ones (quit/stop something).
+
+SCRIPT v0:
+At midnight, every New Year's resolution you made comes true. All five. Instantly.
+And at first, it's incredible.
+Scientists think a new habit takes about sixty-six days to form. You just got five in one second.
+Resolution one: go to the gym more. At five a.m., your legs are already jogging. You're not even awake yet.
+Two: less time on your phone. It now locks after ten minutes a day. You get the warning halfway through a text to your crush. "One minute left."
+Three: save money. Your card refuses to pay for anything except food... even your bus fare. You walk.
+Four: learn Spanish. You wake up fluent. Only problem? You forgot English. Your mom asks if you're okay. You say, "Sí."
+But here's the strange part. In one big study, resolutions about starting something were kept more often than ones about quitting something.
+And resolution five was a quitting one.
+"Stop overthinking."
+Now you can't think at all.
+So be careful what you promise at midnight. Because...
