@@ -37,8 +37,9 @@ Newest strategy file. START_HERE.md rules still apply. This adds the evidence an
 Length 35-45s. Look: START_HERE.md (say.py camera, one calm move per shot).
 
 ## Weekly mix (2 slots a day)
-- **12:30 = test slot:** TIMELY "don't miss it" when there's a real date; otherwise a new funny rule.
-- **18:30 = banker:** funny "What if YOU..." with Jake (the Came True slot and time).
+- **Posting times changed 23 Dec 2026 (owner): 08:00 and 19:00 UK** (the 12:30/18:30 below now mean 08:00/19:00).
+- **08:00 = test slot (was 12:30):** TIMELY "don't miss it" when there's a real date; otherwise a new funny rule.
+- **19:00 = banker (was 18:30):** funny "What if YOU..." with Jake (the Came True slot and time).
 - One follow-up to a winner each week. Same rule type, NEW rule, never the same jokes.
 - Sunday review: views at 24h, shares, the very-end watch number. Keep a format if 2 of its last 10 beat 2K; otherwise swap it.
 
