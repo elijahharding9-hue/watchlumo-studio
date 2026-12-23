@@ -21,6 +21,7 @@ Two reviewer systems that are NOT the writer/builder, so the work never grades i
 - Frame 1 prediction vs real stayed: v1 +0.14 -> v2 +0.64 (in-sample).
 - HOLD from the finished video (motion_check.py, 14 videos): motion in the first 3 s predicts length-adjusted avg view at rho +0.66 (bootstrap: positive 99% of the time); overall motion +0.50; longest still stretch -0.40. So hold is checked on the render, not the script.
 - Forward predictions for the 16 videos scheduled 23-31 Dec are in data/predictions.json (made before any of them posted).
+- HOLDOUT (11 Shorts the rules never saw, titles only): hook rho +0.05, so on its own the hook score is NOT a reliable forecast across topics. Its strength is choosing the best of several titles/first lines for the same video. Stayed predictions are now shrunk halfway to the channel average.
 - Honest caveat: these are in-sample; the forward test (16 scheduled videos scored before posting, data/forward_predictions.json) is the real test.
 
 ## Files

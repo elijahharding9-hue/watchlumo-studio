@@ -1,0 +1,13 @@
+# Holdout titles (score each title + length only)
+
+H01: The planet where it rains melted iron 🔥  (33 s)
+H02: You just jumped into Jupiter… you're never landing 🪐  (35 s)
+H03: What if Earth stopped spinning for 5 seconds? 🌍  (38 s)
+H04: There's a planet out there with no sun 🌑  (33 s)
+H05: This planet is hotter than most stars 🔥  (30 s)
+H06: Why You Hiccup (It's Your Inner Tadpole) 🐸  (45 s)
+H07: She Was Hit By A Rock From Space 🌠  (53 s)
+H08: You Wake Up And Nobody Remembers You Exist… Except Her 🥺  (50 s)
+H09: Someone Already Called 911 From Your House… And They're Under Your Bed 😨 (Part 2)  (47 s)
+H10: Did you yawn?  (31 s)
+H11: Your Camera Says Someone's In The Living Room… But You're Home Alone 😨  (71 s)

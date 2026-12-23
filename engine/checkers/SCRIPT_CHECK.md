@@ -53,3 +53,12 @@ Total = weighted sum scaled to 100. Ship at 80+. A HOOK LINE under 7 is an autom
 - **Forward test:** every new script gets a predicted hook/hold before posting (engine/checkers/predictions.json); the daily check compares them with real numbers 2-3 days later and updates this file.
 - What the data did show (feature check over all 33): big specific number in the title +5 pts stayed; "What if" title -3 pts; "you" in line one slightly negative; top holders were play-along games and funny escalations, bottom holders were one-pass facts and true-story recaps.
 
+
+### Holdout test (23 Dec 2026, 03:50) - honest result
+- 11 posted Shorts the rules were never built from (late Nov - mid Dec, title + length only), fresh blind reviewer: hook rho **+0.05**, i.e. no better than chance on this set. Its stayed guesses were off by 5.7 points on average, worse than just guessing 54 every time (2.8).
+- Why: real stayed on these 11 only ranged 48-58 (tiny spread), none had a big number in the title (the rule with the most evidence), and the reviewer leaned on "deadly planet = winner" (an old CLAUDE.md belief). The planet titles actually got 50-53%.
+- Across all 44 measured Shorts (stayed mean 53.7, SD only 5.2): "Why..." titles +5 (n=4, untested), big number in title +2.5, "What if" -2, planet/space bodies -1. Deadly-planet titles are NOT proven winners any more.
+- RULES CHANGED:
+  1. SHRINK every stayed prediction: final = 54 + 0.5 x (your raw guess - 54). Real numbers rarely leave 46-62; a prediction outside that needs a reason a viewer would feel in the first second.
+  2. The hook score is a ranking tool for choosing between title/first-line candidates for the SAME video, where it is strongest. Don't treat it as a precise forecast across topics.
+  3. Topic category (space, true story, what-if) explains little on its own; the specific claim in the title matters more.

@@ -1,0 +1,13 @@
+{
+  "H01": {"stayed": 61, "hook": 78, "why": "True, vivid deadly planet; statement title; no number."},
+  "H02": {"stayed": 57, "hook": 66, "why": "Contradiction plus big stakes, but fictional second-person scenario."},
+  "H03": {"stayed": 51, "hook": 47, "why": "'What if' title, familiar trope; small number, not scale."},
+  "H04": {"stayed": 55, "hook": 58, "why": "True surprise but vague; no number, no stakes."},
+  "H05": {"stayed": 63, "hook": 82, "why": "Contradicts belief with scale comparison; true, statement title."},
+  "H06": {"stayed": 49, "hook": 40, "why": "Everyday small stakes; title gives away the payoff."},
+  "H07": {"stayed": 59, "hook": 72, "why": "Third-person true and unbelievable; personal danger; no number."},
+  "H08": {"stayed": 47, "hook": 32, "why": "Familiar trope, emotional premise, relationship angle; low stakes."},
+  "H09": {"stayed": 52, "hook": 50, "why": "Personal-scary stakes, but fictional; 'Part 2' muddies premise."},
+  "H10": {"stayed": 46, "hook": 25, "why": "No claim, number or stakes; premise unclear."},
+  "H11": {"stayed": 50, "hook": 44, "why": "Personal-scary but fictional, familiar home-alone trope."}
+}
