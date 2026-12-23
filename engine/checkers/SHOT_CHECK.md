@@ -33,3 +33,11 @@ Output: per-beat verdict (KEEP / FIX + the exact fix), a 1-10 "stops the scroll 
 - Frame-1 round 1 (v1 rule, blind): rho +0.14 vs real stayed-to-watch.
 - Frame-1 round 2 (v2 rule, all video names removed, fresh reviewer): rho +0.64. In-sample (the rule was written from these 13 frames), so the real test is the forward check on new videos. The reviewer over-rated creepy/horror and busy money frames and under-rated the big friendly octopus face (the channel's best hook, 70.9%). Rule 1 rewritten from that (v2).
 - HOLD (average view %) could not be predicted from scripts alone (blind rho about 0), so pacing and pictures carry it: rules 2-5 and 9 matter most for rewatch. Each new video's contact sheet + its retention afterwards are added to the data so these rules can be tested as data comes in.
+
+
+## MEASURED PACING (motion_check.py, trained 23 Dec 2026 on 14 posted Shorts)
+Run `python3 engine/checkers/motion_check.py <final.mp4>` on every render before the fresh-eyes review.
+- Hold (avg view %, after adjusting for length and for stayed %) went UP with motion in the first 3 seconds (rho +0.66; in 99% of bootstrap resamples it stayed positive) and with overall motion (+0.50), and DOWN with the longest near-still stretch (-0.40). Brightness helped a little (+0.42, weak).
+- Targets from our best-hold videos ($1M vs Penny, Falling Baby, $1 Every Time, 10x Bigger, Tickle): first-3 s motion >= 5, median motion >= 3, no near-still stretch longer than ~1.7 s.
+- A flag is a reason to look, not an automatic fail: a calm shot is fine when the line is calm, but the first 3 seconds should never be calm.
+- 23 Dec: "Everyone Near You Hears Your Thoughts" (grown-up look) flags FIRST3_SLOW (3.4) and LOW_MOTION (median 1.5, our hold winners are 3-6). The grown-up look is calmer; keep its tone but add motion inside shots (camera drift, people moving in the background, props in motion). Forward test: if its avg view comes in low, this rule is confirmed.

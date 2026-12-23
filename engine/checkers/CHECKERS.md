@@ -7,7 +7,7 @@ Two reviewer systems that are NOT the writer/builder, so the work never grades i
 ## Where they sit in every build
 1. Script draft -> SCRIPT CHECK loop (agent, general-purpose, reads SCRIPT_CHECK.md) -> owner sees only the final script + title.
 2. Owner OKs script -> voice -> shot plan (BEATS list) -> SHOT CHECK on the plan (agent) -> fix plan -> build.
-3. autocheck.py (0 issues) -> contact sheet -> fresh-eyes reviewer with SHOT_CHECK.md as the checklist (2-3 rounds) -> render.
+3. autocheck.py (0 issues) -> motion_check.py on the render (fix FIRST3_SLOW / LONG_STILL) -> contact sheet -> fresh-eyes reviewer with SHOT_CHECK.md as the checklist (2-3 rounds) -> render.
 4. Before posting: record the checker's predicted STAYED % and AVG VIEW % for the video in predictions.json (with the post date).
 
 ## How they keep getting better (the loop)
@@ -19,10 +19,13 @@ Two reviewer systems that are NOT the writer/builder, so the work never grades i
 - Data: 33 posted Shorts with scripts + real numbers (data/truth.json), 13 first frames (data/f1).
 - Script HOOK prediction vs real stayed-to-watch (rank correlation, blind reviewer): v1 generic internet rules -0.09 -> v3 channel-learned rules +0.65 (names removed). HOLD from script alone stayed near 0: hold is mostly pictures and pacing, so it belongs to SHOT CHECK.
 - Frame 1 prediction vs real stayed: v1 +0.14 -> v2 +0.64 (in-sample).
+- HOLD from the finished video (motion_check.py, 14 videos): motion in the first 3 s predicts length-adjusted avg view at rho +0.66 (bootstrap: positive 99% of the time); overall motion +0.50; longest still stretch -0.40. So hold is checked on the render, not the script.
+- Forward predictions for the 16 videos scheduled 23-31 Dec are in data/predictions.json (made before any of them posted).
 - Honest caveat: these are in-sample; the forward test (16 scheduled videos scored before posting, data/forward_predictions.json) is the real test.
 
 ## Files
 - SCRIPT_CHECK.md, SHOT_CHECK.md - the rulebooks (with calibration logs)
+- motion_check.py - measured pacing check on any mp4
 - eval.py - scores a blind round against the real numbers (python3 eval.py data/roundN_scores.json)
 - data/truth.json - every measured video: script, length, views, stayed %, avg view %, length-adjusted residuals
 - data/blind_scripts.md + blind_key.json - the blind test set; data/f1/ - first-frame test set
