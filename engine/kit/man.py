@@ -49,7 +49,7 @@ def man(ctx, st, exp="idle", view="front", pose=None):
             from poses import pose_arm
             if spec[2]:
                 front_arms.append((sh, sg, spec, col)); continue
-            pose_arm(A, sh, sg, spec[0], spec[1], 160, 156, col, sk, lw, outfit, spec[3] if len(spec) > 3 else None); continue
+            pose_arm(A, sh, sg, spec[0], spec[1], st.get("arm_u", 160), st.get("arm_f", 156), col, sk, lw, outfit, spec[3] if len(spec) > 3 else None); continue
         if outfit == "tee":
             A.limb([sh, el, hd], lw * 0.9, sk if sg < 0 else dark(sk, 0.95))
             A.limb([sh, (cx + sg * 92, bt + 112)], lw + 10, col)
@@ -95,7 +95,7 @@ def man(ctx, st, exp="idle", view="front", pose=None):
         st["over_torso"](ctx, A, st, cx, bt, st["torso"], hip_y, g)
     for sh_, sg_, spec_, col_ in front_arms:   # arms in front of the body (texting, checking a watch...)
         from poses import pose_arm
-        pose_arm(A, sh_, sg_, spec_[0], spec_[1], 160, 156, col_, sk, lw, outfit, spec_[3] if len(spec_) > 3 else None)
+        pose_arm(A, sh_, sg_, spec_[0], spec_[1], st.get("arm_u", 160), st.get("arm_f", 156), col_, sk, lw, outfit, spec_[3] if len(spec_) > 3 else None)
     ctx.restore()
     # head
     hx, hy = cx + 2, bt - hr * 0.88 + (hr * 0.2 if st.get("old") else 0)

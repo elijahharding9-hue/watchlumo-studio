@@ -2,7 +2,9 @@
 import re, json, wave, sys, subprocess, numpy as np
 from pocketsphinx import Decoder
 slot, name, tempo = sys.argv[1:4]; J = f"/home/claude/watchlumo-studio/jobs/{slot}"; O = f"/home/claude/{name}"
-PR = dict(re.findall(r'"([a-z\'-]+)": ?"([A-Z ]+)"', open("/home/claude/y3026/al.py").read()))
+import os as _os
+_src = "/home/claude/y3026/al.py" if _os.path.exists("/home/claude/y3026/al.py") else "/home/claude/watchlumo-studio/engine/align.py"
+PR = dict(re.findall(r'"([a-z\'-]+)": ?"([A-Z ]+)"', open(_src).read()))
 PR.update({"yanking":"Y AE NG K IH NG","wiggle":"W IH G AH L","quicksand":"K W IH K S AE N D","humpback":"HH AH M P B AE K","kayaker":"K AY AE K ER","superhero":"S UW P ER HH IH R OW","superpower":"S UW P ER P AW ER"})
 PR.update(json.loads(sys.argv[4]) if len(sys.argv) > 4 else {})
 import os; LP = tuple(map(float, os.environ.get('PAUSE', '.16,.28').split(','))); sr = 48000; a = np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",J+"/raw.mp3","-ac","1","-ar",str(sr),"-f","f32le","-"]), np.float32)
