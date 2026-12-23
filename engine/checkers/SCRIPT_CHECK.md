@@ -62,3 +62,11 @@ Total = weighted sum scaled to 100. Ship at 80+. A HOOK LINE under 7 is an autom
   1. SHRINK every stayed prediction: final = 54 + 0.5 x (your raw guess - 54). Real numbers rarely leave 46-62; a prediction outside that needs a reason a viewer would feel in the first second.
   2. The hook score is a ranking tool for choosing between title/first-line candidates for the SAME video, where it is strongest. Don't treat it as a precise forecast across topics.
   3. Topic category (space, true story, what-if) explains little on its own; the specific claim in the title matters more.
+
+
+### Owner feedback 23 Dec 12:21: CLARITY GATE (pass/fail, checked before any score)
+The New Year script scored 84 but the owner found the start confusing: three ideas in the first 14 s ("Permanently", "the fifth one's a problem", "66 days vs one second"). The checker had chased a number hook at the cost of clarity.
+- The first 2 lines must state the premise in plain words a stranger gets in ONE listen (owner's format: "Everyone in the world can hear your thoughts for 24 hours. So actually imagine it.").
+- One new idea per line in the first 10 s. A fact or number goes AFTER the premise is clear, never inside it.
+- The title says the premise, not a clever twist on it. A big number in the title is good only if the title still reads instantly.
+- If the opening fails this gate, it fails the review, whatever the score.
