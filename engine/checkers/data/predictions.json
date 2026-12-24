@@ -236,5 +236,19 @@
   "actual_stayed": null,
   "actual_avg_view": null,
   "predicted_stayed_shrunk": 53.0
+ },
+ {
+  "job": "2027-01-01-0800-venus",
+  "title": "THIS SUNDAY: That Bright 'Star' Before Sunrise Isn't a Star 🌅",
+  "posts": "2027-01-01 08:00 (not scheduled yet)",
+  "predicted_stayed": 58.0,
+  "predicted_avg_view": 74.0,
+  "hook": 70,
+  "hold": 70,
+  "risk": "Same timely go-look format as the 54k moon hit (79.8% avg view) with a THIS SUNDAY title, but Venus is less famous than a supermoon and 57.6 s is longer than the moon video; middle is a fast run of places (cockpit, Venus surface, ocean).",
+  "made": "2026-12-24 builder estimate before round-2 review",
+  "actual_stayed": null,
+  "actual_avg_view": null,
+  "predicted_stayed_shrunk": 56.0
  }
 ]
