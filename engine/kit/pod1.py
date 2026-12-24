@@ -7,14 +7,16 @@ from mil import (act, POSE, shadow, glow, punch, karaoke, tag, outline_text, cai
                  ease, back, win, rr, col, mix, fill, vgrad, cl, text, random_casual, guy, base, MUMK, OL_, plaza)
 import numpy as np, cv2
 
-WORDS = [[w, a, b] for w, a, b, s in json.load(open("/home/claude/pod/words.json"))]
-SPK = [s for w, a, b, s in json.load(open("/home/claude/pod/words.json"))]
+WORDS = [[x[0], x[1], x[2]] for x in json.load(open("/home/claude/pod/words.json"))]
 END = 33.6                                   # the visuals' own clock (old timeline); the film runs on NEW_END via the warp below
-NEW_END = 44.0
+NEW_END = 46.0
 GY = 1800
-WARP = [(0, 0), (2.4, 1.3), (4.6, 2.98), (7.45, 5.25), (9.25, 6.9), (10.7, 7.95), (11.0, 8.3), (13.2, 9.75), (15.1, 11.05), (17.3, 13.12),
-        (17.8, 13.6), (20.6, 16.2), (22.6, 17.7), (24.1, 19.01), (25.6, 20.35), (27.0, 21.55), (28.0, 22.45), (30.0, 23.75), (31.7, 25.17),
-        (33.9, 26.55), (35.85, 28.45), (37.4, 29.38), (38.65, 30.33), (41.8, 31.85), (44.0, 33.6)]
+WARP = [(0, 0), (2.4, 1.3), (4.6, 2.98), (7.45, 5.25), (9.25, 6.9), (10.7, 7.95), (11.0, 8.3), (13.2, 9.75), (15.5, 10.4), (17.9, 11.0), (18.2, 11.05),
+        (20.5, 13.12), (21.0, 13.6), (23.6, 16.2), (25.3, 17.7), (26.35, 19.01), (28.3, 20.35), (29.5, 21.55), (30.4, 22.45), (32.1, 23.75), (34.6, 25.17),
+        (36.25, 26.55), (38.25, 28.45), (39.5, 29.38), (41.95, 30.33), (43.9, 31.85), (46.0, 33.6)]
+TALK = [(13.2, 13.95), (25.3, 27.5), (28.5, 29.45), (30.4, 31.2), (32.15, 33.1), (34.65, 35.4)]   # his quoted lines: his mouth moves
+def talking(t):
+    tn = new_of(t); return any(a <= tn < b for a, b in TALK) and int(tn * 9) % 2 == 0
 def old_of(tn): return float(np.interp(tn, [a for a, b in WARP], [b for a, b in WARP]))
 def new_of(to): return float(np.interp(to, [b for a, b in WARP], [a for a, b in WARP]))
 
@@ -175,7 +177,8 @@ def hall(c, t, v, x0, x1, y0, y1):
     floor_fog(c, t, x0, x1, .6 + .4 * win(t, 8.3, 14.0, .5))
     console(c, t)
 def you_in_pod(c, t):
-    ex = "sleep" if t < 8.55 else ("tired" if t < 9.3 else "shocked")
+    ex = "sleep" if t < 8.55 else ("tired" if t < 9.3 else ("unsure" if (9.75 <= t < 9.95 and not talking(t)) else "shocked"))
+    if new_of(t) >= 13.2 and any(a <= new_of(t) < b for a, b in TALK): ex = "shocked" if talking(t) else "unsure"
     lk = (POD0 - 400, 1050) if 9.9 < t < 10.4 else ((POD0 + 400, 1050) if 10.4 <= t < 11.0 else (POD0, 1200))
     acting.LIGHT = dict(x=POD0 + 600, shade=.25, rim=(.5, 1, .97), rim_a=.5, rim_w=6)
     act(c, "man", YOU, POD0, GY - 40, .95, t, ex, POSE["STIFF"] if t < 9.7 else POSE["NERVOUS"], 2, look_at=lk, shadow_w=False)
@@ -190,14 +193,15 @@ def console(c, t):
         c.set_font_size(26); c.set_source_rgba(.5, .95, .95, .8); e = c.text_extents("SLEEPING"); c.move_to(px - e[2] / 2, py - 20); c.show_text("SLEEPING" if t < 8.3 else "AWAKE")
         c.set_font_size(20); c.set_source_rgba(.5, .95, .95, .5); e = c.text_extents("POD 2041"); c.move_to(px - e[2] / 2, py + 30); c.show_text("POD 2041")
     else:
-        u = ease((t - 28.6) / 1.75); val = int(round(1_000_000 * u)); s = f"{val:,}"
+        u = ease((t - 28.6) / 1.35); val = int(round(1_000_000 * u)); s = f"{val:,}"
         c.set_font_size(26); c.set_source_rgba(.6, .95, 1, 1); e = c.text_extents("SLEPT FOR"); c.move_to(px - e[2] / 2, py - 40); c.show_text("SLEPT FOR")
         c.set_font_size(58); c.set_source_rgba(1, .85, .4, 1); e = c.text_extents(s); c.move_to(px - e[2] / 2, py + 22); c.show_text(s)
         c.set_font_size(30); c.set_source_rgba(.6, .95, 1, 1); e = c.text_extents("YEARS"); c.move_to(px - e[2] / 2, py + 64); c.show_text("YEARS")
-        if t > 30.35: glow(c, px, py, 170, "#ffd36a", .3 * (.6 + .4 * math.sin(t * 9)))
+        if t > 29.95: glow(c, px, py, 170, "#ffd36a", .3 * (.6 + .4 * math.sin(t * 9)))
 def you_out(c, t):
     """You, out of the pod: stepping out, looking round, pacing, close-ups, turning to the pod."""
     acting.LIGHT = dict(x=4900, shade=.25, rim=(.5, 1, .97), rim_a=.5, rim_w=6)
+    tk = any(a <= new_of(t) < b for a, b in TALK); mo = ("shocked" if talking(t) else "unsure")
     if 11.25 <= t < 12.3:                                                                        # step out (side view)
         x = POD0 + 260 * ease((t - 11.25) / 1.0); SD.draw(c, "man", dict(YOU), x, (t - 11.25) * 1.3, "walk", "shocked", GY)
     elif 12.3 <= t < 17.7:
@@ -208,15 +212,15 @@ def you_out(c, t):
         drawn = False
         for a, b, xa, xb in segs:
             if a <= t < b:
-                if xa is None: act(c, "man", YOU, YX + 120, GY, 1.0, t, "shocked", POSE["HANDS_UP"], 2, look_at=(YX + 120, 700))
+                if xa is None: act(c, "man", YOU, YX + 120, GY, 1.0, t, mo if tk else "shocked", POSE["HANDS_UP"], 2, look_at=(YX + 120, 700))
                 else:
                     x = xa + (xb - xa) * ease((t - a) / (b - a)); c.save()
                     if xb < xa: c.translate(x, 0); c.scale(-1, 1); c.translate(-x, 0)
-                    SD.draw(c, "man", dict(YOU), x, (t - a) * 1.4, "walk", "scared", GY); c.restore()
+                    SD.draw(c, "man", dict(YOU), x, (t - a) * 1.4, "walk", mo if tk else "scared", GY); c.restore()
                 drawn = True
         if not drawn and not (21.55 <= t < 22.45): act(c, "man", YOU, YX, GY, 1.0, t, "scared", POSE["NERVOUS"], 2)
     elif 23.75 <= t < 26.55:
-        eyes = "sleep" if t < 24.6 else ("scared" if t < 25.2 else "unsure")
+        eyes = mo if tk else ("sleep" if t < 24.6 else ("scared" if t < 25.2 else "unsure"))
         sway = .05 * math.sin((t - 23.75) * 7) * (t < 24.7)
         c.save(); c.translate(YX, GY); c.rotate(sway); c.translate(-YX, -GY)
         act(c, "man", YOU, YX, GY, 1.0, t, eyes, POSE["CHEEKS"], 2, look_at=(YX, 1500) if t < 25.2 else (YX + 200, 900)); c.restore()
@@ -295,13 +299,15 @@ def U_post(c, t):
     if t > NEW_END - .8: title(c, ease((t - (NEW_END - .8)) / .4))
 
 # ------------------------------------------------ captions (narrator: navy box; him: teal box)
-PHR = ["You've just woken up.", "But this morning", "feels different.", "You're not in your bed...", "or in your house.", "Where am I?",
-       "You step out", "and look around...", "and all you see", "is loads of other pods,", "filled with other humans.", "What is this?", "Where the hell am I?",
-       "I fell asleep in my bed", "and now I'm here...", "It must be a dream.", "It must be.", "Then you look at your pod...", "and it says:", "Slept for...", "one million years?!"]
+PHR = [("You've just woken up.", 0), ("But this morning", 0), ("feels different.", 0), ("You're not in your bed...", 0), ("or in your house.", 0),
+       ('"Where am I?"', 1), ("you ask.", 0), ("But nothing.", 0), ("Just silence.", 0), ("So you step out", 0), ("and look around...", 0), ("and all you see", 0),
+       ("is loads of other pods,", 0), ("filled with other humans.", 0), ('"What is this?', 1), ('Where the hell am I?"', 1), ("you say.", 0),
+       ('"I fell asleep in my bed...', 1), ("and now I'm here.\"", 1), ('"It must be a dream,"', 1), ("you tell yourself.", 0), ('"It must be."', 1),
+       ("Then you look at your pod...", 0), ("and it says:", 0), ("slept for one million years.", 0)]
 def build_caps():
     out, i = [], 0
-    for ph in PHR:
-        n = len(ph.split()); out.append((i, i + n - 1, SPK[i])); i += n
+    for ph, q in PHR:
+        n = len(ph.split()); out.append((i, i + n - 1, "him" if q else "narr")); i += n
     assert i == len(WORDS), (i, len(WORDS)); return out
 CAPS = build_caps()
 def cap_y(t):
@@ -311,7 +317,7 @@ def cap_y(t):
 def caption(c, t):
     to = old_of(t)
     for k, (a, b, sp) in enumerate(CAPS):
-        t0 = WORDS[a][1] - .04; nxt = WORDS[CAPS[k + 1][0]][1] - .04 if k + 1 < len(CAPS) else END
+        t0 = WORDS[a][1] - .04; nxt = WORDS[CAPS[k + 1][0]][1] - .04 if k + 1 < len(CAPS) else NEW_END - .5
         t1 = min(nxt, WORDS[b][2] + .6)
         if t0 <= t < t1:
             box = (.03, .03, .10, .93) if sp == "narr" else (.02, .22, .24, .95)
