@@ -250,5 +250,19 @@
   "actual_stayed": null,
   "actual_avg_view": null,
   "predicted_stayed_shrunk": 56.0
+ },
+ {
+  "job": "2027-01-03-0800-quads-tonight",
+  "title": "TONIGHT: Up to 100 Shooting Stars an Hour 🌠",
+  "posts": "2027-01-03 08:00 (not scheduled yet)",
+  "predicted_stayed": 60.0,
+  "predicted_avg_view": 80.0,
+  "hook": 72,
+  "hold": 75,
+  "risk": "Exact TONIGHT double-tap of the moon hits (56k/54k), 39.5 s, on the peak day; second video on the same shower after Friday 19:00, so some viewers may have seen the topic.",
+  "made": "2026-12-24 builder estimate after round-3 review",
+  "actual_stayed": null,
+  "actual_avg_view": null,
+  "predicted_stayed_shrunk": 57.0
  }
 ]
