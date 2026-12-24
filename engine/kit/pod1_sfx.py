@@ -3,7 +3,9 @@ import sys
 sys.path.insert(0, '/home/claude/v3')
 import hyb
 E = []
-def ev(t, name, g, a=0.0, d=None): E.append((t, (name, a, d), g))
+import pod1
+def ev(t, name, g, a=0.0, d=None):
+    tn = pod1.new_of(t); dn = (pod1.new_of(t + d) - tn) if d else None; E.append((tn, (name, a, dn), g))
 ev(0.0, "peri space hum", .045, 0, 1.3); ev(0.25, "woosh 12", .05); ev(0.05, "ding 2", .04)
 ev(1.27, "woosh 11", .07); ev(1.3, "ventilation hum", .03, 0, 6.7); ev(1.5, "beep 3", .05); ev(3.0, "beep 1", .04); ev(4.3, "beep 2", .04)
 ev(5.2, "woosh 13", .07); ev(5.3, "distand bird", .03, 0, 1.6)
@@ -24,4 +26,4 @@ for k in range(6): ev(28.7 + k * .27, "beep 3", .025)
 ev(30.33, "punch soft thud 1", .12); ev(30.36, "ding 2", .06)
 ev(31.82, "woosh 23", .1); ev(31.9, "peri space hum", .045, 0, 1.7); ev(33.0, "ding 2", .04)
 if __name__ == "__main__":
-    hyb.mix_sfx(E, 33.6, "/tmp/pod1_fx.wav"); print("fx ok", len(E))
+    hyb.mix_sfx(E, 44.0, "/tmp/pod1_fx.wav"); print("fx ok", len(E))

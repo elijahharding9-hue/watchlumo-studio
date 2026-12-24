@@ -9,8 +9,14 @@ import numpy as np, cv2
 
 WORDS = [[w, a, b] for w, a, b, s in json.load(open("/home/claude/pod/words.json"))]
 SPK = [s for w, a, b, s in json.load(open("/home/claude/pod/words.json"))]
-END = 33.6
+END = 33.6                                   # the visuals' own clock (old timeline); the film runs on NEW_END via the warp below
+NEW_END = 44.0
 GY = 1800
+WARP = [(0, 0), (2.4, 1.3), (4.6, 2.98), (7.45, 5.25), (9.25, 6.9), (10.7, 7.95), (11.0, 8.3), (13.2, 9.75), (15.1, 11.05), (17.3, 13.12),
+        (17.8, 13.6), (20.6, 16.2), (22.6, 17.7), (24.1, 19.01), (25.6, 20.35), (27.0, 21.55), (28.0, 22.45), (30.0, 23.75), (31.7, 25.17),
+        (33.9, 26.55), (35.85, 28.45), (37.4, 29.38), (38.65, 30.33), (41.8, 31.85), (44.0, 33.6)]
+def old_of(tn): return float(np.interp(tn, [a for a, b in WARP], [b for a, b in WARP]))
+def new_of(to): return float(np.interp(to, [b for a, b in WARP], [a for a, b in WARP]))
 
 BEATS = [(0.0, "CITY frame 1: a future city at blue hour, '1,000,000 YEARS LATER', PART 1"),
          (1.3, "POV: your eyes open inside a sleep pod (blurry frosted glass, blinking lights)"),
@@ -260,6 +266,12 @@ def S_world(c, lt):
     if 1.3 <= lt < 5.25:                                                                         # inside the pod: frosted glass, your eyelids
         M.pod_rim(c, lt, fog=.35 + .4 * (1 - ease((lt - 3.0) / 1.5)), door=0.0)
         c.save(); c.identity_matrix()
+        sw = ((lt - 1.3) * .35) % 1                                                               # a light sweeping past outside
+        g = cairo.LinearGradient(1080 * sw - 300, 0, 1080 * sw + 300, 0); g.add_color_stop_rgba(0, .4, .9, 1, 0); g.add_color_stop_rgba(.5, .4, .9, 1, .22); g.add_color_stop_rgba(1, .4, .9, 1, 0)
+        c.set_source(g); c.rectangle(60, 120, 960, 1680); c.fill()
+        for k in range(7):                                                                        # condensation running down the glass
+            x = 140 + k * 128 + 20 * math.sin(k * 3.1); y = 200 + ((lt - 1.3) * (90 + 25 * k) + k * 170) % 1500
+            c.set_source_rgba(1, 1, 1, .55); c.set_line_width(5); c.move_to(x, y - 120); c.line_to(x + 3, y); c.stroke(); c.new_path(); c.arc(x + 3, y + 6, 9, 0, 6.3); c.fill()
         o = ease((lt - 1.35) / .7) * .55 if lt < 2.55 else (max(0, 1 - (lt - 2.55) / .1) * .55 if lt < 2.65 else min(1, ease((lt - 2.75) / .5)))
         if o < 1:
             c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.new_path(); c.save(); c.translate(540, 960); c.scale(760, 1150 * max(.001, o)); c.arc(0, 0, 1, 0, 6.3); c.restore()
@@ -280,7 +292,7 @@ def labels(c, t):
     pass
 def U_post(c, t):
     labels(c, t)
-    if t > END - .75: title(c, ease((t - (END - .75)) / .35))
+    if t > NEW_END - .8: title(c, ease((t - (NEW_END - .8)) / .4))
 
 # ------------------------------------------------ captions (narrator: navy box; him: teal box)
 PHR = ["You've just woken up.", "But this morning", "feels different.", "You're not in your bed...", "or in your house.", "Where am I?",
@@ -297,12 +309,13 @@ def cap_y(t):
     if 28.45 <= t < 30.33: return 1560
     return 1400
 def caption(c, t):
+    to = old_of(t)
     for k, (a, b, sp) in enumerate(CAPS):
         t0 = WORDS[a][1] - .04; nxt = WORDS[CAPS[k + 1][0]][1] - .04 if k + 1 < len(CAPS) else END
-        t1 = min(nxt, WORDS[b][2] + .45)
+        t1 = min(nxt, WORDS[b][2] + .6)
         if t0 <= t < t1:
             box = (.03, .03, .10, .93) if sp == "narr" else (.02, .22, .24, .95)
-            c.save(); c.translate(-40, 0); karaoke(c, t, WORDS, [(a, b)], t1, y=cap_y(t), maxw=740, box=box); c.restore()
+            c.save(); c.translate(-40, 0); karaoke(c, t, WORDS, [(a, b)], t1, y=cap_y(to), maxw=740, box=box); c.restore()
 
 SH = [(0.0, "world", S_world, None), (END - .35, "loop", None, None)]
 TITLE_UNTIL = 1.25
@@ -325,29 +338,29 @@ def zoom_blur(img, k):
         z = 1 + (s - 1) * k * 2; M_ = np.float32([[z, 0, (1 - z) * w / 2], [0, z, (1 - z) * h / 2]]); acc += cv2.warpAffine(img, M_, (w, h), borderMode=cv2.BORDER_REFLECT)
     return (acc / 4).astype(np.uint8)
 def frame(i):
-    t = i / CC.FPS; img = _base(i)
-    if t < END - .35:
+    tn = i / CC.FPS; t = old_of(tn); img = _base(t * CC.FPS)
+    if tn < NEW_END - .35:
         near = min(abs(t - j) for j in JUMPS)
         if near < .1: img = zoom_blur(img, 1 - near / .1)
         else:
-            a, b = CAM(max(0, t - 1 / 30)), CAM(t); sp = abs(b.x - a.x) * b.z; sv = abs(b.y - a.y) * b.z
+            a, b = CAM(max(0, old_of(max(0, tn - 1 / 30)))), CAM(t); sp = abs(b.x - a.x) * b.z; sv = abs(b.y - a.y) * b.z
             if sp > 25: img = cv2.blur(img, (int(min(90, sp * .6)) | 1, 1))
             if sv > 25: img = cv2.blur(img, (1, int(min(90, sv * .6)) | 1))
-    img = grade(np.ascontiguousarray(img), t if t < END - .35 else 0.0)
-    if t < END - .35:
+    img = grade(np.ascontiguousarray(img), t if tn < NEW_END - .35 else 0.0)
+    if tn < NEW_END - .35:
         for T in (8.32, 30.35): img = punch(img, t, T, amt=.09 if T > 30 else .06)
     img = np.ascontiguousarray(img)
-    if t < END - .35:
+    if tn < NEW_END - .35:
         s = cairo.ImageSurface.create_for_data(memoryview(img.reshape(-1)), cairo.FORMAT_ARGB32, CC.W, CC.H); c = cairo.Context(s)
-        U_post(c, t)
-        if t >= TITLE_UNTIL: caption(c, t)
+        U_post(c, tn)
+        if t >= TITLE_UNTIL: caption(c, tn)
         s.flush()
     return img
 
 if __name__ == "__main__":
     a = sys.argv
     if a[1] == "beats":
-        for (t0, d), (t1, _) in zip(BEATS, BEATS[1:] + [(END, "")]): print(f"{t0:5.2f}-{t1:5.2f} ({t1 - t0:3.1f}s) {d}")
+        for (t0, d), (t1, _) in zip(BEATS, BEATS[1:] + [(END, "")]): print(f"{new_of(t0):5.2f}-{new_of(t1):5.2f} ({new_of(t1) - new_of(t0):3.1f}s) {d}")
     elif a[1] == "sheet":
         ts = a[2:]; ims = [cv2.resize(frame(int(float(x) * CC.FPS))[:, :, :3], (360, 640), interpolation=cv2.INTER_AREA) for x in ts]
         for im, x in zip(ims, ts): cv2.putText(im, x, (8, 30), cv2.FONT_HERSHEY_SIMPLEX, .9, (0, 0, 0), 5); cv2.putText(im, x, (8, 30), cv2.FONT_HERSHEY_SIMPLEX, .9, (255, 255, 255), 2)
@@ -356,4 +369,4 @@ if __name__ == "__main__":
     elif a[1] == "render":
         only = None
         if os.environ.get("ONLY"): x0, x1 = os.environ["ONLY"].split(","); only = [(float(x0), float(x1))]
-        CC.render(frame, END, "pod1", "/home/claude/pod1_v.mp4", only)
+        CC.render(frame, NEW_END, "pod1", "/home/claude/pod1_v.mp4", only)
