@@ -70,3 +70,7 @@ The New Year script scored 84 but the owner found the start confusing: three ide
 - One new idea per line in the first 10 s. A fact or number goes AFTER the premise is clear, never inside it.
 - The title says the premise, not a clever twist on it. A big number in the title is good only if the title still reads instantly.
 - If the opening fails this gate, it fails the review, whatever the score.
+
+## Candidate rules (untested)
+Not rules. Promote one only when our own numbers agree on 2+ videos. Remove after 30 days if our data never supports it.
+- 2026-12-24: **Process / transformation spine.** On TikTok, average retention rose most for practical, experience-led videos built on a process or transformation (step-by-step, before-to-after; travel 34.6%, food 32.3%, home 29.8% in Q3 2026). To test here: a script where "you" go through a clear step-by-step change (for example, a body or planet changing stage by stage) should show a higher length-adjusted avg view than one-pass fact lists. Source: eMarketer / Dash Social, 13 Nov 2026, https://www.emarketer.com/content/exclusive-data--tiktok-retention-improves-practical--experience-driven-videos-hold-attention

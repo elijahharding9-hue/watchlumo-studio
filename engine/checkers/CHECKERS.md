@@ -38,3 +38,6 @@ You are the WatchLumo DAILY CHECKER TRAINER. Read-only on the channel: never bui
 2. For every video posted 2+ days ago that has a prediction and isn't in data/truth.json yet: stayed % = engagedViews/views; add it (with its script from jobs/) to data/truth.json; recompute the length-adjusted residuals.
 3. Compare prediction vs real. For misses bigger than 5 points stayed or 15 points avg view, write one dated line in the right Calibration log (SCRIPT_CHECK.md or SHOT_CHECK.md) saying what the rule got wrong. Change a rule only when the same miss pattern appears twice; after a change, run python3 engine/checkers/eval.py on the blind set with a fresh reviewer to make sure the hook correlation did not drop.
 4. Commit and push. Send one short PushNotification: how many predictions were right, the biggest surprise, any rule changed.
+
+## Forward test
+- 2026-12-24 (daily check): 0 of 17 forward predictions have real numbers yet. The first one (Whale, posted 23 Dec 18:30) is checked from 25 Dec. The rank correlation will be recorded here once 6+ have numbers.
