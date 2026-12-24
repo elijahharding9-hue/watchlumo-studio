@@ -169,7 +169,7 @@
  },
  {
   "job": "2026-12-30-taller",
-  "title": "You're Taller In The Morning \ud83d\udccf",
+  "title": "You're Taller In The Morning 📏",
   "posts": "2026-12-30 12:30",
   "predicted_stayed": 54.0,
   "predicted_avg_view": 71.0,
@@ -183,7 +183,7 @@
  },
  {
   "job": "2026-12-30-search",
-  "title": "What If Your Search History Went Public For A Day? \ud83d\ude33",
+  "title": "What If Your Search History Went Public For A Day? 😳",
   "posts": "2026-12-30 18:30",
   "predicted_stayed": 52.0,
   "predicted_avg_view": 77.0,
@@ -197,7 +197,7 @@
  },
  {
   "job": "2026-12-31-2027",
-  "title": "Someone Is Already Living In 2027 \ud83c\udf86",
+  "title": "Someone Is Already Living In 2027 🎆",
   "posts": "2026-12-31 12:30",
   "predicted_stayed": 60.5,
   "predicted_avg_view": 72.0,
@@ -211,7 +211,7 @@
  },
  {
   "job": "2026-12-31-1830-thoughts",
-  "title": "What If Everyone Near You Could Hear Your Thoughts? \ud83d\ude33",
+  "title": "What If Everyone Near You Could Hear Your Thoughts? 😳",
   "posts": "2026-12-31 19:00 (not scheduled yet)",
   "predicted_stayed": 50.5,
   "predicted_avg_view": 62.0,
@@ -222,5 +222,19 @@
   "actual_stayed": null,
   "actual_avg_view": null,
   "predicted_stayed_shrunk": 52.2
+ },
+ {
+  "job": "2027-01-01-0800-million",
+  "title": "You Wake Up 1,000,000 Years From Now 🧬",
+  "posts": "2027-01-01 08:00 (not scheduled yet)",
+  "predicted_stayed": 52.0,
+  "predicted_avg_view": 66.0,
+  "hook": 60,
+  "hold": 65,
+  "risk": "Follow-up to the 3026 hit (49% stayed, 98% avg view) with a stronger POV frame 1, but at 62.6 s it is nearly twice as long and the middle is a run of real-science facts (artery, Bajau, bones), so expect a slide after ~25 s; 8 am posting is new.",
+  "made": "2026-12-24 builder estimate after 3 fresh-eyes rounds (round 3: 8/10)",
+  "actual_stayed": null,
+  "actual_avg_view": null,
+  "predicted_stayed_shrunk": 53.0
  }
 ]
