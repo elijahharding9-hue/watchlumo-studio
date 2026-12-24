@@ -81,14 +81,20 @@ POSE["PULL"] = dict(L=(70, 40, False), R=(70, 40, False))             # both arm
 POSE["STRETCH"] = dict(L=(150, 170, True), R=(150, 170, True))
 POSE["DOWN"] = dict(L=(10, 5, False), R=(12, 5, False))
 POSE["PT_DIAG"] = dict(L=(20, 10, False), R=(128, 134, False))
+POSE["PT_UL2"] = dict(L=(128, 134, False), R=(20, 10, False))
+POSE["SHIELD"] = dict(L=(120, 150, True), R=(25, 15, False))
+POSE["CURT_L"] = dict(L=(85, 95, False), R=(20, 10, False))
+POSE["PT_DOWN_L"] = dict(L=(48, 40, False), R=(20, 10, False))
+POSE["POCKET"] = dict(L=(10, -80, True), R=(10, -80, True))
+POSE["ONE_UP_L"] = dict(L=(110, 160, True), R=(20, 10, False))
 POSE["POINT_UL"] = dict(L=(128, 134, False), R=(20, 10, False))         # pointing up-left at Venus
 
 # ------------------------------------------------ world layout
 GY = 1800
-VEN = (370, 772); MOONP = (540, 812)                                 # frame 1 sky (world = screen at F1)
+VEN = (400, 772); MOONP = (575, 815)                                 # frame 1 sky (world = screen at F1)
 WIN0, WIN1, WINT, WINB = 520, 860, 1000, 1420                        # your upstairs window (outside view)
 HX, HFY = 690, 1902
-F1 = (600, 1060, 1.35)
+F1 = (545, 975, 1.6)
 SUNP = (-560, 1830)                                                  # the sun, just under the horizon
 BR0, BR1 = -3300, -900; BWIN = (-2050, 1130); BWW, BWH = 520, 470    # your bedroom (inside)
 VG = (12000, -5000); VR = 620                                        # Venus globe in space
@@ -108,29 +114,29 @@ def back(u, s=1.7): u = max(0.0, min(1.0, u)) - 1; return 1 + u * u * ((s + 1) *
 def win(t, a, b, f=.25): return ease((t - a) / f) * (1 - ease((t - b) / f))
 
 FC = (GVEN[0] + 65, GVEN[1] + 188, 1.7)                              # fist POV framing
-CAMK = [(0, *F1), (2.25, 612, 1078, 1.44), (2.75, VEN[0] - 40, VEN[1] + 40, 2.0), (4.3, VEN[0], VEN[1], 2.7), (4.93, VEN[0], VEN[1], 11),        # tilt up, push into the 'star'
+CAMK = [(0, *F1), (2.25, 562, 998, 1.7), (2.75, VEN[0] - 95, VEN[1] + 40, 2.0), (4.3, VEN[0], VEN[1], 2.7), (4.93, VEN[0], VEN[1], 11),        # tilt up, push into the 'star'
         (4.95, VG[0], VG[1], .42), (6.95, VG[0] - 20, VG[1], 1.0), (7.16, VG[0], VG[1], .3),                                  # SPACE: the globe
         (7.18, BWIN[0] - 40, BWIN[1] - 60, 3.0), (7.45, -1930, 1250, 1.16), (8.55, -1960, 1220, 1.22), (8.81, BWIN[0] - 40, BWIN[1] - 60, 4.5),   # bedroom, curtain
         (8.83, NSV[0] - 180, NSV[1] - 60, 1.35), (11.45, NSV[0] + 120, NSV[1] - 190, 1.0),                                                  # night sky, 10x brighter
-        (11.75, 41430, 820, .68), (13.45, plane_x(13.45) - 260, 830, 1.15), (13.73, plane_x(13.73) - 270, 860, 4.2),  # airliner, into the cockpit
-        (13.75, CK, 1250, 1.25), (16.38, CK, 1225, 1.12),                                                                     # cockpit
+        (11.75, 41450, 820, .56), (13.2, 41420, 840, .74), (13.45, plane_x(13.45) - 230, 850, 1.1), (13.73, plane_x(13.73) - 274, 860, 4.2),  # airliner, into the cockpit
+        (13.75, CK + 20, 1250, 1.16), (16.38, CK + 20, 1225, 1.06),                                                                     # cockpit
         (16.4, NSV[0] + 160, NSV[1] + 60, 1.35), (17.55, NSV[0] + 130, NSV[1] + 20, 1.6), (17.88, NSV[0], NSV[1], 9),               # POV windscreen, into Venus
         (17.9, VG[0], VG[1], .6), (20.6, VG[0] + 40, VG[1] + 30, 1.15), (20.88, VG[0], VG[1], .3),                               # globe, ominous
-        (20.9, 230, 1180, .58), (22.3, 200, 1130, .62), (24.3, 240, 1100, .72),                                                                         # dawn sky wide, the arc
+        (20.9, 200, 1180, .58), (22.3, 150, 1150, .64), (24.3, 220, 1100, .74),                                                                         # dawn sky wide, the arc
         (24.85, 560, 1050, 1.02), (26.3, 600, 1120, 1.12), (26.43, 690, 1200, 3.4),                                             # down to your window, moon slides in
         (26.45, -2050, 1300, 1.6), (27.98, -2060, 1300, 1.55), (28.18, BWIN[0], BWIN[1], 4.0),                                   # bedroom night (phone POV), out the window
         (28.2, -4560, 1330, .98), (28.9, -4800, 1300, 1.0), (29.4, -5150, 1150, .85), (29.9, -5160, 1140, .88),                                                                    # garden, you step out
         (29.95, FC[0] - 40, FC[1] + 30, 1.62), (34.35, FC[0] + 30, FC[1] + 10, 1.95),                                                                     # fist POV
         (34.42, -4950, 1170, 2.6), (36.2, -4955, 1160, 2.4), (36.6, GVEN[0] + 10, GVEN[1] + 30, 1.5), (37.3, GVEN[0], GVEN[1] + 10, 1.75), (37.53, *GVEN, 10),      # your face, tilt up, into the light
         (37.55, LU[0] + 800, LU[1] - 170, .5), (39.42, LU[0] + 700, LU[1] - 160, .55), (39.63, LU[0] + 520, LU[1], 4),           # lineup, into Venus
-        (39.65, 70880, 1440, 1.4), (41.2, 70890, 1430, 1.46), (41.6, 70900, 1000, 1.02), (42.75, 70950, 960, 1.08),              # surface: lead, then acid clouds
+        (39.65, 70950, 1440, 1.4), (41.2, 70975, 1430, 1.46), (41.6, 70900, 1000, 1.02), (42.75, 70950, 960, 1.08),              # surface: lead, then acid clouds
         (43.1, 71110, 1470, 1.32), (44.2, 71130, 1520, 1.45), (44.43, 71180, 1740, 5),                                         # the can
         (44.45, OC, 380, 1.0), (46.7, OC, 4980, 1.0), (47.18, OC, 5000, 1.04),                                                   # ocean dive
         (47.2, VG[0] - 60, VG[1], .82), (49.55, VG[0] - 200, VG[1] - 150, .9), (50.15, VG[0] - 120, VG[1] - 120, .72),                    # acid clouds shine
         (51.15, EARTHP[0] - 120, EARTHP[1], 1.1), (51.43, *EARTHP, 6),                                                          # follow the light to Earth
         (51.45, -4955, 1165, 2.7), (52.3, -4955, 1160, 2.85),                                                                  # your face
-        (52.95, -5350, 1170, .82), (54.7, -5300, 1150, .86), (55.08, -4000, 1060, 3.5),                                         # garden wide, moon drifts; up to the house
-        (55.1, -8800, 1330, 1.02), (56.85, -8770, 1340, 1.06), (57.28, B2X - 800, 1110, 3.2),                            # mate's room
+        (52.95, -5250, 1170, .82), (54.7, -5200, 1150, .86), (55.08, -4000, 1060, 3.5),                                         # garden wide, moon drifts; up to the house
+        (55.1, -8790, 1330, .98), (56.85, -8780, 1340, 1.0), (57.28, B2X - 800, 1110, 3.2),                            # mate's room
         (57.3, 690, 1150, 2.2), (57.56, *F1), (END, *F1)]
 JUMPS = (4.95, 7.18, 8.83, 13.75, 16.4, 17.9, 20.9, 26.45, 28.2, 29.95, 34.42, 37.55, 39.65, 44.45, 47.2, 51.45, 55.1, 57.3)
 class Cam:
@@ -172,7 +178,7 @@ def crescent(c, x, y, r, a=1.0, lit=(-.7, .7), k=.62):
     c.set_operator(cairo.OPERATOR_CLEAR); c.new_path(); c.arc(x - lit[0] * r * k, y - lit[1] * r * k, r * 1.02, 0, 6.3); c.fill(); c.set_operator(cairo.OPERATOR_OVER)
     c.pop_group_to_source(); c.paint()
 def dawn_col(y):
-    stops = [(-1400, "#0a1030"), (200, "#18275a"), (900, "#2c4c86"), (1350, "#5f7fae"), (1650, "#c99a9a"), (1820, "#f0b27a")]
+    stops = [(-1400, "#0c1436"), (200, "#1d2f6a"), (900, "#365a98"), (1350, "#6a8cbc"), (1650, "#d3a4a0"), (1820, "#f4b97e")]
     if y <= stops[0][0]: return H_(stops[0][1])
     for (y0, c0), (y1, c1) in zip(stops, stops[1:]):
         if y < y1: return mix(c0, c1, (y - y0) / (y1 - y0))
@@ -235,9 +241,10 @@ def hero_window(c, t):
     """You, leaning out: pointing at Venus at first, a grin when the moon slides in."""
     acting.LIGHT = dict(x=VEN[0] - 200, shade=.3, rim=(1, .82, .6), rim_a=.55, rim_w=6)
     c.save(); c.rectangle(WIN0 - 200, WINT - 400, WIN1 - WIN0 + 400, WINB - WINT + 400); c.clip()
-    if 24.6 <= t < 26.5: exp, pose = ("shocked" if t < 25.5 else "happy"), (POSE["CHEEKS"] if 25.0 < t < 25.6 else POSE["POINT_UL"])
+    if 20.9 <= t < 24.6: exp, pose = "happy", POSE["NERVOUS"]
+    elif 24.6 <= t < 26.5: exp, pose = ("shocked" if t < 25.6 else "happy"), (POSE["CHEEKS"] if t < 25.6 else POSE["HIPS"])
     else:
-        j = math.sin(t * 4.4) if t < 2.6 else 0.0; exp, pose = "shocked", dict(L=(128 + 9 * j, 134 + 7 * j, False), R=(20, 10, False))
+        j = math.sin(t * 4.4) if t < 2.6 else 0.0; exp, pose = "shocked", (dict(L=(128 + 9 * j, 134 + 7 * j, False), R=(20, 10, False)) if (t < 2.45 or t >= 57.0) else POSE["NERVOUS"])
     act(c, "man", dict(HERO, look=(-8, -12)), HX, HFY, 1.0, t, exp, pose, 1, shadow_w=False)
     c.restore(); acting.LIGHT = None
     window_sill(c, t)
@@ -246,18 +253,18 @@ def lens(c, t):
     """Frame 1 / loop: a magnifying glass over the 'star' shows what it really is: a planet."""
     k = (1 - ease((t - 2.05) / .3)) if t < 2.5 else (ease((t - 57.32) / .2) if t >= 57.3 else 0)
     if k <= 0: return
-    x, y = VEN; r = 100 * back(k, 1.3)
+    x, y = VEN; r = 104 * back(k, 1.3) * (1 + .04 * math.sin(t * 7) * (1 - ease(t / 1.8)) if t < 2.5 else 1)
     c.save(); c.translate(x, y); c.rotate(.75); A = Art(c, 6, OLC); A.shape(lambda q: rr(q, -18, r + 4, 18, r + 130, 14), H_("#3a2e2a")); c.restore()   # handle, down-left
     c.set_source_rgb(.02, .03, .07); c.new_path(); c.arc(x, y, r, 0, 6.3); c.fill()
     c.save(); c.new_path(); c.arc(x, y, r, 0, 6.3); c.clip()
     for i in range(14): c.set_source_rgba(1, 1, .95, .7); c.new_path(); c.arc(x - r + (i * 37) % (2 * r), y - r + (i * 53) % (2 * r), 1.6, 0, 6.3); c.fill()
-    globe(c, x, y, r * .74, t); c.restore()
+    globe(c, x, y, r * .76, t, shine=.6); c.restore()
     c.set_source_rgba(1, 1, 1, .25); c.set_line_width(5); c.new_path(); c.arc(x, y, r - 10, 3.6, 4.4); c.stroke()
     c.set_source_rgb(.93, .9, .82); c.set_line_width(14); c.new_path(); c.arc(x, y, r, 0, 6.3); c.stroke()
     c.set_source_rgba(.17, .14, .19, 1); c.set_line_width(4); c.new_path(); c.arc(x, y, r + 8, 0, 6.3); c.stroke()
 def moon_pos(t):
     """Frame 1 / loop: moon in place. 24.8-25.6: it slides in. 52.4-54.3 (garden): drifts down-left and thins."""
-    if 24.6 <= t < 26.5: u = ease((t - 24.85) / .8); return (MOONP[0] - 420 * (1 - u), MOONP[1] - 300 * (1 - u)), 1.0
+    if 24.6 <= t < 26.5: u = ease((t - 24.85) / .8); return (MOONP[0] + 420 * (1 - u), MOONP[1] + 4 * (1 - u)), 1.0
     return MOONP, 1.0
 def sky_frame1(c, v, t):
     x0, x1, y0, y1 = vb(v); dawn_sky(c, v, x0, x1, y0, y1)
@@ -309,9 +316,13 @@ def globe(c, x, y, R, t, red=0.0, shine=0.0):
             yv = yy + amp * abs(math.sin(ph * 1.2 + i * .4)) * (1 - abs(xx - x) / R * .4) - amp * .5
             (c.line_to if k else c.move_to)(xx, yv)
         c.stroke()
-    c.set_source_rgba(.7, .58, .38, .16); c.set_line_width(R * .09); c.set_line_cap(1)                 # the faint sideways 'Y' of Venus' clouds
-    for s_ in (-1, 1): c.new_path(); c.move_to(x + R * .55, y + s_ * R * .05); c.curve_to(x + R * .1, y + s_ * R * .1, x - R * .3, y + s_ * R * .45, x - R * .8, y + s_ * R * .55); c.stroke()
-    c.new_path(); c.move_to(x + R * .55, y); c.line_to(x + R * .95, y); c.stroke()
+    c.push_group(); c.set_source_rgba(.62, .5, .32, 1); c.set_line_cap(1)                            # the faint sideways 'Y' of Venus' clouds (one layer, no knots)
+    for w_ in (R * .16, R * .1, R * .05):
+        c.set_line_width(w_); c.new_path(); c.move_to(x + R * 1.0, y); c.line_to(x + R * .5, y)
+        c.curve_to(x + R * .1, y - R * .08, x - R * .3, y - R * .42, x - R * 1.0, y - R * .55)
+        c.new_path(); c.move_to(x + R * 1.0, y); c.line_to(x + R * .5, y); c.curve_to(x + R * .1, y - R * .08, x - R * .3, y - R * .42, x - R * 1.0, y - R * .55); c.stroke()
+        c.new_path(); c.move_to(x + R * .5, y); c.curve_to(x + R * .1, y + R * .08, x - R * .3, y + R * .42, x - R * 1.0, y + R * .55); c.stroke()
+    c.pop_group_to_source(); c.paint_with_alpha(.1)
     if red > 0:
         gr = cairo.RadialGradient(x + R * .1, y + R * .2, R * .05, x, y, R); gr.add_color_stop_rgba(0, 1, .35, .1, .75 * red); gr.add_color_stop_rgba(.6, 1, .25, .05, .35 * red); gr.add_color_stop_rgba(1, .6, .1, 0, 0)
         c.set_source(gr); c.rectangle(x - R, y - R, 2 * R, 2 * R); c.fill()
@@ -323,7 +334,8 @@ def globe(c, x, y, R, t, red=0.0, shine=0.0):
         gs = cairo.RadialGradient(x - R * .45, y - R * .3, 10, x - R * .45, y - R * .3, R * .8); gs.add_color_stop_rgba(0, 1, 1, .95, .7 * shine); gs.add_color_stop_rgba(1, 1, 1, .9, 0)
         c.set_source(gs); c.rectangle(x - R, y - R, 2 * R, 2 * R); c.fill()
     c.restore()
-    c.set_source_rgba(1, .92, .7, .5); c.set_line_width(8); c.new_path(); c.arc(x, y, R + 4, 1.9, 4.6); c.stroke()
+    g2 = cairo.RadialGradient(x, y, R * .97, x, y, R * 1.06); g2.add_color_stop_rgba(0, 1, .95, .8, 0); g2.add_color_stop_rgba(.4, 1, .95, .8, .35); g2.add_color_stop_rgba(1, 1, .95, .8, 0)
+    c.set_source(g2); c.new_path(); c.arc(x, y, R * 1.06, 0, 6.3); c.fill()                                  # soft atmosphere ring
 def space(c, v, t):
     x0, x1, y0, y1 = vb(v); c.set_source_rgb(.015, .02, .05); c.rectangle(x0, y0, x1 - x0, y1 - y0); c.fill()
     stars(c, v, t, .9)
@@ -332,7 +344,7 @@ def sun_far(c, x, y, k=1.0):
 def globe_scene(c, v, t):
     space(c, v, t); sun_far(c, VG[0] - 3200, VG[1] - 200)
     red = 0.0; shine = 0.0
-    if 17.9 <= t < 20.9: red = .25 * ease((t - 18.4) / 1.4) + .75 * ease((t - 19.9) / .35)
+    if 17.9 <= t < 20.9: red = .12 * ease((t - 18.4) / 1.4) + .26 * ease((t - 19.9) / .35)
     if 47.2 <= t < 51.45: shine = .35 + .65 * win(t, 48.55, 49.6, .25)
     globe(c, VG[0], VG[1], VR, t, red, shine)
     if 47.2 <= t < 51.45: light_rays(c, t)
@@ -388,8 +400,10 @@ def bedroom(c, t, night=False):
     op = 1.0 if night else ease((t - 7.25) / .5)                                              # right curtain slides open on 'window'
     if night: op = .2
     poly(c, [(x - w / 2 - 80, y - h / 2 - 50), (x - w * .36, y - h / 2 - 50), (x - w * .46, y + h / 2 + 60), (x - w / 2 - 90, y + h / 2 + 60)], "#4a5878", 5)
-    cx0 = x + w / 2 + 90 - (w * .95) * (1 - op)
-    poly(c, [(cx0 - w * .14 - 10, y - h / 2 - 50), (x + w / 2 + 80 + 0 * op, y - h / 2 - 50), (x + w / 2 + 90, y + h / 2 + 60), (cx0 - w * .14 - 30, y + h / 2 + 60)], "#4a5878", 5)
+    E = x - 35 if (not night and t < 7.85) else (x - 35 + (w / 2 - 20) * ease((t - 7.85) / .3) if not night else x + w / 2 - 30)   # held at your hand, then flung open
+    poly(c, [(E, y - h / 2 - 50), (x + w / 2 + 80, y - h / 2 - 50), (x + w / 2 + 90, y + h / 2 + 60), (E - 20, y + h / 2 + 60)], "#4a5878", 5)
+    c.set_source_rgba(0, 0, 0, .18); c.set_line_width(4)
+    for k in range(1, 4): xx = E + (x + w / 2 + 80 - E) * k / 4; c.new_path(); c.move_to(xx, y - h / 2 - 40); c.line_to(xx + 6, y + h / 2 + 50); c.stroke()   # folds
     poly(c, [(x - w / 2 - 110, y - h / 2 - 62), (x + w / 2 + 110, y - h / 2 - 62), (x + w / 2 + 110, y - h / 2 - 46), (x - w / 2 - 110, y - h / 2 - 46)], "#6a5a4a", 4)
     if not night:
         c.save(); g = cairo.LinearGradient(x, y + h / 2, x + 120, FY); g.add_color_stop_rgba(0, 1, .85, .7, .18 * op); g.add_color_stop_rgba(1, 1, .85, .7, 0); c.set_source(g)
@@ -408,8 +422,8 @@ def bed(c, x0):
 def hero_bedroom(c, t):
     """At the window: draws the curtain back, looks out, face lit by the dawn."""
     acting.LIGHT = dict(x=BWIN[0], shade=.32, rim=(1, .82, .62), rim_a=.5, rim_w=5)
-    pose = POSE["CURTAIN"] if t < 7.75 else POSE["IDLE"]
-    act(c, "man", HERO, -1770, FY + 40, 1.02, t, "happy" if t > 7.7 else "unsure", pose, 1, face="left", look_at=(BWIN[0] - 60, BWIN[1] - 60))
+    pose = POSE["CURT_L"] if t < 8.0 else POSE["HIPS"]
+    act(c, "man", HERO, -1700, FY + 40, 1.02, t, "happy" if t > 7.7 else "unsure", pose, 1, look_at=(BWIN[0] - 60, BWIN[1] - 60))
     acting.LIGHT = None
 
 # ------------------------------------------------ night sky + airliner
@@ -463,7 +477,7 @@ def cockpit(c, t):
 def pilots(c, t):
     acting.LIGHT = dict(x=CK, shade=.34, rim=(.5, .72, 1), rim_a=.5, rim_w=5)
     if t < 14.55: fe, fp, lk = "sleep", POSE["DOWN"], None
-    elif t < 15.0: fe, fp, lk = "shocked", POSE["HANDS_UP"], None
+    elif t < 15.0: fe, fp, lk = "shocked", POSE["ONE_UP_L"], None
     elif t < 15.45: fe, fp, lk = "tired", POSE["IDLE"], None
     elif t < 16.1: fe, fp, lk = "unsure", POSE["IDLE"], (CK - 270, 1600)
     else: fe, fp, lk = "shocked", POSE["IDLE"], None
@@ -521,15 +535,15 @@ def hero_garden(c, t):
         u = ease((t - 28.25) / .8); x = GDOOR - 60 - (GDOOR - 60 - (-4950)) * u
         c.save(); c.translate(x, 0); c.scale(-1, 1); c.translate(-x, 0); SD.draw(c, "man", HERO, x, (t - 28.25) * 1.25, "walk", "idle", 1900); c.restore()
     elif t < 34.42:
-        act(c, "man", HERO, -4950, 1900, 1.0, t, "shocked" if t < 29.7 else "happy", POSE["PT_DIAG"] if t > 29.05 else POSE["IDLE"], 1, face="left", look_at=GVEN)
+        act(c, "man", HERO, -4950, 1900, 1.0, t, "shocked" if t < 29.7 else "happy", POSE["PT_UL2"] if t > 29.05 else POSE["IDLE"], 1, look_at=GVEN)
     elif t < 37.55:
-        act(c, "man", HERO, -4950, 1900, 1.0, t, "unsure" if t < 35.8 else "smug", POSE["HIPS"] if t > 34.7 else POSE["PT_DIAG"], 1, face="left", look_at=GVEN)
+        act(c, "man", HERO, -4950, 1900, 1.0, t, "unsure" if t < 35.8 else "smug", POSE["POCKET"] if t > 34.7 else POSE["PT_UL2"], 1, look_at=GVEN)
     elif 51.45 <= t < 52.35:
-        act(c, "man", HERO, -4950, 1900, 1.0, t, "shocked", POSE["HEART"], 1, face="left", look_at=GVEN)
+        act(c, "man", HERO, -4950, 1900, 1.0, t, "shocked", POSE["IDLE"], 1, look_at=GVEN)
         k = ease((t - 51.5) / .3); glow(c, -4950 - 20, 1900 - 700, 260, "#ffe3a0", .45 * k)
         g_ = cairo.LinearGradient(GVEN[0], GVEN[1], -5090, 1120); g_.add_color_stop_rgba(0, 1, .92, .65, .55 * k); g_.add_color_stop_rgba(1, 1, .92, .65, 0); c.set_source(g_); c.set_line_width(14); c.new_path(); c.move_to(*GVEN); c.line_to(-5090, 1120); c.stroke()
     elif 52.35 <= t < 55.1:
-        act(c, "man", HERO, -4950, 1900, 1.0, t, "happy" if t < 53.4 else "unsure", POSE["CROSS_LOW"] if t < 54.2 else POSE["SHRUG"], 1, face="left", look_at=(GVEN[0] - 300, GVEN[1] + 300))
+        act(c, "man", HERO, -4950, 1900, 1.0, t, "unsure", POSE["CROSS_LOW"] if t < 54.2 else POSE["SHRUG"], 1, look_at=(GVEN[0] - 300, GVEN[1] + 300))
     acting.LIGHT = None
 
 # ------------------------------------------------ planet lineup (heat)
@@ -563,8 +577,8 @@ def surface(c, v, t):
         c.line_to(x1, yy - 140); c.line_to(x0, yy - 140); c.close_path(); c.fill()
     if 40.9 <= t < 43.2:                                                                         # acid drips (falling, vanishing before the ground)
         for i in range(26):
-            dx = 70350 + i * 45 + (i * 37) % 30; p = ((t * .9 + i * .137) % 1); yy = 760 + 420 * p
-            glow(c, dx, yy + 30, 40, "#d9ff6a", .3 * (1 - p)); c.set_source_rgba(.85, 1, .35, .9 * (1 - p)); c.set_line_width(9); c.set_line_cap(1); c.new_path(); c.move_to(dx, yy); c.line_to(dx, yy + 34); c.stroke()
+            dx = 70350 + i * 45 + (i * 37) % 30; p = ((t * .9 + i * .137) % 1); yy = 700 + 190 * p
+            glow(c, dx, yy + 30, 46 + 40 * p, "#e8ffb0", .25 * p); c.set_source_rgba(.85, 1, .35, .9 * (1 - p) ** 1.5); c.set_line_width(9); c.set_line_cap(1); c.new_path(); c.move_to(dx, yy); c.line_to(dx, yy + 34); c.stroke()
     for vx, h, w in ((70150, 170, 1500), (71350, 240, 1900), (72450, 150, 1300)):              # low shield volcanoes, far away
         c.set_source_rgba(.5, .3, .16, .7); c.new_path(); c.move_to(vx - w / 2, GY); c.curve_to(vx - w * .25, GY - h * .6, vx - w * .12, GY - h, vx - 60, GY - h)
         c.line_to(vx - 25, GY - h + 18); c.line_to(vx + 25, GY - h + 18); c.line_to(vx + 60, GY - h); c.curve_to(vx + w * .12, GY - h, vx + w * .25, GY - h * .6, vx + w / 2, GY); c.close_path(); c.fill()
@@ -575,7 +589,8 @@ def surface(c, v, t):
         cx_ = 69900 + i * 75; c.new_path(); c.move_to(cx_, GY + 30 + (i * 31) % 200); c.line_to(cx_ + 60, GY + 70 + (i * 47) % 200); c.line_to(cx_ + 30, GY + 150 + (i * 19) % 150); c.stroke()
     shimmer = 6 * math.sin(t * 8)
     c.set_source_rgba(1, .8, .5, .08); c.rectangle(x0, GY - 120 + shimmer, x1 - x0, 140); c.fill()
-    lead(c, t); astronaut(c, t); can(c, t)
+    lead(c, t); astronaut(c, t)
+    if t >= 42.85: can(c, t)
 def lead(c, t):
     x, y = 70800, GY + 10
     A = Art(c, 6, OLC); A.poly([(x - 200, y), (x + 200, y), (x + 170, y - 90), (x - 160, y - 100)], H_("#5a3824"), smooth=False)   # the rock
@@ -595,8 +610,8 @@ AX = 71050
 def astronaut(c, t):
     """Someone standing on Venus in a suit: watches the lead melt, looks up at the acid, then the air crushes in."""
     acting.LIGHT = dict(x=AX - 600, shade=.3, rim=(1, .72, .4), rim_a=.55, rim_w=5)
-    if t < 41.25: e, p, lk = ("unsure" if t < 40.3 else "shocked"), POSE["NERVOUS"], (70800, GY - 60)
-    elif t < 42.85: e, p, lk = "scared", POSE["CHEEKS"] if False else POSE["HANDS_UP"], (70700, 700)
+    if t < 41.25: e, p, lk = ("unsure" if t < 40.3 else "shocked"), (POSE["PT_DOWN_L"] if t < 40.3 else POSE["HANDS_UP"]), (70800, GY - 60)
+    elif t < 42.85: e, p, lk = "scared", POSE["CHEEKS"], (70700, 700)
     else: e, p, lk = "scared", POSE["CROSS_LOW"], (71180, GY)
     sc = .95; act(c, "man", ASTRO, AX, GY + 20, sc, t, e, p, 6, look_at=lk)
     acting.LIGHT = None
@@ -640,11 +655,16 @@ def ocean(c, v, t):
     for x, y, r in SNOW:
         yy = (y - t * 20) % 5600
         if y0 < yy < y1: c.set_source_rgba(.55, .75, .95, .28); c.new_path(); c.arc(x, yy, r * .8, 0, 6.3); c.fill()
-    cy = v.y - 260; cx = OC + 220                                                              # the crushed can, sinking with us
-    c.save(); c.translate(cx, cy); c.rotate(.4 + .2 * math.sin(t)); A = Art(c, 5, OLC); A.shape(lambda q: rr(q, -55, -40, 55, 40, 10), H_("#8a2a24")); c.restore()
-    sub(c, t)
-def sub(c, t):
-    x, y = OC - 110, 5060; c.save(); c.translate(x, y); c.scale(1.35, 1.35); c.translate(-x, -y)
+    sub(c, t, v.y)
+def sub(c, t, cy):
+    x, y = OC - 110, cy + 60 + 30 * math.sin(t * 1.3)
+    k = win(t, 46.55, 47.4, .15)
+    if k > 0:                                                                                     # the water pressing in on the hull
+        c.set_source_rgba(.75, .9, 1, .85 * k)
+        for i in range(8):
+            an = i * math.pi / 4; d = 470 + 25 * math.sin(t * 12 + i); c.save(); c.translate(x + d * math.cos(an), y + d * .78 * math.sin(an)); c.rotate(an + math.pi)
+            c.new_path(); c.move_to(34, 0); c.line_to(-10, -20); c.line_to(-10, -8); c.line_to(-46, -8); c.line_to(-46, 8); c.line_to(-10, 8); c.line_to(-10, 20); c.close_path(); c.fill(); c.restore()
+    c.save(); c.translate(x, y); c.scale(1.35, 1.35); c.translate(-x, -y)
     c.save(); g = cairo.LinearGradient(x - 160, y, x - 900, y + 120); g.add_color_stop_rgba(0, 1, .95, .7, .35); g.add_color_stop_rgba(1, 1, .95, .7, 0); c.set_source(g)
     c.new_path(); c.move_to(x - 160, y - 20); c.line_to(x - 900, y - 260); c.line_to(x - 900, y + 320); c.line_to(x - 160, y + 40); c.close_path(); c.fill(); c.restore()
     A = Art(c, 7, OLC); A.ell(x, y, 260, 190, H_("#d9a53a"))
@@ -681,7 +701,7 @@ def mate(c, t):
 def hero_mate(c, t):
     acting.LIGHT = dict(x=B2X - 420, shade=.3, rim=(1, .82, .62), rim_a=.45, rim_w=5)
     o = (B2X - 300) - (-2420)
-    act(c, "man", HERO, -8420, FY + 40, 1.0, t, "smug" if t < 55.7 or t > 56.3 else "happy", POSE["PULL"] if t > 55.7 else POSE["HIPS"], 1, face="left", jump=(55.72, 14))
+    act(c, "man", HERO, -8470, FY + 40, 1.0, t, "smug" if t < 55.7 or t > 56.3 else "happy", POSE["PULL"] if t > 55.7 else POSE["HIPS"], 1, face="left", jump=(55.72, 14))
     acting.LIGHT = None
 
 # ------------------------------------------------ world
@@ -813,6 +833,8 @@ def labels(c, t):
         x, y = w2s(CK - 370, 1640, t); tag(c, min(760, max(300, x + 40)), y + 40, "35,000 FT", cl((t - 15.05) / .25), 56, "#7dffa0")
     if 16.6 < t < 17.85: tag(c, 540, 330, "ANOTHER PLANE?", cl((t - 16.65) / .3), 64, "#ffffff")
     if 21.0 < t < 22.45: tag(c, 540, 330, "SUNDAY 3 JAN", cl((t - 21.05) / .3), 68, "#ffcf6a")
+    if 21.1 < t < 24.55:
+        sx_, sy_ = w2s(SUNP[0], 1440, t); tag(c, max(110, sx_ + 20), sy_ - 60, "SUN", cl((t - 21.15) / .3), 52, "#ffd28a")
     if 22.9 < t < 24.55: tag(c, 540, 330, "FARTHEST FROM THE SUN", cl((t - 22.95) / .3), 54, "#ffffff")
     if 25.3 < t < 26.4: tag(c, 540, 330, "CRESCENT MOON", cl((t - 25.35) / .3), 62, "#ffffff")
     if 27.55 < t < 28.0: tag(c, 540, 300, "1 HOUR BEFORE SUNRISE", cl((t - 27.6) / .25), 54, "#ffcf6a")
@@ -824,7 +846,7 @@ def labels(c, t):
     if 41.9 < t < 42.85: tag(c, 540, 330, "SULFURIC ACID", cl((t - 41.95) / .3), 66, "#d9ff6a")
     if 46.6 < t < 47.2: tag(c, 540, 330, "NEARLY 1 KM", cl((t - 46.62) / .25), 72, "#ffcf6a")
     if 47.65 < t < 49.6: tag(c, 540, 330, "ACID CLOUDS", cl((t - 47.7) / .3), 68, "#d9ff6a")
-    if 49.75 < t < 51.3: tag(c, 540, 330, "SUNLIGHT", cl((t - 49.8) / .3), 64, "#ffe08a")
+
     if 54.4 < t < 55.08: tag(c, 540, 330, "BACK IN FEBRUARY", cl((t - 54.45) / .25), 60, "#ffcf6a")
 def cockpit_frame(c, t):
     """POV out of the windscreen: frame, pillars, glareshield; a ghost plane over Venus."""
@@ -832,7 +854,7 @@ def cockpit_frame(c, t):
     vx, vy = w2s(*NSV, t); k = win(t, 16.6, 17.78, .2)
     g = cairo.LinearGradient(0, 700, 0, 1290); g.add_color_stop_rgba(0, .1, .14, .32, 0); g.add_color_stop_rgba(.75, .16, .2, .42, .55); g.add_color_stop_rgba(.8, .03, .05, .1, .95); g.add_color_stop_rgba(1, .02, .03, .07, 1)
     c.set_source(g); c.rectangle(0, 700, 1080, 600); c.fill()                                     # horizon + dark sea inside the panes
-    for i in range(14): c.set_source_rgba(1, .97, .88, .3); c.rectangle(vx - 30 - 4 * i + 5 * math.sin(t * 3 + i), 1185 + i * 7, 60 + 8 * i, 3); c.fill()
+    for i in range(5): c.set_source_rgba(1, .97, .88, .22 - .03 * i); c.rectangle(vx - 20 - 9 * i + 6 * math.sin(t * 3 + i), 1195 + i * 16, 40 + 18 * i, 2); c.fill()
     if k > 0:
         c.set_source_rgba(.85, .9, 1, .8 * k); c.set_line_width(8)
         c.save(); c.translate(vx, vy); s = 1.0 + .15 * (t - 16.6); c.scale(s, s)
@@ -862,10 +884,10 @@ def U_world(c, lt):
     cockpit_frame(c, lt); bars_card(c, lt); phone_pov(c, lt); fist_pov(c, lt); depth_gauge(c, lt); days_strip(c, lt); labels(c, lt)
 
 def title(c):
-    rr(c, 60, 140, 1020, 395, 40); c.set_source_rgba(.04, .06, .15, .9); c.fill()
-    outline_text(c, "THIS SUNDAY", 540, 248, 96, "#ffcf6a", 12)
-    outline_text(c, "THE BRIGHTEST 'STAR'", 540, 318, 50, "#ffffff", 9)
-    outline_text(c, "ISN'T A STAR", 540, 375, 50, "#ffffff", 9)
+    rr(c, 60, 110, 1020, 420, 40); c.set_source_rgba(.04, .06, .15, .9); c.fill()
+    outline_text(c, "THIS SUNDAY", 540, 186, 50, "#ffcf6a", 8)
+    outline_text(c, "THE BRIGHTEST 'STAR'", 540, 268, 66, "#ffffff", 10)
+    outline_text(c, "ISN'T A STAR", 540, 380, 104, "#ffffff", 14)
 
 # ------------------------------------------------ captions
 PHRASES = ["This Sunday,", "before sunrise,", "the brightest \"star\"", "in the sky", "isn't a star.", "It's Venus.", "A whole planet.", "And all you need", "is a window.",
@@ -884,11 +906,11 @@ def build_caps():
     assert i == len(WORDS), (i, len(WORDS)); return out
 CAP = build_caps()
 def cap_y(t):
-    if 2.2 <= t < 2.75: return 1700
+    if t < 2.75: return 1700
     if 2.75 <= t < 4.95: return 1380
     if t < 4.95 or 24.6 <= t < 26.45: return 1520
     if 26.45 <= t < 28.2: return 1520
-    if 44.45 <= t < 47.2: return 540
+    if 44.45 <= t < 47.2: return 1620
     if 39.65 <= t < 41.25: return 1550
     if 13.75 <= t < 16.4: return 1290
     return 1380
@@ -906,7 +928,7 @@ def grade(img, t):
         yy, xx = np.mgrid[0:h // 4, 0:w // 4].astype(np.float32); d = np.hypot((xx - w / 8) / (w / 8), (yy - h / 8) / (h / 8))
         _VIG[(h, w)] = cv2.resize(np.clip(1 - .3 * np.clip(d - .5, 0, 1) ** 1.6, 0, 1), (w, h)).astype(np.float32)[:, :, None]
     out = img.copy(); b = bgr.copy()
-    if 19.9 <= t < 20.9: b = cv2.addWeighted(b, .8, np.full_like(b, (20, 40, 210)), .2 * ease((t - 19.95) / .25), 0)
+    if 19.9 <= t < 20.9: b = cv2.addWeighted(b, .9, np.full_like(b, (20, 40, 210)), .1 * ease((t - 19.95) / .25), 0)
     if 39.65 <= t < 44.45: b = cv2.addWeighted(b, .92, np.full_like(b, (40, 120, 220)), .08, 0)
     out[:, :, :3] = (b.astype(np.float32) * _VIG[(h, w)]).astype(np.uint8)
     return out
