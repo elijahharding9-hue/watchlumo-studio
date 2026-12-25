@@ -27,3 +27,24 @@ Final checks:
 - motion_check: first 3 s 4.5, median 3.29, cuts/10s 0.2 (no cuts).
 - Loop frame difference: 0.83.
 - Loudness: −14.0 LUFS.
+
+## Pass 3: show everything he says (owner: "the visuals are very bare minimum... I want the vid to be everything he's saying")
+Every line now has its subject on screen, inside the clearing:
+- crowds of people for "everyone alive", plus a "?" over you;
+- you counting stars 1, 2, 3;
+- a streetlight that switches off on "no streetlights";
+- a galaxy inset with "YOU ARE HERE";
+- real scientists at a camp table with a balance scale and a 2014 → 2015 calendar;
+- three satellites;
+- three rangers with headlamps counting trees;
+- the scale slamming down on "three trillion";
+- a YOUR SHARE counter ticking to 300+;
+- your friend, your ex and your teacher standing by their trees;
+- trees falling all over the forest for "fifteen billion";
+- a 2027 → 2028 year flip;
+- the forest cleared into fields with a barn and a tractor for "since farming began";
+- the trees vanishing exactly on "the trees are".
+
+Checks:
+- motion_check: median 3.53, cuts/10s 0.2.
+- Loop frame difference: 0.83.
