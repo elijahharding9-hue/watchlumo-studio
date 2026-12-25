@@ -4,8 +4,8 @@ import sys, os, math, json
 sys.path.insert(0, "/home/claude/kit")
 import qtonight as Q
 from qtonight import (cairo, H_, acting, CC, act, POSE, glow, punch, karaoke, tag, outline_text, text, guy, kf, cl,
-                      ease, back, rr, poly, mix, _mute, star_icon, np, cv2, HERO)
-from wardrobe import dress_as
+                      ease, back, rr, poly, mix, _mute, star_icon, np, cv2, HERO, MATE, NEIGH, MUMK)
+from wardrobe import dress_as, random_casual
 import hands2
 Q.dawn_k = lambda t: 0.0
 
@@ -17,6 +17,12 @@ POSE["AIM_STAR"] = dict(L=(20, 10, False), R=(134, 137, False))
 POSE["SHRUG2"] = dict(L=(28, 105, False), R=(28, 105, False))
 POSE["HIP_PALM"] = dict(L=POSE["HIPS"]["L"], R=(30, 100, False))
 RES = guy(52, moutfit="jacket", top=_mute("#4f7a4a"), top2=H_("#e9dccb"), pants=H_("#4a4436"), hair=H_("#3a2e26"), hstyle="short", beard=None, glasses=True, skin=H_("#e0ac88"), shoe=H_("#4a3a2a"), eye=.13, hsq=1.1)
+def _base(d, **k): d = dict(d); d.update(k); return d
+EX = dict(MUMK, top=_mute("#7a4a8a"), top2=H_("#e9dccb"), woutfit="jacket", pants=H_("#2e2e3a"), whair="ponytail", hair=H_("#2a1a14"), skin=H_("#e6b894"), shoe=H_("#3a2f2a"), eye=.14, hsq=1.1)
+SCI = dress_as(guy(44, skin=H_("#c68863"), hair=H_("#2a2422"), hstyle="short", beard="tache", glasses=True), "doctor", "man"); SCI.update(eye=.13, hsq=1.08)
+SCI2 = dress_as(_base(random_casual("mom", 45, MUMK), skin=H_("#6b4430"), whair="ponytail", glasses=False), "doctor", "mom")
+RANG2 = guy(71, moutfit="jacket", top=_mute("#6a5a3a"), pants=H_("#3a3a30"), hair=H_("#1a1410"), hstyle="short", skin=H_("#8a5a3c"), eye=.13, hsq=1.1)
+RANG3 = guy(83, moutfit="jacket", top=_mute("#3a5a6a"), pants=H_("#30343a"), hair=H_("#b0a090"), hstyle="short", skin=H_("#f0c8a8"), eye=.13, hsq=1.1)
 WORKER = dress_as(guy(61, skin=H_("#b07a58"), hair=H_("#2a2422"), hstyle="short", glasses=False), "builder", "man"); WORKER.update(eye=.13, hsq=1.1)
 
 # ------------------------------------------------ the one place: a clearing ringed by giant pines
@@ -141,14 +147,19 @@ def far_land(c, v, t):
     for i, f in enumerate(FARR):
         if x0 - 100 < f["x"] < x1 + 100 and not (-5000 < f["x"] < -3700):
             if 44.6 < t < 46.6 and i % 9 == 0 and t > 44.8 + (i % 13) * .1: continue          # fifteen billion a year: far trees blink out
+            if 49.2 < t < 54.8 and -2600 < f["x"] < 2600 and t > 49.25 + (f["x"] + 2600) / 5200 * .9: continue   # farms replace them
             giant(c, f["x"], far_ridge_y(f["x"]) + 20, f["H"], f["H"] * .18, H_("#1a2338"))
 def mid_trees(c, v, t):
     x0, x1, y0, y1 = view_box(v)
     for m in MIDT:
         if not (x0 - 500 < m["x"] < x1 + 500) or -5800 < m["x"] < -3050: continue
-        a = k_half(m["i"] + 1, t); lw = lit_wave(m["x"], t)
+        if 49.2 < t < 54.8 and -2700 < m["x"] < 2700 and t > 49.25 + (m["x"] + 2700) / 5400 * .9: continue   # cleared for farms
+        a = k_half(m["i"] + 1, t); lw = lit_wave(m["x"], t); f = 0.0
+        if 1000 < m["x"] < 5200 and m["i"] % 3 == 0 and 44.2 < t < 54.8:                   # 'fifteen billion trees a year': they fall all over
+            tf = 44.3 + ((m["i"] * 37) % 100) / 100 * 1.9; f = cl((t - tf) / .45)
+            if f > 0: a = min(a, 1 - ease((t - tf - .45) / .25)); stump(c, m["x"], m["y"], 70, 1.0)
         if a < .6: stump(c, m["x"], m["y"], 70, 1 - a)
-        giant(c, m["x"], m["y"], m["H"], m["W"], H_("#1f3836"), lit=lw * .8, grow=a if t > 54.8 else 1.0, alpha=a if t < 54.8 else 1.0)
+        giant(c, m["x"], m["y"], m["H"], m["W"], H_("#1f3836"), lit=lw * .8, grow=a if t > 54.8 else 1.0, alpha=a if t < 54.8 else 1.0, fall=f, fdir=1 if m["i"] % 2 else -1, tiers=3 if f > 0 else 5)
 def gold_trees(c, t):
     """Frame 1: a star has just landed and burst into seven glowing trees right behind you."""
     tt = t - END if t > END - 1.5 else t
@@ -296,7 +307,9 @@ def worker(c, t):
         for j in range(18): c.set_source_rgba(.75, .8, .6, 1 - u); c.arc(TX + 300 + j * 210, GY - 60 - 400 * u * (1 + j % 3) + 600 * u * u, 22, 0, 6.3); c.fill()
 def satellite(c, t):
     if not 27.6 < t < 30.2: return
-    u = (t - 27.6) / 2.6; sx, sy = -1400 + 3300 * u, -1500 - 300 * u
+    for dx, dy, sp in ((0, 0, 1.0), (-900, 500, .8), (700, -600, 1.15)): _sat(c, t, dx, dy, sp)
+def _sat(c, t, dx, dy, sp):
+    u = (t - 27.6) / 2.6 * sp; sx, sy = -1400 + 3300 * u + dx, -1500 - 300 * u + dy
     glow(c, sx, sy, 90, "#cfe0ff", .5)
     for d in (-1, 1):
         px0 = sx + (40 if d > 0 else -190); c.set_source_rgb(.2, .35, .75); c.rectangle(px0, sy - 32, 150, 64); c.fill()
@@ -304,7 +317,7 @@ def satellite(c, t):
         for k in range(1, 5): c.move_to(px0 + k * 30, sy - 32); c.line_to(px0 + k * 30, sy + 32); c.stroke()
         c.move_to(px0, sy); c.line_to(px0 + 150, sy); c.stroke()
     c.set_source_rgb(.85, .7, .3); c.rectangle(sx - 40, sy - 40, 80, 80); c.fill(); c.set_source_rgb(.9, .9, .95); c.arc(sx, sy - 52, 18, math.pi, 2 * math.pi); c.fill()
-    for T in (28.4, 28.75, 29.1):
+    for T in (28.4 + dx / 3000, 28.75 + dx / 3000, 29.1 + dx / 3000):
         k = 1 - abs(t - T) / .15
         if k > 0: glow(c, sx, sy, 160, "#ffffff", .8 * k)
 def ring_star(c, t, v):
@@ -316,26 +329,151 @@ def ring_star(c, t, v):
 def tree_tags(c, t, v):
     zr = 1 / v.z
     for kd, lab, ta in (("friend", "FRIEND", 39.3), ("ex", "EX", 40.25), ("teacher", "TEACHER", 41.2)):
-        g = [g for g in GIANTS if g["k"] == kd][0]
+        g = dict([g for g in GIANTS if g["k"] == kd][0]); g["x"] -= 250
         k = back(cl((t - ta) / .22)) * (1 - ease((t - {"friend": 40.15, "ex": 41.1, "teacher": 42.35}[kd]) / .15))
-        if k > .01: c.save(); c.translate(g["x"], GY - 1500); c.scale(k * zr, k * zr); tag(c, 0, 0, lab, 1.0, 64, "#ffffff"); c.restore()
-    if 19.0 < t < 23.5:
-        k = back(cl((t - 19.1) / .25)) * (1 - ease((t - 23.2) / .25))
+        if k > .01: c.save(); c.translate(g["x"], GY - 1150); c.scale(k * zr, k * zr); tag(c, 0, 0, lab, 1.0, 64, "#ffffff"); c.restore()
+    if 19.0 < t < 21.0:
+        k = back(cl((t - 19.1) / .25)) * (1 - ease((t - 20.8) / .2))
         if k > .01: c.save(); c.translate(1400, -3300); c.rotate(-.65); c.scale(k * zr, k * zr); tag(c, 0, 0, "OUR GALAXY", 1.0, 60, "#ffcf6a"); c.restore()
+
+# ------------------------------------------------ everything the script says, inside the clearing
+_CR = np.random.default_rng(99)
+CROWD_FAR = [(x, far_ridge_y(x) + 6, _CR.uniform(0, 1)) for x in np.arange(-2600, 2600, 26)]
+CROWD_MID = [(x, GY - 170 + _CR.uniform(-20, 20), _CR.uniform(0, 1)) for x in np.arange(-1700, 1700, 70) if abs(x) > 260]
+CROWD_NEAR = [(-1150, MATE, "man", 21), (-620, EX, "mom", 7), (620, NEIGH, "man", 40), (1100, SCI2, "mom", 46)]
+def person_sil(c, x, y, h, k, warm=.6):
+    """A tiny distant person: head + body, lit warm from the front."""
+    col = mix("#141a2c", "#e8b070", warm * .28)
+    c.set_source_rgb(*col); c.arc(x, y - h * .86, h * .1, 0, 6.3); c.fill()
+    c.move_to(x - h * .16, y - h * .72); c.line_to(x + h * .16, y - h * .72); c.line_to(x + h * .11, y - h * .3); c.line_to(x + h * .08, y); c.line_to(x - h * .08, y); c.line_to(x - h * .11, y - h * .3); c.close_path(); c.fill()
+def crowd(c, t):
+    """'...between everyone alive': people fill the clearing, the forest edge and the far hills."""
+    if not 7.2 < t < 9.0: return
+    fo = 1 - ease((t - 8.55) / .3)
+    if fo < 1: c.push_group()
+    for x, y, ph in CROWD_FAR:
+        k = cl((t - 7.4 - ph * .6) / .15)
+        if k > 0: person_sil(c, x, y, 95 * k, ph)
+    for x, y, ph in CROWD_MID:
+        k = cl((t - 7.5 - ph * .5) / .15)
+        if k > 0: person_sil(c, x, y, 330 * k, ph, .9)
+    acting.LIGHT = dict(x=HX, shade=.3, rim=(.62, .76, 1), rim_a=.4, rim_w=4)
+    for i, (x, st, kind, sd) in enumerate(CROWD_NEAR):
+        if t > 7.45 + i * .08: act(c, kind, st, x, GY, 1.0, t, "unsure" if i % 2 else "idle", POSE["IDLE"] if i % 2 else POSE["POCKET"], sd, look_at=(HX, 2200), face="right" if x < 0 else "left")
+    acting.LIGHT = None
+    if fo < 1: c.pop_group_to_source(); c.paint_with_alpha(max(0, fo))
+def streetlight(c, t):
+    """'Out here, with no streetlights': a lamp by the path switches off and the stars come out."""
+    if not 14.9 < t < 18.4: return
+    lx = -380; on = 1 - ease((t - 16.05) / .12) + .25 * max(0, math.sin((t - 15.9) * 60)) * (15.9 < t < 16.05)
+    c.set_source_rgb(.18, .2, .24); c.rectangle(lx - 14, GY - 1250, 28, 1270); c.fill()
+    c.set_line_width(14); c.set_source_rgb(.18, .2, .24); c.move_to(lx, GY - 1240); c.line_to(lx + 150, GY - 1270); c.stroke()
+    poly(c, [(lx + 110, GY - 1290), (lx + 230, GY - 1290), (lx + 210, GY - 1250), (lx + 130, GY - 1250)], "#2a2e36", 3)
+    if on > 0:
+        g = cairo.LinearGradient(0, GY - 1250, 0, GY); g.add_color_stop_rgba(0, 1, .85, .5, .45 * on); g.add_color_stop_rgba(1, 1, .85, .5, .05 * on)
+        c.set_source(g); c.move_to(lx + 130, GY - 1250); c.line_to(lx + 210, GY - 1250); c.line_to(lx + 520, GY); c.line_to(lx - 180, GY); c.close_path(); c.fill()
+        glow(c, lx + 170, GY - 1255, 260, "#ffd58a", .8 * on)
+SKYN = [(80, -300), (330, -520), (-180, -620), (520, -180), (-60, -40)]
+def sky_count(c, t, v):
+    """'count the stars': you count them one by one."""
+    if not 11.3 < t < 12.75: return
+    zr = 1 / v.z
+    for i, (x, y) in enumerate(SKYN):
+        k = back(cl((t - 11.45 - i * .2) / .15))
+        if k > .01:
+            glow(c, x, y, 40 * zr, "#ffffff", .7); c.set_source_rgba(1, .82, .35, .9); c.set_line_width(4 * zr); c.arc(x, y, 30 * zr * k, 0, 6.3); c.stroke()
+            c.save(); c.translate(x + 50 * zr, y - 40 * zr); c.scale(k * zr, k * zr); outline_text(c, str(i + 1), 0, 0, 40, "#ffcf6a", 6); c.restore()
+STN = 950
+def station(c, t):
+    """'scientists thought it was a tie': two scientists at a camp table with a balance scale; it slams down on 'three trillion'."""
+    if not 24.6 < t < 33.6: return
+    glow(c, STN, GY - 500, 700, "#ffd9a0", .28)
+    poly(c, [(STN - 200, GY - 430), (STN + 200, GY - 430), (STN + 200, GY - 395), (STN - 200, GY - 395)], "#e8ecef", 4)
+    for lx in (STN - 180, STN + 160): poly(c, [(lx, GY - 395), (lx + 20, GY - 395), (lx + 20, GY), (lx, GY)], "#9aa2aa", 3)
+    poly(c, [(STN + 120, GY - 520), (STN + 190, GY - 520), (STN + 190, GY - 430), (STN + 120, GY - 430)], "#f4efe4", 3)          # little calendar
+    poly(c, [(STN + 120, GY - 520), (STN + 190, GY - 520), (STN + 190, GY - 500), (STN + 120, GY - 500)], "#c0503a", 3)
+    text(c, "2015" if t > 25.7 else "2014", STN + 155, GY - 455, 22, (.2, .18, .22))
+    tl = 0.0 if t < 32.0 else -.42 * back(cl((t - 32.26) / .35))
+    bx, by = STN - 30, GY - 640; ex, ey = 150 * math.cos(tl), 150 * math.sin(tl)
+    c.set_source_rgb(.45, .48, .54); c.rectangle(bx - 6, by, 12, 210); c.fill(); c.set_line_width(10); c.set_line_cap(1)
+    c.set_source_rgb(.55, .58, .64); c.move_to(bx - ex, by - ey); c.line_to(bx + ex, by + ey); c.stroke()
+    for sgn in (-1, 1):
+        px, py = bx + sgn * ex, by + sgn * ey; c.set_line_width(3); c.move_to(px, py); c.line_to(px - 45, py + 80); c.move_to(px, py); c.line_to(px + 45, py + 80); c.stroke()
+        poly(c, [(px - 60, py + 80), (px + 60, py + 80), (px + 48, py + 92), (px - 48, py + 92)], "#9aa2aa", 3)
+        if sgn < 0:
+            for k in range(3 if t < 31.5 else 6): giant(c, px - 40 + k * (40 if t < 31.5 else 16), py + 80, 70, 16, H_("#2f6a48"), tiers=3)
+        else:
+            for k in range(3): star_icon(c, px - 32 + k * 32, py + 66, 13, 1.0)
+    acting.LIGHT = dict(x=STN, shade=.22, rim=(1, .85, .6), rim_a=.4, rim_w=4)
+    shocked = t > 32.3
+    act(c, "mom", SCI2, STN - 330, GY, .95, t, "shocked" if shocked else "unsure", POSE["CHEEKS"] if shocked else (POSE["SHRUG2"] if t > 27.0 else POSE["NERVOUS"]), 46, face="right")
+    act(c, "man", SCI, STN + 330, GY, 1.0, t, "shocked" if shocked else "idle", POSE["HANDS_UP"] if shocked else (POSE["SHRUG2"] if t > 27.0 else POSE["POINT_L"]), 45, face="left")
+    acting.LIGHT = None
+RANG_EXTRA = [(-3080, RANG2, 3, .9), (-2480, RANG3, 5, .72)]
+def more_rangers(c, t):
+    """'...and people counting by hand': rangers all through the forest."""
+    if not 28.9 < t < 31.6: return
+    for x, st, sd, sc in RANG_EXTRA:
+        acting.LIGHT = dict(x=x + 300, shade=.25, rim=(.7, .85, 1), rim_a=.4, rim_w=4)
+        act(c, "man", st, x, GY - 60, sc, t, "idle", RP, sd, face="right")
+        acting.LIGHT = None
+        hx0, hy0 = x + 28 * sc, GY - 60 - 735 * sc
+        g = cairo.RadialGradient(hx0, hy0, 10, hx0 + 220, hy0 + 100, 360); g.add_color_stop_rgba(0, 1, .95, .8, .4); g.add_color_stop_rgba(1, 1, .95, .8, 0)
+        c.set_source(g); c.move_to(hx0, hy0); c.line_to(hx0 + 440, hy0 - 100); c.line_to(hx0 + 440, hy0 + 300); c.close_path(); c.fill()
+def people_of_yours(c, t):
+    """'One for every friend, every ex and every teacher': the actual people, each by their tree."""
+    if not 38.6 < t < 42.7: return
+    acting.LIGHT = dict(x=3100, shade=.28, rim=(.62, .76, 1), rim_a=.45, rim_w=4)
+    gx = {g["k"]: g["x"] for g in GIANTS}
+    act(c, "man", MATE, gx["friend"] - 250, GY + 10, 1.0, t, "happy", POSE["WAVE_L"], 2)
+    act(c, "mom", EX, gx["ex"] - 250, GY + 10, 1.0, t, "unsure", POSE["CROSS_LOW"] if "CROSS_LOW" in POSE else POSE["HIPS"], 7)
+    act(c, "man", NEIGH, gx["teacher"] - 250, GY + 10, 1.0, t, "idle", POSE["POINT_UP"], 40)
+    acting.LIGHT = None
+FALL15 = None
+def farmland(c, t, v):
+    """'Since farming began': the far hills turn from forest into fields, with a farmhouse and a tractor."""
+    if not 49.2 < t < 54.7: return
+    x0, x1, _, _ = view_box(v)
+    cols = ("#6a6a3a", "#5a6a3a", "#7a6a40", "#4f5f38", "#8a7a48")
+    for i, xx in enumerate(range(-2600, 2600, 260)):
+        k = cl((t - 49.25 - (xx + 2600) / 5200 * .9) / .25)
+        if k <= 0: continue
+        y0 = far_ridge_y(xx) + 8; y1 = far_ridge_y(xx + 260) + 8
+        c.set_source_rgba(*mix(cols[i % 5], "#1b2440", .25), k); c.move_to(xx, y0); c.line_to(xx + 260, y1); c.line_to(xx + 260, y1 + 160); c.line_to(xx, y0 + 160); c.close_path(); c.fill()
+        c.set_source_rgba(.85, .78, .55, .3 * k); c.set_line_width(4); c.move_to(xx + 130, (y0 + y1) / 2); c.line_to(xx + 130, (y0 + y1) / 2 + 150); c.stroke()
+    for i, xx in enumerate(range(-2700, 2700, 300)):                                      # near fields where the forest stood
+        k = cl((t - 49.25 - (xx + 2700) / 5400 * .9) / .25)
+        if k <= 0: continue
+        c.set_source_rgba(*mix(cols[(i * 2) % 5], "#1e3028", .15), k); c.rectangle(xx, GY - 330, 302, 300); c.fill()
+        c.set_source_rgba(.12, .1, .08, .35 * k); c.set_line_width(5)
+        for j in range(1, 6): c.move_to(xx, GY - 330 + j * 50); c.line_to(xx + 300, GY - 330 + j * 50); c.stroke()
+        c.set_source_rgba(.75, .6, .4, .6 * k); c.set_line_width(8); c.move_to(xx, GY - 335); c.line_to(xx, GY - 30); c.stroke()
+    k = cl((t - 49.8) / .3)
+    if k > 0:
+        bx_ = 500; poly(c, [(bx_, GY - 330), (bx_ + 420, GY - 330), (bx_ + 420, GY - 560), (bx_, GY - 560)], "#a8442e", 5)
+        poly(c, [(bx_ - 30, GY - 560), (bx_ + 210, GY - 720), (bx_ + 450, GY - 560)], "#5a2e22", 5); poly(c, [(bx_ + 160, GY - 330), (bx_ + 260, GY - 330), (bx_ + 260, GY - 470), (bx_ + 160, GY - 470)], "#e9e2d0", 4)
+        tx = -1500 + 900 * cl((t - 49.9) / 4.0); ty = GY - 340
+        poly(c, [(tx, ty - 30), (tx + 200, ty - 30), (tx + 200, ty - 130), (tx + 60, ty - 130), (tx + 50, ty - 190), (tx + 140, ty - 190), (tx + 150, ty - 130)], "#c0402a", 4)
+        c.set_source_rgb(.12, .12, .14); c.arc(tx + 40, ty - 25, 45, 0, 6.3); c.fill(); c.arc(tx + 170, ty - 18, 28, 0, 6.3); c.fill()
+        fx, fy = 700, far_ridge_y(700) + 10
+        poly(c, [(fx, fy), (fx + 130, fy), (fx + 130, fy - 80), (fx, fy - 80)], "#a8442e", 3); poly(c, [(fx - 12, fy - 80), (fx + 65, fy - 135), (fx + 142, fy - 80)], "#5a2e22", 3)
+        tx = -900 + 160 * cl((t - 49.8) / 4.5); ty = far_ridge_y(tx) + 8
+        poly(c, [(tx, ty - 12), (tx + 70, ty - 12), (tx + 70, ty - 50), (tx + 20, ty - 50)], "#c0402a", 3)
+        c.set_source_rgb(.12, .12, .14); c.arc(tx + 14, ty - 10, 14, 0, 6.3); c.fill(); c.arc(tx + 58, ty - 8, 9, 0, 6.3); c.fill()
 
 # ------------------------------------------------ camera: one continuous flight around the clearing
 F1 = (60, 2310, .42)
 CAMK = [(0, *F1), (2.0, 20, 2460, .66), (3.6, -30, 2440, .78), (4.1, 200, 2150, .4), (5.3, 230, 2180, .43),
-        (6.2, -80, 2590, .98), (9.6, 80, 2520, 1.12), (10.1, 10, 2330, 1.75), (10.8, 30, 2300, 1.85),
+        (6.3, 0, 2050, .32), (8.4, 20, 2080, .36), (9.2, 0, 2560, 1.0), (9.6, 20, 2540, 1.08), (10.1, 10, 2330, 1.75), (10.8, 30, 2300, 1.85),
         (12.3, 100, -400, .55), (13.1, -4200, 2050, .5), (15.0, -4380, 2080, .57),
-        (15.9, 100, 2000, .62), (18.3, 220, 1900, .7), (19.2, 900, -2700, .45), (23.4, 1180, -2900, .56),
-        (24.3, -60, 2580, .98), (27.8, 60, 2520, 1.12), (28.5, 300, -1300, .6), (29.0, 540, -1380, .66),
-        (29.9, RANGER_X + 150, 2480, .8), (30.4, RANGER_X + 210, 2460, .87), (31.5, -300, 1800, .36), (33.0, -180, 1860, .41),
+        (15.55, 100, 2000, .62), (18.3, 220, 1900, .7), (19.2, 900, -2700, .45), (23.4, 1180, -2900, .56),
+        (24.3, -60, 2580, .98), (25.0, -40, 2570, 1.02), (25.7, STN, 2480, .92), (27.8, STN + 40, 2470, .98), (28.5, 300, -1300, .6), (29.0, 540, -1380, .66),
+        (29.9, RANGER_X - 620, 2420, .62), (30.4, RANGER_X - 650, 2410, .66), (31.3, STN, 2480, .9), (33.0, STN + 30, 2470, .96),
         (33.8, -60, 2580, .98), (35.5, 60, 2520, 1.1), (36.6, 0, 2000, .3), (38.6, 0, 2060, .36),
-        (39.4, 2300, 1950, .5), (40.2, 3100, 1950, .5), (41.1, 3900, 1950, .5), (42.4, 4000, 1980, .52),
+        (39.4, 2150, 2350, .62), (40.2, 2950, 2350, .62), (41.1, 3750, 2350, .62), (42.4, 3850, 2360, .64),
         (43.1, 5550, 2200, .55), (44.65, 5900, 2000, .42), (45.3, 3000, 1500, .3), (46.7, 2800, 1560, .34),
         (47.3, -3900, 1900, .29), (48.4, -4000, 1930, .31), (49.0, 0, 2320, 1.55), (49.9, 0, 1900, .3), (51.2, 0, 1960, .34),
-        (51.9, 0, 2500, .95), (52.4, 0, 2480, 1.0), (53.2, 300, -1500, .45), (53.9, 380, -1560, .48), (54.6, 0, 2000, .33), (55.2, 20, 2060, .36), (55.9, *F1), (END, *F1)]
+        (51.9, 0, 2500, .95), (52.4, 0, 2480, 1.0), (53.2, 300, -1500, .45), (53.85, 0, 2000, .33), (54.6, 10, 2020, .34), (55.2, 20, 2060, .36), (55.9, *F1), (END, *F1)]
 JUMPS = ()
 def shake(t):
     k = 0.0
@@ -349,15 +487,19 @@ class Cam:
 CAM = Cam()
 
 def world(c, t, v):
-    sky(c, v, t); hook_meteors(c, t); satellite(c, t); ring_star(c, t, v)
-    far_land(c, v, t); far_bursts(c, t); mid_trees(c, v, t); gold_trees(c, t)
-    ground(c, v, t); giants(c, v, t); worker(c, t); ranger(c, t)
+    sky(c, v, t); hook_meteors(c, t); satellite(c, t); ring_star(c, t, v); sky_count(c, t, v)
+    far_land(c, v, t); mid_trees(c, v, t); farmland(c, t, v); gold_trees(c, t)
+    ground(c, v, t); giants(c, v, t); worker(c, t); ranger(c, t); more_rangers(c, t); station(c, t); people_of_yours(c, t); streetlight(c, t); crowd(c, t)
     x0, x1, _, _ = view_box(v)
-    if x0 < HX + 600 and x1 > HX - 600: hero(c, t); guess_card(c, t)
+    if x0 < HX + 600 and x1 > HX - 600: hero(c, t); guess_card(c, t); question(c, t)
     tree_tags(c, t, v)
 def S_world(c, lt): v = CAM(lt); world(c, lt, v)
 
 # ------------------------------------------------ UI
+def question(c, t):
+    if not 8.8 < t < 9.75: return
+    k = back(cl((t - 8.85) / .2))
+    if k > .01: c.save(); c.translate(HX + 300, HFY - 760); c.scale(k, k); outline_text(c, "?", 0, 0, 170, "#ff6a5a", 14); c.restore()
 def guess_card(c, t):
     show = (9.75 < t < 10.84) or (33.3 < t < 35.5)
     if not show: return
@@ -383,10 +525,10 @@ def equation(c, t):
     a = ease((t - 6.25) / .2) * (1 - ease((t - 9.55) / .2))
     rr(c, 90, 180, 990, 330, 36); c.set_source_rgba(.04, .06, .15, .85 * a); c.fill()
     parts = [("ALL TREES", 6.1, "#ffcf6a"), ("÷ ALL PEOPLE", 7.68, "#ffffff"), ("= ?", 9.3, "#ff6a5a")]
-    xs = (280, 600, 880)
+    xs = (255, 610, 900)
     for (s, ta, col), x in zip(parts, xs):
         k = back(cl((t - ta) / .2))
-        if k > .01: c.save(); c.translate(x, 268); c.scale(k, k); outline_text(c, s, 0, 0, 58, col, 8); c.restore()
+        if k > .01: c.save(); c.translate(x, 268); c.scale(k, k); outline_text(c, s, 0, 0, 50, col, 7); c.restore()
 def counter(c, t):
     s = None
     if 13.2 < t < 15.0: s = f"{0 if t < 13.2 else min(11, 1 + int((t - 13.2) / .13))}"
@@ -394,8 +536,9 @@ def counter(c, t):
     elif 21.15 < t < 23.5: n = int(400e9 * ease((t - 21.25) / 1.1)); s = f"{n:,}"
     elif 31.4 < t < 33.1: n = int(3e12 * ease((t - 31.45) / .8)); s = f"{n:,}"
     elif 44.8 < t < 46.8: n = int(15e9 * ease((t - 44.9) / .6)); s = f"{n:,}"
+    elif 36.3 < t < 38.6: n = int(300 * ease((t - 36.35) / 1.6)); s = f"{n}" + ("+" if n >= 300 else "")
     if s is None: return
-    lab = "STARS YOU CAN SEE" if t < 18.5 else ("STARS IN OUR GALAXY" if t < 24 else ("TREES ON EARTH" if t < 34 else "TREES CUT EVERY YEAR"))
+    lab = "STARS YOU CAN SEE" if t < 18.5 else ("STARS IN OUR GALAXY" if t < 24 else ("TREES ON EARTH" if t < 34 else ("YOUR SHARE" if t < 39 else "TREES CUT EVERY YEAR")))
     y = 300; rr(c, 110, y - 120, 970, y + 90, 36); c.set_source_rgba(.04, .06, .15, .88); c.fill()
     text(c, lab, 540, y - 58, 46, (1, 1, 1)); outline_text(c, s, 540, y + 50, 104 if len(s) < 8 else (84 if len(s) < 14 else 64), "#ffcf6a", 11)
 def scale_card(c, t):
@@ -419,7 +562,6 @@ def scale_card(c, t):
 def Q_pine_icon(c, x, y):
     c.set_source_rgb(.3, .65, .45); c.move_to(x - 16, y); c.line_to(x + 16, y); c.line_to(x, y - 44); c.close_path(); c.fill()
 def labels(c, t):
-    if 36.6 < t < 38.6: tag(c, 540, 330, "YOUR SHARE", cl((t - 36.65) / .2), 70, "#ffcf6a")
     if 47.0 < t < 49.1: tag(c, 540, 330, "2 OF YOURS" if t < 47.85 else "EVERY YEAR", 1.0, 66, "#ffcf6a")
     if 51.4 < t < 52.5: tag(c, 540, 600, "ALMOST HALF GONE", cl((t - 51.45) / .2), 62, "#ffcf6a")
 def tree_bar(c, t):
@@ -430,8 +572,27 @@ def tree_bar(c, t):
     rr(c, 150, 460, 930, 510, 25); c.set_source_rgba(.2, .22, .3, k); c.fill()
     rr(c, 150, 460, 150 + 780 * u, 510, 25); c.set_source_rgba(.35, .75, .45, k); c.fill()
     text(c, f"{int(round(u * 100))}%", 150 + 780 * u - 60, 500, 40, (1, 1, 1))
+_G = np.random.default_rng(4)
+GARMS = [(th, a, _G.normal(0, 9)) for a in (0, math.pi) for th in np.linspace(.3, 4.6 * math.pi / 2.2, 140)]
+def galaxy_inset(c, t):
+    """'Up to four hundred billion stars': our galaxy from outside, and where we are in it."""
+    if not 20.9 < t < 23.45: return
+    a = ease((t - 21.0) / .3) * (1 - ease((t - 23.2) / .25)); cx, cy, R = 540, 820, 270
+    c.save(); c.arc(cx, cy, R, 0, 6.3); c.clip(); c.set_source_rgba(.02, .02, .06, .92 * a); c.paint()
+    glow(c, cx, cy, 180, "#9aa8ff", .35 * a)
+    for th, ar, jit in GARMS:
+        r = 14 + 26 * th; px, py = cx + r * math.cos(th + ar) + jit, cy + r * math.sin(th + ar) * .6 + jit * .6
+        c.set_source_rgba(.85, .9, 1, .55 * a); c.arc(px, py, 3.2, 0, 6.3); c.fill()
+    glow(c, cx, cy, 70, "#ffe2b0", .9 * a); c.restore()
+    c.set_source_rgba(1, 1, 1, .6 * a); c.set_line_width(4); c.arc(cx, cy, R, 0, 6.3); c.stroke()
+    yx, yy = cx + 150, cy + 40; c.set_source_rgba(1, .82, .35, a); c.set_line_width(5); c.arc(yx, yy, 22 + 4 * math.sin(t * 6), 0, 6.3); c.stroke()
+    tag(c, yx - 10, yy + 70, "YOU ARE HERE", a, 40, "#ffcf6a")
+def year_flip(c, t):
+    if not 47.85 < t < 48.8: return
+    k = ease((t - 47.85) / .12); yr = "2027" if t < 48.3 else "2028"
+    rr(c, 400, 1580, 680, 1700, 24); c.set_source_rgba(.97, .95, .9, k); c.fill(); text(c, yr, 540, 1665, 64, (.2, .18, .22))
 def U_world(c, t):
-    equation(c, t); counter(c, t); scale_card(c, t); labels(c, t); tree_bar(c, t)
+    equation(c, t); counter(c, t); labels(c, t); tree_bar(c, t); galaxy_inset(c, t); year_flip(c, t)
 def title(c):
     rr(c, 60, 60, 1020, 300, 36); c.set_source_rgba(.04, .06, .15, .6); c.fill()
     c.select_font_face("Poppins", 0, 1); c.set_font_size(98); w1 = c.text_extents("7x ")[4]; w2 = c.text_extents("MORE TREES")[4]; x0 = 540 - (w1 + w2) / 2
