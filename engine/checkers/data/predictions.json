@@ -267,4 +267,16 @@
  },
  {
   "job": "2027-01-02-1900-trees",
-  "title": 
+  "title": "There Are 7x More Trees on Earth Than Stars in Our Galaxy 🌳",
+  "posts": "2027-01-02 19:00 (draft 99f8fbbc, awaiting owner yes)",
+  "predicted_stayed": 55.0,
+  "predicted_avg_view": 70.0,
+  "hook": 64,
+  "hold": 66,
+  "risk": "Fact-comparison topic (not space-scary or 5-seconds); 63.6 s is long for a facts video; strong 'guess your share' interaction and loop ending; frame 1 scored 5-6/10 by reviewers.",
+  "made": "2026-12-25 builder estimate after round-4 review",
+  "actual_stayed": null,
+  "actual_avg_view": null,
+  "predicted_stayed_shrunk": 53.0
+ }
+]
