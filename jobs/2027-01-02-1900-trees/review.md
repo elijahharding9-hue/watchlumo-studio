@@ -20,3 +20,10 @@ Final checks:
 - motion_check: first 3 s at 5.2, opening place 3.8 s.
 - Loudness: −14.0 LUFS.
 - Loop frame difference: 0.88.
+
+## Rebuild as one continuous take (owner: "the last one was so smooth, no cuts")
+- One night, one world. The galaxy sits straight above the hill and Earth from space sits above the clouds. The lab is now a field station on the next hill.
+- Every move is a camera flight. Clouds and speed streaks fill the flights up and down.
+- The only cut left is the dive through the monitor into the forest.
+- Fresh-eyes review of the one-take version scored it 7/10 for feeling like one take. Fixes made after that review: Earth now stays in shot until "get?", the guess card shows the real answer (300+), the phone shot has sleeves and thumbs, and the cut tree carries a red YOURS ribbon.
+- Final checks: motion_check passes (first 3 s at 5.2, median 3.11), autocheck is clean, loop frame difference is 0.88.
