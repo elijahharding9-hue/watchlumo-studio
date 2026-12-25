@@ -26,7 +26,7 @@ def ground_y(x):
     if x < 700: return GY
     if x < SHORE: return GY + (SEA - GY) * ((x - 700) / (SHORE - 700))
     return SEA
-SKY = [(-6000, "#3a1a0c"), (-2200, "#6a2e12"), (300, "#a8521e"), (1700, "#d07a34"), (2700, "#e6a35a"), (SEA, "#f2c488")]
+SKY = [(-6000, "#7a3a16"), (-2200, "#a44e1e"), (300, "#c0662a"), (1700, "#d8843c"), (2700, "#eaa860"), (SEA, "#f2c488")]
 def sky_col(y):
     if y <= SKY[0][0]: return H_(SKY[0][1])
     for (ya, ca), (yb, cb) in zip(SKY, SKY[1:]):
@@ -177,6 +177,8 @@ def wing(c, x, fy, sc, pose, side, flap=0.0, e=1.0):
         u = k / N; ax_, ay_ = sx + (tx - sx) * (1 - u), sy + (ty - sy) * (1 - u); bx_, by_ = edge[k]
         c.move_to(ax_, ay_); c.line_to(ax_ + (bx_ - ax_) * .92, ay_ + (by_ - ay_) * .92); c.stroke()
     c.set_source_rgba(.18, .56, .6, .9); c.set_line_width(14 * sc); c.move_to(sx, sy); c.line_to(tx, ty); c.stroke()   # teal spar along the arm
+    c.set_source_rgba(.12, .12, .16, .95); c.set_line_width(12 * sc)                                # straps at the wrist and upper arm
+    for f in (.45, .93): mx, my = sx + (hx - sx) * f, sy + (hy - sy) * f; c.move_to(mx - px * 30 * sc, my - py * 30 * sc); c.line_to(mx + px * 30 * sc, my + py * 30 * sc); c.stroke()
     c.set_source_rgba(.17, .14, .19, 1); c.set_line_width(3 * sc); c.move_to(sx, sy); c.line_to(tx, ty); c.stroke()
 def you(c, t, x, fy, sc, exp, pose, rot=0.0, wings=False, flap=0.0, look=None, heat=1.0, fog=0.0):
     acting.LIGHT = dict(x=x + 500, shade=.28, rim=(1, .72, .42), rim_a=.5, rim_w=5)
@@ -193,9 +195,13 @@ def you(c, t, x, fy, sc, exp, pose, rot=0.0, wings=False, flap=0.0, look=None, h
 def wing_bundle(c, x, y, sc=1.0):
     """The folded wings standing on end, leaning on a rock right beside you."""
     c.save(); c.translate(x, y); c.rotate(-.12)
-    c.set_source_rgb(*mix("#a8b8c8", "#e0a060", .35)); c.save(); c.scale(1.4, 1); c.arc(-60, 0, 110, math.pi, 2 * math.pi); c.restore(); c.fill()
+    c.set_source_rgb(*mix("#8a96a6", "#d09060", .3)); c.move_to(-330, 0); c.curve_to(-340, -260, -200, -380, -90, -360); c.curve_to(10, -340, 40, -200, 30, 0); c.close_path(); c.fill_preserve()
+    c.set_source_rgba(.17, .14, .19, .8); c.set_line_width(5); c.stroke()
+    c.set_source_rgba(1, .9, .75, .22); c.move_to(-280, -60); c.curve_to(-280, -240, -190, -320, -110, -320); c.set_line_width(26); c.stroke()
     for k, dx in enumerate((-34, 10)):
-        c.move_to(dx - 38, 0); c.curve_to(dx - 70, -200, dx - 40, -430, dx, -560); c.curve_to(dx + 40, -430, dx + 60, -200, dx + 38, 0); c.close_path()
+        c.move_to(dx - 38, 0); c.curve_to(dx - 70, -200, dx - 40, -430, dx, -560)
+        for j in range(6): yy = -470 + j * 85; c.line_to(dx + 52, yy + 30); c.line_to(dx + 36, yy + 70)    # feather scallops
+        c.line_to(dx + 38, 0); c.close_path()
         c.set_source_rgba(.95 - .06 * k, .9 - .06 * k, .82 - .06 * k, 1); c.fill_preserve(); c.set_source_rgba(.17, .14, .19, 1); c.set_line_width(5); c.stroke()
         c.set_source_rgba(.18, .56, .6, .95); c.set_line_width(12); c.move_to(dx - 30, -10); c.line_to(dx - 4, -540); c.stroke()
         c.set_source_rgba(.6, .5, .44, .55); c.set_line_width(3)
@@ -230,7 +236,7 @@ def low_g(c, t):
     gy = ground_y(HX)
     if 34.35 < t < 36.6:
         u = (t - 34.35) / 2.25; px = HX + 120 + 380 * u; py = gy - 30 - 900 * math.sin(math.pi * min(1, u * 1.6)) ** .8 if u < .62 else gy - 30 - 900 * (1 - ease((u - .62) / .38))
-        c.save(); c.translate(px, py); c.rotate(t * 2.2); c.set_source_rgb(*mix("#8a96a6", "#d89a68", .3)); c.save(); c.scale(1, .7); c.arc(0, 0, 70, 0, 6.3); c.restore(); c.fill()
+        c.save(); c.translate(px, py); c.rotate(t * 2.2); c.set_source_rgb(*mix("#8a96a6", "#d89a68", .3)); c.save(); c.scale(1, .7); c.arc(0, 0, 70, 0, 6.3); c.restore(); c.fill_preserve(); c.set_source_rgba(.17, .14, .19, 1); c.set_line_width(6); c.stroke()
         c.set_source_rgba(1, .92, .8, .4); c.arc(-20, -16, 20, 0, 6.3); c.fill(); c.restore()
     if 36.3 < t < 37.4:                                                                            # thick air: gusts you can see
         a = math.sin(math.pi * (t - 36.3) / 1.1); c.set_line_cap(1)
@@ -259,8 +265,10 @@ def hero(c, t, v):
         elif t < 13.4: ex, po, lk = "shocked", POSE["NERVOUS"], None
         elif t < 16.0: ex, po, lk = "unsure", POSE["CROSS_LOW"], None
         elif t < 17.3: ex, po, lk = "unsure", POSE["LOOKDOWN"], (HX, GY + 400)
+        elif t < 19.1: ex, po, lk = "happy", POSE["SHRUG"], None
+        elif t < 20.0: ex, po, lk = "smug", POSE["LOOKDOWN"], (HX, GY - 300)
         elif t < 21.2: ex, po, lk = "idle", POSE["HIPS"], None
-        elif t < 26.1: ex, po, lk = "shocked", POSE["POINT_UP"], (HX + 150, -3000)
+        elif t < 26.1: ex, po, lk = "shocked", POSE["IDLE"], (HX + 150, -3000)
         elif t < 27.0: ex, po, lk = "unsure", POSE["IDLE"], (HX + 100, 600)
         elif t < 29.0: ex, po, lk = "shocked", POSE["PALM"], (HX + 200, 900)
         elif t < 31.3 and False: pass
@@ -270,7 +278,7 @@ def hero(c, t, v):
         elif t < 36.9: ex, po, lk = "idle", spread(round(.45 * math.sin((t - 35.5) * 5) * 3) / 3), None
         elif t < 38.25: ex, po, lk = "idle", spread(round(.7 * math.sin((t - 37.1) * 8) * 3) / 3 if 37.1 < t < 37.95 else 0.0), None
         else: ex, po, lk = "shocked", spread(round(math.sin((t - 38.25) * 7) * 3) / 3), None
-        hop = 0.0; lean = -.1 * ease((t - 21.25) / .4) * (1 - ease((t - 22.5) / .3)) if 21.2 < t < 22.9 else 0.0
+        hop = 0.0; lean = -.16 * ease((t - 21.25) / .4) * (1 - ease((t - 22.5) / .3)) if 21.2 < t < 22.9 else 0.0
         global WB, MASK_PULSE
         WB = .45 * math.sin((t - 36.3) * 9) ** 2 * (1 - (t - 36.3) / 1.0) if 36.3 < t < 37.3 else 0.0
         MASK_PULSE = math.sin(math.pi * (t - 20.0) / .9) if 20.0 < t < 20.9 else 0.0
@@ -278,7 +286,7 @@ def hero(c, t, v):
         if 38.3 < t < 39.25: u = (t - 38.3) / .95; hop = 140 * math.sin(math.pi * u)
         wing_e = 0 if t < WINGS_ON else ease(cl((t - WINGS_ON) / .55))
         fog = cl((t - 11.9) / .6) * (1 - ease((t - 17.5) / .6)) if 11.8 < t < 18.2 else 0.0
-        you(c, t, HX, ground_y(HX) - hop, 1.0, ex, po, rot=lean, wings=wing_e if t > WINGS_ON else False, look=lk, heat=1.0 if 18.6 < t < 21.0 else .35, fog=fog)
+        you(c, t, HX, ground_y(HX) - hop, 1.0, ex, po, rot=lean, wings=wing_e if t > WINGS_ON else False, look=lk, heat=1.0 if t > 18.6 else .35, fog=fog)
         WB = 0.0; MASK_PULSE = 0.0
         low_g(c, t)
         if 34.3 < t < 35.95 or 38.3 < t < 39.25: c.set_source_rgba(0, 0, 0, .25); c.save(); c.translate(HX, ground_y(HX) + 8); c.scale(1, .18); c.arc(0, 0, 150 * (1 - hop / 600), 0, 6.3); c.restore(); c.fill()
@@ -286,11 +294,18 @@ def hero(c, t, v):
     # 39.3-41.7: a run down the beach with wings spread, a few big flaps
     u = (t - 39.3) / 2.4; x = HX + (SHORE - HX) * ease(u * .9 + .1 * u)
     bob = abs(math.sin((t - 39.3) * 9)) * 40; fl = math.sin((t - 40.4) * 7) if t > 40.4 else 0
-    po = dict(spread(round(fl * 3) / 3), legs="walk", walkph=(t - 39.3) * 16)
-    you(c, t, x, ground_y(x) - bob, 1.0, "shocked", po, rot=.18 + .05 * math.sin((t - 39.3) * 9), wings=True)
+    ph = ((t - 39.3) * 3.4) % 1
+    po = dict(spread(round(fl * 3) / 3), legs="kick") if ph < .5 else dict(spread(round(fl * 3) / 3), legs="walk", walkph=math.pi / 2)
+    bob = abs(math.sin((t - 39.3) * math.pi * 3.4)) * 70
+    you(c, t, x, ground_y(x) - bob, 1.0, "shocked", po, rot=.24 + .05 * math.sin((t - 39.3) * 9), wings=True)
     for j in range(6):                                                                             # pebbles and dust kicked up behind you
         ph = ((t - 39.3) * 2.2 + j / 6) % 1; dx_ = x - 120 - 420 * ph; dy_ = ground_y(x) - 220 * math.sin(math.pi * ph) * (.6 + .4 * (j % 2))
-        c.set_source_rgba(.9, .8, .68, .55 * (1 - ph)); c.arc(dx_, dy_, 26 + 50 * ph, 0, 6.3); c.fill()
+        c.set_source_rgba(.55, .45, .42, .6 * (1 - ph)); c.arc(dx_, dy_, 30 + 60 * ph, 0, 6.3); c.fill()
+        c.set_source_rgb(*mix("#8a96a6", "#d89a68", .3)); c.arc(dx_ + 30, dy_ - 40 * (1 - ph), 16, 0, 6.3); c.fill()
+    c.set_line_cap(1)
+    for j in range(7):
+        ph = ((t - 39.3) * 2.5 + j / 7) % 1; yy = ground_y(x) - 250 - j * 110; xx = x - 500 - 700 * ph
+        c.set_source_rgba(1, .95, .85, .5 * math.sin(math.pi * ph)); c.set_line_width(7); c.move_to(xx, yy); c.line_to(xx - 380, yy); c.stroke()
 
 # ------------------------------------------------ beats
 RAIN = np.column_stack([RNG.uniform(-1500, 4600, 420), RNG.uniform(0, 1, 420), RNG.uniform(0, 6.3, 420)])
@@ -304,20 +319,6 @@ def rain(c, t, v):
         if not (x0 < x < x1 and y0 < y < y1) or y > ground_y(x): continue
         c.set_source_rgba(1, .93, .8, .75 * k); c.save(); c.translate(x, y); c.scale(1, 1.35); c.arc(0, 0, r, 0, 6.3); c.restore(); c.fill()
         c.set_source_rgba(1, 1, 1, .55 * k); c.arc(x - r * .3, y - r * .45, r * .3, 0, 6.3); c.fill()
-    if 29.3 < t < 32.9:                                                                            # big drops drifting right past you, one lands on your glove
-        H = hands2.hw("man", YOU, HX, ground_y(HX), 1.0, POSE["PALM"]); hx, hy = H["R"]
-        for j, (dx, ph) in enumerate(((-260, 0), (180, .35), (-60, .7), (320, .15))):
-            yy = (t - 29.3 + ph * 3) % 3.6 / 3.6; py_ = hy - 1100 + 1400 * yy
-            if not (j == 0 and t > 31.0):
-                c.set_source_rgba(.9, .96, 1, .8 * k); c.save(); c.translate(hx + dx, py_); c.scale(1, 1.3); c.arc(0, 0, 34, 0, 6.3); c.restore(); c.fill(); c.set_source_rgba(1, 1, 1, .7 * k); c.arc(hx + dx - 10, py_ - 14, 9, 0, 6.3); c.fill()
-        u = cl((t - 30.2) / 1.2)
-        if t < 31.4:
-            dx_ = hx - 240 * (1 - u); dy_ = hy - 820 + 810 * u
-            c.set_source_rgba(.9, .96, 1, .92 * k); c.save(); c.translate(dx_, dy_); c.scale(1, 1.3); c.arc(0, 0, 46, 0, 6.3); c.restore(); c.fill()
-            c.set_source_rgba(1, 1, 1, .8 * k); c.arc(dx_ - 14, dy_ - 20, 12, 0, 6.3); c.fill()
-        elif t < 32.0:
-            w = (t - 31.4) / .6
-            for d in range(8): an = math.pi + d * math.pi / 7; c.set_source_rgba(.9, .96, 1, .9 * (1 - w)); c.arc(hx + math.cos(an) * 60 * w, hy - 10 + math.sin(an) * 50 * w, 8, 0, 6.3); c.fill()
     for i in range(30):                                                                             # rings where they land on the sea
         ph = (t * 1.3 + i * .37) % 1; rx = 1800 + (i * 431) % 5000
         if x0 < rx < x1: c.set_source_rgba(1, .85, .6, .5 * k * (1 - ph)); c.set_line_width(4); c.save(); c.translate(rx, SEA + 10 + (i % 5) * 30); c.scale(1, .25); c.arc(0, 0, 20 + 120 * ph, 0, 6.3); c.restore(); c.stroke()
@@ -338,14 +339,14 @@ def frost(c, t):
         c.set_source_rgba(1, 1, 1, .4 * k * (1 - ph)); c.arc(bx, by, 26 + 40 * ph, 0, 6.3); c.fill()
 def ghost_suit(c, t):
     if not 16.1 < t < 17.45: return
-    k = back(cl((t - 16.15) / .25)) * .85; a = .9 * (1 - ease((t - 17.15) / .3)); x, fy = HX + 330, ground_y(HX + 330)
+    k = back(cl((t - 16.15) / .25)) * .85; a = .9 * (1 - ease((t - 17.15) / .3)); x, fy = HX + 400, ground_y(HX + 400)
     if k < .01: return
     c.save(); c.translate(x, fy); c.scale(k, k)
     c.set_source_rgba(.95, .97, 1, a); rr(c, -150, -620, 150, -200, 90); c.fill(); c.arc(0, -720, 135, 0, 6.3); c.fill()
     rr(c, -130, -230, -30, 0, 40); c.fill(); rr(c, 30, -230, 130, 0, 40); c.fill(); rr(c, -230, -600, -140, -300, 45); c.fill(); rr(c, 140, -600, 230, -300, 45); c.fill()
     c.set_source_rgba(.25, .3, .45, a); c.save(); c.translate(0, -720); c.scale(1, .7); c.arc(0, 0, 90, 0, 6.3); c.restore(); c.fill()
     c.set_source_rgba(.6, .65, .75, a); rr(c, -80, -560, 80, -420, 20); c.fill()
-    c.set_source_rgba(.95, .2, .15, min(1, a * 1.4)); c.set_line_width(34); c.set_line_cap(1); c.move_to(-260, -900); c.line_to(260, -40); c.move_to(260, -900); c.line_to(-260, -40); c.stroke()
+    c.set_source_rgba(.95, .2, .15, min(1, a * 1.4)); c.set_line_width(34); c.set_line_cap(1); c.move_to(-190, -870); c.line_to(190, -90); c.move_to(190, -870); c.line_to(-190, -90); c.stroke()
     c.restore()
 def air_dots(c, t, v):
     if not 17.3 < t < 19.1: return
@@ -365,7 +366,7 @@ def life(c, t, v):
     for i in range(6):
         x = 2700 + i * 260 + 60 * math.sin(t * 1.5 + i); y = SEA + 220 + (i % 3) * 120
         glow(c, x, y, 220, "#7af0d0", .3 * k); c.set_source_rgba(.6, 1, .85, .3 * k); c.save(); c.translate(x, y); c.rotate(.3 * math.sin(t + i)); c.scale(2.2, .6); c.arc(0, 0, 40, 0, 6.3); c.restore(); c.fill()
-    if k > .05: c.save(); c.translate(3080, SEA - 320); c.scale(1 / v.z, 1 / v.z); tag(c, 0, 0, "LIFE?", k, 64, "#7af0d0"); c.restore()
+    if k > .05: c.save(); c.translate(3250, SEA - 320); c.scale(1 / v.z, 1 / v.z); tag(c, 0, 0, "LIFE?", k, 64, "#7af0d0"); c.restore()
 def dragonfly(c, t, v):
     """NASA's Dragonfly: a car-sized eight-rotor drone, landing on Titan in 2034."""
     if not 47.2 < t < 51.6: return
@@ -394,7 +395,7 @@ def dragonfly(c, t, v):
     c.set_source_rgb(.15, .2, .3); c.arc(380, -20, 46, 0, 6.3); c.fill(); c.set_source_rgba(.6, .85, 1, .6); c.arc(392, -32, 16, 0, 6.3); c.fill()
     c.restore(); c.pop_group_to_source(); c.paint_with_alpha(.62)
     zr = 1 / v.z; k = back(cl((t - 47.75) / .25)) * (1 - ease((t - 51.2) / .25))
-    if k > .01: c.save(); c.translate(x - 60, y - 330); c.scale(k * zr, k * zr); tag(c, 0, 0, "NASA DRAGONFLY · 2034", 1.0, 50, "#ffffff"); c.restore()
+    if k > .01: c.save(); c.translate(x - 60, y - 330); c.scale(k * zr, k * zr); tag(c, 0, 0, "CAR-SIZED · NUCLEAR-POWERED", 1.0, 50, "#ffffff"); c.restore()
 def sea_label(c, t, v):
     zr = 1 / v.z
     k = back(cl((t - 9.45) / .25)) * (1 - ease((t - 10.95) / .2))
@@ -435,11 +436,12 @@ def ov_world(c, t, v):
 F1 = (4230, 2290, .8)
 CAMK = [(0, *F1), (3.4, 4830, 2240, .96), (3.55, OV[0] + 40, OV[1] - 300, 1.15), (6.75, OV[0] + 60, OV[1] - 330, 1.3),
         (6.85, 900, 2250, .3), (8.2, 1000, 2260, .31), (9.3, 2250, 2350, .34), (10.9, 2350, 2360, .36),
-        (11.7, HX + 80, 2560, .95), (16.0, HX + 140, 2540, .9), (17.3, HX, 2380, 1.4), (21.2, HX + 10, 2330, 1.62),
-        (21.9, HX + 20, 2300, 1.55), (22.7, 2300, -1500, .5), (25.6, 2420, -1560, .55), (26.55, 1800, 1700, .4), (28.9, HX + 300, 2350, .58),
-        (29.6, HX + 120, 2420, 1.25), (30.4, HX + 165, 2420, 1.6), (31.9, HX + 170, 2425, 1.7), (32.7, HX + 120, 2400, 1.35), (33.5, HX - 200, 2620, .85), (34.2, HX - 60, 2560, .78),
+        (11.7, HX + 80, 2560, .95), (12.45, HX + 60, 2345, 2.1), (13.3, HX + 70, 2360, 2.0), (13.9, HX + 120, 2560, .95), (16.0, HX + 140, 2620, .9),
+        (17.3, HX, 2380, 1.4), (18.9, HX - 20, 2450, 1.05), (19.9, HX + 10, 2340, 1.5), (21.2, HX + 10, 2330, 1.62),
+        (21.9, HX + 20, 2520, 1.3), (22.7, 2300, -1500, .5), (25.6, 2420, -1560, .55), (26.55, 1800, 2150, .4), (28.9, HX + 300, 2440, .58),
+        (29.6, HX + 120, 2420, 1.25), (30.15, HX + 1000, 2380, 1.1), (32.35, HX + 1080, 2360, 1.15), (32.8, HX + 120, 2430, 1.2), (33.5, HX - 200, 2620, .85), (33.8, HX - 180, 2580, .95), (34.15, HX - 120, 2470, 1.25), (34.45, HX - 40, 2520, .85),
         (35.0, HX + 120, 2300, .55), (36.2, HX + 160, 2250, .56), (36.8, HX + 260, 2520, .62), (37.5, HX + 40, 2380, .64), (38.2, HX, 2420, .6), (38.6, HX - 40, 2300, .58),
-        (39.4, HX + 300, 2550, .62), (41.6, SHORE + 100, 2400, .55), (43.0, 2450, 2250, .58), (45.0, 2900, 2250, .6), (47.0, 3300, 2250, .6),
+        (39.4, HX + 300, 2550, .62), (41.6, SHORE + 100, 2400, .55), (43.0, 2280, 2250, .56), (45.0, 2560, 2250, .57), (47.0, 3050, 2250, .58),
         (48.6, 3450, 1750, .43), (50.8, 3650, 1800, .44), (52.3, 3800, 2100, .3), (54.4, 3950, 2150, .32), (55.5, *F1), (END, *F1)]
 JUMPS = (6.85,)
 def blink(t):
@@ -501,10 +503,45 @@ def gauge(c, t):
             if k > 0: text(c, lab, cx, yy, 50, (.7 + .3 * k, 1, .7 + .3 * k))
 def sun_tag(c, t):
     if 23.6 < t < 24.15: tag(c, 540, 1160, "THE SUN", cl((t - 23.65) / .2), 56, "#ffffff")
+def pov_palm(c, t):
+    """First person: rain drifting down like snow, one drop (about a centimetre) lands in your open palm."""
+    if not 30.2 < t < 32.6: return
+    u = ease((t - 30.22) / .35) * (1 - ease((t - 32.3) / .3)); bx, by = 540, 1190 + 700 * (1 - u)
+    for i in range(14):                                                                            # near drops falling slowly past your eyes
+        ph = (t * .32 + i * .137) % 1; xx = 120 + (i * 613) % 860; yy = -60 + ph * 2000; r = 7 + (i % 4) * 3
+        c.set_source_rgba(.96, .9, .8, .9); c.save(); c.translate(xx, yy); c.scale(1, 1.25); c.arc(0, 0, r, 0, 6.3); c.restore(); c.fill_preserve(); c.set_source_rgba(.45, .25, .15, .5); c.set_line_width(2.5); c.stroke()
+        c.set_source_rgba(1, 1, 1, .9); c.arc(xx - r * .3, yy - r * .4, r * .3, 0, 6.3); c.fill()
+    top = YOU["top"]; sk = YOU["skin"]
+    c.save(); c.translate(bx, by)
+    OL = (.17, .14, .19)
+    c.set_source_rgb(*top); rr(c, -140, 150, 140, 1100, 70); c.fill_preserve(); c.set_source_rgb(*OL); c.set_line_width(7); c.stroke()
+    c.set_source_rgb(*(q * .75 for q in top)); rr(c, -146, 140, 146, 205, 30); c.fill_preserve(); c.set_source_rgb(*OL); c.stroke()
+    c.set_line_cap(1)
+    def hand_shape(w):
+        c.set_line_width(w)
+        for fx, fl in ((-78, 44), (-27, 58), (27, 56), (78, 42)): c.move_to(fx, -30); c.line_to(fx * 1.1, -30 - fl); c.stroke()     # fingers, foreshortened (palm up)
+        c.move_to(-110, 50); c.line_to(-200, 0); c.stroke()                                        # thumb
+    c.set_source_rgb(*OL); hand_shape(60); c.save(); c.translate(0, 40); c.scale(1, .6); c.arc(0, 0, 137, 0, 6.3); c.restore(); c.fill()   # outline pass
+    c.set_source_rgb(*sk); hand_shape(46)
+    c.save(); c.translate(0, 40); c.scale(1, .6); c.arc(0, 0, 130, 0, 6.3); c.restore(); c.fill()   # palm
+    c.set_source_rgba(1, .85, .7, .35); c.save(); c.scale(1, .7); c.arc(-10, 40, 80, 0, 6.3); c.restore(); c.fill()
+    c.set_source_rgba(.55, .32, .22, .35); c.set_line_width(4); c.new_path(); c.arc(-20, 70, 70, 3.6, 5.3); c.stroke()  # palm crease
+    c.restore()
+    k = cl((t - 30.45) / .95)                                                                      # the one drop you watch land
+    if t < 31.4:
+        dx_, dy_ = 560 - 40 * k, 330 + (by + 10 - 330) * ease(k * .9 + .1 * k)
+        glow(c, dx_, dy_, 50, "#fff4e0", .5); c.set_source_rgba(.96, .92, .84, 1); c.save(); c.translate(dx_, dy_); c.scale(1, 1.25); c.arc(0, 0, 14, 0, 6.3); c.restore(); c.fill_preserve(); c.set_source_rgba(.45, .25, .15, .7); c.set_line_width(3); c.stroke()
+        c.set_source_rgba(1, 1, 1, .95); c.arc(dx_ - 4, dy_ - 6, 4, 0, 6.3); c.fill()
+    else:
+        w = cl((t - 31.4) / .5)
+        if w < 1:
+            c.set_source_rgba(1, .96, .88, .8 * (1 - w)); c.set_line_width(4); c.save(); c.translate(520, by + 20); c.scale(1, .45); c.arc(0, 0, 20 + 60 * w, 0, 6.3); c.restore(); c.stroke()
+            for d in range(7): an = math.pi + d * math.pi / 6; c.set_source_rgba(1, .96, .88, .9 * (1 - w)); c.arc(520 + math.cos(an) * 55 * w, by + 10 + math.sin(an) * 70 * w + 40 * w * w, 5, 0, 6.3); c.fill()
+        c.set_source_rgba(1, .97, .9, .55); c.save(); c.translate(520, by + 22); c.scale(1, .45); c.arc(0, 0, 22, 0, 6.3); c.restore(); c.fill()   # a little bead of methane in your palm
 def pov_glove(c, t):
     """First person: your own hand reaching up at a sun dim enough to look straight at."""
     if not 22.7 < t < 24.25: return
-    u = ease((t - 22.72) / .5) * (1 - ease((t - 24.0) / .25)); bx, by = 1180 - 330 * u, 2150 - 980 * u
+    u = ease((t - 22.72) / .5) * (1 - ease((t - 24.0) / .25)); bx, by = 1180 - 440 * u, 2150 - 1130 * u
     ang = math.atan2(bx - 1260, 2250 - by)
     c.save(); c.translate(bx, by); c.rotate(ang)
     top = YOU["top"]; c.set_source_rgb(*top); rr(c, -95, 120, 95, 1200, 60); c.fill()               # sleeve
@@ -546,17 +583,19 @@ def fly_cards(c, t):
 def km_counter(c, t):
     if not 52.6 < t < 55.0: return
     a = ease((t - 52.65) / .2) * (1 - ease((t - 54.8) / .2)); n = int(1e9 * ease((t - 52.7) / .9))
-    card(c, 110, 190, 970, 400, a); text(c, "FROM HOME", 540, 250, 44, (1, 1, 1)); outline_text(c, f"{n:,}" + ("+" if n >= 1e9 else "") + " KM", 540, 345, 76, "#ffcf6a", 10)
+    card(c, 110, 190, 970, 470 if t > 53.7 else 400, a); text(c, "FROM HOME", 540, 250, 44, (1, 1, 1))
+    if t > 53.7: text(c, "LIGHT TAKES OVER AN HOUR", 540, 430, 46, (.75, .9, 1))
+    outline_text(c, f"{n:,}" + ("+" if n >= 1e9 else "") + " KM", 540, 345, 76, "#ffcf6a", 10)
 def titan_tag(c, t):
     if 6.25 < t < 8.15: tag(c, 540, 330, "BIGGER THAN THE PLANET MERCURY", cl((t - 6.3) / .2), 50, "#ffcf6a")
 def U_world(c, t):
-    titan_tag(c, t); thermometer(c, t); gauge(c, t); pov_glove(c, t); sun_inset(c, t); sun_tag(c, t); rain_tags(c, t); fly_cards(c, t); km_counter(c, t)
+    titan_tag(c, t); thermometer(c, t); gauge(c, t); pov_glove(c, t); pov_palm(c, t); sun_inset(c, t); sun_tag(c, t); rain_tags(c, t); fly_cards(c, t); km_counter(c, t)
     b = blink(t)
     if b > 0: c.set_source_rgba(0, 0, 0, b); c.paint()
 def title(c):
     rr(c, 60, 60, 1020, 300, 36); c.set_source_rgba(.04, .06, .15, .82); c.fill()
     outline_text(c, "YOU COULD FLY HERE", 540, 172, 86, "#ffcf6a", 12)
-    outline_text(c, "NO ENGINE. JUST YOUR ARMS.", 540, 258, 48, "#ffffff", 8)
+    outline_text(c, "ON TITAN · NO ENGINE, JUST ARMS", 540, 258, 46, "#ffffff", 8)
 
 # ------------------------------------------------ captions
 PHRASES = ["There's a moon", "where you could fly", "just by flapping", "your arms.", "And you just", "woke up on it.", "You're lying on a beach", "on Titan,", "Saturn's biggest moon,",
