@@ -9,3 +9,8 @@
 - Some scientists wonder if methane-based life might exist: Space.com infographic.
 - Dragonfly: launch July 2028, arrival 2034: NASA (confirmed April 2024); CNES page updated June 2026; EPSC-DPS2025 abstract.
 - Titan is about 1.4 billion km from the Sun, so "over a billion kilometres from home" holds.
+
+## Added on-screen facts (round-2 review)
+- Titan is bigger than the planet Mercury (Titan ~5,150 km across vs Mercury ~4,880 km): NASA Science, Titan overview, https://science.nasa.gov/saturn/moons/titan/
+- Titan's seas and lakes are mostly liquid methane and ethane: NASA Science, Titan overview (same page); ESA Cassini-Huygens Titan pages.
+- Gravity about 1/7 of Earth's (0.138 g): NASA Science, Titan overview.
