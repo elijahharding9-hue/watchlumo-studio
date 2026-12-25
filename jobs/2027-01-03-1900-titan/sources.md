@@ -16,4 +16,4 @@
 - Gravity about 1/7 of Earth's (0.138 g): NASA Science, Titan overview.
 - Dragonfly is a car-sized, nuclear-powered (MMRTG) rotorcraft lander: NASA, https://science.nasa.gov/mission/dragonfly/
 - Titan is roughly 1.2-1.6 billion km from Earth, so light takes over an hour (about 67-89 minutes) to arrive: derived from Saturn's distance, NASA Saturn facts, https://science.nasa.gov/saturn/facts/
-- Titan raindrops: up to about 1 cm across (about 1.5x Earth's largest), falling about 6x slower (Lorenz 1993, via Planetary Society).
+- Titan raindrops: up to about 1 cm across (about 1.5x Earth's largest), falling about 5x slower (Planetary Society).
