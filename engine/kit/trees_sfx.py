@@ -23,8 +23,8 @@ ev(14.5, "woosh 13", .1); ev(14.55, "ambience - woods near suburbs", .05, 0, 5.0
 for i in range(11): ev(17.3 + i * .14, "ding 1", .025)
 ev(19.45, "woosh 14", .1); ev(19.7, "measuring tape extend 1", .04); ev(21.85, "ding 2", .05)
 # the galaxy, back to Earth
-ev(22.85, "woosh 21", .14); ev(22.9, "peri space hum", .07, 0, 4.2); ev(23.3, "ding 1", .04); ev(24.85, "ding 2", .05)
-ev(25.85, "woosh 15", .1)
+ev(22.4, "woosh 21", .14); ev(22.9, "peri space hum", .07, 0, 4.2); ev(23.3, "ding 1", .04); ev(24.85, "ding 2", .05)
+ev(25.6, "woosh 15", .1)
 # the lab: tie, satellite, counting by hand, three trillion
 ev(27.1, "ventilation hum", .03, 0, 4.3); ev(27.15, "woosh 16", .08); ev(28.6, "metal sliding 1", .04); ev(30.0, "ding 1", .04)
 ev(30.6, "woosh 17", .1)
@@ -46,7 +46,7 @@ ev(48.2, "woosh 12", .08); ev(48.3, "gas leak", .06, 0, .9); ev(48.95, "metal sl
 ev(49.9, "woosh 13", .1); ev(50.0, "peri space hum", .05, 0, 3.2); ev(51.4, "ding 2", .04)
 # two of yours, every year
 ev(53.1, "woosh 14", .08); ev(53.1, WIND, .05, 0, 2.8)
-for T in (53.55, 53.75, 54.95, 55.15): ev(T + .3, "rock 5 low", .07)
+for T in (53.75, 53.95, 54.95, 55.15): ev(T + .3, "rock 5 low", .07)
 ev(54.5, "paper handled 1", .05)
 # farmland, almost half
 ev(55.9, "woosh 25", .1); ev(56.0, "ambience - woods near suburbs", .04, 0, 3.4); ev(57.65, "ding 1", .04)
