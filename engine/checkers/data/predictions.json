@@ -278,5 +278,16 @@
   "actual_stayed": null,
   "actual_avg_view": null,
   "predicted_stayed_shrunk": 53.0
+ },
+ {
+  "job": "2027-01-03-1900-titan",
+  "title": "You Could Fly on Titan With Just Your Arms 🪽",
+  "posts": "2027-01-03 19:00 UK, scheduled; YT 8EsHkmO7kyo (private until then), TikTok scheduled via vidIQ post 83ace91a",
+  "predicted_stayed": 58.0,
+  "predicted_avg_view": 68.0,
+  "hook": 62,
+  "hold": 64,
+  "risk": "Weird-planet 'what if you were there' format (close to Glass Planet / proven winners); 56 s; owner said 'okay, not a banger'; reviewers 6/10 hook and polish after 3 rounds; frame 1 a winged flyer with title 'YOU COULD FLY HERE'.",
+  "made": "2026-12-25 by the chat session"
  }
 ]
