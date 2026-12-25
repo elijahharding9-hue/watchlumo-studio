@@ -41,3 +41,4 @@ You are the WatchLumo DAILY CHECKER TRAINER. Read-only on the channel: never bui
 
 ## Forward test
 - 2026-12-24 (daily check): 0 of 17 forward predictions have real numbers yet. The first one (Whale, posted 23 Dec 18:30) is checked from 25 Dec. The rank correlation will be recorded here once 6+ have numbers.
+- 2026-12-25 (daily check): still 0 of 20 forward predictions with real numbers. Whale (posted 23 Dec 18:30) is the only one due, but Windsor's YouTube data has no rows at all for 23-25 Dec yet (YouTube Analytics lags about 2-3 days), so it carries over to the next run. Latest video in the data: 22 Dec. Dog + Santa (24 Dec) become due on 26-27 Dec.
