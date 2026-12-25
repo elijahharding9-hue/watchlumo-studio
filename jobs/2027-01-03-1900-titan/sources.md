@@ -14,3 +14,6 @@
 - Titan is bigger than the planet Mercury (Titan ~5,150 km across vs Mercury ~4,880 km): NASA Science, Titan overview, https://science.nasa.gov/saturn/moons/titan/
 - Titan's seas and lakes are mostly liquid methane and ethane: NASA Science, Titan overview (same page); ESA Cassini-Huygens Titan pages.
 - Gravity about 1/7 of Earth's (0.138 g): NASA Science, Titan overview.
+- Dragonfly is a car-sized, nuclear-powered (MMRTG) rotorcraft lander: NASA, https://science.nasa.gov/mission/dragonfly/
+- Titan is roughly 1.2-1.6 billion km from Earth, so light takes over an hour (about 67-89 minutes) to arrive: derived from Saturn's distance, NASA Saturn facts, https://science.nasa.gov/saturn/facts/
+- Titan raindrops: up to about 1 cm across (about 1.5x Earth's largest), falling about 6x slower (Lorenz 1993, via Planetary Society).
