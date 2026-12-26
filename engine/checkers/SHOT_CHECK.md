@@ -39,6 +39,7 @@ Output: per-beat verdict (KEEP / FIX + the exact fix), a 1-10 "stops the scroll 
 - Frame-1 round 2 (v2 rule, all video names removed, fresh reviewer): rho +0.64. In-sample (the rule was written from these 13 frames), so the real test is the forward check on new videos. The reviewer over-rated creepy/horror and busy money frames and under-rated the big friendly octopus face (the channel's best hook, 70.9%). Rule 1 rewritten from that (v2).
 - HOLD (average view %) could not be predicted from scripts alone (blind rho about 0), so pacing and pictures carry it: rules 2-5 and 9 matter most for rewatch. Each new video's contact sheet + its retention afterwards are added to the data so these rules can be tested as data comes in.
 
+- 2026-12-26 (daily check): Whale avg view 83.8% vs predicted 86: within 15, a HIT. Length-adjusted residual -3.8 (slightly below the curve). motion_check flagged FIRST3_SLOW (3.5), LOW_MOTION (median 2.76) and OPENING_SAME_PLACE (5.5 s); a small negative residual fits the motion rule (one more weak data point in its favour, not yet a test).
 
 ## MEASURED PACING (motion_check.py, trained 23 Dec 2026 on 14 posted Shorts)
 Run `python3 engine/checkers/motion_check.py <final.mp4>` on every render before the fresh-eyes review.
