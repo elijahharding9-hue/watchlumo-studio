@@ -53,6 +53,7 @@ Total = weighted sum scaled to 100. Ship at 80+. A HOOK LINE under 7 is an autom
 - **Forward test:** every new script gets a predicted hook/hold before posting (engine/checkers/predictions.json); the daily check compares them with real numbers 2-3 days later and updates this file.
 - What the data did show (feature check over all 33): big specific number in the title +5 pts stayed; "What if" title -3 pts; "you" in line one slightly negative; top holders were play-along games and funny escalations, bottom holders were one-pass facts and true-story recaps.
 
+- 2026-12-26 (daily check): Whale (30 s, 'A Whale Just Swallowed You (It Can't)') stayed 51.8% vs predicted 55.0 (shrunk): within 5, a HIT. Raw guess 56 would also have passed; the shrink helped. The risk note (title gives the payoff away) may explain the 3-point shortfall. Not in predictions but worth watching: both TONIGHT/biggest-moon titles (18 + 23 Dec) stayed 60.0% and 58.2% on 54K / 31K views, the channel's best stayed rates of the month; timely 'go look tonight' titles are the strongest hook we have measured.
 
 ### Holdout test (23 Dec 2026, 03:50) - honest result
 - 11 posted Shorts the rules were never built from (late Nov - mid Dec, title + length only), fresh blind reviewer: hook rho **+0.05**, i.e. no better than chance on this set. Its stayed guesses were off by 5.7 points on average, worse than just guessing 54 every time (2.8).
