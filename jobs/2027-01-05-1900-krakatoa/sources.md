@@ -7,3 +7,6 @@
 - Rodrigues: James Wallis, chief of police, wrote in his official report that the weather was stormy (heavy rain, squalls) and that several times during the night of 26-27 Aug 'reports were heard coming from the eastward, like the distant roar of heavy guns', continuing until 3 pm on the 27th (Royal Society Krakatoa Committee report, 1888): https://www.futilitycloset.com/2014/06/20/a-noisy-exit-2/ ; https://watchers.news/epicenter/detonations-from-krakatoa-on-26-and-27-august-1883-were-heard-over-nearly-one-thirteenth-of-the-globe-as-far-as-rodrigues-about-4800-km-away-where-the-chief-of-police-logged-roars-like-heavy-guns-u/
 - Pressure waves circled the globe three to four times in each direction; ~50 weather stations recorded the spike recurring about every 34 hours for up to 5 days (Nautilus).
 - No deaths or tsunami shown (channel rule: no gore).
+- 172 dB vs 100 dB = 72 dB difference = about 4,000x the sound pressure (10^(72/20) ~ 3,981).
+- Rodrigues is about 18 km long (general reference).
+- Captain of the Norham Castle: 'the ear-drums of over half my crew have been shattered' (Nautilus).
