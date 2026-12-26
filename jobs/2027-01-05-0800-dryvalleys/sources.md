@@ -7,3 +7,7 @@
 - Don Juan Pond: so salty (syrupy) it never freezes even at about -50 C: Live Science, https://www.livescience.com/planet-earth/antarctica/don-juan-pond-antarcticas-salty-syrupy-lake-that-never-freezes-even-when-its-minus-58-f
 - Used as a Mars analogue by scientists/astrobiologists: NSF chapter "The McMurdo Dry Valleys of Antarctica: a ... analog to the Martian surface", https://par.nsf.gov//servlets/purl/10396201 ; Atlas Obscura, https://atlasobscura.com/places/don-juan-pond
 - Our species (Homo sapiens) is about 300,000 years old (general knowledge; "our species", not "humans", because the genus Homo is older than 2 million years).
+- Winters down to about -60 C: NZ Herald (above).
+- Most mummified seals are juveniles under a year old: Cool Antarctica gallery, https://coolantarctica.com/gallery/travel/24.php
+- Category 5 hurricane = winds of 252 km/h or more (Saffir-Simpson scale); 320 km/h is above that.
+- Antarctica is about 98% covered by ice (the Dry Valleys are part of the ~2% that isn't): everything-everywhere.com (above) + general reference.
