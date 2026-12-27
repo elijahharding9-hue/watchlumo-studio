@@ -496,3 +496,8 @@ and the only cut is the loop back to frame 1. Template: engine/kit/sayyes2.py (w
     - Sound: Daniel, quiet whooshes on transitions (~0.10), foley for every action, room ambience, no music.
     - Process: script yes -> storyboard (one still per line + the transition into it) for the owner's OK -> voice -> build -> autocheck -> 2-3 fresh-eyes reviews -> owner.
     - Templates: engine/kit/qtonight.py (smooth camera, gold standard) + readaloud2.py (funny what-if beats). Not sl.py hard-cut shot lists.
+
+75. (27 Dec 2026, Windsor YT last 28d, owner: "vids gone quiet, we gotta find a topic that consistently hits") SCOREBOARD 10-24 Dec:
+    - TONIGHT moon 58.1K / Don't miss the biggest moon 54.1K (timely sky event, 2 for 2), You Wake Up in the Year 3026 28.1K (98% viewed, 620 likes), Worst Thing You Could Say 11.4K, Longest Night 4.6K, Dog Understands 89 Words 2.5K, Reactions 10x 2.3K. Everything else 1.0-1.4K (the floor).
+    - Swipe (engaged/views 48-60%) and watch % (78-112%) are about the same on hits and flops: the difference is the TOPIC/packaging getting pushed, not retention.
+    - Two lanes have repeated: (a) a real sky date + "you" (post the day before), (b) "You wake up in [another time]" with a big year. Next: sequels of 3026 (escalating like Stickadox's IQ 1,000 -> 1,000,000) + the Wolf Moon (closest full moon of 2027, 21-22 Jan).
