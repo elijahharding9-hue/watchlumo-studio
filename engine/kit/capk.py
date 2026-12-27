@@ -1,3 +1,4 @@
+import re
 """Karaoke captions: the phrase in a dark box near the top, the word being spoken right now in yellow
 (with a small pop), the rest white. Drop-in for the old one-colour caption.
 
@@ -14,7 +15,16 @@ def _clean(w, last):
     w = w.replace("...", "").replace("\u2026", "")
     return w.rstrip(".,;:") if last else w.rstrip(";:")
 
-def karaoke(c, t, WORDS, CAP, END, y=440, size=76, maxw=840, hl=(1.0, .824, .247), fg=(1, 1, 1), box=(.03, .03, .10, .93)):
+STOP = set("a an the and or so but it its it's you your you're i we in of to at for is are was this that here's here do does on up off with like all way then just than".split())
+def keyword(ws):
+    best, bi = 0, None
+    for i, w in enumerate(ws):
+        cw = re.sub(r"[^a-z0-9,']", "", w.lower()).replace(",", "")
+        if cw in STOP or len(cw) < 3: continue
+        sc = len(cw) + (3 if any(ch.isdigit() for ch in cw) else 0)
+        if sc >= best: best, bi = sc, i
+    return bi
+def karaoke(c, t, WORDS, CAP, END, y=440, size=76, maxw=840, hl=(1.0, .824, .247), fg=(1, 1, 1), box=(.03, .03, .10, .93), keys=False):
     for i, (a, b) in enumerate(CAP):
         t0 = WORDS[a][1] - .04; t1 = WORDS[CAP[i + 1][0]][1] - .04 if i + 1 < len(CAP) else END
         if not t0 <= t < t1: continue
@@ -32,9 +42,13 @@ def karaoke(c, t, WORDS, CAP, END, y=440, size=76, maxw=840, hl=(1.0, .824, .247
         c.new_path(); c.arc(x1 - r, y0 + r, r, -math.pi / 2, 0); c.arc(x1 - r, y1 - r, r, 0, math.pi / 2); c.arc(x0 + r, y1 - r, r, math.pi / 2, math.pi); c.arc(x0 + r, y0 + r, r, math.pi, 1.5 * math.pi); c.close_path()
         c.set_source_rgba(*box); c.fill()
         x = -tw / 2
+        kw = keyword(ws) if keys else None
         for k, (w, wd) in enumerate(zip(ws, widths)):
             on = (a + k == cur)
-            if on:
+            if keys:
+                pop = 1 + .06 * (1 - _ease((t - WORDS[a + k][1]) / .12)) if on else 1.0
+                c.save(); c.translate(x + wd / 2, 0); c.scale(pop, pop); c.set_source_rgb(*(hl if k == kw else fg)); c.move_to(-wd / 2, s * .35); c.show_text(w); c.restore()
+            elif on:
                 pop = 1 + .06 * (1 - _ease((t - WORDS[cur][1]) / .12))
                 c.save(); c.translate(x + wd / 2, 0); c.scale(pop, pop); c.set_source_rgb(*hl); c.move_to(-wd / 2, s * .35); c.show_text(w); c.restore()
             else:
