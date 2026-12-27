@@ -40,10 +40,10 @@ POSE["FLOAT2"] = dict(L=(85, 135, False), R=(85, 135, False))
 POSE["PUSH"] = dict(L=(150, 168, False), R=(150, 168, False))
 def K(*pairs): return list(pairs)
 def LG(*pairs): return [(a, math.log(b)) for a, b in pairs]
-LER = LG((0, 5200), (1.72, 5200), (2.5, 8000), (3.3, 8000), (3.8, 7000), (4.9, 7000), (6.55, 7600), (9.2, 7600), (9.7, 9000), (10.3, 9000), (11.0, 7600),
+LER = LG((0, 5200), (1.72, 4900), (2.5, 8000), (3.25, 8000), (3.9, 1500), (4.87, 1550), (5.4, 7600), (6.55, 7600), (9.2, 7600), (9.7, 9000), (10.3, 9000), (11.0, 7600),
          (11.45, 7600), (12.5, 420), (13.89, 440), (15.36, 440), (15.8, 1100), (16.6, 1150), (16.95, 2600), (18.75, 7000), (28.8, 6000), (31.1, 6000), (31.7, 430),
          (32.3, 450), (32.9, 6000), (35.5, 5600), (36.6, 5200), (END, 5200))
-LIMB = K((0, 1450), (1.72, 1450), (2.5, 1050), (3.3, 1060), (3.8, 1480), (4.9, 1470), (6.55, 1350), (9.2, 1350), (9.7, 950), (10.3, 960), (11.0, 1300), (11.45, 1300),
+LIMB = K((0, 1450), (1.72, 1470), (2.5, 1050), (3.25, 1060), (3.9, 1150), (4.87, 1160), (5.4, 1350), (6.55, 1350), (9.2, 1350), (9.7, 950), (10.3, 960), (11.0, 1300), (11.45, 1300),
          (12.5, 630), (13.89, 630), (14.3, 760), (15.36, 760), (18.75, 1450), (28.8, 1450), (31.1, 1600), (31.7, 620), (32.3, 600), (32.9, 1500), (35.5, 1480),
          (36.6, 1450), (END, 1450))
 ECX = K((0, 540), (13.89, 540), (14.3, 430), (15.36, 430), (15.8, 540), (END, 540))
@@ -51,27 +51,27 @@ LON = K((0, 22), (1.72, 21), (7.5, 18), (7.85, 12), (9.2, 0), (11.4, -12), (12.6
         (36.6, 22), (END, 22))
 G = K((0, 0), (11.6, 0), (12.4, 1), (17.3, 1), (17.35, 0), (31.15, 0), (31.6, 1), (32.35, 1), (32.75, 0), (END, 0))
 FOL = K((0, 0), (15.3, 0), (15.75, 1), (17.3, 1), (17.35, 0), (END, 0))
-YX = K((0, 640), (1.72, 680), (2.5, 560), (3.3, 560), (3.8, 540), (6.55, 540), (10.3, 540), (11.0, 330), (11.45, 330), (18.75, 540), (19.1, 560), (19.89, 560),
-       (20.5, 700), (21.15, 700), (21.6, 540), (28.8, 540), (29.93, 540), (31.1, 560), (32.9, 760), (34.1, 760), (34.35, 760), (35.5, 640), (36.6, 640), (END, 640))
-YY = K((0, 1100), (1.72, 1130), (2.5, 560), (3.3, 560), (3.8, 480), (4.9, 480), (5.3, 700), (6.55, 740), (7.0, 760), (7.85, 860), (9.2, 900), (9.7, 760), (10.3, 760), (11.0, 1000),
+YX = K((0, 680), (1.72, 660), (2.5, 560), (3.25, 560), (3.9, 540), (6.55, 540), (10.3, 540), (11.0, 330), (11.45, 330), (18.75, 540), (19.1, 560), (19.89, 560),
+       (20.5, 700), (21.15, 700), (21.6, 540), (28.8, 540), (29.93, 540), (31.1, 560), (32.9, 760), (34.1, 760), (34.35, 760), (35.5, 640), (36.6, 680), (END, 680))
+YY = K((0, 1050), (1.72, 1080), (2.5, 560), (3.25, 560), (3.9, 650), (4.87, 640), (5.4, 720), (6.55, 740), (7.0, 760), (7.85, 860), (9.2, 900), (9.7, 760), (10.3, 760), (11.0, 1000),
        (11.45, 1000), (18.75, 860 + 284 * 3.0), (19.1, 1000), (19.89, 1000), (20.5, 1120), (21.15, 1120), (21.6, 860 + 284 * 3.4), (22.25, 860 + 284 * 3.4),
        (22.6, 860 + 284 * 6.0), (28.8, 1000), (29.93, 990), (30.25, 900), (31.0, 1080), (31.1, 1090), (32.9, 1150), (34.1, 1150), (34.35, 860 + 284 * 2.2),
-       (35.5, 900), (36.6, 1100), (END, 1100))
-LYS = LG((0, .9), (1.72, .9), (2.5, .8), (3.3, .8), (3.8, .75), (4.9, .75), (6.55, .85), (7.0, 1.05), (7.85, 1.05), (9.2, .8), (9.7, .45), (10.3, .45), (11.0, 1.25),
+       (35.5, 900), (36.6, 1050), (END, 1050))
+LYS = LG((0, .95), (1.72, .88), (2.5, .8), (3.25, .8), (3.9, .14), (4.87, .14), (5.4, .8), (6.55, .85), (7.0, 1.05), (7.85, 1.05), (9.2, .8), (9.7, .45), (10.3, .45), (11.0, 1.25),
          (11.45, 1.25), (12.4, .05), (16.95, .05), (18.75, 3.0), (19.1, 1.2), (19.89, 1.2), (20.5, .95), (21.15, .95), (21.6, 3.4), (22.25, 3.4), (22.6, 6.0),
-         (28.8, .85), (29.93, .85), (30.25, .78), (31.1, .7), (31.6, .05), (32.35, .05), (32.9, .75), (34.1, .75), (34.35, 2.2), (35.5, 1.0), (36.6, .9), (END, .9))
-YR = K((0, 140), (1.72, 146), (2.5, 110), (3.3, 105), (3.8, 15), (4.9, 15), (5.6, -10), (6.55, -10), (7.85, -270), (9.2, -272), (11.0, -268), (11.45, -268),
-       (12.4, -240), (16.95, -240), (18.75, 8), (21.15, 4), (21.6, 0), (28.8, 10), (29.93, 0), (31.1, 0), (32.9, 6), (34.1, 0), (35.5, 30), (36.6, 140), (END, 140))
-SX = K((0, 210), (1.72, 190), (2.5, 160), (19.89, 300), (21.1, 330), (28.8, 260), (29.6, 260), (30.25, 560), (31.1, 600), (32.8, -500), (33.9, 400), (35.5, 760),
-       (36.6, 210), (END, 210))
-SY = K((0, 800), (1.72, 770), (2.5, -700), (19.89, 380), (21.1, 330), (28.8, 560), (29.6, 560), (30.25, 300), (31.1, 300), (32.8, 640), (33.9, 640), (35.5, 520),
-       (36.6, 800), (END, 800))
-LSS = LG((0, .38), (1.72, .38), (19.89, .36), (21.1, .12), (28.8, .22), (29.6, .22), (30.25, .9), (31.1, .9), (32.8, .9), (33.9, .95), (35.5, .8), (36.6, .38), (END, .38))
-def SHOW_ISS(t): return t < 2.5 or 19.85 < t < 21.4 or 28.75 < t < 31.8 or 32.25 < t
-PS = [(0, "shocked", "DIVE"), (1.72, "scared", "DIVE"), (3.26, "unsure", "FLOAT2"), (4.87, "scared", "HANDS_UP"), (5.35, "scared", "REACH_UL"), (5.8, "scared", "REACH_UR"),
+         (28.8, .85), (29.93, .85), (30.25, .78), (31.1, .7), (31.6, .05), (32.35, .05), (32.9, .75), (34.1, .75), (34.35, 2.2), (35.5, 1.0), (36.6, .95), (END, .95))
+YR = K((0, -15), (1.72, -28), (2.5, -50), (3.25, -50), (3.9, 0), (4.9, 10), (5.6, -10), (6.55, -10), (7.85, -270), (9.2, -272), (11.0, -268), (11.45, -268),
+       (12.4, -240), (16.95, -240), (18.75, 8), (21.15, 4), (21.6, 0), (28.8, 10), (29.93, 0), (31.1, 0), (32.9, 6), (34.1, 0), (35.5, 30), (36.6, -15), (END, -15))
+SX = K((0, 170), (1.72, 90), (2.5, 60), (7.55, 1500), (9.2, -900), (19.4, -500), (20.1, 300), (21.1, 330), (28.8, 260), (29.6, 260), (30.25, 560), (31.1, 600), (32.8, -500), (33.9, 400), (35.5, 760),
+       (36.6, 170), (END, 170))
+SY = K((0, 760), (1.72, 700), (2.5, -700), (7.55, 470), (9.2, 470), (19.4, 380), (20.1, 380), (21.1, 330), (28.8, 560), (29.6, 560), (30.25, 300), (31.1, 300), (32.8, 640), (33.9, 640), (35.5, 520),
+       (36.6, 760), (END, 760))
+LSS = LG((0, .42), (1.72, .34), (7.55, .55), (9.2, .55), (19.4, .45), (20.1, .36), (21.1, .12), (28.8, .22), (29.6, .22), (30.25, .9), (31.1, .9), (32.8, .9), (33.9, .95), (35.5, .8), (36.6, .42), (END, .42))
+def SHOW_ISS(t): return t < 2.5 or 7.5 < t < 9.3 or 19.45 < t < 21.4 or 28.75 < t < 31.8 or 32.25 < t
+PS = [(0, "scared", "HANDS_UP"), (0.85, "scared", "REACH_UL"), (1.72, "scared", "HANDS_UP"), (3.26, "unsure", "FLOAT2"), (4.87, "scared", "HANDS_UP"), (5.35, "scared", "REACH_UL"), (5.8, "scared", "REACH_UR"),
       (6.25, "scared", "HANDS_UP"), (6.55, "shocked", "FLOAT2"), (7.56, "shocked", "DIVE"), (11.42, "shocked", "FLOAT2"), (18.75, "shocked", "NERVOUS"),
       (19.89, "scared", "REACH_UL"), (21.15, "scared", "CHEEKS"), (28.8, "unsure", "REACH_UL"), (29.93, "unsure", "PUSH"), (31.09, "unsure", "FLOAT2"),
-      (32.28, "happy", "REACH_UL"), (35.5, "shocked", "DIVE")]
+      (32.28, "happy", "REACH_UL"), (35.5, "scared", "REACH_UL"), (36.2, "scared", "HANDS_UP")]
 def pose_at(t):
     i = max(k for k in range(len(PS)) if PS[k][0] <= t + 1e-9)
     t0, e, nm = PS[i]; cur = POSE[nm]
@@ -175,7 +175,7 @@ def astro(c, cx, cy, sc, rot, t, exp, pose, seed=3, look=None, tether=0.0, fog=0
     if pack:
         A = Art(c, 6, OLC); A.shape(lambda q: rr(q, cx - 135 * sc, fy - 770 * sc, cx + 135 * sc, fy - 420 * sc, 36 * sc), H_("#d3d6dc"))
     if tether > 0:
-        x0, y0 = cx + 60 * sc, fy - 430 * sc; L = 520 * sc * tether
+        x0, y0 = cx + 60 * sc, fy - 430 * sc; L = 300 * sc * tether
         c.set_source_rgb(.85, .86, .9); c.set_line_width(14 * sc); c.set_line_cap(1); c.new_path(); c.move_to(x0, y0)
         ex, ey = x0 + L, y0 - 120 * sc + 60 * sc * math.sin(t * 2)
         c.curve_to(x0 + L * .35, y0 + 160 * sc, x0 + L * .7, y0 - 260 * sc + 40 * sc * math.sin(t * 1.7), ex, ey); c.stroke()
@@ -231,16 +231,16 @@ def counter(c, x, y, big, small, k, col=AMBER, size=104):
 
 def speedlines(c, t, k, ang=0.0, n=26):
     if k <= 0: return
-    r2 = np.random.default_rng(int(t * 30)); dx, dy = math.cos(ang), math.sin(ang)
+    r2 = np.random.default_rng(int(abs(t) * 30) + (7 if t < 0 else 0)); dx, dy = math.cos(ang), math.sin(ang)
     c.set_line_cap(1)
     for _ in range(n):
         x = r2.uniform(-300, W + 300); y = r2.uniform(-300, H + 300); L = r2.uniform(180, 520)
         c.set_source_rgba(1, 1, 1, .28 * k); c.set_line_width(r2.uniform(2, 6)); c.new_path(); c.move_to(x, y); c.line_to(x + L * dx, y + L * dy); c.stroke()
 
 def clock_ui(c, t):
-    k = cl((t - 13.95) / .2) * (1 - cl((t - 15.3) / .2))
+    k = cl((t - 13.8) / .15) * (1 - cl((t - 15.3) / .2))
     if k <= 0: return
-    u = ease(cl((t - 13.95) / .45)); q = back(min(1, k / .4)); c.save(); c.translate(820, 400); c.scale(q, q)
+    u = ease(cl((t - 13.8) / .25)); q = back(min(1, k / .4)); c.save(); c.translate(820, 400); c.scale(q, q)
     c.set_source_rgba(.04, .06, .15, .94); c.new_path(); c.arc(0, 0, 175, 0, 6.3); c.fill()
     c.set_source_rgba(1, 1, 1, .15); c.set_line_width(26); c.new_path(); c.arc(0, 0, 135, 0, 6.3); c.stroke()
     c.set_source_rgb(*H_(AMBER)); c.set_line_cap(1); c.new_path(); c.arc(0, 0, 135, -math.pi / 2, -math.pi / 2 + 2 * math.pi * max(.001, u)); c.stroke()
@@ -248,31 +248,32 @@ def clock_ui(c, t):
     E.tag(c, 820, 640, "ONE LAP OF EARTH", k, 40, "#ffffff")
 
 # ------------------------------------------------ the space view
-def space(c, t):
+def space(c, t, ta=None):
+    ta = t if ta is None else ta
     p = params(t)
-    space_bg(c, t, drift=-(p.lon - 22) * 6)
-    earth_draw(c, t, p)
+    space_bg(c, ta, drift=-(p.lon - 22) * 6)
+    earth_draw(c, ta, p)
     hd = (math.sin(p.yr), -math.cos(p.yr))                                                     # where your head points
-    if t < 1.9: speedlines(c, t, 1 - cl((t - 1.6) / .3), math.atan2(-hd[1], -hd[0]), 18)
+    if t < 1.9 or t > 36.0: speedlines(c, ta, (1 - cl((t - 1.6) / .3)) if t < 1.9 else cl((t - 36.0) / .5), -math.pi / 2, 22)
     if SHOW_ISS(t):
         mult = cl(p.er / 6000) if (31.0 < t < 31.8 or 32.2 < t < 33.0) else 1.0; a = 1 - p.g
         if a > .02 and p.ss * mult > .03:
             if a < .99: c.push_group()
-            iss(c, p.sx, p.sy, p.ss * mult, .12 + .05 * math.sin(t * .4), t)
+            iss(c, p.sx, p.sy, p.ss * mult, .12 + .05 * math.sin(ta * .4), ta)
             if a < .99: c.pop_group_to_source(); c.paint_with_alpha(a)
     k = 1 - cl((t - 3.05) / .25)
     if k > 0:                                                                                  # your path: down, but bending along the planet instead of hitting it
-        sx_, sy_ = p.yx + hd[0] * 380 * p.ys, p.yy + hd[1] * 380 * p.ys
-        c.set_source_rgba(1, .85, .35, .9 * k); c.set_line_width(8); c.set_dash([24, 16], -t * 140); c.new_path(); c.move_to(sx_, sy_)
-        c.curve_to(sx_ + hd[0] * 420, sy_ + hd[1] * 420, W - 60, p.limb - 170, W + 400, p.limb - 150); c.stroke(); c.set_dash([])
-    k = cl((t - 3.3) / .25) * (1 - cl((t - 4.85) / .25))
+        sx_, sy_ = p.yx - hd[0] * 470 * p.ys, p.yy - hd[1] * 470 * p.ys
+        c.set_source_rgba(1, .85, .35, .9 * k); c.set_line_width(8); c.set_dash([24, 16], -ta * 140); c.new_path(); c.move_to(sx_, sy_)
+        c.curve_to(sx_, sy_ + 260, W - 60, p.limb - 150, W + 400, p.limb - 130); c.stroke(); c.set_dash([])
+    k = cl((t - 3.2) / .12) * (1 - cl((t - 4.85) / .2))
     if k > 0:
         x = p.yx; y0 = p.yy + 470 * p.ys; y1 = p.limb + 10
-        c.set_source_rgba(1, .85, .35, k); c.set_line_width(6); c.set_dash([22, 16]); c.new_path(); c.move_to(x, y0); c.line_to(x, y0 + (y1 - y0) * cl((t - 3.3) / .4)); c.stroke(); c.set_dash([])
+        c.set_source_rgba(1, .85, .35, k); c.set_line_width(6); c.set_dash([22, 16]); c.new_path(); c.move_to(x, y0); c.line_to(x, y0 + (y1 - y0) * cl((t - 3.4) / .5)); c.stroke(); c.set_dash([])
         for i in range(9):
             yy = y0 + (y1 - y0) * i / 8; c.set_line_width(5); c.new_path(); c.move_to(x - 22, yy); c.line_to(x + 22, yy); c.stroke()
-        counter(c, 760, (y0 + y1) / 2 + 30, "%d KM" % int(round(400 * ease(cl((t - 3.3) / .4)))), "STRAIGHT UP", k, size=92)
-    k = cl((t - 4.95) / .25) * (1 - cl((t - 6.55) / .2))
+        counter(c, 760, 930, "%d KM" % int(round(400 * ease(cl((t - 3.2) / .12)))), "STRAIGHT UP", k, size=92)
+    k = cl((t - 5.35) / .2) * (1 - cl((t - 6.55) / .2))
     if k > 0:
         for i in range(6):
             ph = ((t * 1.6 + i / 6) % 1)
@@ -297,7 +298,7 @@ def space(c, t):
     if vis > .01:
         if vis < 1: c.push_group()
         look = (p.sx, p.sy) if 19.89 < t < 21.15 else ((ax + 700, ay + 300) if 18.75 < t < 19.89 else None)
-        astro(c, ax, ay, ys, p.yr, t, exp, pose, look=look, tether=tether, fog=fog)
+        astro(c, ax, ay, ys, p.yr, ta, exp, pose, look=look, tether=tether, fog=fog)
         if vis < 1: c.pop_group_to_source(); c.paint_with_alpha(vis)
     if p.g > .02:
         if 12.2 < t < 17.4:
@@ -311,15 +312,15 @@ def space(c, t):
             c.set_source_rgba(1, 1, 1, .5 * p.g); c.set_line_width(5); c.new_path(); c.arc(p.ecx, p.ecy, p.er * (1 + ALT), 0, 6.3); c.stroke()
             trail(c, p, 0, th, alpha=.9 * p.g, wobf=lambda a: .07 * math.sin(a), thoff=lambda a: .08 * (1 - math.cos(a)) * .5)
             sx_, sy_ = orbit_xy(p, th)
-            lab = t < 32.0
+            lab = 31.5 < t < 32.05 and p.g > .9
             dot(c, sx_, sy_, "#ffffff", p.g); dot(c, ax, ay, "#ffd25a", p.g)
-            if lab: E.tag(c, sx_ - 170, sy_ - 70, "STATION", p.g, 46, "#ffffff"); E.tag(c, ax + 130, ay + 90, "YOU", p.g, 46, "#ffd25a")
+            if lab: E.tag(c, sx_ - 200, sy_ - 40, "STATION", p.g, 44, "#ffffff"); E.tag(c, ax + 170, ay + 70, "YOU", p.g, 44, "#ffd25a")
     clock_ui(c, t)
     k = cl((t - 7.6) / .2) * (1 - cl((t - 11.45) / .2)); speedlines(c, t, k, 0.0)
-    k = cl((t - 9.15) / .2) * (1 - cl((t - 11.4) / .2))
-    if k > 0: counter(c, 540, 360, "{:,} KM/H".format(int(round(28000 * ease(cl((t - 9.2) / .55)) / 100) * 100)), "SIDEWAYS", k)
-    k = cl((t - 31.2) / .2) * (1 - cl((t - 32.1) / .15))
-    if k > 0: counter(c, 540, 330, "+%d MIN" % int(round(90 * ease(cl((t - 31.2) / .3)))), "ONE LAP LATER", k)
+    k = cl((t - 9.0) / .12) * (1 - cl((t - 11.4) / .2))
+    if k > 0: counter(c, 540, 360, "{:,} KM/H".format(int(round(28000 * ease(cl((t - 9.0) / .2)) / 100) * 100)), "SIDEWAYS", k)
+    k = cl((t - 31.1) / .12) * (1 - cl((t - 32.1) / .15))
+    if k > 0: counter(c, 540, 250, "+%d MIN" % int(round(90 * ease(cl((t - 31.1) / .12)))), "ONE LAP LATER", k)
     k = cl((t - 30.25) / .2) * (1 - cl((t - 31.1) / .2))
     if k > 0: arrow(c, p.yx + 300, p.yy - 60, p.yx + 300, p.yy + 260, AMBER, k, 18); E.tag(c, p.yx + 300, p.yy - 130, "TOWARD EARTH", k, 40, "#ffcf5a")
 
@@ -334,10 +335,10 @@ def sunpov(c, t):
     c.save(); c.new_path(); c.arc(p.ecx, p.ecy, p.er, 0, 6.3); c.clip(); c.set_source_rgba(.01, .02, .08, .6 * (1 - .65 * s_)); c.paint(); c.restore()
     g = cairo.LinearGradient(0, p.limb - 180, 0, p.limb + 60); g.add_color_stop_rgba(0, 1, .6, .25, 0); g.add_color_stop_rgba(.75, 1, .62, .3, .55 * s_); g.add_color_stop_rgba(1, 1, .62, .3, 0)
     c.set_source(g); c.rectangle(0, p.limb - 180, W, 240); c.fill()
-    n = min(16, 1 + int(15 * cl((t - 16.98) / .37)))
-    counter(c, 540, 330, "%d SUNRISES" % n, "EVERY DAY", cl((t - 16.97) / .15))
+    n = 16
+    counter(c, 540, 330, "%d SUNRISES" % n, "EVERY DAY", cl((t - 16.9) / .1))
     for i in range(n):
-        xx = 540 - 15 * 54 / 2 + i * 54; kk = back(cl((t - 16.98 - i * .37 / 15) / .12)) * .72
+        xx = 540 - 15 * 54 / 2 + i * 54; kk = back(cl((t - 16.95 - i * .2 / 15) / .1)) * .72
         c.save(); c.translate(xx, 540); c.scale(kk, kk); c.set_source_rgb(1, .8, .25); c.new_path(); c.arc(0, 0, 16, 0, 6.3); c.fill(); c.set_line_width(4)
         for a in range(8): c.move_to(22 * math.cos(a * .785), 22 * math.sin(a * .785)); c.line_to(30 * math.cos(a * .785), 30 * math.sin(a * .785))
         c.stroke(); c.restore()
@@ -369,25 +370,26 @@ def scene2008(c, t):
     bx = ax + 250 + 380 * u; by = ay - 330 - 120 * u; rot = .3 * math.sin(t * .9) + .6 * u
     astro(c, ax, ay, .66, .12, t, "shocked" if t > 24.7 else "unsure", POSE["REACH_UR"], look=(bx, by))
     bag(c, bx, by, .62, rot)
-    E.tag(c, 540, 360, "2008", cl((t - 22.95) / .3), 96, "#ffcf5a")
+    E.tag(c, 540, 360, "2008", cl((t - 22.95) / .3) * (1 - cl((t - 25.55) / .15)), 96, "#ffcf5a")
     k = cl((t - 24.5) / .3) * (1 - cl((t - 25.7) / .2))
-    if k > 0: E.tag(c, bx, by - 150, "LOST TOOL BAG", k, 44, "#ffffff")
+    if k > 0: E.tag(c, min(bx, 800), by - 150, "LOST TOOL BAG", k, 44, "#ffffff")
 
 # ------------------------------------------------ the garden: people watching it with binoculars (silhouettes)
 def silhouette(c, x, y, s, fc, t, look=(0, -1)):
-    c.save(); c.translate(x, y); c.scale(s * fc, s); A = Art(c, 7, OLC); col = H_("#141c34")
+    c.save(); c.translate(x, y); c.scale(s * fc, s); A = Art(c, 7, OLC); col = H_("#06080f")
     A.shape(lambda q: rr(q, -62, -430, -8, 0, 22), col); A.shape(lambda q: rr(q, 8, -430, 62, 0, 22), col)
     A.poly([(-112, -770), (112, -770), (84, -400), (-84, -400)], col)
     for sd in (-1, 1): A.limb([(sd * 100, -750), (sd * 175, -800), (sd * 46, -915)], 58, col)
     A.ell(-14, -880, 82, 86, col)
     for sd in (-1, 1):
         c.save(); c.translate(sd * 34 + 20, -930); c.rotate(-.75); A.shape(lambda q: rr(q, -26, -150, 26, 10, 14), H_("#0a0e1a")); c.restore()
-    c.set_source_rgba(.55, .7, 1, .55); c.set_line_width(6); c.new_path(); c.arc(-14, -880, 86, -1.4, .2); c.stroke()
+    c.set_source_rgba(.75, .88, 1, .85); c.set_line_width(10); c.new_path(); c.arc(-14, -880, 88, -1.5, .3); c.stroke()
+    c.new_path(); c.move_to(112, -770); c.line_to(84, -400); c.stroke()
     c.restore()
 def garden(c, t):
     z = 1 + 2.6 * ease(cl((t - 27.25) / .35)); zx, zy = 590, 1010
     c.save(); c.translate(zx, zy); c.scale(z, z); c.translate(-zx, -zy)
-    g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, .04, .06, .17); g.add_color_stop_rgb(.7, .14, .17, .34); g.add_color_stop_rgb(1, .22, .2, .36); c.set_source(g); c.rectangle(-W, 0, 3 * W, H + 400); c.fill()
+    g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, .05, .07, .2); g.add_color_stop_rgb(.62, .24, .26, .48); g.add_color_stop_rgb(1, .5, .38, .52); c.set_source(g); c.rectangle(-W, 0, 3 * W, H + 400); c.fill()
     for x, y, r, ph in STARS:
         if y < 1300: c.set_source_rgba(1, 1, 1, .3 + .4 * (.5 + .5 * math.sin(t * 2 + ph))); c.new_path(); c.arc(x, y, r * .8, 0, 6.3); c.fill()
     bx = 300 + 420 * cl((t - 26.0) / 2.4); glow(c, bx, 330, 46, "#ffffff", .95); c.set_source_rgb(1, 1, 1); c.new_path(); c.arc(bx, 330, 6, 0, 6.3); c.fill()
@@ -446,23 +448,27 @@ def fog2008(c, t):
 def S_world(c, lt):
     t = lt; c.identity_matrix()
     if t < 16.95: space(c, t)
-    elif t < 17.2: mixs(c, t, space, sunpov, cl((t - 16.95) / .25))
+    elif t < 17.1: mixs(c, t, space, sunpov, cl((t - 16.95) / .15))
     elif t < 18.75: sunpov(c, t)
-    elif t < 19.0: mixs(c, t, sunpov, space, cl((t - 18.75) / .25))
+    elif t < 18.9: mixs(c, t, sunpov, space, cl((t - 18.75) / .15))
     elif t < 22.6: space(c, t)
     elif t < 22.75: mixs(c, t, space, fog2008, cl((t - 22.6) / .15))
     elif t < 23.05: fog2008(c, t)
     elif t < 26.0: scene2008(c, t)
     elif t < 26.35:
         u = ease(cl((t - 26.0) / .35)); c.save(); c.translate(0, -H * u); scene2008(c, t); c.restore(); c.save(); c.translate(0, H * (1 - u)); garden(c, t); c.restore()
-    elif t < 27.6: garden(c, t)
+    elif t < 27.5: garden(c, t)
+    elif t < 27.65: mixs(c, t, garden, binocs, cl((t - 27.5) / .15))
     elif t < 28.5: binocs(c, t)
-    elif t < 28.8: mixs(c, t, binocs, space, cl((t - 28.5) / .3))
+    elif t < 28.68: mixs(c, t, binocs, space, cl((t - 28.5) / .18))
     elif t < 34.1: space(c, t)
-    elif t < 34.35: mixs(c, t, space, pov_grab, cl((t - 34.1) / .25))
+    elif t < 34.25: mixs(c, t, space, pov_grab, cl((t - 34.1) / .15))
     elif t < 35.5: pov_grab(c, t)
-    elif t < 35.75: mixs(c, t, pov_grab, space, cl((t - 35.5) / .25))
-    else: space(c, t)
+    elif t < 35.65: mixs(c, t, pov_grab, lambda c_, t_: space(c_, t_, t_ - END), cl((t - 35.5) / .15))
+    else:
+        space(c, t, t - END)
+        k = cl((t - 36.25) / .4)
+        if k > 0: c.push_group(); title(c); c.pop_group_to_source(); c.paint_with_alpha(k)
 def U_world(c, t): pass
 def title(c):
     rr(c, 30, 190, 1050, 600, 40); c.set_source_rgba(.04, .06, .15, .97); c.fill()
@@ -479,16 +485,16 @@ def build_caps():
     for ph_ in PHRASES: n = T._n(ph_); out.append((i, i + n - 1)); i += n
     assert i == len(WORDS), (i, len(WORDS)); return out
 CAP = build_caps()
-def caption(c, t): return karaoke(c, t, WORDS, CAP, END, y=1500, maxw=760)
+def caption(c, t): return karaoke(c, t, WORDS, CAP, END, y=1390, maxw=900)
 
 class Cam:
     def __call__(s, t): return CC.View(540, 960, 1.0, 0)
 CAM = Cam()
 TITLE_UNTIL = 1.72
-SH = [(0.0, "world", S_world, U_world), (END - .35, "loop", None, None)]
+SH = [(0.0, "world", S_world, U_world)]
 _base = CC.make_frame(SH, CAM, END, lambda c, t: None, title, "world", TITLE_UNTIL, no_whip=("world",))
-BLUR_H = [(7.5, 7.95), (32.75, 33.2), (29.6, 30.3)]; BLUR_V = [(25.95, 26.4), (6.6, 7.9)]
-BLUR_Z = [(11.45, 12.55), (18.7, 19.1), (31.1, 31.7), (32.3, 32.9), (21.15, 21.6), (1.9, 2.5), (16.6, 17.15), (34.05, 34.4), (35.45, 35.8), (28.4, 28.85), (27.2, 27.75), (22.25, 22.7), (9.15, 9.7), (10.3, 11.0)]
+BLUR_H = [(7.5, 7.95), (32.75, 33.2)]; BLUR_V = [(25.95, 26.4)]
+BLUR_Z = [(11.45, 12.55), (18.7, 19.1), (31.1, 31.7), (32.3, 32.9), (21.15, 21.6), (1.9, 2.5), (16.6, 17.15), (34.05, 34.3), (35.45, 35.7), (28.4, 28.75), (27.2, 27.7), (22.25, 22.7), (9.15, 9.7), (10.3, 11.0), (3.25, 3.95), (4.87, 5.45), (29.6, 30.3)]
 def frame(i):
     t = i / CC.FPS; img = _base(i)
     if t < END - .35:
