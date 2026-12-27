@@ -32,3 +32,15 @@ Still open:
 - The station is already parked at 32.4 instead of drifting in.
 - The path runs next to his helmet at 1.5.
 - His head passes over the 16 SUNRISES box at 18.77.
+## Round 11 (v11, re-voiced with Liam, time-warped): hook 6, polish 7
+The path read as "falls to Earth"; the bag crossed her helmet; the garden captions sat on the binoculars; the 28,000 box stayed into "So you fall"; the 400 KM layout held 2.2 s; the fog looked like blushing; the path crossed his face; the orbit-map tags dropped too early.
+## Round 12 (v12, Liam): HOOK 7, POLISH 7 (ships under rule 79)
+Frame 1 is now a full orbit loop round a whole Earth, with you launching off the station.
+Notes for next time:
+- frame 1 is cluttered (him, ISS and Earth overlap); make him 2x bigger with the ISS behind and smaller
+- the dark caption pill disappears on dark space, so add an edge
+- the binocular watcher is still crude
+- the 2008 shot is near-still for 3 s
+- the lap shot needs a full sweep
+- the whole frame blurs during zooms; keep the character sharp
+- "or jump again" needs a ready-to-jump pose
