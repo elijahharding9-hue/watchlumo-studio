@@ -1,5 +1,5 @@
 # Week 1 scripts (Thu 7 - Wed 13 Jan 2027), for the owner's one weekly sign-off
-Lanes from the 27 Dec plan (doc: https://claude.ai/artifact/GnVp8S3UXtQWJ6YNdo7Wn5). Daniel voice, eleven_v4. Every line 1 passes the impossible-claim test; every ending runs back into line 1.
+Lanes from the 27 Dec plan (doc: https://claude.ai/artifact/GnVp8S3UXtQWJ6YNdo7Wn5). Liam voice (VCgLBmBjldJmfphyB8sZ), eleven_v4. Every line 1 passes the impossible-claim test; every ending runs back into line 1.
 Thu 7 08:00 (You Jump Off the Space Station) is already voiced and built: jobs/2027-01-07-0800-issjump.
 
 ## Thu 7 Jan 19:00 | Space Is Scary | There's a Cloud in Space With 140 Trillion Times More Water Than Earth
@@ -100,16 +100,15 @@ So one teaspoon weighs about a billion tonnes. As much as Mount Everest.
 [mischievously] So who's licking the spoon? Because...
 Sources: NASA "What's inside a dead star" (a teaspoon weighs as much as Mount Everest); Astronomy.com (about 20 km across, 1-3 solar masses, a teaspoon about a billion tons); Science News; BBC Sky at Night 2025 (what it would take to extract a sample).
 
-## Tue 12 Jan 08:00 | You Wake Up In | You Wake Up 1,000 Years Ago
-You wake up a thousand years ago... and nobody around you has ever seen a pair of glasses.
-[curious] It's the year ten twenty-seven. Your bed is straw. Your window is a wooden shutter.
-[nervous] You ask the time. Nobody knows. There isn't a mechanical clock anywhere in the world. They're more than two hundred years away.
-Glasses won't be invented until around twelve eighty-six.
-[surprised] You write down a number with a zero in it, and people stare. In Europe, they're still counting in Roman numerals.
-[amazed] And dinner? No potatoes. No tomatoes. No chocolate. They're all growing on continents most of the world doesn't know exist.
-[mischievously] So what's the first thing you'd miss? Because tomorrow morning...
-Sources: Oxford History of Science Museum / medievalists.net (eyeglasses Italy c. 1286-1290; first true mechanical clocks in the 13th century); MacTutor / Wikipedia Liber Abaci (Fibonacci's 1202 book brought Hindu-Arabic numerals and zero to Europe, which used Roman numerals).
-
+## Tue 12 Jan 08:00 | True story | A Rock From Space Hit a Woman on Her Sofa (SWAP, owner OK pending)
+In nineteen fifty-four, a rock from space smashed through a roof... and hit a woman on her sofa.
+[curious] Ann Hodges is napping under a quilt in Alabama. It's a quiet Tuesday afternoon.
+[tense] People in three states see a fireball streak across the sky. Some think a plane has crashed.
+[surprised] Then a black rock the size of a grapefruit punches through her ceiling, bounces off her radio... and slams into her hip.
+[amazed] She's left with a huge bruise... and she's the first person ever confirmed to be hit by a meteorite.
+[mischievously] But then her landlady says it landed on HER house... so it's HER rock. She sues. In the end, Ann pays her five hundred dollars just to keep the rock that hit her.
+So if a meteorite crashed through your roof... whose is it? Yours, or your landlord's?
+Sources: Space.com "On this day: Nov 30 1954" (napping on couch, bounced off radio, hit thigh, first confirmed); National Geographic 2013 "True story of history's only known meteorite victim" (softball-size, landlady Birdie Guy sued, $500 settlement); University of Alabama news (seen in three states, some thought a plane crash); Wikipedia Sylacauga meteorite (Hodgeses paid $500).
 ## Tue 12 Jan 19:00 | POV physics | How Fast Would You Have to Run to Run on Water?
 You could run across a lake... if you could sprint at over a hundred kilometres an hour.
 [curious] There's a lizard that does it. The basilisk slaps the water so fast it never sinks.
@@ -120,23 +119,22 @@ It even won an Ig Nobel Prize.
 [mischievously] So on Earth you sink. On the Moon... you'd just need a lake. Because...
 Sources: Minetti et al. 2012, PLoS ONE "Humans running in place on water at simulated reduced gravity" (>30 m/s, ~15x muscle power, max ~22% of Earth's gravity with fins); Scientific American "IgNobels 2013! Could you walk on water?".
 
-## Wed 13 Jan 08:00 | Space Is Scary | Saturn's Rings Are 20 Earths Wide but in Places Thinner Than a House
-Saturn's rings are wide enough to line up twenty Earths... but in most places they're thinner than a house is tall.
-[curious] You fly toward them. From far away they look solid, like a giant record.
-[amazed] They stretch out about two hundred and eighty thousand kilometres... and they're only about ten metres thick.
-[tense] Up close, they're not solid at all. They're billions of chunks of ice, some smaller than a grain of sand, some as big as mountains.
-[surprised] Shrink Saturn down to a model, and a sheet of paper would be thicker than its rings.
-And some scientists think they're younger than the first dinosaurs.
-[mischievously] Would you skate across them? Because...
-Sources: NASA Saturn facts / Cassini "Translucent Arcs" (extends up to 282,000 km, about 10 m thick in most places, ice from sand-grain to mountain size); Slate Bad Astronomy (to scale, paper is thicker); EarthSky (rings maybe 10-100 million years old, younger than the oldest dinosaurs).
-
-## Wed 13 Jan 19:00 | POV physics | An Elevator to Space Would Take a Week
-If you took an elevator to space, the ride would take a whole week.
-[curious] Engineers have actually planned it: a cable from the equator, up past thirty-six thousand kilometres.
-You step in. Two hundred kilometres an hour, straight up.
-[amazed] Three minutes: you pass the jets. Thirty minutes: you're in space. Two hours: you pass the space station.
-[tense] Then... nothing, for days. Earth slowly shrinking under your feet.
-[surprised] A week later you arrive, and you float, because up here you're circling the Earth as fast as it spins.
-[nervous] Just one problem. Nobody can make a cable strong enough. Yet.
-[mischievously] Would you take the stairs? Because...
-Sources: arXiv "Powering the Space Elevator" and ISEC (200 km/h climber, about a week to geostationary orbit, 36,000 km); Universe Today (almost 10 days at 200 km/h); ScienceABC (not possible with materials we can make today).
+## Wed 13 Jan 08:00 | POV physics | Take Your Helmet Off in Space. You Have 15 Seconds. (SWAP, owner OK pending)
+Take your helmet off in space... and you've got about fifteen seconds.
+[tense] First, breathe out. Hold your breath, and the air in your lungs could tear them apart.
+[nervous] The spit on your tongue starts to bubble. It's boiling... but it isn't hot. With no air pressing on you, water boils at body temperature.
+[surprised] Your skin swells... but it doesn't burst. It's tougher than the movies think. And you don't freeze either. There's nothing out there to carry your heat away.
+[tense] Then, at around fifteen seconds, your brain runs out of oxygen... and everything goes black.
+[amazed] In nineteen sixty-six, a NASA test subject's suit leaked inside a vacuum chamber. His last memory? The spit on his tongue starting to boil. He woke up fine.
+[mischievously] So could you get your helmet back on in fifteen seconds? Count with me.
+Sources: Space.com / Live Science (ESA's Stefaan de Mey: unconscious in 10-15 s, skin elastic, no exploding); Scientific American "Survival in space unprotected is possible, briefly" (don't hold your breath); Live Science (NASA's Kris Lehnhardt: body water boils at low pressure); Guinness World Records "Highest equivalent altitude exposure survived" (Jim LeBlanc, 14 Dec 1966, saliva boiling, no long-term effects).
+## Wed 13 Jan 19:00 | True story | She Fell 10,000 Metres With No Parachute... and Lived (SWAP, owner OK pending)
+A flight attendant fell ten thousand metres with no parachute... and lived.
+[curious] In nineteen seventy-two, Vesna Vulovic wasn't even supposed to be on this flight. The airline mixed her up with another flight attendant... also called Vesna.
+[tense] Ten kilometres up, the plane breaks apart. Everyone else on board is killed.
+[nervous] Investigators think Vesna was pinned inside the tail by a food cart... and the tail fell like a broken wing.
+[amazed] It hit a steep, snowy, wooded slope. The trees and the deep snow cushioned the crash.
+[surprised] She woke from a coma days later, with a fractured skull and two broken legs... and no memory of the fall.
+Guinness still lists it as the highest fall ever survived without a parachute... though some reporters later claimed the plane was much lower.
+[mischievously] So... would you ever get on a plane again?
+Sources: Guinness World Records "Highest fall survived without parachute" (10,160 m, 26 Jan 1972) and GWR 2022 article (mixed up with another Vesna, pinned by a food cart in the tail, coma, low-altitude claim disputed); Wikipedia Vesna Vulovic (10.16 km); IFLScience 2025 (parts of the story disputed); SCMP 2016 (trapped in the tail cone, landed on a slope).
