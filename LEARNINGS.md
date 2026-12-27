@@ -511,3 +511,5 @@ and the only cut is the loop back to frame 1. Template: engine/kit/sayyes2.py (w
    - Everyday-silly what-ifs (body swap, sneeze teleport, eat what you Googled) don't show up as space/science breakouts; owner also felt they weren't hits. Use the two lanes above between sky dates.
 
 78. (27 Dec, owner) A video only goes to the owner when a fresh-eyes reviewer (new agent each round, never seen the work) scores BOTH the hook and the overall polish 7/10 or higher. Keep fixing and re-reviewing until it does. Never send a video with a sub-7 score and a "fixed it" note (the space station video went 6 -> 5 with hook 4 and was sent anyway; owner: "do it until it gets 7+ for all").
+
+79. (Owner, 27 Dec 2026) The review bar goes up: aim for 9-10 from a fresh reviewer on both the hook and the polish. 7-8 is the lowest that ships, and nothing under 7 ever reaches him. When a video scores 7-8, use any time before its slot to push it higher, and keep the passing version as the fallback.
