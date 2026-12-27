@@ -1,0 +1,1 @@
+Sources: NASA JPL 2011 "Astronomers find largest, most distant reservoir of water" (140 trillion oceans, 20 billion suns, >12 billion light-years); Astronomy.com (gas at -53 C, 300 trillion times less dense than Earth's atmosphere).
