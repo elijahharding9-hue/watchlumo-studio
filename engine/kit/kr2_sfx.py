@@ -10,7 +10,7 @@ CUTS = [1.69, 3.19, 4.90, 5.97, 7.32, 9.80, 10.96, 11.88, 12.44, 12.99, 14.18, 1
 for i, t in enumerate(CUTS):
     if t not in (11.88, 12.44): ev(t - .06, "woosh %d" % (11 + i % 15), .05)
 ev(0.0, "venus wind", .05, 0, 24.7); ev(0.0, "peri waves", .05, 0, 24.7)                          # the storm on Rodrigues
-ev(0.0, "boom distant", .12); ev(0.05, "woosh 21", .06); ev(.1, "clothes ruffle 1", .05)          # the wave rips past you in the hook
+ev(0.0, "boom distant", .16); ev(0.02, "rock 5 low", .05); ev(0.05, "woosh 21", .06); ev(.85, "boom distant", .14); ev(.87, "punch soft thud 2", .05)   # Krakatoa blows apart, twice
 for k in range(3): ev(1.95 + k * .15, "clothing movement 1", .03)                                   # people turn
 ev(3.2, "measuring tape extend 1", .05)                                                             # the line across the map
 ev(5.3, "clicky button 1", .04)                                                                     # YOU

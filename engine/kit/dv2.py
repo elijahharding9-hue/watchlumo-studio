@@ -180,7 +180,7 @@ def s2(c, lt, t):
     c.set_source_rgb(*mix("#2b2018", "#9a7658", day)); c.rectangle(-200, 1560, 1500, 400); c.fill()
     for i in range(40): c.set_source_rgba(.2, .14, .1, .5); c.save(); c.translate((i * 157) % 1300 - 100, 1600 + (i * 61) % 330); c.scale(1, .45); c.arc(0, 0, 10 + i % 5 * 6, 0, 6.3); c.restore(); c.fill()
 def s2_ui(c, lt, t):
-    n = int(2_000_000 * ease(cl((lt - .1) / 1.6)) ** 1.6)
+    k_ = cl(lt / 1.3); n = int(2_000_000 * (1 - (1 - k_) ** 3))
     k = back(cl(lt / .25)); c.save(); c.translate(540, 860); c.scale(k, k)
     card(c, -440, -170, 440, 170); text(c, "YEARS WITHOUT RAIN", 0, -95, 48, (.75, .88, 1)); outline_text(c, ("≈ " if n >= 2_000_000 else "") + f"{n:,}", 0, 40, 130, "#ffcf6a", 12); c.restore()
 
@@ -798,10 +798,77 @@ s34_cam = mv((HX + 100, GY - 760, .9), (HX + 100, GY - 780, 1.02), 1.46)
 def s34_ui(c, lt, t):
     n = int(ease(cl(lt / 1.4)) * 9999); tag(c, 540, 300, f"DAY {n:,} OF WAITING", 1.0, 54, "#ffffff")
 
+
+# ------------------------------------------------ NEW HOOK v3 (27 Dec): low and wide. Storm and snow on the ice on both sides, sun and dry ground in the valley.
+B0, B1 = 300, 780                                                                                   # the sharp edges of the clear air over the valley
+def aerial(c, lt, t):
+    tt = t % END
+    g = cairo.LinearGradient(0, 0, 0, 1000); g.add_color_stop_rgb(0, *H_("#080c18")); g.add_color_stop_rgb(1, *H_("#26304a")); c.set_source(g); c.rectangle(-400, -600, 1900, 1700); c.fill()   # black storm everywhere...
+    g = cairo.LinearGradient(0, 0, 0, 1000); g.add_color_stop_rgb(0, *H_("#4f8fd6")); g.add_color_stop_rgb(1, *H_("#cfe5f7")); c.set_source(g); c.rectangle(B0, -600, B1 - B0, 1700); c.fill()   # ...except a clear column over the valley
+    glow(c, 540, 380, 300, "#fff2c0", .9); c.set_source_rgb(1, .97, .82); c.arc(540, 380, 66, 0, 6.3); c.fill()
+    for k in range(5):
+        a0 = math.pi / 2 + (k - 2) * .07; c.set_source_rgba(1, .93, .6, .1)
+        c.move_to(540, 380); c.line_to(540 + 2000 * math.cos(a0 - .02), 380 + 2000 * math.sin(a0 - .02)); c.line_to(540 + 2000 * math.cos(a0 + .02), 380 + 2000 * math.sin(a0 + .02)); c.close_path(); c.fill()
+    for sd in (-1, 1):
+        c.save(); c.rectangle(540 + sd * 245 if sd > 0 else -400, -600, 1000 if sd > 0 else 1000 - 245 + 140, 1500) if False else None
+        for i in range(16):                                                                         # billowing storm clouds, boiling right up to the edge
+            cx_ = 540 + sd * (280 + (i * 61) % 420) + 25 * math.sin(tt * 2.2 + i); cy_ = -60 + (i * 53) % 640; r = 110 + (i * 41) % 110
+            k = .14 + .05 * ((i * 7) % 4) / 3
+            c.set_source_rgb(k, k + .02, k + .08); c.arc(cx_, cy_, r, 0, 6.3); c.fill()
+            c.set_source_rgba(1, 1, 1, .06); c.arc(cx_ - r * .25, cy_ - r * .3, r * .6, 0, 6.3); c.fill()
+        c.restore()
+    HZ_ = 1010
+    c.set_source_rgb(*H_("#8d6c53")); c.move_to(B0, HZ_)                                             # far end of the valley
+    for x, y in ((380, 950), (450, 980), (520, 930), (600, 975), (680, 940), (B1, HZ_)): c.line_to(x, y)
+    c.close_path(); c.fill()
+    g = cairo.LinearGradient(0, HZ_, 0, 1920); g.add_color_stop_rgb(0, *H_("#c8925e")); g.add_color_stop_rgb(1, *H_("#e8b27a")); c.set_source(g); c.rectangle(-400, HZ_, 1900, 1200); c.fill()   # sunlit, bone-dry floor
+    c.set_source_rgba(.45, .28, .15, .5)
+    for k in range(18):                                                                             # cracked ground, in perspective
+        y = HZ_ + 30 + 900 * (k / 18) ** 1.5; u = (y - HZ_) / 900; c.set_line_width(1.5 + 4 * u)
+        for j in range(int(4 + 8 * u)):
+            x = -100 + 1300 * ((j * .618 + k * .37) % 1); c.move_to(x, y); c.line_to(x + 60 * u * math.sin(j + k), y + 40 * u); c.line_to(x + 120 * u * math.cos(j * 2), y + 14 * u); c.stroke()
+    for i, (x, y, r, s_) in enumerate(_P[:260]):
+        yy = HZ_ + 20 + (y % 900); u = (yy - HZ_) / 900
+        c.set_source_rgb(*mix("#6a4a32", "#f0c890", s_)); c.save(); c.translate(x, yy); c.scale(1, .5); c.arc(0, 0, r * (.2 + u) * .7, 0, 6.3); c.restore(); c.fill()
+    for sd in (-1, 1):                                                                              # the canyon walls, receding to the far end, topped with bright ice
+        nt, ft, fb, nb = (540 + sd * 560, 590), (540 + sd * 150, 935), (540 + sd * 150, HZ_), (540 + sd * 560, 1780)
+        c.move_to(*nt); c.line_to(*ft); c.line_to(*fb); c.line_to(*nb); c.line_to(540 + sd * 700, 1780); c.line_to(540 + sd * 700, 590); c.close_path()
+        g = cairo.LinearGradient(540 + sd * 150, 0, 540 + sd * 560, 0); g.add_color_stop_rgb(0, *H_("#b08460")); g.add_color_stop_rgb(1, *H_("#5a4030")); c.set_source(g); c.fill()
+        c.set_source_rgba(0, 0, 0, .2); c.set_line_width(5)
+        for k in range(1, 6):                                                                       # rock ledges, converging on the far end
+            f = k / 6; c.move_to(nt[0], nt[1] + (nb[1] - nt[1]) * f); c.line_to(ft[0], ft[1] + (fb[1] - ft[1]) * f); c.stroke()
+        c.set_source_rgba(1, .9, .7, .15); c.set_line_width(3)
+        for k in range(1, 6): f = k / 6 + .04; c.move_to(nt[0], nt[1] + (nb[1] - nt[1]) * f); c.line_to(ft[0], ft[1] + (fb[1] - ft[1]) * f); c.stroke()
+        c.set_source_rgb(1, 1, 1); c.move_to(540 + sd * 700, 400); c.line_to(540 + sd * 560, 430); c.line_to(540 + sd * 150, 880); c.line_to(540 + sd * 150, 935); c.line_to(540 + sd * 560, 590); c.line_to(540 + sd * 700, 590); c.close_path(); c.fill()   # thick ice cap
+        for k in range(6):                                                                          # ice spilling over the rim in tongues
+            f = (k + .5) / 6; x0 = 540 + sd * (560 - 410 * f); y0 = 590 + (935 - 590) * f; L = 90 * (1 - f) + 20
+            c.move_to(x0 - 26 * (1 - f) - 6, y0 - 4); c.curve_to(x0 - 20 * (1 - f), y0 + L * .6, x0 + 10 * sd, y0 + L, x0 + 4 * sd, y0 + L); c.curve_to(x0 + 22 * (1 - f), y0 + L * .5, x0 + 26 * (1 - f) + 6, y0, x0 + 26 * (1 - f) + 6, y0 - 4); c.close_path(); c.fill()
+        c.set_source_rgb(*H_("#9cc6ee")); c.move_to(540 + sd * 560, 560); c.line_to(540 + sd * 150, 925); c.line_to(540 + sd * 150, 935); c.line_to(540 + sd * 560, 590); c.close_path(); c.fill()   # its blue ice face
+        c.set_source_rgba(.45, .65, .92, .8); c.set_line_width(4)
+        for k in range(4): x0 = 540 + sd * (520 - 90 * k); c.move_to(x0, 520 + 40 * k); c.line_to(x0 - sd * 30, 560 + 40 * k); c.stroke()
+    c.set_line_cap(1)
+    for sd in (-1, 1):                                                                              # big snowflakes driving down on both sides... stopping dead at the edge
+        edge = B0 if sd < 0 else B1
+        for i in range(110):
+            ph = (tt * 1.1 + i * .0091) % 1; x0 = edge + sd * (30 + (i * 53) % 520); y = -60 + 1000 * ph; x = x0 - sd * 260 * ph
+            if (x - edge) * sd < 0:
+                c.set_source_rgba(1, 1, 1, .5); c.arc(edge, y, 10, 0, 6.3); c.fill(); continue
+            r = 4 + (i % 4) * 2.5; c.set_source_rgba(1, 1, 1, .9); c.set_line_width(r); c.move_to(x + sd * 70, y - 85); c.line_to(x, y); c.stroke()
+        c.set_source_rgba(1, 1, 1, .25); c.set_line_width(6); c.move_to(edge, -100); c.line_to(edge, 620); c.stroke()          # the edge of the storm
+    for i in range(24):                                                                             # dust blowing across the floor
+        ph = (tt * 1.2 + i * .042) % 1; x = -100 + 1300 * ph; y = 1300 + (i * 71) % 600
+        c.set_source_rgba(.85, .62, .4, .45 * math.sin(math.pi * ph)); c.save(); c.translate(x, y); c.scale(2.2, .6); c.arc(0, 0, 14 + i % 3 * 6, 0, 6.3); c.restore(); c.fill()
+    acting.LIGHT = dict(x=300, shade=.22, rim=(1, .95, .8), rim_a=.6, rim_w=5)
+    you(c, t, 540, 1720, .78, "shocked", POSE["UMB_FEEL"], look=(540, 100))
+    acting.LIGHT = None
+    D.umbrella(c, 540, 1720, .78, POSE["UMB_FEEL"])
+AER0 = (540, 960, 1.0); AER1 = (540, 1080, 1.28)
+aerial_cam = mv(AER0, AER1, 1.93)
+
 # ------------------------------------------------ the shot list
 def S(t0, draw, cam, ui=None, name="", shake=None): return Shot(t0, draw, cam, ui, name, shake=shake)
 SHOTS = [
-    S(0.00, W_(hook_cam, hook_body), hook_cam, name="hook"),
+    S(0.00, aerial, aerial_cam, name="hook"),
     S(1.93, s2, mv((540, 960, 1.0), (540, 930, 1.07), 2.14), s2_ui, "years"),
     S(4.07, s3, mv((470, 960, 1.04), (620, 960, 1.08), 1.34), s3_ui, "sahara"),
     S(5.41, s4, s4_cam, None, "antarctica"),
@@ -859,8 +926,8 @@ def s21_ui(c, lt, t):
     km = int(66 * ez(lt / .9)); tag(c, 540, 300, (f"UP TO {km} KM FROM THE SEA" if km >= 66 else f"{km} KM"), 1.0, 56, "#ffcf6a")
     outline_text(c, "SEA", 820 - 0 * lt, 760, 72, "#9fd8ff", 9)
 
-_bc = mv((HX + 150, GY - 820, 1.28), F1, .44)
-SHOTS.append(S(57.16, W_(_bc, hook_body), _bc, name="because"))
+_bc = mv((540, 920, .9), AER0, .44)
+SHOTS.append(S(57.16, aerial, _bc, name="because"))
 PUNCH = (4.62, 6.7, 21.15, 34.4, 41.0, 44.75)
 frame = sl.make(SHOTS, END, title, D.caption, 1.93, PUNCH, cap_hide=((57.16, END),))
 
