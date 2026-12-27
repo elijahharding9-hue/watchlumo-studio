@@ -1,0 +1,6 @@
+# Fresh-eyes reviews
+Round 1 (v1): hook 5/10, polish 6/10. White flashes hiding cuts, 3 long holds (4.9-7.5, 7.6-11.4, 12.4-18.7), counters behind the voice, astronaut small at 2-4.9 s, T-poses, binoculars on head, disembodied glove in 2008, hard night band, weak frame 1.
+-> v2: no white flashes (fog iris, tilt wipe, zoom-throughs), clock dial + dot-follow + visor sunrise POV split the globe hold, pose blending, silhouettes with binoculars, suited astronaut losing the bag, dive frame 1 with "...AND NEVER LAND".
+Round 2 (v2): hook 4/10, polish 5/10. Counters still rolling while the number is spoken, 1.7-11.6 reads samey, short dissolves, tether looked attached, labels at 31.2, title slams in at the loop seam.
+-> v3: every counter lands before its number is spoken, wide pull-out (dot above a curved Earth) at 3.3, station whips past at 7.6 and flies in at 19.5, falling face-up frame 1 with flailing arms and receding station, snapped tether inside frame, 0.15 s fades only inside zooms, captions moved up to y=1390, continuous render to the end with the title fading in (no static replay).
+Auto-checks v3: FLAGS only DARK (space), first-3s motion 7.6, median 7.71, longest place 5.8 s, biggest frame jump 30 (camera move).
