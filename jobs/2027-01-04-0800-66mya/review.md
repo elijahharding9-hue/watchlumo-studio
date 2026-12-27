@@ -1,0 +1,2 @@
+# 66 million years ago review
+Round 1: hook 5, polish 6 -> fixed: whole T. rex eye + teeth centred in the window with you big in front (frame 1), clock/Earth/shell kept in the bedroom (Earth on your phone, shell in your hands), palms/cycads/ferns/mist jungle, a real snout rising into the window, bigger you in the outside window, lab framing, a fireball asteroid with a trail, the things you'd grab shown as objects.
