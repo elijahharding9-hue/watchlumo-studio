@@ -1,0 +1,4 @@
+# Sources
+- B: Google has said since 2013 that ~15% of daily searches are new (reaffirmed 2017, 2018, 2020, 2022; Mueller 2025). https://searchengineland.com/google-reaffirms-15-searches-new-never-searched-273786 , https://seroundtable.com/15-percent-search-queries-google-new-32936.html , https://www.searchenginejournal.com/google-revisits-15-unseen-queries-statistic-in-context-of-ai-search/512532/
+- C: sneezing during sleep is thought to be suppressed (REM muscle paralysis; trigeminal motor neurones suppressed in non-REM). Hedged "scientists think". https://www.sleepfoundation.org/sleep-faqs/can-you-sneeze-in-your-sleep , https://www.sciencefocus.com/the-human-body/can-you-sneeze-in-your-sleep/
+- C: photic sneeze reflex ~1 in 4 people (estimates 18-35%). https://pubmed.ncbi.nlm.nih.gov/20169159/ , https://link.springer.com/article/10.1007/s00221-024-06988-4 , https://www.scientificamerican.com/article/why-does-bright-light-cau/
