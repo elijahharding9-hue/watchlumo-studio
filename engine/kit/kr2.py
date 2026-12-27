@@ -121,11 +121,11 @@ hook_cam = mv(F1, (HX + 110, GY - 610, 1.3), 1.69)
 # ------------------------------------------------ K2a: people heard it
 def k2a_body(c, lt, t, v):
     island_bg(c, t, v, house=False, ring=False)
-    turn = lt > .25
+    turn = lt > .02
     acting.LIGHT = dict(x=HOUSE, shade=.3, rim=(.75, .85, 1), rim_a=.55, rim_w=5)
     act(c, "mom", VIL_W, -260, GY + 60, .95, t, "shocked" if turn else "idle", POSE["CHEEKS"] if turn else POSE["IDLE"], 11, look_at=(6000, 2400) if turn else None)
-    act(c, "man", VIL_M, 280, GY + 20, 1.0, t, "shocked" if lt > .4 else "idle", POSE["NERVOUS"] if lt > .4 else POSE["IDLE"], 12, look_at=(6000, 2400) if lt > .4 else None)
-    act(c, "kid", VIL_K, 700, GY + 90, .95, t, "scared" if lt > .55 else "happy", POSE["HANDS_UP"] if lt > .55 else POSE["IDLE"], 13, look_at=(6000, 2400) if lt > .55 else None)
+    act(c, "man", VIL_M, 280, GY + 20, 1.0, t, "scared", POSE["COWER"], 12, look_at=(6000, 2400))
+    act(c, "kid", VIL_K, 700, GY + 90, .95, t, "scared", POSE["COWER"], 13, look_at=(6000, 2400))
     acting.LIGHT = None
     rain_fg(c, t, v)
 k2a_cam = mv((220, GY - 470, .86), (240, GY - 450, .92), 1.5)
@@ -670,11 +670,93 @@ def k34(c, lt, t):
 k34_cam = mv((560, 1560, 1.25), (570, 1540, 1.35), 1.29)
 def k34_ui(c, lt, t): K.labels(c, max(t, 51.13))
 
+
+# ------------------------------------------------ NEW HOOK (27 Dec): Krakatoa blowing apart, a white shockwave dome tearing out across the sea
+SEA_Y = 1260; VX = 540
+def blast_tt(t): return t if t < 10 else t - END                                                # loop: the tail before frame 1 runs on into it
+def blast_radii(t):
+    tt = blast_tt(t); out = [max(60, 520 + 640 * tt)]                                                  # a second blast follows (there were four)
+    return [r for r in out if r < 2200]
+def blast(c, lt, t):
+    RS = blast_radii(t); R = max(RS); SY = 1180
+    g = cairo.LinearGradient(0, -400, 0, SY); g.add_color_stop_rgb(0, *H_("#0b0709")); g.add_color_stop_rgb(.55, *H_("#5a1a10")); g.add_color_stop_rgb(1, *H_("#ff8a3a")); c.set_source(g); c.rectangle(-400, -600, 1900, SY + 600); c.fill()
+    for i in range(10):                                                                             # clouds, blown back by the blast
+        cx_ = (i * 197) % 1500 - 200; cy_ = 300 + (i * 83) % 560; w = 300 + (i * 61) % 220
+        d = math.hypot(cx_ - VX, cy_ - SY); push = max(0, R - d + 300)
+        if d < R * .95: continue
+        ang = math.atan2(cy_ - SY, cx_ - VX); cx_ += math.cos(ang) * push * .25; cy_ += math.sin(ang) * push * .25
+        for dx, dy, r in ((-.4, .1, .4), (0, -.05, .55), (.42, .08, .42)): c.set_source_rgba(.36, .24, .22, .95); c.save(); c.translate(cx_ + dx * w, cy_ + dy * w * .4); c.scale(1, .32); c.arc(0, 0, r * w, 0, 6.3); c.restore(); c.fill()
+    g = cairo.LinearGradient(0, SY, 0, 1950); g.add_color_stop_rgb(0, *H_("#6a4034")); g.add_color_stop_rgb(1, *H_("#141820")); c.set_source(g); c.rectangle(-400, SY, 1900, 1200); c.fill()
+    c.set_line_cap(1)
+    for i in range(50):
+        yy = SY + 15 + (i * 47) % 650; xx = (i * 389) % 1500 - 200; sw = .4 + (yy - SY) / 400
+        if math.hypot(xx - VX, (yy - SY) / .16) < R: continue
+        c.set_source_rgba(1, .75, .55, .3); c.set_line_width(3 + 3 * sw); c.move_to(xx, yy); c.curve_to(xx + 40 * sw, yy - 10 * sw, xx + 100 * sw, yy - 10 * sw, xx + 150 * sw, yy); c.stroke()
+    for i in range(22):                                                                             # the ash column: solid, boiling, lit from below
+        ph = (t * .45 + i * .0455) % 1; yy = SY - 260 - 1500 * ph; rr_ = 170 + 300 * ph; xx = VX + 140 * math.sin(i * 2.3) * ph
+        c.set_source_rgb(.13 + .07 * ph, .1 + .06 * ph, .1 + .06 * ph); c.arc(xx, yy, rr_, 0, 6.3); c.fill()
+        c.set_source_rgba(0, 0, 0, .35); c.set_line_width(6); c.arc(xx, yy, rr_ * .96, .3, 2.6); c.stroke()
+        c.set_source_rgba(1, .42, .1, .4 * (1 - ph)); c.arc(xx, yy + rr_ * .5, rr_ * .6, 0, 6.3); c.fill()
+    glow(c, VX, SY - 300, 420, "#ffd27a", 1.0); glow(c, VX, SY - 300, 180, "#ffffff", .9)          # white-hot core
+    CONE = [(80, SY + 8), (VX - 150, SY - 310), (VX - 60, SY - 250), (VX + 40, SY - 330), (VX + 150, SY - 290), (1000, SY + 8)]
+    c.move_to(*CONE[0])
+    for q in CONE[1:]: c.line_to(*q)
+    c.close_path(); c.set_source_rgb(*H_("#0e0909")); c.fill()                                      # Krakatoa, black, splitting apart
+    c.set_source_rgba(1, .35, .1, .85); c.set_line_width(7); c.move_to(*CONE[0])
+    for q in CONE[1:]: c.line_to(*q)
+    c.stroke()                                                                                       # lit red from the fire
+    c.set_source_rgba(1, .5, .12, .9); c.set_line_width(12)
+    for dx, k in ((-60, 0), (70, 1)): c.move_to(VX + dx, SY - 280); c.curve_to(VX + dx - 50 + 30 * k, SY - 180, VX + dx + 30, SY - 100, VX + dx - 20 + 60 * k, SY); c.stroke()   # two lava flows
+    c.set_line_cap(1)
+    for i in range(36):                                                                             # lava fountains from the summit
+        ph = (t * 1.4 + i * .0278) % 1; ang = -math.pi / 2 + (i % 9 - 4) * .13; v0 = 950 + 200 * (i % 3)
+        bx = VX - 20 + v0 * ph * math.cos(ang); by = SY - 320 + v0 * ph * math.sin(ang) + 1100 * ph * ph
+        bx2 = VX - 20 + v0 * (ph - .03) * math.cos(ang); by2 = SY - 320 + v0 * (ph - .03) * math.sin(ang) + 1100 * (ph - .03) ** 2
+        c.set_source_rgba(1, .8 - .4 * ph, .3 - .2 * ph, 1 - ph * .7); c.set_line_width(14 - 6 * ph); c.move_to(bx2, by2); c.line_to(bx, by); c.stroke()
+    for i in range(14):                                                                             # rocks hurled out, streaking
+        ph = (t * .9 + i * .071) % 1; ang = -math.pi / 2 + (i - 6.5) * .2; d = 1300 * ph
+        bx = VX + d * math.cos(ang); by = SY - 320 + d * math.sin(ang) + 1000 * ph * ph
+        c.set_source_rgba(.08, .06, .05, .9); c.set_line_width(12); c.move_to(bx - 40 * math.cos(ang), by - 40 * math.sin(ang) + 30 * ph); c.line_to(bx, by); c.stroke()
+
+    for R_ in RS:
+        c.save(); c.translate(VX, SY); c.scale(1, .16)                                              # the sea flattened into a wall of spray
+        for w, a in ((90, .3), (40, .6), (14, .95)): c.set_source_rgba(1, .95, .88, a); c.set_line_width(w / .16 * .25); c.new_path(); c.arc(0, 0, R_, 0, 6.3); c.stroke()
+        c.restore()
+        c.save(); c.translate(VX, SY - 30); c.scale(1, .2); c.set_source_rgba(1, .95, .9, .22); c.set_line_width(260); c.new_path(); c.arc(0, 0, R_, 0, 6.3); c.stroke(); c.restore()   # mist
+        for i in range(26):                                                                         # ragged jets of spray thrown up
+            an = math.pi * (i + .5 + .35 * math.sin(i * 3.7)) / 26; x = VX + R_ * math.cos(an); y = SY + R_ * .16 * math.sin(an)
+            h = (50 + 150 * ((i * 37) % 11) / 10) * (.7 + .5 * math.sin(an)); w = 22 + 18 * ((i * 13) % 4); lean = 60 * math.cos(an)
+            c.set_source_rgba(1, .96, .9, .5); c.move_to(x - w, y); c.curve_to(x - w * .6, y - h * .6, x + lean - w * .4, y - h, x + lean, y - h); c.curve_to(x + lean + w * .4, y - h, x + w * .6, y - h * .6, x + w, y); c.close_path(); c.fill()
+            c.set_source_rgba(1, 1, 1, .45); c.arc(x + lean, y - h, w * .7, 0, 6.3); c.fill()
+        c.save(); c.translate(VX, SY)                                                               # THE SHOCKWAVE: one sharp ring, dark air squeezed ahead of it
+        c.set_source_rgba(0, 0, 0, .42); c.set_line_width(46); c.new_path(); c.arc(0, 0, R_ + 30, math.pi, 2 * math.pi); c.stroke()
+        c.set_source_rgba(1, .97, .9, .35); c.set_line_width(40); c.new_path(); c.arc(0, 0, R_ - 12, math.pi, 2 * math.pi); c.stroke()
+        c.set_source_rgba(1, 1, .97, 1); c.set_line_width(18); c.new_path(); c.arc(0, 0, R_, math.pi, 2 * math.pi); c.stroke()
+        c.restore()
+    hit = cl((R - 200) / 300); wob = .05 * math.sin(t * 7)                                          # a ship up front, knocked over by the wave
+    c.save(); c.translate(820, 1420); c.rotate(.42 * hit + wob); c.scale(2.0, 2.0); c.set_source_rgb(.07, .05, .05)
+    c.move_to(-90, 0); c.line_to(95, 0); c.line_to(72, 26); c.line_to(-70, 26); c.close_path(); c.fill()
+    c.rectangle(-30, -160, 8, 160); c.fill(); c.rectangle(30, -130, 7, 130); c.fill()
+    c.set_source_rgb(.85, .78, .66); c.move_to(-22, -150); c.line_to(-22, -20); c.line_to(25, -30); c.close_path(); c.fill(); c.move_to(37, -122); c.line_to(37, -20); c.line_to(80, -28); c.close_path(); c.fill()
+    c.restore()
+    for i in range(18): ph = (t * 1.6 + i * .0556) % 1; c.set_source_rgba(1, .96, .9, .55 * (1 - ph)); c.arc(820 - 230 + (i * 97) % 460 + 60 * ph, 1450 - 280 * ph - (i * 37) % 90, 14 + 46 * ph, 0, 6.3); c.fill()   # spray bursting over it
+    c.set_source_rgb(.06, .05, .06); c.move_to(-100, 2000); c.line_to(-100, 1620); c.curve_to(150, 1580, 300, 1660, 420, 1760); c.curve_to(600, 1720, 800, 1760, 1180, 1700); c.line_to(1180, 2000); c.close_path(); c.fill()   # the near shore
+    bend = cl((R - 700) / 300) * .9 + .1 * math.sin(t * 9)                                          # a palm bent flat as the wave reaches it
+    c.save(); c.translate(70, 1660); c.rotate(.15 + .5 * bend); c.set_source_rgb(.06, .05, .06); c.set_line_width(26); c.move_to(0, 0); c.curve_to(30, -200, 50, -420, 40, -600); c.stroke()
+    for k in range(6):                                                                              # fronds: proper leaves
+        an = -1.3 + k * .45 + .6 * bend; ex, ey = 40 + 270 * math.cos(an), -600 + 180 * math.sin(an) + 130; mx, my = 40 + 150 * math.cos(an), -600 + 110 * math.sin(an) - 10
+        nx, ny = -(my + 600), mx - 40; nl = max(1, math.hypot(nx, ny)); nx, ny = nx / nl * 62, ny / nl * 62
+        c.move_to(40, -600); c.curve_to(mx + nx, my + ny, ex + nx * .3, ey + ny * .3, ex, ey); c.curve_to(ex - nx * .3, ey - ny * .3, mx - nx * .4, my - ny * .4, 40, -600); c.fill()
+    c.restore()
+def blast_ui(c, lt, t):
+    if lt > 1.42: c.set_source_rgba(1, .97, .9, .85 * cl((lt - 1.42) / .27)); c.paint()                # white flash as it reaches you
+blast_cam = keys([(0, 540, 1000, 1.18), (.3, 540, 1030, 1.28), (1.69, 540, 1060, 1.4)])
+
 # ------------------------------------------------ the shot list
 def S(t0, draw, cam, ui=None, name="", shake=None): return Shot(t0, draw, cam, ui, name, shake=shake)
 def hit(T, a=18, w=.2): return lambda lt: a * max(0, 1 - abs(lt - T) / w)
 SHOTS = [
-    S(0.00, W_(hook_cam, hook_body), hook_cam, name="hook", shake=lambda lt: 10),
+    S(0.00, blast, blast_cam, blast_ui, name="hook", shake=lambda lt: 12 + 14 * cl((lt - 1.1) / .5)),
     S(1.69, W_(k2a_cam, k2a_body), k2a_cam, k2a_ui, "people"),
     S(3.19, W_(k2b_cam, k2b_body), k2b_cam, k2b_ui, "4800"),
     S(4.90, W_(k3_cam, k3_body), k3_cam, k3_ui, "you"),
@@ -710,8 +792,8 @@ SHOTS = [
     S(49.76, k33, k33_cam, k33_ui, "instruments"),
     S(51.12, k34, k34_cam, k34_ui, "passes"),
 ]
-_bc = mv((HX + 110, GY - 560, 1.05), F1, .39)
-SHOTS.append(S(52.41, W_(_bc, hook_body), _bc, name="because", shake=lambda lt: 10))
+_bc = mv((540, 960, 1.0), (540, 1000, 1.18), .39)
+SHOTS.append(S(52.41, blast, _bc, name="because", shake=lambda lt: 12))
 PUNCH = (11.9, 12.46, 24.8, 31.41, 35.05)
 frame = sl.make(SHOTS, END, K.title, K.caption, 1.69, PUNCH)
 

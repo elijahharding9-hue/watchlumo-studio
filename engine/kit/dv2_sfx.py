@@ -9,7 +9,7 @@ CUTS = [1.93, 4.07, 5.41, 6.48, 7.74, 9.23, 10.86, 12.28, 14.65, 16.51, 18.47, 2
         34.33, 35.60, 36.77, 38.33, 39.37, 40.97, 42.63, 44.07, 45.28, 46.80, 48.15, 49.65, 50.61, 52.28, 53.93, 55.70, 57.16]
 for i, t in enumerate(CUTS): ev(t - .06, "woosh %d" % (11 + i % 15), .055)
 ev(0.0, "peri winter wind", .04, 0, END)                                                        # thin cold air under everything
-ev(0.0, "air duster 1", .025); ev(.9, "air duster 1", .02)                                     # rain hissing away to nothing
+ev(0.0, "venus wind", .07, 0, 1.95); ev(0.0, "woosh 22", .05); ev(.6, "air duster 1", .015)        # snow blasting across the ice, vanishing over the valley
 for k in range(6): ev(2.0 + k * .27, "clicky button 1", .025)                                   # the counter rolling up
 ev(4.07, "venus wind", .03, 0, 1.3); ev(4.6, "punch soft thud 1", .07)                         # the Sahara... crossed out
 ev(5.45, "woosh 24", .06); ev(5.7, "clicky button 2", .05); ev(6.0, "ding 2", .03)             # crash zoom onto the pin
