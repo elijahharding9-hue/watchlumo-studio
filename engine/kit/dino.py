@@ -23,15 +23,19 @@ HSX0, HSX1, HTOP = 2300, 4700, FY - 3300   # your house outside
 HWIN = (3700, FY - 2650, 4200, FY - 2050)  # your bedroom window from outside
 TRX = (4235, FY - 2420)                    # T. rex head (snout tip) outside, at the window
 F1 = (1110, 1150, 1.3)
-PH = (18.7, 20.35); CLK = (20.3, 24.85); EARTH = (24.75, 27.3); SHELL = (27.2, 28.65)
-CAMK = [(0, *F1), (1.0, 1090, 1170, 1.42), (2.2, 1130, 1130, 1.55), (4.0, 1110, 1150, 1.62),
-        (4.4, 640, 1300, 1.5), (5.6, 660, 1290, 1.56), (6.6, 1120, 1010, 1.9), (8.2, 1125, 1005, 2.0), (10.0, 1125, 1150, 2.3),
-        (10.45, 1125, 1100, 4.0), (10.46, 3950, FY - 2350, 2.2), (11.5, 4700, FY - 2150, .36), (11.65, 4690, FY - 2150, .37),
+PH = (18.7, 20.35); CLK = (22.85, 24.85); EARTH = (24.75, 27.3); SHELL = (27.2, 28.65)
+# one picture per phrase (owner rule): eye at the window (hook) | asleep at night | wake + year counter | "same bed" close | "same room" wide |
+# push to the window | fly OUT: the jungle | outside your window: breath on the glass | pull back: the whole T. rex | ...
+CAMK = [(0, *F1), (1.0, 1110, 1150, 1.5), (1.25, 600, 1350, 1.55), (2.0, 610, 1345, 1.6), (2.3, 600, 1300, 1.3), (3.9, 610, 1295, 1.36),
+        (4.15, 560, 1420, 2.1), (4.85, 565, 1415, 2.2), (5.1, 720, 1180, .92), (5.7, 730, 1175, .95), (6.3, 1120, 1010, 1.9), (7.1, 1125, 1005, 2.1),
+        (7.35, 1125, 1000, 4.0), (7.36, 6000, FY - 1900, 1.2), (7.9, 6000, FY - 1800, .48), (8.15, 6010, FY - 1800, .5), (8.6, 4120, FY - 2360, 2.0), (10.4, 4130, FY - 2350, 2.2),
+        (11.3, 4700, FY - 2150, .36), (11.65, 4690, FY - 2150, .37),
         (13.5, 4200, FY - 2450, 1.1), (13.75, 4210, FY - 2450, 1.12),
         (14.1, 7650, 1250, .95), (16.7, 7660, 1245, 1.0), (17.05, 4230, FY - 2450, 1.25), (18.5, 4220, FY - 2440, 1.35),
-        (18.7, 640, 1250, 1.3), (20.3, 300, 1400, 1.5), (20.9, 190, 1480, 2.6), (24.8, 190, 1480, 2.6),
-        (28.6, 190, 1480, 2.6), (28.61, 4300, FY - 2700, .36), (31.0, 4300, FY - 2600, .4), (31.35, 1050, 1150, 1.5), (33.2, 1060, 1140, 1.6),
-        (33.5, 700, 1260, 1.25), (35.8, 720, 1250, 1.3), (36.1, 620, 1340, 1.5), (38.2, 625, 1330, 1.62), (38.75, *F1), (END, *F1)]
+        (18.7, 640, 1250, 1.3), (20.3, 900, 1400, 1.5), (20.9, 1240, 1500, 2.6), (21.3, 1240, 1500, 2.7), (21.6, 1120, 1010, 1.9), (22.85, 1125, 1005, 2.0),
+        (28.6, 1125, 1005, 2.0), (28.61, 4300, FY - 2700, .36), (29.9, 4300, FY - 2650, .4), (30.2, 4650, FY - 2650, .95), (31.0, 4660, FY - 2640, 1.0),
+        (31.35, 1050, 1150, 1.5), (33.2, 1060, 1140, 1.6),
+        (33.5, 700, 1260, 1.25), (34.7, 720, 1250, 1.3), (35.0, 700, 1220, 1.15), (35.8, 705, 1215, 1.2), (36.1, 620, 1340, 1.5), (38.2, 625, 1330, 1.62), (38.75, *F1), (END, *F1)]
 class Cam:
     def __call__(s, t):
         x = kf([(a, b) for a, b, _, _ in CAMK], t); y = kf([(a, b) for a, _, b, _ in CAMK], t); z = kf([(a, b) for a, _, _, b in CAMK], t)
@@ -135,6 +139,11 @@ def jungle_view(c, x0, y0, x1, y1, t, light=0.0):
     c.set_source_rgba(1, 1, 1, .25); c.rectangle(x0, y0 + (y1 - y0) * .62, x1 - x0, 60); c.fill()
     for i in range(7): fern(c, x0 + i * 85, y1 + 10, .55, "#4f7a3e" if i % 2 else "#5f8a45")
     if light > 0: asteroid_light(c, x0 + (x1 - x0) * .3, y0 + (y1 - y0) * .22, light, 30)
+    if 21.3 < t < 22.95:
+        u = (t - 21.3) / 1.65
+        for j in range(6):
+            uu = u - j * .03; sx = x0 + (x1 - x0) * uu; sy = y1 - (y1 - y0) * .9 * math.sin(math.pi * max(0, min(1, uu)))
+            c.set_source_rgba(1, .9, .4, .9 - j * .14); c.new_path(); c.arc(sx, sy, 46 - j * 5, 0, 6.3); c.fill()
 
 # ------------------------------------------------ sets
 def sky(c, v, t):
@@ -149,29 +158,35 @@ def bedroom(c, t):
     c.save(); c.rectangle(x0, y0, x1 - x0, y1 - y0); c.clip()
     light = cl((t - 29.0) / 1.0) if 28.4 < t < 33.4 else 0
     jungle_view(c, x0, y0, x1, y1, t, light)
-    if t < 4.05 or t > 38.3: big_eye(c, (x0 + x1) / 2, (y0 + y1) / 2 - 60, 160, t); eye_teeth(c, x0, x1, y1 - 120)
+    if t < 1.15 or t > 38.3: big_eye(c, (x0 + x1) / 2, (y0 + y1) / 2 - 60, 160, t); eye_teeth(c, x0, x1, y1 - 120)
     if 8.2 < t < 10.5:                                                                                       # nostril at the bottom of the glass
         u = ease(cl((t - 8.2) / .8)); trex(c, x0 + 30, y1 + 260 - 330 * u, .62, t, sniff=1.0)
     c.restore()
     if 8.6 < t < 10.6:
         k = .5 + .5 * math.sin((t - 8.6) * 4.5); c.set_source_rgba(1, 1, 1, .28 * k); c.new_path(); c.save(); c.translate(x0 + 150, y1 - 200); c.scale(1.8, 1); c.arc(0, 0, 80 + 40 * k, 0, 6.3); c.restore(); c.fill()
-    if t < 4.05 or t > 38.3: c.set_source_rgba(1, 1, 1, .2); c.new_path(); c.save(); c.translate((x0 + x1) / 2 - 120, y1 - 70); c.scale(2.2, 1); c.arc(0, 0, 70, 0, 6.3); c.restore(); c.fill()
+    if t < 1.15 or t > 38.3: c.set_source_rgba(1, 1, 1, .2); c.new_path(); c.save(); c.translate((x0 + x1) / 2 - 120, y1 - 70); c.scale(2.2, 1); c.arc(0, 0, 70, 0, 6.3); c.restore(); c.fill()
     R(c, (x0 + x1) / 2 - 6, y0, (x0 + x1) / 2 + 6, y1, "#efe8dc"); R(c, x0, (y0 + y1) / 2 - 6, x1, (y0 + y1) / 2 + 6, "#efe8dc")
     R(c, x0 - 60, y1 + 26, x1 + 60, y1 + 56, "#d8cfbf")
     P.picture(c, 330, 820, .9, "landscape", "#5a4636"); P.picture(c, 560, 760, .7, "abstract", "#3a3a4a")
-    R(c, 100, 1560, 260, 1590, "#6a5040"); R(c, 110, 1590, 250, FY, "#5a4234")                                  # nightstand
-    clock_prop(c, 180, 1560, t)
+    R(c, 1150, 1560, 1330, 1590, "#6a5040"); R(c, 1160, 1590, 1320, FY, "#5a4234")                                # nightstand
+    clock_prop(c, 1240, 1560, t)
     c.save(); c.translate(-80, 0); P.bed(c, 640, FY + 20, 1.9, "#4a5872", "#e6e2da", "#6a8fbf", "#5a4030", made=False); c.restore()
     if 28.4 < t < 33.4: c.set_source_rgba(1, .6, .3, .18 * cl((t - 29.5) / 1.0)); c.rectangle(BR0, CEIL_, BR1 - BR0, FY); c.fill()
+def night(c, t):
+    k = cl((t - 1.05) / .2) * (1 - cl((t - 2.0) / .3))
+    if k > 0: c.set_source_rgba(.03, .04, .12, .62 * k); c.rectangle(BR0 - 50, -4000, BR1 - BR0 + 100, 9000); c.fill()
 CEIL_ = 250
 def clock_prop(c, x, by, t):
     RR(c, x - 60, by - 80, x + 60, by, 14, "#2a2d36", ol=OLC, lw=5)
-    txt = "7:00" if t < 20.2 else ("??:??" if int(t * 6) % 2 else "88:88")
+    txt = "7:00" if t < 20.2 else ("??:??" if int(t * 6) % 2 else "23:31")
     ctxt(c, txt, x, by - 26, 36, "#ff5a4a")
 def jungle(c, t, v):
     volcano(c, 6200, FY - 600, 1.4)
     for i in range(7): pterosaur(c, 2000 + i * 600 + 80 * math.sin(t * .6 + i), FY - 3800 - (i % 3) * 300, 1.6, t)
-    for i, x in enumerate(range(1600, 7000, 700)): conifer(c, x, FY - 200, 1.6 + .3 * (i % 2), "#3f6a45" if i % 2 else "#4c7a4c")
+    for i, x in enumerate(range(1600, 7000, 700)):
+        if i % 3 == 0: conifer(c, x, FY - 200, 1.4, "#3f6a45")
+        else: cycad(c, x + 150, FY - 100, 2.6 + .4 * (i % 2))
+    c.set_source_rgba(1, 1, 1, .22); c.rectangle(1500, FY - 1500, 5500, 160); c.fill()
     # your house
     R(c, HSX0, HTOP, HSX1, FY, "#c9a98a"); A = Art(c, 8, OLC); A.poly([(HSX0 - 200, HTOP), (HSX1 + 200, HTOP), ((HSX0 + HSX1) / 2, HTOP - 1200)], H_("#5a4036"), smooth=False)
     for wx in (2700, 3200): R(c, wx - 220, FY - 2650, wx + 220, FY - 2050, "#9fb4bd"); R(c, wx - 220, FY - 1300, wx + 220, FY - 700, "#9fb4bd")
@@ -201,10 +216,12 @@ def people(c, t, v):
     acting.LIGHT = dict(x=v.x + 300, shade=.22, rim=(1, .9, .72), rim_a=.38, rim_w=4)
     def vis(a, b): return hi > a - 300 and lo < b + 300
     if vis(BR0, BR1):
-        if t < 4.05 or t > 38.3: pose, ex = POSE["CHEEKS"], "shocked"
-        if t < 4.05 or t > 38.3:                                                                             # you, big in the foreground, lit yellow by the eye
+        if t < 1.1 or t > 38.3: pose, ex = POSE["CHEEKS"], "shocked"
+        if t < 1.1 or t > 38.3:                                                                              # you, big in the foreground, lit yellow by the eye
             act(c, "man", HERO, 820 + 5 * math.sin(t * 33), 2330, 1.3, t, "shocked", POSE["CHEEKS"] if int(t * 1.5) % 2 == 0 else POSE["NERVOUS"], 1, face="right", shadow_w=False)
             glow(c, 900, 1350, 260, "#ffd35a", .25)
+        elif t < 4.1: pose, ex = POSE["HANDS_UP"], "shocked"
+        elif t < 4.9: pose, ex = dict(L=(20, 10, False), R=(60, 35, False)), "unsure"
         elif t < 5.7: pose, ex = POSE["SHRUG"], "unsure"
         elif t < 18.6: pose, ex = POSE["CHEEKS"], "scared"
         elif t < 20.3: pose, ex = HOLD, "unsure"
@@ -216,9 +233,12 @@ def people(c, t, v):
         elif 33.3 < t < 35.95:
             u = (t - 33.3); x = 640 + 220 * math.sin(u * 2.2)
             act(c, "man", HERO, x, 1800, 1.0, t, ex, pose, 1, bounce=14, face="right" if math.cos(u * 2.2) > 0 else "left")
-        elif t >= 4.05:
+        elif 1.1 < t < 2.05:                                                                                 # asleep tonight
+            sact(c, "man", HERO, 560, 1800, .95, t, "sleep", POSE["IDLE"], 1, drop=430, clip=1640)
+            for j in range(3): ltxt(c, "z", 690 + 30 * j, 1250 - 40 * j - 20 * ((t + j * .3) % 1), 44 + 8 * j, "#c9d3f0")
+        elif t >= 2.05:
             sact(c, "man", HERO, 560 + 6 * math.sin(t * 2.7), 1800, .95, t, ex, pose, 1, drop=270, clip=1640, phone=pose is HOLD, bounce=8)
-        if 4.05 <= t <= 38.3 and not (31.3 < t < 35.95):
+        if 1.1 <= t <= 38.3 and not (31.3 < t < 35.95):
             A = Art(c, 6, OLC); b = 3 * math.sin(t * 1.5)
             A.shape(lambda q: (q.move_to(70, 1580 - b), q.curve_to(280, 1540 - b, 730, 1540, 970, 1580), q.line_to(990, 1700), q.line_to(50, 1700), q.close_path()), H_("#6a8fbf"))
         if 33.4 < t < 35.9:                                                                                  # things to grab
@@ -230,12 +250,15 @@ def people(c, t, v):
                 elif i == 1: A2.poly([(-90, -60), (90, -60), (110, 70), (-110, 70)], HERO["top"], smooth=False); A2.poly([(-30, -60), (30, -60), (20, -20), (-20, -20)], H_("#e9dccb"), smooth=False)
                 else: A2.poly([(-60, -80), (60, -80), (70, 80), (-70, 80)], H_("#e0a040"), smooth=False); ctxt(c, "CHIPS", 0, 10, 30, "#8a2a1a")
                 c.restore(); tag(c, cx_, cy_ - 130, nm + "?", k, 36, "#ffffff")
-    if vis(JG0, JG1):
-        sniff = 1.0 if 16.9 < t < 18.6 else .3
+    if vis(JG0, JG1) and t > 8.2:
+        sniff = 1.0 if (16.9 < t < 18.6 or 8.2 < t < 10.5) else .3
         c.save(); c.rectangle(JG0, -9000, JG1 - JG0, 20000); c.clip()
         trex(c, TRX[0], TRX[1], 1.0, t, sniff=sniff, look_up=cl((t - 29.3) / .8) if 28.5 < t < 31.5 else 0, mouth=.6 if 11.0 < t < 11.7 else .15)
         c.restore()
-        if 11.6 < t < 18.6 or 28.5 < t < 31.4:                                                              # you, tiny in the window
+        if 8.3 < t < 10.6:                                                                                   # breath fogging your window
+            k = .5 + .5 * math.sin((t - 8.3) * 4.5); x0w, y0w, x1w, y1w = HWIN
+            c.set_source_rgba(1, 1, 1, .35 * k); c.new_path(); c.save(); c.translate(x1w - 120, (y0w + y1w) / 2 + 60); c.scale(1.5, 1); c.arc(0, 0, 110 + 40 * k, 0, 6.3); c.restore(); c.fill()
+        if 8.3 < t < 18.6 or 28.5 < t < 31.4:                                                              # you in the window
             x0w, y0w, x1w, y1w = HWIN; c.save(); c.rectangle(x0w, y0w, x1w - x0w, y1w - y0w); c.clip()
             act(c, "man", HERO, 3940, FY - 1780, .78, t, "shocked", POSE["CHEEKS"], 1, shadow_w=False); c.restore()
         if 16.9 < t < 18.6:
@@ -247,7 +270,9 @@ def people(c, t, v):
         act(c, "man", SCI1, 7190, 1800, 1.0, t, "smug", dict(L=(20, 10, False), R=(70, 40, False)), 31, face="right")
         act(c, "mom", SCI2, 8110, 1800, 1.0, t, "happy", HOLD, 32, face="left")
         if t > 14.3: tag(c, 7560, 1520 - 760, "BEST NOSE", cl((t - 14.4) / .3), 56, "#7fe0c0")
-def S_world(c, lt): v = CAM(lt); sky(c, v, lt); world(c, lt, v); people(c, lt, v)
+def S_world(c, lt):
+    v = CAM(lt); sky(c, v, lt); world(c, lt, v); people(c, lt, v)
+    if v.x < BR1 + 200: night(c, lt)
 def world(c, t, v):
     lo, hi = v.x - 640 / v.z, v.x + 640 / v.z
     def vis(a, b): return hi > a - 200 and lo < b + 200
@@ -313,9 +338,17 @@ def comment_card(c, t):
     for dx in (-315, -290, -265): c.set_source_rgb(1, 1, 1); c.arc(dx, -5, 8, 0, 6.3); c.fill()
     ltxt(c, "WHAT WOULD YOU GRAB?", -215, 22, 50, "#1e2430"); c.restore()
 def flash(c, t):
-    for tt in (10.45, 28.6):
+    for tt in (7.35, 28.6):
         if abs(t - tt) < .12: c.set_source_rgba(1, .98, .92, 1 - abs(t - tt) / .12); c.paint()
+def year_counter(c, t):
+    k = cl((t - 2.15) / .25) * (1 - cl((t - 3.95) / .15))
+    if k <= 0: return
+    u = ease(cl((t - 2.25) / 1.2)); n = int(round(66_000_000 * u ** 3))
+    q = back(min(1, k / .4)); c.save(); c.translate(540, 620); c.scale(q, q)
+    rr(c, -440, -120, 440, 150, 50); c.set_source_rgba(.04, .06, .15, .92); c.fill()
+    outline_text(c, "{:,}".format(n), 0, 30, 120, AMBER, 12); outline_text(c, "YEARS AGO", 0, 115, 56, "#ffffff", 8); c.restore()
 def U_world(c, t):
+    year_counter(c, t)
     if ui_on(t, PH): ph(c, t)
     if ui_on(t, CLK): clock_ui(c, t)
     if ui_on(t, EARTH): earth_ui(c, t)
@@ -340,7 +373,7 @@ def caption(c, t): return karaoke(c, t, WORDS, CAP, END, y=1470 if any(ui_on(t, 
 TITLE_UNTIL = 1.9
 SH = [(0.0, "world", S_world, U_world), (END - .35, "loop", None, None)]
 _base = CC.make_frame(SH, CAM, END, lambda c, t: None, title, "world", TITLE_UNTIL, no_whip=("world",))
-JUMPS = (10.455, 18.695, 28.605)
+JUMPS = (7.355, 18.695, 28.605)
 def frame(i):
     t = i / CC.FPS; img = _base(i)
     if t < END - .35 and not any(abs(t - j) < .04 for j in JUMPS):
