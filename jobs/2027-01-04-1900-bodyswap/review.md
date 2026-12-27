@@ -1,0 +1,4 @@
+# Body swap reviews (fresh-eyes agents)
+Round 1 (storyboard): hook 5/10, polish 5/10. Fixed: mirror now fills the frame with mom's face on YOUR hoodie; 6.5 s of phone screens cut to 2.8 s (mirror + 24h timer, bus stop of people with mom heads); sharp kitchen/office framings; flights end on the office tower and the school sign; bigger chat text; no navy bedroom behind school phone.
+Round 2: hook 5/10, polish 6/10. Fixed: mom younger (brown hair) not grandma; ending texts MOM "love you mom" so the loop makes sense; grab arm low; boss fully in frame; walking arm swing; dad adult + points at mom; timer off her head; ?! above heads; phone on the near side; bigger swirl + ???; POV hands grip the phone; hook = teen 3/4 face + mom reflection + phone showing Mom.
+Checks: motion first-3s 8+, longest still < 1 s, FLAGS none, loop diff 0.77, -14.0 LUFS.
