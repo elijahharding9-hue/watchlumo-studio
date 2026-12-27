@@ -1,0 +1,6 @@
+# Sources: You Jump Off the Space Station... and Never Hit the Ground
+- ISS ~400 km up, ~28,000-28,800 km/h, one lap ~90-92 min, 16 sunrises/sunsets a day: ESA kids page (esa.int/kids ... The_International_Space_Station); ESA Columbus page; NASA facts and figures (16 orbits, 16 sunrises and sunsets in 24 h); NASA SVS (90 min, 16 sunrises/sunsets).
+- An orbit = falling while moving sideways fast enough to keep missing the ground: scienceblog.com ISS 16 sunrises article.
+- 2008 tool bag: Heide Stefanyshyn-Piper lost it on a Nov 18 2008 spacewalk (space.com); visible through binoculars, tracked by amateur skywatchers (nbcnews / space.com "Backyard skywatchers find tool bag"); stayed up more than eight months, burned up as a fireball over the Pacific (Scientific American blog, Aug 2009).
+- Push off at a right angle to the station's orbit and you drift back toward the station (PopSci, "How would NASA rescue an astronaut who floated away"); thrown object crosses the ISS orbit again a full orbit later (science20.com, "Why a ball thrown to Earth from orbit boomerangs").
+- Astronauts stay tethered and wear the SAFER nitrogen jetpack to fly back if untethered (NASA image articles; ESA "Testing astronaut jetpack").
