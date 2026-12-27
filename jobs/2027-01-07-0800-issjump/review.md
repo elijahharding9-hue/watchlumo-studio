@@ -22,3 +22,13 @@ The ring didn't show the paradox. "hit the ground" sat on its own caption. The f
 He read as standing or landed on the ring. The 28,000 shot was the same picture for 3.9 s. The binocular man's arms looked like noodles. Legs folded like rubber hoses at the kick. He was small at 400 km. The over-shoulder shot was cut off. The orbit dip wasn't shown.
 ## Round 9 (v9): HOOK 7, POLISH 7 (passed rule 78)
 Notes left for next time: the push-off puff looks like a smudge; the 400 KM ruler is a stub; the tool-bag beat is static; caption highlights land on filler words; the binocular man is still blobby; there's a frozen hold at 35.0-35.47; he's small in the 28,000 wide shot; the tether isn't shown at 18.8.
+## Round 10 (v10): HOOK 7, POLISH 7
+Changes in v10: you're 1.5x bigger on frame 1, with a white burst and a path that wraps round the planet; there's a full 400 km ruler; the bag tumbles toward the camera; captions highlight the key word; no frozen holds.
+Still open:
+- Frame 1: the path ends pointing down at the bottom edge, which reads as "falls"; it should loop back like an orbit ring. The ISS crowds the Earth.
+- 2.2-16.4 looks samey: the physics lines each need their own picture (overhead fall, side-on tracking, a real dive on "So you fall").
+- The binocular arms are still awkward.
+- The bag crosses her visor at 24.5.
+- The station is already parked at 32.4 instead of drifting in.
+- The path runs next to his helmet at 1.5.
+- His head passes over the 16 SUNRISES box at 18.77.
