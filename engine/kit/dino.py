@@ -24,7 +24,7 @@ HWIN = (3700, FY - 2650, 4200, FY - 2050)  # your bedroom window from outside
 TRX = (4235, FY - 2420)                    # T. rex head (snout tip) outside, at the window
 F1 = (1110, 1150, 1.3)
 PH = (18.7, 20.35); CLK = (20.3, 24.85); EARTH = (24.75, 27.3); SHELL = (27.2, 28.65)
-CAMK = [(0, *F1), (2.0, 1112, 1145, 1.36), (4.0, 1115, 1140, 1.42),
+CAMK = [(0, *F1), (1.0, 1090, 1170, 1.42), (2.2, 1130, 1130, 1.55), (4.0, 1110, 1150, 1.62),
         (4.4, 640, 1300, 1.5), (5.6, 660, 1290, 1.56), (6.6, 1120, 1010, 1.9), (8.2, 1125, 1005, 2.0), (10.0, 1125, 1150, 2.3),
         (10.45, 1125, 1100, 4.0), (10.46, 3950, FY - 2350, 2.2), (11.5, 4700, FY - 2150, .36), (11.65, 4690, FY - 2150, .37),
         (13.5, 4200, FY - 2450, 1.1), (13.75, 4210, FY - 2450, 1.12),
@@ -35,14 +35,14 @@ CAMK = [(0, *F1), (2.0, 1112, 1145, 1.36), (4.0, 1115, 1140, 1.42),
 class Cam:
     def __call__(s, t):
         x = kf([(a, b) for a, b, _, _ in CAMK], t); y = kf([(a, b) for a, _, b, _ in CAMK], t); z = kf([(a, b) for a, _, _, b in CAMK], t)
-        return CC.View(x + 6 * math.sin(t * 1.7), y + 5 * math.sin(t * 2.3), max(.3, z), 0)
+        return CC.View(x + 11 * math.sin(t * 2.1) / max(.6, z), y + 9 * math.sin(t * 2.9) / max(.6, z), max(.3, z), 0)
 CAM = Cam()
 def ui_on(t, w): return w[0] <= t < w[1]
 
 # ------------------------------------------------ the T. rex (facing left; anchored at the snout tip)
 def trex(c, sx, sy, s, t, sniff=0.0, look_up=0.0, mouth=0.0):
     u = M_ * s; A = Art(c, 8, OLC); body, belly, dark = H_("#6f7b4c"), H_("#b3a874"), H_("#55603a")
-    hx, hy = sx, sy; br = 3.6                                   # breathing
+    hx, hy = sx + 14 * math.sin(t * 1.3), sy + 10 * math.sin(t * 2.1); br = 3.6                 # breathing / head bob
     bx, by = hx + 4.2 * u, hy + 1.35 * u + 6 * math.sin(t * 2)
     # tail
     A.shape(lambda q: (q.move_to(bx + 1.0 * u, by - .9 * u), q.curve_to(bx + 4 * u, by - 1.2 * u, bx + 7 * u, by - .6 * u, bx + 9.5 * u, by - .2 * u),
@@ -88,7 +88,8 @@ def big_eye(c, cx, cy, r, t):
     c.set_source_rgb(*H_("#6f7b4c")); c.new_path(); c.arc(cx, cy, r * 2.2, 0, 6.3); c.fill()
     for i in range(14): a = i * .45; c.set_source_rgba(.33, .38, .22, .8); c.new_path(); c.arc(cx + r * 1.6 * math.cos(a), cy + r * 1.4 * math.sin(a), r * .28, 0, 6.3); c.fill()
     pw = .22 - .1 * (.5 + .5 * math.sin(t * 3))
-    A = Art(c, 8, OLC); A.ell(cx, cy, r, r * .82, H_("#f0c33c")); A.ell(cx + r * .05, cy, r * pw, r * .72, H_("#151510"))
+    dart = r * .35 * math.sin(t * 2.3) * math.cos(t * .9)
+    A = Art(c, 8, OLC); A.ell(cx, cy, r, r * .82, H_("#f0c33c")); A.ell(cx + dart, cy, r * pw, r * .72, H_("#151510"))
     c.set_source_rgba(1, 1, 1, .8); c.new_path(); c.arc(cx - r * .35, cy - r * .3, r * .14, 0, 6.3); c.fill()
     lid = .5 + .5 * math.sin(t * .8); c.set_source_rgb(*H_("#5a6640")); c.new_path(); c.arc(cx, cy, r * 1.04, math.pi, 2 * math.pi); c.fill()
 def fog(c, x, y, k):
@@ -202,7 +203,7 @@ def people(c, t, v):
     if vis(BR0, BR1):
         if t < 4.05 or t > 38.3: pose, ex = POSE["CHEEKS"], "shocked"
         if t < 4.05 or t > 38.3:                                                                             # you, big in the foreground, lit yellow by the eye
-            act(c, "man", HERO, 820, 2330, 1.3, t, "shocked", POSE["CHEEKS"], 1, face="right", shadow_w=False)
+            act(c, "man", HERO, 820 + 5 * math.sin(t * 33), 2330, 1.3, t, "shocked", POSE["CHEEKS"] if int(t * 1.5) % 2 == 0 else POSE["NERVOUS"], 1, face="right", shadow_w=False)
             glow(c, 900, 1350, 260, "#ffd35a", .25)
         elif t < 5.7: pose, ex = POSE["SHRUG"], "unsure"
         elif t < 18.6: pose, ex = POSE["CHEEKS"], "scared"
@@ -216,7 +217,7 @@ def people(c, t, v):
             u = (t - 33.3); x = 640 + 220 * math.sin(u * 2.2)
             act(c, "man", HERO, x, 1800, 1.0, t, ex, pose, 1, bounce=14, face="right" if math.cos(u * 2.2) > 0 else "left")
         elif t >= 4.05:
-            sact(c, "man", HERO, 560, 1800, .95, t, ex, pose, 1, drop=270, clip=1640, phone=pose is HOLD)
+            sact(c, "man", HERO, 560 + 6 * math.sin(t * 2.7), 1800, .95, t, ex, pose, 1, drop=270, clip=1640, phone=pose is HOLD, bounce=8)
         if 4.05 <= t <= 38.3 and not (31.3 < t < 35.95):
             A = Art(c, 6, OLC); b = 3 * math.sin(t * 1.5)
             A.shape(lambda q: (q.move_to(70, 1580 - b), q.curve_to(280, 1540 - b, 730, 1540, 970, 1580), q.line_to(990, 1700), q.line_to(50, 1700), q.close_path()), H_("#6a8fbf"))
