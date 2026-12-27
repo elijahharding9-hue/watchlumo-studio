@@ -85,6 +85,7 @@ Outliers this month (space Shorts): "Don't miss these December sky events" lists
 21. **Thumbnail = first frame (owner, 21 Dec).**
 
 ## Log
+- 2026-12-27 Weekly research: YT last 28d (Windsor, posts to 24 Dec): TONIGHT moon 58.1K (12.8 likes/1K), Biggest moon 54.1K, Year 3026 28.1K (620 likes), Came True 11.4K; last week's floor videos 1.1-2.5K (Santa 30 Hours 1.1K, 2 likes = worst; Dog 89 Words 2.5K best non-event). TikTok: TONIGHT moon only 4K vs 58K on YT, and 23-27 Dec posts 59-790 views, so TikTok is cold outside "tomorrow/day before" sky posts. Sky-date lane now 3 for 3 on YT. vidIQ outliers: "sky events of 2027" list Shorts are exploding this week (682K in 18h, 111K in a day from a 439-sub channel, 1.5M for January 2027): a list of real dates is the format of the moment through New Year. Pitched: 2027 sky calendar (Wolf Moon 22 Jan, Jupiter 10-11 Feb, eclipse 2 Aug until 2114), darkest morning (latest sunrise ~1-2 Jan), Wolf Moon pair 19/21 Jan, Lunar New Year + ring of fire 6 Feb.
 - 2026-12-21: full review (see FULL REVIEW). Timely sky events win by 10-40x; funny what-ifs second; obscure facts ~1K.
 - 2026-11-30: First self-review. Windsor confirmed as the WatchLumo channel. Glass Planet still leads on every metric that matters (swipe score and subs). The three facts videos have high Watch % but a weak swipe score, so their hooks fail and not their middles. Set rules 1-5 above.
 
