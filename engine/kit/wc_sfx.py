@@ -1,0 +1,24 @@
+"""Sound design for watercloud.py (no music). python3 wc_sfx.py -> /tmp/wc_fx.wav"""
+import sys
+sys.path.insert(0, '/home/claude/v3')
+import hyb
+E = []
+def ev(t, name, g, a=0.0, d=None): E.append((t, (name, a, d), g))
+ev(0.0, "peri space hum", .1, 0, 6.2); ev(0.02, "woosh 14", .14); ev(1.3, "woosh 12", .1)
+ev(2.75, "ding 1", .1); ev(5.25, "water moving through 1", .12); ev(5.4, "glass ding 2", .1)
+ev(6.05, "woosh 23", .18); ev(6.3, "water sounds 1", .1); ev(6.4, "peri waves", .1, 0, 1.1)
+ev(7.42, "woosh 13", .14); ev(7.6, "distand bird", .08, 0, .9); ev(8.38, "woosh 15", .14)
+ev(9.3, "water sounds 13", .08); ev(9.95, "water sounds 12", .12); ev(9.98, "woosh 21", .16)
+for i in range(14): ev(10.15 + .16 * i, "bubbles %d" % (1 + i % 4), .05)
+ev(11.65, "ding 2", .1); ev(12.0, "woosh 16", .14); ev(12.9, "peri space hum", .1, 0, 6.0)
+ev(14.4, "metal clang 1", .08); ev(15.05, "woosh 19", .14); ev(15.6, "ding 1", .1)
+for i in range(10): ev(15.5 + .19 * i, "balloon bounce %d" % (1 + i % 3), .05)
+ev(16.9, "metal sliding 1", .1); ev(17.55, "woosh 22", .16); ev(17.9, "water moving through 10", .1)
+ev(19.15, "blowing bubbles 1", .1); ev(19.8, "woosh 12", .16); ev(20.0, "metal sliding 2", .1); ev(20.1, "peri winter wind", .1, 0, 1.0)
+ev(21.05, "woosh 17", .14); ev(21.2, "tube expanding 2", .1); ev(22.05, "ding 2", .1)
+ev(23.3, "woosh 23", .16); ev(23.6, "ventilation hum", .06, 0, 1.0); ev(24.55, "woosh 24", .18); ev(24.8, "peri space hum", .1, 0, 9.5)
+ev(25.0, "glass ding 2", .08); ev(26.2, "woosh 13", .12); ev(26.25, "ding 1", .1); ev(28.05, "clicky button 2", .1); ev(28.9, "ding 2", .12)
+ev(30.25, "woosh 21", .16); ev(30.95, "ding 1", .08); ev(32.2, "venus wind", .08, 0, 2.0); ev(34.3, "woosh 14", .14)
+ev(34.9, "clicky button 1", .1); ev(36.93, "water sounds 15", .1); ev(37.18, "woosh 22", .18); ev(37.4, "water sounds 12", .1)
+if __name__ == "__main__":
+    hyb.mix_sfx(E, 38.0, "/tmp/wc_fx.wav"); print("fx ok", len(E))
