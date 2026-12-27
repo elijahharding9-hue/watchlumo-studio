@@ -25,11 +25,11 @@ CEIL = 250
 F1 = (700, 1250, 1.3)
 # sneeze puffs: (time the cloud is fullest) -> the camera jumps while it hides the screen
 PUFFS = [5.55, 9.65, 15.85, 19.85, 39.6]
-CAMK = [(0, *F1), (1.6, 705, 1245, 1.36), (3.0, 710, 1240, 1.4), (3.4, 620, 1260, 1.15), (4.7, 640, 1255, 1.2), (5.2, 640, 1180, 1.7), (5.55, 640, 1175, 1.75),
+CAMK = [(0, *F1), (1.6, 740, 1235, 1.48), (3.0, 760, 1225, 1.6), (3.35, 560, 1300, 1.0), (4.7, 600, 1280, 1.15), (5.2, 640, 1180, 1.7), (5.55, 640, 1175, 1.75),
         (5.56, 2300, 1250, 1.5), (6.4, 2300, 1260, .85), (7.8, 2310, 1260, .88), (8.1, 2320, 1220, 1.45), (9.65, 2330, 1215, 1.6),
         (9.66, 3800, 1250, .75), (10.9, 3800, 1200, .72), (11.4, 3800, 500, .9), (11.85, 3800, 490, .95),
         (12.2, 5100, 1250, .9), (13.9, 5120, 1250, .95), (14.3, 5180, 1150, 2.0), (15.85, 5185, 1145, 2.2),
-        (15.86, 6600, 1250, 1.4), (17.2, 6600, 1240, 1.3), (18.2, 6600, 1050, .62), (19.4, 6600, 1040, .58), (19.85, 6600, 1200, 1.4),
+        (15.86, 6600, 960, 1.35), (17.2, 6600, 970, 1.28), (18.2, 6600, 1050, .62), (19.4, 6600, 1040, .58), (19.85, 6600, 900, 1.45),
         (19.86, 8000, 1250, 1.2), (21.5, 8010, 1245, 1.25), (22.0, 9150, 1260, 1.05), (23.1, 9160, 1255, 1.1),
         (23.6, 10250, 1260, 1.05), (25.6, 10260, 1255, 1.12), (26.1, 9150, 1300, 1.1), (28.2, 9160, 1300, 1.18),
         (28.7, 11450, 1250, .85), (31.9, 11460, 1250, .9), (32.3, 11300, 1220, 1.25), (34.8, 11310, 1215, 1.32),
@@ -37,7 +37,7 @@ CAMK = [(0, *F1), (1.6, 705, 1245, 1.36), (3.0, 710, 1240, 1.4), (3.4, 620, 1260
 class Cam:
     def __call__(s, t):
         x = kf([(a, b) for a, b, _, _ in CAMK], t); y = kf([(a, b) for a, _, b, _ in CAMK], t); z = kf([(a, b) for a, _, _, b in CAMK], t)
-        return CC.View(x + 2 * math.sin(t * .9), y + 2 * math.sin(t * 1.1), max(.45, z), 0)
+        return CC.View(x + 7 * math.sin(t * 1.7), y + 6 * math.sin(t * 2.3), max(.45, z), 0)
 CAM = Cam()
 
 # ------------------------------------------------ props
@@ -95,7 +95,7 @@ def roof_set(c, t):
 def classroom(c, t):
     B.room2(c, CL0, CL1, "#d7dbd3", "#c3c8bf", "#7a6f62")
     R(c, 4460, 720, 4960, 1100, "#f4f4f0"); ctxt(c, "MATH TEST", 4710, 830, 56, "#2a3a6a"); ctxt(c, "NO TALKING", 4710, 960, 44, "#a03a3a")
-    P.wall_clock(c, 5250, 760, 1.0, 10, 15); glow(c, 5550, 950, 380, "#fff2cc", .45); P.window(c, 5560, 960, 1.05, "day", "#7a8a8a")
+    c.new_path(); P.wall_clock(c, 5250, 760, 1.0, 10, 15); c.new_path(); glow(c, 5550, 950, 380, "#fff2cc", .45); P.window(c, 5560, 960, 1.05, "day", "#7a8a8a")
 def class_desks(c, t):
     for dx in (4750, 5180, 5520): P.desk(c, dx, FY, 1.35, "#c9a77a", drawers=False, laptop=False)
     R(c, 5110, 1450, 5250, 1470, "#f4f4ee"); ltxt(c, "TEST", 5120, 1466, 14, "#2a3a6a")
@@ -157,7 +157,8 @@ def people(c, t, v):
     def vis(a, b): return hi > a - 300 and lo < b + 300
     if vis(KI0, KI1) and (t < 5.6 or t > 39.55):
         hook = t < 3.0 or t > 39.55
-        act(c, "mom", MOM, 1050, 1800, 1.0, t, "shocked" if hook or t > 5.2 else "happy", POSE["CHEEKS"] if hook or t > 5.2 else HOLD, 2, face="left")
+        act(c, "mom", MOM, 1050 + (4 * math.sin(t * 30) if hook else 0), 1800, 1.0, t, "shocked" if hook or t > 5.2 else "happy", POSE["CHEEKS"] if hook or t > 5.2 else HOLD, 2, face="left", jump=(.15, 40) if t < 1 else None)
+        if hook: hook_portal(c, t)
         pose = POSE["SNEEZE"] if (hook or 4.6 < t) else HOLD
         sact(c, "man", PJ, 640, 1800, 1.0, t, "shocked" if hook else ("unsure" if t < 5.2 else "tired"), pose, 1, drop=210, clip=1530)
         R(c, 300, 1520, 1000, 1560, "#9a6a45"); R(c, 340, 1560, 960, 1610, "#7a4e34"); R(c, 360, 1610, 390, FY, "#7a4e34"); R(c, 910, 1610, 940, FY, "#7a4e34")
@@ -166,7 +167,10 @@ def people(c, t, v):
         if not hook: you_fx(c, 640, 2010, 1.0, t, 5.2)
         if 5.2 < t < 5.6:
             for i in range(8): u = (t - 5.2) / .4; c.set_source_rgb(*H_("#e0a040")); c.arc(640 + (i - 4) * 50 * u * 3, 1460 - 300 * u + 400 * u * u + i * 6, 10, 0, 6.3); c.fill()
-        if hook: hook_portal(c, t)
+        if hook:
+            c.save(); c.new_path()
+            for dx, dy, r in PORTAL[:3]: c.new_sub_path(); c.arc(900 + dx, 1300 + dy, r * .92, 0, 6.3)
+            c.clip(); hook_portal(c, t); c.restore()                                                         # the cloud swallows your right side
     if vis(PG0, PG1) and 5.5 < t < 9.7:
         for i, (px, s_, lk) in enumerate(((1750, .9, 1), (1980, 1.0, 1), (2620, 1.0, -1), (2860, .9, -1), (2140, .8, 1), (3080, .85, -1))):
             penguin(c, px, 1800 + (i % 2) * 40, s_, t, lk if t > 6.3 else 0, flap=9.5 < t)
@@ -225,23 +229,24 @@ def people(c, t, v):
             if 32.1 < t < 33.3: tickle(c, 11290, 1180, t)
             if t > 37.4:
                 hx, hy = T.head_top("man", 11250, 1800, 1.0); c.set_source_rgba(.9, .2, .2, .25 * cl((t - 37.4) / 1.5)); c.arc(11250, hy + 170, 95, 0, 6.3); c.fill()
-            if 33.4 < t < 34.9: B_stamp(c, 11250, 1000, "NEVER", t - 33.5)
-            if t >= 39.15: achoo(c, 11290, 1120, cl((t - 39.15) / .2), 110)
+            if 33.4 < t < 34.9: B_stamp(c, 11420, 860, "NEVER", t - 33.5)
+            if t >= 39.15: achoo(c, 11300, 820, cl((t - 39.15) / .2), 100)
 def B_stamp(c, x, y, txt, u): T.stamp(c, x, y, txt, u)
+PORTAL = ((0, 0, 210), (-150, 70, 150), (140, 80, 150), (-50, -140, 160), (110, -120, 140), (10, 160, 170))
 def hook_portal(c, t):
-    """Frame 1: mid-sneeze, half of you is already gone into a cloud that shows the penguin colony."""
-    cx, cy = 820, 1350
+    """Frame 1: mid-sneeze, your right side is already vanishing into a cloud that shows the penguin colony."""
+    cx, cy = 900, 1300; w = 1 + .03 * math.sin(t * 4)
+    for dx, dy, r in PORTAL: cloud(c, cx + dx * w, cy + dy * w, r * .62 + 26, (1, 1, 1), .96)          # fluffy rim
     c.save(); c.new_path()
-    for dx, dy, r in ((0, 0, 230), (-160, 60, 170), (150, 70, 160), (-60, -150, 170), (110, -130, 150), (0, 170, 190)): c.new_sub_path(); c.arc(cx + dx, cy + dy, r, 0, 6.3)
+    for dx, dy, r in PORTAL: c.new_sub_path(); c.arc(cx + dx * w, cy + dy * w, r * .92, 0, 6.3)
     c.clip()
     grad(c, cx - 450, cy - 450, cx + 450, cy + 450, "#a9c4dc", "#eef5fa"); c.set_source_rgb(*H_("#eef5fa")); c.rectangle(cx - 450, cy + 60, 900, 400); c.fill()
-    for i, (px, s_) in enumerate(((cx - 150, .55), (cx + 30, .62), (cx + 190, .5))): penguin(c, px, cy + 200 + (i % 2) * 20, s_, t, -1)
+    for i, (px, s_) in enumerate(((cx - 140, .55), (cx + 40, .62), (cx + 190, .5))): penguin(c, px + 20 * math.sin(t * 3 + i), cy + 210 + (i % 2) * 20, s_, t, -1, flap=True)
+    for i in range(14): c.set_source_rgba(1, 1, 1, .9); c.arc(cx - 300 + (i * 97 + t * 30) % 600, cy - 300 + (i * 53 + t * 120) % 600, 5, 0, 6.3); c.fill()
     c.restore()
-    c.set_source_rgba(1, 1, 1, .9); c.set_line_width(14)
-    for dx, dy, r in ((0, 0, 230), (-160, 60, 170), (150, 70, 160), (-60, -150, 170), (110, -130, 150), (0, 170, 190)): c.new_path(); c.arc(cx + dx, cy + dy, r, 0, 6.3); c.stroke()
-    for i in range(14):
-        a = i * .45 + t * 2; rr_ = 270 + 30 * math.sin(i * 3 + t * 5); c.set_source_rgba(1, 1, .8, .9); c.arc(cx + rr_ * math.cos(a), cy + rr_ * .9 * math.sin(a), 7 + (i % 3) * 4, 0, 6.3); c.fill()
-    achoo(c, 470, 1130, 1.0, 96)
+    for i in range(16):
+        a = i * .4 + t * 2; rr_ = 300 + 30 * math.sin(i * 3 + t * 5); c.set_source_rgba(1, 1, .75, .95); c.arc(cx + rr_ * math.cos(a), cy + rr_ * .9 * math.sin(a), 6 + (i % 3) * 4, 0, 6.3); c.fill()
+    achoo(c, 560, 930, 1.0, 84)
 def S_world(c, lt):
     v = CAM(lt); world(c, lt, v); people(c, lt, v)
     if PG0 - 300 < v.x < PG1 + 300: snow(c, v, lt)
@@ -278,7 +283,7 @@ def build_caps():
     for ph in PHRASES: n = T._n(ph); out.append((i, i + n - 1)); i += n
     assert i == len(WORDS), (i, len(WORDS)); return out
 CAP = build_caps()
-def caption(c, t): return karaoke(c, t, WORDS, CAP, END, y=1420, maxw=820)
+def caption(c, t): return karaoke(c, t, WORDS, CAP, END, y=1420, maxw=720)
 
 TITLE_UNTIL = 1.9
 SH = [(0.0, "world", S_world, U_world), (END - .35, "loop", None, None)]

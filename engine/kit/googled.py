@@ -14,7 +14,7 @@ WORDS = [[w, a, b] for w, a, b in json.load(open("/home/claude/googled/words.jso
 END = 38.0
 HERO, MOM = T.HERO, B.MOM
 BRO = T.M(dict(KIDS[2]), eye=.14, hsq=1.1)
-SAT = T.M(T.guy(61), moutfit="jumper", top=H_("#6a5a7a"), eye=.13, hsq=1.1); SAT.update(arm_u=150, arm_f=128)
+SAT = T.M(T.guy(61), moutfit="jumper", top=H_("#6a5a7a"), beard=None, skin=H_("#c98e6a"), eye=.13, hsq=1.1); SAT.update(arm_u=150, arm_f=128)
 
 # world
 DN0, DN1 = 0, 2000           # dining room
@@ -27,11 +27,11 @@ PHA = (3.5, 4.95); PHB = (35.3, 37.45)
 CEIL = 250
 
 CAMK = [(0, *F1), (1.5, 715, 1320, 1.95), (2.85, 690, 1335, 2.05), (3.4, 700, 1380, 1.45),
-        (4.9, 1120, 1360, 1.1), (5.55, 1122, 1360, 1.12), (6.0, 700, 1390, 1.5), (8.5, 705, 1390, 1.55), (9.0, 700, 1392, 1.55), (12.1, 702, 1390, 1.6),
+        (4.9, 1120, 1380, 1.0), (5.55, 1122, 1380, 1.02), (6.0, 700, 1390, 1.5), (8.5, 705, 1390, 1.55), (9.0, 700, 1392, 1.55), (12.1, 702, 1390, 1.6),
         (12.5, 1130, 1390, 1.45), (15.3, 1135, 1390, 1.5), (15.6, 1140, 1370, 1.7), (17.45, 1142, 1368, 1.76),
         (17.85, 1540, 1400, 1.45), (20.6, 1545, 1400, 1.5), (21.0, 1545, 1370, 1.7), (22.4, 1547, 1368, 1.76),
         (22.85, 1300, 1200, 1.0), (23.6, 2300, 700, .55), (24.5, 3300, 500, .5), (28.8, 3500, 480, .52), (29.3, 3550, 470, .5),
-        (30.1, 4300, 700, .6), (30.75, 5200, 1240, 1.0), (33.5, 5230, 1230, 1.1), (33.95, 700, 1380, 1.3), (35.25, 705, 1375, 1.5),
+        (30.1, 4300, 700, .6), (30.75, 5240, 1380, 1.5), (33.5, 5250, 1370, 1.62), (33.95, 700, 1380, 1.3), (35.25, 705, 1375, 1.5),
         (37.4, 700, 1340, 1.7), (37.65, *F1), (END, *F1)]
 class Cam:
     def __call__(s, t):
@@ -54,11 +54,11 @@ def plate(c, x, y, s=1.0):
     A = Art(c, 5, OLC); A.ell(x, y, 150 * s, 34 * s, H_("#f4f2ee")); A.ell(x, y - 3 * s, 105 * s, 22 * s, H_("#e6e3dd"))
 def cloche(c, x, y, s=1.0, lift=0.0):
     if lift >= 1: return
-    u = ease(lift); yy = y - 30 * s - 60 * s * math.sin(u * math.pi); A = Art(c, 5, OLC)
-    c.save(); c.translate(x + 260 * s * u, yy); c.rotate(.6 * u); c.push_group()
+    u = ease(lift); yy = y - 30 * s - 90 * s * math.sin(u * math.pi); A = Art(c, 5, OLC)
+    c.save(); c.translate(x + 420 * s * u, yy); c.rotate(.6 * u); c.push_group()
     A.shape(lambda q: (q.move_to(-130 * s, 0), q.curve_to(-130 * s, -150 * s, 130 * s, -150 * s, 130 * s, 0), q.close_path()), H_("#c9ced6"))
     c.set_source_rgba(1, 1, 1, .5); c.move_to(-80 * s, -30 * s); c.curve_to(-70 * s, -90 * s, -20 * s, -105 * s, 10 * s, -108 * s); c.set_line_width(10 * s); c.stroke()
-    A.ell(0, -118 * s, 18 * s, 12 * s, H_("#aeb4bd")); c.pop_group_to_source(); c.paint_with_alpha(1 - u); c.restore()
+    A.ell(0, -118 * s, 18 * s, 12 * s, H_("#aeb4bd")); c.pop_group_to_source(); c.paint_with_alpha(max(0, 1 - 1.5 * u)); c.restore()
 def pizza(c, x, y, s=1.0):
     A = Art(c, 5, OLC); A.ell(x, y - 8 * s, 120 * s, 28 * s, H_("#e3a64e")); A.ell(x, y - 12 * s, 100 * s, 20 * s, H_("#e9c46a"))
     for dx, dy in ((-50, -14), (10, -18), (55, -10), (-15, -6), (35, -22)): A.ell(x + dx * s, y + dy * s, 14 * s, 6 * s, H_("#c0392b"))
@@ -98,8 +98,9 @@ def saturn(c, x, y, s=1.0, t=0.0, bite=False):
     c.save(); c.new_path(); c.arc(cx, cy, 72 * s, 0, 6.3); c.clip()
     c.set_source_rgb(*H_("#f2b84b")); c.paint()
     for dy, col in ((-42, "#d9902e"), (-12, "#c97a22"), (18, "#e8a640"), (44, "#c4741e")): c.set_source_rgb(*H_(col)); c.rectangle(cx - 80 * s, cy + (dy - 8) * s, 160 * s, 16 * s); c.fill()
-    if bite: c.set_operator(cairo.OPERATOR_CLEAR); c.arc(cx + 60 * s, cy - 45 * s, 28 * s, 0, 6.3); c.fill(); c.set_operator(cairo.OPERATOR_OVER)
     c.restore(); c.set_source_rgb(*OLC); c.set_line_width(5); c.new_path(); c.arc(cx, cy, 72 * s, 0, 6.3); c.stroke()
+    if bite:
+        for dx, dy in ((52, -50), (66, -24)): c.set_source_rgb(*H_("#5a6478")); c.new_path(); c.arc(cx + dx * s, cy + dy * s, 20 * s, 0, 6.3); c.fill()
     ring(True)
     for i, (dx, dy) in enumerate(((-130, -110), (140, -60))):
         k = .5 + .5 * math.sin(t * 6 + i * 2); c.set_source_rgba(1, 1, .85, k); c.set_line_width(5)
@@ -158,7 +159,7 @@ def floaters(c, t):
     for i, (a, b2) in enumerate(FL):
         t0 = 23.2 + a * 3.6; u = (t - t0) / 3.0
         if u <= 0: continue
-        x = TN0 + 300 + b2 * (TN1 - TN0 - 600); y = 1350 - 2600 * u; new = i % 6 == 0
+        x = 2750 + b2 * 1250; y = 1350 - 2600 * u; new = i % 6 == 0
         k = cl(u * 4) * (1 - cl((u - 1.3) * 3))
         txt = ["is cereal soup", "why do cats knead", "can fish blink", "how tall is a giraffe", "do bees sleep", "is the moon hollow", "why is the sky blue", "best pizza near me"][i % 8]
         if new: txt = ["can a goose eat soup", "is my cat a liquid", "why does my toaster hum", "what does saturn taste like", "can i marry a sandwich"][(i // 6) % 5]
@@ -170,6 +171,7 @@ def LIGHT_(v):
     return dict(x=5250, shade=.24, rim=(1, .85, .6), rim_a=.42, rim_w=4)
 def you_plate(t):
     """What's on your plate: cloche -> pizza -> plunger (frame 1 = plunger)."""
+    if 2.9 < t < 5.75: return "none", 1.0
     if t < 5.75 or t > 37.4: return "plunger", 1.0
     if t < 6.5: return "pizza", cl((t - 5.75) / .5)
     if t < 8.6: return "pizza", 1.0
@@ -216,7 +218,7 @@ def people(c, t, v):
             plunger_up(c, YX + 10, TABLE_Y - 18, 1.0)
             for j in range(3):                                                                                   # stink lines
                 ph = (t * .9 + j * .33) % 1; c.set_source_rgba(.55, .7, .35, .8 * (1 - ph)); c.set_line_width(7); c.new_path()
-                bx_, by_ = YX - 90 + j * 60, TABLE_Y - 60 - 160 * ph
+                bx_, by_ = YX + 120 + j * 55, TABLE_Y - 90 - 160 * ph
                 c.move_to(bx_, by_); c.curve_to(bx_ + 25, by_ - 30, bx_ - 25, by_ - 60, bx_, by_ - 90); c.stroke()
             if 10.2 < t < 10.55: cloche(c, YX, TABLE_Y, 1.0, lift)
         elif what == "empty": outline_text(c, "?", YX, TABLE_Y - 14, 110, AMBER, 10)
@@ -226,10 +228,13 @@ def people(c, t, v):
         if 15.9 <= t < 17.6:
             k = cl((t - 15.9) / .3); bitten = t > 16.6
             mtop = T.head_top("mom", MX, 2010, 1.0)[1]
-            c.save(); c.translate(lerp(MX + 60, MX + 55, k), lerp(TABLE_Y - 20, mtop + 265, k)); c.rotate(-.35); c.scale(.8, .8)
+            c.save(); c.translate(lerp(MX + 60, MX + 70, k), lerp(TABLE_Y - 20, mtop + 215, k)); c.rotate(-.55); c.scale(.8, .8); c.push_group()
             RR(c, -55, -100, 55, 100, 16, "#22252f", ol=OLC, lw=5); RR(c, -45, -88, 45, 88, 10, "#3a5a8a")
-            if bitten: c.set_operator(cairo.OPERATOR_CLEAR); c.arc(50, -95, 34, 0, 6.3); c.fill(); c.set_operator(cairo.OPERATOR_OVER)
-            c.restore()
+            if bitten:
+                c.set_operator(cairo.OPERATOR_CLEAR)
+                for dx in (-30, 0, 30): c.new_path(); c.arc(dx, -104, 22, 0, 6.3); c.fill()
+                c.set_operator(cairo.OPERATOR_OVER)
+            c.pop_group_to_source(); c.paint(); c.restore()
             if 16.6 < t < 17.2:
                 for j in range(6): uu = (t - 16.6) / .6; c.set_source_rgb(.15, .16, .2); c.rectangle(MX + 90 + j * 16 * uu, mtop + 250 + 260 * uu * uu + j * 14, 11, 11); c.fill()
                 c.set_source_rgba(1, .9, .4, 1 - (t - 16.6) / .6); c.set_line_width(5)
@@ -242,7 +247,7 @@ def people(c, t, v):
             u = cl((t - 21.1) / .35); c.save(); c.translate(BX - 170, TABLE_Y - 200 + 180 * u * u); c.rotate(2.5 * u); R(c, -6, -60, 6, 60, "#b8bec8"); c.restore()
         # search tags above heads
         hy = T.head_top("man", YX, 2010, 1.0)[1]
-        if 5.65 < t < 9.6: search_pill(c, YX, hy - 70, "pizza near me", cl((t - 5.65) / .3), 40, typed=cl((t - 5.75) / .6))
+        if 5.65 < t < 8.55: search_pill(c, YX, hy - 70, "pizza near me", cl((t - 5.65) / .3), 40, typed=cl((t - 5.75) / .6))
         if 8.6 < t < 12.15: search_pill(c, YX, hy - 60, "how to unblock a toilet", cl((t - 8.6) / .25), 34, typed=cl((t - 8.75) / .9))
         if t < 2.9 or t > 37.45: search_pill(c, YX, hy - 50, "how to unblock a toilet", 1, 30)
         mh = T.head_top("mom", MX, 2010, 1.0)[1]
@@ -250,6 +255,7 @@ def people(c, t, v):
         bh = T.head_top("kid", BX, 1870, .98)[1]
         if 17.6 < t < 22.45: search_pill(c, BX, bh - 60, "biggest spider in the world", cl((t - 17.6) / .3), 29, typed=cl((t - 18.0) / 1.3))
         if quiet:
+            c.set_source_rgba(.55, .8, 1, .95); c.arc(BX + 70, bh + 150 + 25 * ((t * 1.3) % 1), 13, 0, 6.3); c.fill()
             for j in range(3): c.set_source_rgba(1, 1, 1, .8 * cl((t - 21.0 - .3 * j) / .2)); c.arc(BX + 120 + 30 * j, bh + 60 - 30 * j, 6, 0, 6.3); c.fill()
     # the other flat: someone eating Saturn
     if vis(OT0, OT1) and 29.4 < t < 34.0:
@@ -268,9 +274,12 @@ RECENT = ["how to unblock a toilet", "pizza near me", "why do cats knead", "is c
 def search_ui(c, t, glow_top, typing=None):
     c.set_source_rgb(.97, .97, .99); c.paint()
     RR(c, -260, -470, 260, -380, 45, "#ffffff", ol="#c9ced8", lw=4); c.set_source_rgb(.45, .48, .55); c.set_line_width(5); c.new_path(); c.arc(-215, -428, 14, 0, 6.3); c.stroke()
-    if typing is not None: ltxt(c, typing + ("|" if int(t * 4) % 2 else ""), -180, -412, 40, "#1e2430", False)
+    if typing is not None:
+        ltxt(c, typing + ("|" if int(t * 4) % 2 else ""), -180, -412, 40, "#1e2430", False)
+        if len(typing) >= 4:
+            RR(c, -282, -350, 282, -250, 26, (1, .9, .6)); ltxt(c, "how to unblock a toilet", -240, -287, 36, "#1e2430", False)
     else: ltxt(c, "Search", -180, -412, 40, "#9aa0ab", False)
-    ltxt(c, "Recent", -250, -300, 40, "#1e2430")
+    if typing is None: ltxt(c, "Recent", -250, -300, 40, "#1e2430")
     if typing is None:
         for i, s_ in enumerate(RECENT):
             y = -210 + i * 120
@@ -297,7 +306,7 @@ def big15(c, t):
     rr(c, 150, 390, 930, 1010, 60); c.set_source_rgba(.04, .06, .15, 1.0 * k); c.fill()
     q = back(min(1, k / .4)); n = int(round(15 * cl((t - 24.9) / .6)))
     c.save(); c.translate(540, 560); c.scale(q, q); outline_text(c, "%d%%" % n, 0, 60, 230, AMBER, 20); c.restore()
-    tag(c, 540, 760, "NEVER SEARCHED BEFORE", cl((t - 27.4) / .3), 60, "#ffffff")
+    tag(c, 540, 760, "NEVER SEARCHED BEFORE", cl((t - 27.4) / .3), 48, "#ffffff")
     if t > 28.84:
         e = cl((t - 28.84) / .35); c.save(); c.translate(540, 900); c.scale(1 + .2 * (1 - e), 1 + .2 * (1 - e)); outline_text(c, "EVER.", 0, 40, 120, "#ffffff", 14); c.restore()
 def comment_card(c, t):
@@ -326,7 +335,7 @@ def build_caps():
     for ph in PHRASES: n = T._n(ph); out.append((i, i + n - 1)); i += n
     assert i == len(WORDS), (i, len(WORDS)); return out
 CAP = build_caps()
-def caption(c, t): return karaoke(c, t, WORDS, CAP, END, y=1470 if (ui_on(t, PHA) or ui_on(t, PHB)) else 1420, maxw=820)
+def caption(c, t): return karaoke(c, t, WORDS, CAP, END, y=1470 if (ui_on(t, PHA) or ui_on(t, PHB)) else 1420, maxw=720)
 
 TITLE_UNTIL = 1.9
 SH = [(0.0, "world", S_world, U_world), (END - .35, "loop", None, None)]
