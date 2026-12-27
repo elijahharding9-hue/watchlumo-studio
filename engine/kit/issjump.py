@@ -15,6 +15,10 @@ import earth as E
 
 WORDS = [[w, a, b] for w, a, b in json.load(open("/home/claude/issjump/words.json"))]
 END = 37.0
+WARP = os.environ.get("WARP")                       # re-voice: path to the new voice's words.json; animation is time-warped to it
+if WARP:
+    import isswarp; ANC, END_OUT = isswarp.build("/home/claude/issjump/words.json", WARP, END)
+else: ANC, END_OUT = None, END
 W, H = 1080, 1920
 rng = np.random.default_rng(7)
 STARS = [(rng.uniform(-200, 1280), rng.uniform(-200, 2120), rng.uniform(1.2, 3.6), rng.uniform(0, 6.3)) for _ in range(340)]
@@ -681,6 +685,7 @@ _base = CC.make_frame(SH, CAM, END, lambda c, t: None, title, "world", TITLE_UNT
 BLUR_H = [(7.5, 7.95), (35.45, 35.7)]; BLUR_V = [(25.95, 26.4), (34.05, 34.3)]
 BLUR_Z = [(11.45, 12.55), (18.7, 19.1), (31.1, 31.7), (32.3, 32.9), (21.15, 21.6), (1.9, 2.5), (16.6, 17.15), (34.05, 34.3), (35.45, 35.7), (28.4, 28.75), (27.2, 27.7), (22.25, 22.7), (9.15, 9.7), (10.3, 11.0), (3.25, 3.6), (4.87, 5.45)]
 def frame(i):
+    if ANC: t = isswarp.fwd(ANC, i / CC.FPS); i = t * CC.FPS
     t = i / CC.FPS; img = _base(i)
     if t < END - .35:
         for a, b in BLUR_H:
@@ -718,4 +723,4 @@ if __name__ == "__main__":
     elif a[1] == "render":
         only = None
         if os.environ.get("ONLY"): x0, x1 = os.environ["ONLY"].split(","); only = [(float(x0), float(x1))]
-        CC.render(frame, END, "issjump", "/home/claude/issjump_v.mp4", only)
+        CC.render(frame, END_OUT, "issliam" if ANC else "issjump", "/home/claude/issliam_v.mp4" if ANC else "/home/claude/issjump_v.mp4", only)

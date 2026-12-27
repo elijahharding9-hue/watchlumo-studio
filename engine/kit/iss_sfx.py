@@ -24,4 +24,9 @@ for i in range(5): ev(31.65 + .13 * i, "clicky button %d" % (1 + i % 3), .07)
 ev(32.3, "woosh 16", .16); ev(33.3, "metal sliding 2", .1)
 ev(34.0, "woosh 12", .12); ev(34.95, "metal clang 1", .12); ev(35.55, "woosh 14", .12); ev(36.38, "woosh 13", .14)
 if __name__ == "__main__":
-    hyb.mix_sfx(E, 37.0, "/tmp/iss_fx.wav"); print("fx ok", len(E))
+    import os
+    if os.environ.get("WARP"):
+        import isswarp; anc, endn = isswarp.build("/home/claude/issjump/words.json", os.environ["WARP"], 37.0)
+        E[:] = [(isswarp.inv(anc, t), x, g) for t, x, g in E]; hyb.mix_sfx(E, endn, "/tmp/iss_fx_liam.wav"); print("fx ok (warped)", len(E), endn)
+    else:
+        hyb.mix_sfx(E, 37.0, "/tmp/iss_fx.wav"); print("fx ok", len(E))
