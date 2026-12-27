@@ -22,13 +22,13 @@ POSE["PINCH"] = dict(L=(20, 10, False), R=(30, 160, True))           # one hand 
 KI0, KI1 = 0, 1400; PG0, PG1 = 1400, 3200; RF0, RF1 = 3200, 4400; CL0, CL1 = 4400, 5800
 STG0, STG1 = 5800, 7400; CK0, CK1 = 7400, 8600; BD0, BD1 = 8600, 9700; LB0, LB1 = 9700, 10800; DR0, DR1 = 10800, 12200
 CEIL = 250
-F1 = (660, 1300, 1.7)
+F1 = (640, 1290, 2.05)
 POSE["ACHOO_ARMS"] = dict(L=(60, 50, False), R=(60, 50, False))
 # sneeze puffs: (time the cloud is fullest) -> the camera jumps while it hides the screen
 PUFFS = [5.55, 9.65, 15.85, 19.85, 39.6]
-CAMK = [(0, *F1), (1.6, 665, 1290, 1.8), (3.0, 670, 1285, 1.88), (3.35, 600, 1300, 1.05), (4.7, 610, 1280, 1.15), (5.2, 640, 1180, 1.7), (5.55, 640, 1175, 1.75),
+CAMK = [(0, *F1), (1.6, 645, 1285, 2.12), (3.0, 650, 1280, 2.18), (3.35, 600, 1300, 1.05), (4.7, 610, 1280, 1.15), (5.2, 640, 1180, 1.7), (5.55, 640, 1175, 1.75),
         (5.56, 2300, 1250, 1.5), (6.4, 2300, 1260, .85), (7.8, 2310, 1260, .88), (8.1, 2320, 1220, 1.45), (9.65, 2330, 1215, 1.6),
-        (9.66, 3800, 1250, .75), (10.9, 3800, 1200, .72), (11.4, 3800, 500, .9), (11.85, 3800, 490, .95),
+        (9.66, 3800, 1150, .9), (10.9, 3810, 1100, .92), (11.4, 3900, 560, 1.25), (11.85, 3905, 555, 1.3),
         (12.2, 5100, 1250, .9), (13.9, 5120, 1250, .95), (14.3, 5180, 1150, 2.0), (15.85, 5185, 1145, 2.2),
         (15.86, 6600, 960, 1.35), (17.2, 6600, 970, 1.28), (18.2, 6600, 1150, .78), (19.4, 6600, 1140, .74), (19.85, 6600, 900, 1.45),
         (19.86, 8000, 1250, 1.2), (21.5, 8010, 1245, 1.25), (22.0, 9150, 1260, 1.05), (23.1, 9160, 1255, 1.1),
@@ -134,6 +134,9 @@ def lab(c, t):
 def door_set(c, t):
     R(c, DR0, CEIL - 60, 11150, FY, "#c9b08a"); P.door(c, 11050, FY, 2.0, "#6a4a36", "open" if t > 32.5 else "closed", inside="#f6e7b0")
     P.road(c, 11150, DR1, FY, 1.0); P.tree(c, 11800, FY, 2.2, "round", "#6fa35a")
+    c.set_source_rgba(1, .93, .5, .35); c.move_to(11300, FY - 40); c.line_to(12300, FY - 40); c.line_to(12300, FY + 60); c.line_to(11300, FY + 60); c.fill()
+    if 34.9 < t < 37.3:                                                                                   # the sunbeam (behind you)
+        c.set_source_rgba(1, .95, .6, .3); c.move_to(12300, -400); c.line_to(12600, -200); c.line_to(11420, 1300); c.line_to(11300, 1180); c.fill()
     glow(c, 12000, 400, 700, "#fff6c0", .7); c.set_source_rgb(1, .93, .55); c.arc(12000, 400, 120, 0, 6.3); c.fill()
 def world(c, t, v):
     lo, hi = v.x - 640 / v.z, v.x + 640 / v.z
@@ -143,7 +146,6 @@ def world(c, t, v):
     if vis(PG0, PG1): penguins_set(c, t)
     if vis(RF0, RF1): roof_set(c, t)
     if vis(CL0, CL1): classroom(c, t)
-    if vis(STG0, STG1) and not (STG0 - 200 < v.x < STG1 + 200): stage_set(c, t)
     if vis(CK0, CK1): crush_kitchen(c, t)
     if vis(BD0, BD1): bedroom(c, t)
     if vis(LB0, LB1): lab(c, t)
@@ -182,30 +184,30 @@ def people(c, t, v):
         for i, (px, s_, lk) in enumerate(((1750, .9, 1), (1980, 1.0, 1), (2620, 1.0, -1), (2860, .9, -1), (2140, .8, 1), (3080, .85, -1))):
             penguin(c, px, 1800 + (i % 2) * 40, s_, t, lk if t > 6.3 else 0, flap=9.5 < t)
         ex = "shocked" if t < 7.85 else ("scared" if t < 9.0 else "tired")
-        act(c, "man", PJ, 2320, 1840, 1.0, t, ex, POSE["NERVOUS"] if 7.85 < t < 9.1 else (POSE["SNEEZE"] if t > 9.1 else HOLD), 1, bounce=8 if 7.85 < t < 9.1 else 0)
+        act(c, "man", PJ, 2320, 1840, 1.0, t, ex, POSE["CROSS_LOW"] if 7.85 < t < 9.1 else (POSE["SNEEZE"] if t > 9.1 else HOLD), 1, bounce=8 if 7.85 < t < 9.1 else 0)
         if t < 7.85: R(c, 2380, 1440, 2460, 1480, "#f2f2ee")                                              # the cereal bowl, still in hand
         you_fx(c, 2320, 1840, 1.0, t, 9.3)
         if 8.2 < t < 9.2: tag(c, 2320, 1250, "PAJAMAS", cl((t - 8.2) / .25), 46, "#ffffff")
     if vis(RF0, RF1) and 9.6 < t < 12.3:
         act(c, "man", PJ, 3950, 820, .8, t, "scared", POSE["HANDS_UP"] if t > 11.3 else POSE["NERVOUS"], 1, bounce=6)
     if vis(CL0, CL1) and 11.8 < t < 16.0:
-        act(c, "mom", TEACH, 4560, 1800, 1.0, t, "unsure" if t < 15.5 else "shocked", POSE["HIPS"], 21, face="right")
-        sact(c, "man", ST1, 4750, 1800, 1.0, t, "idle" if t < 15.5 else "shocked", POSE["IDLE"], 22)
+        act(c, "mom", TEACH, 4650, 1800, 1.0, t, "unsure" if t < 15.5 else "shocked", POSE["HIPS"], 21, face="right")
+        sact(c, "man", ST1, 4750, 1800, 1.0, t, "idle" if t < 15.5 else "shocked", POSE["IDLE"], 22, drop=260)
         pose = POSE["PINCH"] if 14.4 < t < 15.5 else (POSE["SNEEZE"] if t >= 15.5 else HOLD)
         sact(c, "man", PJ, 5180, 1800, 1.0, t, ("unsure" if t < 14.4 else "tired") if t < 15.5 else "shocked", pose, 1)
-        sact(c, "mom", ST3, 5520, 1800, 1.0, t, "idle" if t < 15.5 else "shocked", POSE["IDLE"], 23)
+        sact(c, "mom", ST3, 5520, 1800, 1.0, t, "idle" if t < 15.5 else "shocked", POSE["IDLE"], 23, drop=260)
         class_desks(c, t); you_fx(c, 5180, 2010, 1.0, t, 15.55)
         if 14.2 < t < 15.6:
             c.set_source_rgba(.55, .8, 1, .9); hx, hy = T.head_top("man", 5180, 2010, 1.0); c.arc(5240, hy + 200 + 20 * ((t * 2) % 1), 12, 0, 6.3); c.fill()
     if vis(STG0, STG1) and 15.8 < t < 20.0:
-        act(c, "man", PJ, 6560, 1300, 1.0, t, "shocked" if t < 19.4 else "tired", POSE["NERVOUS"] if t < 19.3 else POSE["SNEEZE"], 1)
+        act(c, "man", PJ, 6560, 1300, 1.0, t, "shocked" if t < 19.4 else "tired", POSE["CHEEKS"] if t < 19.3 else POSE["SNEEZE"], 1)
         you_fx(c, 6560, 1300, 1.0, t, 19.55)
 
     if vis(CK0, CK1) and 19.8 < t < 22.1:
         act(c, "mom", CRUSH, 8250, 1800, 1.0, t, "shocked", POSE["CHEEKS"] if t > 20.6 else HOLD, 24, face="left")
         if t < 20.6: R(c, 8290, 1380, 8360, 1500, "#f2f2ee")                                                 # milk
-        act(c, "man", PJ, 7820, 1800, 1.0, t, "unsure" if t < 20.8 else "happy", POSE["WAVE"] if t > 20.6 else POSE["NERVOUS"], 1, face="right")
-        if t > 20.7: blush(c, 7820, T.head_top("man", 7820, 1800, 1.0)[1] + 190, cl((t - 20.7) / .3))
+        act(c, "man", PJ, 7820, 1800, 1.0, t, "shocked" if t < 20.9 else "unsure", POSE["CHEEKS"] if t > 20.6 else POSE["IDLE"], 1, face="right")
+        if t > 20.7: blush(c, 7820, T.head_top("man", 7820, 1800, 1.0)[1] + 125, cl((t - 20.7) / .3))
     if vis(BD0, BD1) and 21.9 < t < 28.6:
         if t < 26.0:
             act(c, "man", PJ, 9150, 1800, 1.0, t, "shocked" if t > 22.6 else "unsure", HOLD if t < 22.6 else POSE["ONE_UP"], 1); held_phone(c, t, "man", PJ, 9150, 1800, HOLD) if t < 22.6 else None
@@ -217,54 +219,49 @@ def people(c, t, v):
             if k > 0: glow(c, 9150, 1450, 520, "#a8e6ff", .45 * k); tag(c, 9150, 980, "SAFE ZONE", k, 56, "#7fe0c0")
     if vis(LB0, LB1) and 22.9 < t < 26.4:
         act(c, "man", SCI1, 9830, 1800, 1.0, t, "smug", POSE["POINT_R"], 31, face="right")
-        act(c, "mom", SCI2, 10740, 1800, 1.0, t, "happy", HOLD, 32, face="left")
+        act(c, "mom", SCI2, 10770, 1800, 1.0, t, "happy", HOLD, 32, face="left")
         R(c, 9960, 1470, 10640, 1520, "#e9eef2")
-        c.save(); c.translate(9990, 1480); c.rotate(math.pi / 2); B.person(c, "man", ST2, 0, 0, .78, "sleep", "front", None); c.restore()
+        c.save(); c.translate(9900, 1480); c.rotate(math.pi / 2); B.person(c, "man", ST2, 0, 0, .78, "sleep", "front", None); c.restore()
         c.set_source_rgb(*H_("#5a6a8a")); c.set_line_width(4)
-        for j in range(3): c.new_path(); c.move_to(10560, 1400 + j * 20); c.curve_to(10480, 1250, 10420, 1200, 10380 + j * 30, 1180); c.stroke()
-        for j in range(3): ltxt(c, "z", 10600 + 30 * j, 1300 - 40 * j - 20 * ((t + j * .3) % 1), 40 + 8 * j, "#5a6a8a")
+        for j in range(3): c.new_path(); c.move_to(10470, 1400 + j * 20); c.curve_to(10480, 1250, 10420, 1200, 10380 + j * 30, 1180); c.stroke()
+        for j in range(3): ltxt(c, "z", 10480 + 30 * j, 1290 - 40 * j - 20 * ((t + j * .3) % 1), 40 + 8 * j, "#5a6a8a")
     if vis(DR0, DR1) and 28.3 < t < 39.7:
         if t < 32.1:
             for i, st in enumerate(WALK):
-                u = cl((t - 28.6 - .35 * i) / 1.6); x = lerp(11100, 11300 + i * 270, ease(u))
+                u = cl((t - 28.5 - .45 * i) / 1.4); x = lerp(11000, 11320 + i * 270, ease(u))
+                if u <= 0: continue
                 snz = i == 2 and t > 30.6
-                act(c, "mom" if i in (0, 3) else "man", st, x, 1800, .85, t, "tired" if snz else "happy", POSE["IDLE"], 50 + i, bounce=12 if u < 1 else 0, face="right" if u < 1 else None)
-                if snz: achoo(c, x, 860, cl((t - 30.7) / .2) * (1 - cl((t - 31.3) / .2)), 64); glow(c, x, 1300, 260, "#fff2a0", .35)
+                act(c, "mom" if i in (0, 3) else "man", st, x, 1800, .85, t, "tired" if snz else "happy", (POSE["WALK_A"] if int(t * 4 + i) % 2 else POSE["WALK_B"]) if u < 1 else (POSE["SHRUG"] if snz else POSE["IDLE"]), 50 + i, bounce=12 if u < 1 else 0, face="right" if u < 1 else None, jump=(30.7, 50) if snz and t < 31.3 else None)
+                if snz: achoo(c, x, 820, cl((t - 30.7) / .2) * (1 - cl((t - 31.4) / .2)), 92); glow(c, x, 1300, 260, "#fff2a0", .35)
             if t > 29.6 and not (30.6 < t < 31.4): tag(c, 11705, 860, "1 IN 4", cl((t - 29.7) / .3), 80, AMBER)
         else:
             ex = "unsure" if t < 33.3 else ("sad" if t < 34.9 else ("tired" if t < 37.3 else "scared"))
-            pose = POSE["NERVOUS"] if t < 34.9 else (POSE["SHRUG"] if t < 37.3 else POSE["PINCH"])
+            pose = POSE["NERVOUS"] if t < 34.9 else (POSE["SHRUG"] if t < 37.3 else POSE["IDLE"])
             sh = 3 * math.sin(t * 40) if t > 37.4 else 0
             act(c, "man", PJ, 11250 + sh, 1800, 1.0, t, ex, pose, 1, jump=(33.2, 40) if 33.2 < t < 33.8 else None)
             if 32.1 < t < 33.3: tickle(c, 11290, 1180, t)
             hx, hy = T.head_top("man", 11250, 1800, 1.0)
-            if 34.9 < t < 37.3:                                                                           # sunbeam on your face
-                c.set_source_rgba(1, .95, .6, .35); c.move_to(12300, -400); c.line_to(12600, -200); c.line_to(11320, hy + 260); c.line_to(11180, hy + 120); c.fill()
-                tickle(c, 11280, hy + 200, t)
+            if 34.9 < t < 37.3: tickle(c, 11290, hy + 140, t)
             if t > 37.4:
-                k = cl((t - 37.4) / 1.2); blush(c, 11250, hy + 190, k)
-                c.set_source_rgba(.92, .3, .3, .8 * k); c.arc(11262, hy + 168, 16, 0, 6.3); c.fill()
+                k = cl((t - 37.4) / 1.2); blush(c, 11250, hy + 125, k)
+                A = Art(c, 6, OLC); sk = PJ["skin"]; A.limb([(11330, hy + 420), (11300, hy + 260), (11262, hy + 128)], 34, PJ["top"])
+                A.ell(11262, hy + 122, 30, 26, sk)
             if 33.4 < t < 34.9: B_stamp(c, 11420, 860, "NEVER", t - 33.5)
             if t >= 39.15: achoo(c, 11300, 820, cl((t - 39.15) / .2), 100)
 def B_stamp(c, x, y, txt, u): T.stamp(c, x, y, txt, u)
 SPLIT = 640
-def split_edge(c, t, build):
-    """Jagged cloud seam down the middle of you."""
-    c.new_path(); c.move_to(SPLIT, -3000)
-    for i in range(40):
-        y = 700 + i * 40; c.line_to(SPLIT + 26 * math.sin(i * 1.7 + t * 6), y)
-    c.line_to(SPLIT, 4000); c.line_to(SPLIT + 3000, 4000); c.line_to(SPLIT + 3000, -3000); c.close_path()
 def hook_right(c, t, hero_fn):
-    """Right half: the penguin colony, with the right half of you already standing in it."""
-    c.save(); split_edge(c, t, True); c.clip()
-    grad(c, 300, -400, 1500, 1400, "#9fbedb", "#e8f1f7"); c.set_source_rgb(*H_("#eef5fa")); c.rectangle(300, 1400, 1300, 3000); c.fill()
-    A = Art(c, 6, OLC); A.poly([(700, 1400), (1050, 820), (1400, 1400)], H_("#c9d9e6"), smooth=False)
-    for i, (px, s_) in enumerate(((880, .62), (1060, .7))): penguin(c, px + 10 * math.sin(t * 3 + i), 1900 + i * 30, s_, t, -1, flap=True)
-    for i in range(30): c.set_source_rgba(1, 1, 1, .9); c.arc(640 + (i * 97 + t * 30) % 700, 700 + (i * 53 + t * 160) % 1300, 6, 0, 6.3); c.fill()
+    """Right half: a deep-blue ice colony with big penguins; the right half of you is already standing in it."""
+    c.save(); c.rectangle(SPLIT, -3000, 3000, 7000); c.clip()
+    grad(c, SPLIT, 700, 1400, 1500, "#2f5f9a", "#8fbde4")
+    A = Art(c, 6, OLC); A.poly([(SPLIT - 50, 1500), (820, 1050), (1050, 1500)], H_("#d6e6f3"), smooth=False); A.poly([(760, 1180), (820, 1050), (880, 1180)], (1, 1, 1), smooth=False)
+    c.set_source_rgb(*H_("#e6f1fa")); c.rectangle(SPLIT, 1500, 900, 3000); c.fill()
+    for i, (px, s_) in enumerate(((735, .85), (870, .95))): penguin(c, px + 8 * math.sin(t * 3 + i), 1990 + i * 40, s_, t, -1, flap=True)
+    for i in range(36): c.set_source_rgba(1, 1, 1, .95); c.arc(SPLIT + (i * 37 + t * 20) % 300, 780 + (i * 53 + t * 140) % 1000, 5 + (i % 2) * 2, 0, 6.3); c.fill()
     hero_fn(); c.restore()
-    for i in range(40):                                                                              # sparkles on the seam
-        y = 700 + i * 33; c.set_source_rgba(1, 1, .8, .5 + .5 * math.sin(t * 9 + i)); c.arc(SPLIT + 26 * math.sin(i * 1.4 + t * 6), y, 5 + (i % 3) * 3, 0, 6.3); c.fill()
-    achoo(c, 850, 1115, 1.0, 60)
+    c.set_source_rgb(1, 1, 1); c.rectangle(SPLIT - 3, 600, 6, 1400); c.fill()                            # hard seam
+    for i in range(22): c.set_source_rgba(1, 1, .75, .55 + .45 * math.sin(t * 9 + i)); c.arc(SPLIT + 10 * math.sin(i * 2.1), 760 + i * 46, 6 + (i % 3) * 3, 0, 6.3); c.fill()
+    c.save(); c.translate(745, 1600); c.rotate(-.1); outline_text(c, "ACHOO!", 0, 0, 46, AMBER, 8); c.restore()
 def S_world(c, lt):
     v = CAM(lt); world(c, lt, v); people(c, lt, v)
     if PG0 - 300 < v.x < PG1 + 300: snow(c, v, lt)
