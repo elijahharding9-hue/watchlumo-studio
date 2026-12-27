@@ -23,8 +23,8 @@
   "hold": 76,
   "risk": "The title promises a fact (89 words) but line one is a fictional talking-dog day, a familiar trope with low stakes, so the number in the title may not carry the first two seconds.",
   "made": "2026-12-23 blind script checker (SCRIPT_CHECK v3)",
-  "actual_stayed": null,
-  "actual_avg_view": null,
+  "actual_stayed": 59.6,
+  "actual_avg_view": 87.4,
   "predicted_stayed_shrunk": 54.2
  },
  {
@@ -37,8 +37,8 @@
   "hold": 62,
   "risk": "Santa math is a worn-out trope and line one ('he's got more time than you think') is set-up with no impossible claim; it may also read as kiddy to a 13-30 audience.",
   "made": "2026-12-23 blind script checker (SCRIPT_CHECK v3)",
-  "actual_stayed": null,
-  "actual_avg_view": null,
+  "actual_stayed": 54.7,
+  "actual_avg_view": 108.6,
   "predicted_stayed_shrunk": 53.2
  },
  {

@@ -55,6 +55,9 @@ Total = weighted sum scaled to 100. Ship at 80+. A HOOK LINE under 7 is an autom
 
 - 2026-12-26 (daily check): Whale (30 s, 'A Whale Just Swallowed You (It Can't)') stayed 51.8% vs predicted 55.0 (shrunk): within 5, a HIT. Raw guess 56 would also have passed; the shrink helped. The risk note (title gives the payoff away) may explain the 3-point shortfall. Not in predictions but worth watching: both TONIGHT/biggest-moon titles (18 + 23 Dec) stayed 60.0% and 58.2% on 54K / 31K views, the channel's best stayed rates of the month; timely 'go look tonight' titles are the strongest hook we have measured.
 
+- 2026-12-27 (daily check): Dog ('Your Dog Understands 89 Words', 35 s) stayed 59.6% vs predicted 54.2 (shrunk; raw 54.5): MISS by +5.4, under-predicted. The checker docked it for a fictional talking-dog opening ('Your dog can talk for exactly one day') with low stakes, but the title carried a specific number (89) and the topic is a pet everyone owns; the number-in-title rule was right and the 'familiar trope / small stakes' penalty was too harsh here. First miss of this kind (number title + fictional body under-rated): watch, no rule change yet.
+- 2026-12-27 (daily check): Santa ('Santa Has 30 Hours to Deliver Every Present', 31 s) stayed 54.7% vs predicted 53.2: HIT (the 'worn-out trope' call was about right). Its big miss was hold, logged in SHOT_CHECK.md.
+
 ### Holdout test (23 Dec 2026, 03:50) - honest result
 - 11 posted Shorts the rules were never built from (late Nov - mid Dec, title + length only), fresh blind reviewer: hook rho **+0.05**, i.e. no better than chance on this set. Its stayed guesses were off by 5.7 points on average, worse than just guessing 54 every time (2.8).
 - Why: real stayed on these 11 only ranged 48-58 (tiny spread), none had a big number in the title (the rule with the most evidence), and the reviewer leaned on "deadly planet = winner" (an old CLAUDE.md belief). The planet titles actually got 50-53%.

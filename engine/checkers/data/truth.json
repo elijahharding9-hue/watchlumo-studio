@@ -509,5 +509,37 @@
   "hold_resid": -3.8,
   "source": "Windsor last_28d, pulled 2026-12-26",
   "motion_check": "first3 3.5, median 2.76, opening place 5.5s; FLAGS OPENING_SAME_PLACE, FIRST3_SLOW, LOW_MOTION"
+ },
+ {
+  "id": "0bj-5RRQEVg",
+  "title": "Your Dog Understands 89 Words",
+  "job": "2026-12-24-dog",
+  "seconds": 34.9,
+  "views": 2491,
+  "stayed": 59.6,
+  "avg_view": 87.4,
+  "likes": 33,
+  "shares": 0,
+  "subs": 2,
+  "script": "Your dog can talk for exactly one day. And he's been waiting years for this. Eight ayem. \"We need to talk about the fake ball throw. I know. I've always known.\" Ten ayem. He's told the whole street what you sing in the shower. Noon. He says sorry to the mailman. Then he takes it back. Three peeyem. You ask why he barks at nothing. He says... it isn't nothing. And he gets more than you think. One study found the average dog responds to eighty-nine words. Eleven fifty-nine peeyem. One minute left. He looks at you and says... \"You always come back. That's my favorite part.\" So... what's the first thing your pet would say?",
+  "hold_resid": 3.9,
+  "source": "Windsor last_28d, pulled 2026-12-27",
+  "motion_check": "first3 4.0, median 2.64, opening place 9.5s; FLAGS OPENING_SAME_PLACE, FIRST3_SLOW, LOW_MOTION (media/dog-talks.mp4)"
+ },
+ {
+  "id": "MKYPQ6PAhqY",
+  "title": "Santa Has 30 Hours to Deliver Every Present",
+  "job": "2026-12-24-santa",
+  "seconds": 30.7,
+  "views": 1138,
+  "stayed": 54.7,
+  "avg_view": 108.6,
+  "likes": 2,
+  "shares": 0,
+  "subs": 0,
+  "script": "Santa's shift starts tonight. And he's got more time than you think. He follows the night around the world. With time zones, that's more than thirty hours. Sounds easy. Let's do the math. Say he only visits a hundred million homes. That's about nine hundred... every second. Parks. Chimney. Presents. Gone. That's why you've never seen him. In one blink, he's done ninety houses. And if everyone leaves one cookie? That's a hundred million cookies. Before breakfast. So... what are you leaving out for him tonight?",
+  "hold_resid": 21.7,
+  "source": "Windsor last_28d, pulled 2026-12-27",
+  "motion_check": "first3 13.1, median 4.17, opening place 1.8s, 17 places, 4.9 cuts/10s; no flags (media/santa.mp4)"
  }
 ]
