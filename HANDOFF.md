@@ -25,7 +25,7 @@ Also read GAME_PLAN.md (the agreed long-video plan). Then read, in order: `WEEK_
 - **One shot per phrase**, constant motion, and **detailed literal scenes** for every line (rules 25, 27). Show exactly what is said: breakfast = at a kitchen table eating.
 - **Pace (rule 30):** about 130-150 words for a Short. No speed-up on the voice (atempo 1.0-1.03). Avoid lots of separate title cards; the Lightning video felt too fast.
 - **Ending:** hold the last screen about 1.5s (Shorts) or 4s (long), with picture and audio fading out together. The owner thought the long video "cut out" when it ended 1s after the last word.
-- **Voice: Daniel `8GmsjNWRZ3Rk8VmRpvBZ`**, eleven_v4, generations_count 1. For long scripts, split into parts of about 1,200-2,300 characters at chapter breaks.
+- **Voice: Liam (Viral Short-Form Storyteller) `VCgLBmBjldJmfphyB8sZ`** (owner, 27 Dec 2026; Daniel `8GmsjNWRZ3Rk8VmRpvBZ` is retired), eleven_v4, generations_count 1. For long scripts, split into parts of about 1,200-2,300 characters at chapter breaks.
 - **Script rules:**
   - The hook grabs instantly (craziest claim or image, mid-action).
   - Flowing story with connective tissue, not a list.
