@@ -1,3 +1,11 @@
+# NEW PLAN (27 Dec 2026, from vidIQ breakout data + our scoreboard; doc: https://claude.ai/artifact/GnVp8S3UXtQWJ6YNdo7Wn5)
+2 a day, 08:00 + 19:00 UK, from Thu 7 Jan (every slot to Wed 6 Jan is already scheduled).
+Weekly mix of 14: POV physics what-if 5-6 | Space Is Scary 3-4 | You Wake Up In 2 | Sky alert pair (Don't miss ~3 days before + TONIGHT 08:00 on the day) for every real event | 2 test slots. Everyday silly what-ifs paused.
+Calendar 7-21 Jan is in the doc (ISS jump script written: jobs/2027-01-07-0800-issjump). Moon pair: Mon 18 Jan 08:00 Don't miss + Thu 21 Jan 08:00 TONIGHT.
+One template per lane (qtonight.py, y3026/dino.py, Venus one-take, new POV orbit/fall rig). Proposed: owner OKs the week's 14 scripts on Saturday in one go, then each video is built 2 days ahead and scheduled (owner can stop any) - needs his yes.
+Weekly review Saturday: >5K in 48h = sequel within 3 days; 4 in a row <2K = lane loses its slots; test beating the week's average = new lane.
+Older text below is history.
+
 # WatchLumo week plan (owner-approved 5 Dec 2026). OVERRIDES CLAUDE.md where they differ.
 
 Usage resets every **Saturday 9pm UK**. Last week it ran out on Wednesday. The plan exists so it lasts all 7 days.
