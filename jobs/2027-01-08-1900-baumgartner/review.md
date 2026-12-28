@@ -49,3 +49,11 @@
 - "Faster than sound" gets its own picture: a Mach diagram, he outruns his own sound rings.
 - Grey gloves on every suit. Sky layer always covers the frame (no visible box). Airliner drops behind and out of frame, contrail from the tail, "JET ≈ 900 KM/H". Dial raised clear of the caption, JET/SOUND ticks labelled.
 - Door zoom goes through the dark doorway, not his arm. Records: bigger figures, the 2014 jumper rises then steps off, big "+2.4 KM", tags above heads, camera tilts up. Landing legs straight. Slide into the close-up from above (no caption on his face). No-plane icon fully in frame.
+
+## Review 9 (v10): hook 6, polish 7
+- v11 frame 1: real legs (shin, knee, thigh running off the frame), a landing target on the ground with a big "39 KM DOWN" (no up-arrow), wind rushing up from frame 0, a slight dutch tilt, and the lean starts at 0.15 s.
+- Mach shot rebuilt: the camera rides with you, big figure at the tip of the Mach cone, rings left behind, "YOU OUTRUN / YOUR OWN SOUND" in the navy box.
+- Wide drop pushes in after you (figure ~35% of frame); the fall shot is bigger; zoom-dissolve into it.
+- "The Earth curves under your boots" is now a low side view of your boots on the step, over a strongly curved Earth (no repeat of the wide capsule shot).
+- Sky shot: you centred and small under a black sky. Dial rescaled (JET/SOUND at the top, short needle never covers a number). Speed shot centred, smaller cone, jet far right, box "JETS FLY AT ~900".
+- Gloves on every suit (man.py now passes the glove colour to posed hands). Records: no repeat box, tags clear of heads/caption/edges, the 2014 jumper drops straight down. Door zoom aimed left of him, 1 dark frame. Transitions mixed: zooms at 2.75/18.4/27.2, whip at 12.25. "Just you" slide ends before the word.
