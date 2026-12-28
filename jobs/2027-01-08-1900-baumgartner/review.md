@@ -64,3 +64,9 @@
 - Boots step forward off the edge one after the other (no toppling pole), the camera tips down after them.
 - Dial starts above SOUND (1,150 → 1,357), bigger, you diving under it. Capsule: camera stays on him through his name, then a whip (no dark doorway); pod raised above the caption.
 - No plane / no rocket: the crossed-out plane/rocket sits beside you falling. Records: bigger figures, boxed labels, the 2014 jumper leans off instead of dropping behind the caption. End wind lowered so "Because" stays clear.
+
+## Review 11 (v12): hook 6, polish 6.5
+- v13 frame 1: the horizon drops to y 700, so the title sits on black sky above a thick glowing atmosphere line; slow push with the ground sinking away (vertigo); the step-off holds until 0.45 s; gentler tumble; "39 KM DOWN" stays level (screen space) until 1.4 s; lighter wind streaks.
+- Story fix: from 7.2 s you're still on the capsule step (one continuous camera): close on you gripping the door and the handrail, pull out wide for "99% of the air" over the curved Earth, then a low angle up at you under a black sky and a hard Sun. You step off for real at 14.4.
+- Mach shot: diagonal dive so the face reads, box clear of the body. Timer label "0:34 UNTIL MACH 1". Dial at the top, you diving below the caption. "39 KM UP" pill removed; "38,969 M" now "39 KM UP".
+- Door shot: both hands on the door (the see-through arm over his face is gone), label moved up. Desert: starts on the whole balloon, then a fast push in. Earth curve above the caption on the boots shot. 2014 jumper fully in frame.
