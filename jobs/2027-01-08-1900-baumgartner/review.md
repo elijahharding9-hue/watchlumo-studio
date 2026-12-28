@@ -13,3 +13,10 @@
 - Shock waves are rings + a soft vapour cone drawn behind the jumper (nothing on his face). Timer lands on 0:34 and holds with a ding.
 - "Did exactly this" = zoom through the capsule into the big third-person jump over the curved Earth (callback to the opening). "Under your boots" = his boots at the edge, then he tips off.
 - Suit close-up: no translucent visor shape over his face. Air bar shorter, duplicate box dropped. Visor's stray diagonal line fixed. Belly-down skydiver fully in frame. Landing above the caption. Records: ruler labels left of the axis, bigger figures, the orange 2014 jumper rises past.
+
+## Review 3 (v4): hook 6, polish 6
+- v5 frame 1: toes hanging over the edge, shins and knee pads so they read as legs, a sheer drop to a strongly curved Earth; wind streaks and a slow vertigo zoom from frame 0.
+- 2.87 hard cut fixed: a vertical whip from your view down to the falling shot. The opening no longer gives away the sonic boom: speed only climbs to a realistic ~170 km/h.
+- Different angle every time: timer = helmet close-up in the wind; sound barrier = diagonal shot with an opaque vapour bell wrapped behind him, a flash, "BOOM!" and shake; body = belly-down.
+- Air: one big "99% OF THE AIR IS BELOW YOU" with an arrow to the glowing atmosphere. Sky is black = him on the ledge looking up at the Sun in a black sky. Dial: "1.25× SPEED OF SOUND / ≈1.5× A JET AIRLINER".
+- Capsule: zoom through the lit window, out of the light into the big jump (no crotch close-up, no double jump). Chute open from the first landing frame. Records: 36-43 km only, figures twice the size, both tags on "someone".
