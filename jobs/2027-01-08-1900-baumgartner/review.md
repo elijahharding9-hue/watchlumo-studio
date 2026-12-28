@@ -70,3 +70,10 @@
 - Story fix: from 7.2 s you're still on the capsule step (one continuous camera): close on you gripping the door and the handrail, pull out wide for "99% of the air" over the curved Earth, then a low angle up at you under a black sky and a hard Sun. You step off for real at 14.4.
 - Mach shot: diagonal dive so the face reads, box clear of the body. Timer label "0:34 UNTIL MACH 1". Dial at the top, you diving below the caption. "39 KM UP" pill removed; "38,969 M" now "39 KM UP".
 - Door shot: both hands on the door (the see-through arm over his face is gone), label moved up. Desert: starts on the whole balloon, then a fast push in. Earth curve above the caption on the boots shot. 2014 jumper fully in frame.
+
+## Review 12 (v13): hook 6, polish 7
+- v14 frame 1: already tipping off: one boot out over the drop, toe caps over the striped edge, speed lines and camera push/tilt from frame 1, thinner step, wider visor (less dark).
+- The falling jumper clears the step quickly (no bar through his chest). The ghosting crossfade at 2.75 is now a whip.
+- 7.2-10.85 on the step: a "REWIND: 39 KM UP / BEFORE THE JUMP" cue, breathing fog on the visor, he glances down, the camera pans and pushes; then a new POV straight up at the black sky and hard Sun for "The sky is black".
+- Countdown 0:34 → 0:00 "UNTIL MACH 1". Desert ground fills the frame, tether lines visible, push-in starts earlier so the skydiver isn't tiny. Jet faces away, contrail off-screen. End caption sits above "39 KM DOWN" with a gap.
+- Records: bigger boxed pills clear of helmets and feet, the 2014 jumper actually leaps off, camera tilts up.
