@@ -48,7 +48,7 @@ def karaoke(c, t, WORDS, CAP, END, y=440, size=76, maxw=840, hl=(1.0, .824, .247
         for k, (w, wd) in enumerate(zip(ws, widths)):
             on = (a + k == cur)
             if keys:
-                pop = 1 + .06 * (1 - _ease((t - WORDS[a + k][1]) / .12)) if on else 1.0
+                pop = 1 + .025 * (1 - _ease((t - WORDS[a + k][1]) / .12)) if on else 1.0
                 c.save(); c.translate(x + wd / 2, 0); c.scale(pop, pop); c.set_source_rgb(*(hl if k == kw else fg)); c.move_to(-wd / 2, s * .35); c.show_text(w); c.restore()
             elif on:
                 pop = 1 + .06 * (1 - _ease((t - WORDS[cur][1]) / .12))
