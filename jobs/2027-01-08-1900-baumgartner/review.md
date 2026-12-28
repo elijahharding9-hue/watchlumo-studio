@@ -57,3 +57,10 @@
 - "The Earth curves under your boots" is now a low side view of your boots on the step, over a strongly curved Earth (no repeat of the wide capsule shot).
 - Sky shot: you centred and small under a black sky. Dial rescaled (JET/SOUND at the top, short needle never covers a number). Speed shot centred, smaller cone, jet far right, box "JETS FLY AT ~900".
 - Gloves on every suit (man.py now passes the glove colour to posed hands). Records: no repeat box, tags clear of heads/caption/edges, the 2014 jumper drops straight down. Door zoom aimed left of him, 1 dark frame. Transitions mixed: zooms at 2.75/18.4/27.2, whip at 12.25. "Just you" slide ends before the word.
+
+## Review 10 (v11): hook 6, polish 6
+- v12 frame 1: toes hang over the step edge, the curved Earth with a thick blue atmosphere line right under them, floor only at the bottom; the plunge keeps the horizon in view (no map zoom); "39 KM DOWN" stays up until 1.4 s, then "39 KM UP" on the wide shot while the voice says it.
+- "Above the air" / "The sky is black": you small and floating (bent arms) over a strongly curved Earth, caption clear of the body.
+- Boots step forward off the edge one after the other (no toppling pole), the camera tips down after them.
+- Dial starts above SOUND (1,150 → 1,357), bigger, you diving under it. Capsule: camera stays on him through his name, then a whip (no dark doorway); pod raised above the caption.
+- No plane / no rocket: the crossed-out plane/rocket sits beside you falling. Records: bigger figures, boxed labels, the 2014 jumper leans off instead of dropping behind the caption. End wind lowered so "Because" stays clear.
