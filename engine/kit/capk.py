@@ -24,7 +24,7 @@ def keyword(ws):
         sc = len(cw) + (3 if any(ch.isdigit() for ch in cw) else 0)
         if sc >= best: best, bi = sc, i
     return bi
-def karaoke(c, t, WORDS, CAP, END, y=440, size=76, maxw=840, hl=(1.0, .824, .247), fg=(1, 1, 1), box=(.03, .03, .10, .93), keys=False):
+def karaoke(c, t, WORDS, CAP, END, y=440, size=76, maxw=840, hl=(1.0, .824, .247), fg=(1, 1, 1), box=(.03, .03, .10, .93), keys=False, edge=None):
     for i, (a, b) in enumerate(CAP):
         t0 = WORDS[a][1] - .04; t1 = WORDS[CAP[i + 1][0]][1] - .04 if i + 1 < len(CAP) else END
         if not t0 <= t < t1: continue
@@ -40,7 +40,9 @@ def karaoke(c, t, WORDS, CAP, END, y=440, size=76, maxw=840, hl=(1.0, .824, .247
         c.save(); c.translate(540, y); c.scale(q, q)
         r = 32; x0, x1, y0, y1 = -tw / 2 - 36, tw / 2 + 36, -66, 66
         c.new_path(); c.arc(x1 - r, y0 + r, r, -math.pi / 2, 0); c.arc(x1 - r, y1 - r, r, 0, math.pi / 2); c.arc(x0 + r, y1 - r, r, math.pi / 2, math.pi); c.arc(x0 + r, y0 + r, r, math.pi, 1.5 * math.pi); c.close_path()
-        c.set_source_rgba(*box); c.fill()
+        c.set_source_rgba(*box); c.fill_preserve()
+        if edge: c.set_source_rgba(*edge); c.set_line_width(4); c.stroke()
+        else: c.new_path()
         x = -tw / 2
         kw = keyword(ws) if keys else None
         for k, (w, wd) in enumerate(zip(ws, widths)):
