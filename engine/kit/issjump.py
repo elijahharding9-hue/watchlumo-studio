@@ -214,7 +214,7 @@ def draw_legs(c, cx, fy, sc, kind, t=0.0):
         (kx, ky), (ax, ay) = P[1], P[2]; a = math.atan2(ay - ky, ax - kx); fw = 1 if pts[2][0] >= 0 else -1
         c.save(); c.translate(ax, ay); c.rotate(a - math.pi / 2); c.scale(fw, 1); A2 = Art(c, 6, OLC)
         A2.shape(lambda q: rr(q, -38 * sc, -12 * sc, 52 * sc, 36 * sc, 15 * sc), H_("#80858f")); c.restore()
-def astro(c, cx, cy, sc, rot, t, exp, pose, seed=3, look=None, tether=0.0, fog=0.0, pack=True, kind="man", st=None, legs=None):
+def astro(c, cx, cy, sc, rot, t, exp, pose, seed=3, look=None, tether=0.0, fog=0.0, pack=True, kind="man", st=None, legs=None, collar=True):
     fy = cy + 450 * sc
     legs = legs or (pose.get("legs") if isinstance(pose, dict) else None) or "float"
     c.save(); c.translate(cx, cy); c.rotate(rot); c.translate(-cx, -cy)
@@ -242,7 +242,7 @@ def astro(c, cx, cy, sc, rot, t, exp, pose, seed=3, look=None, tether=0.0, fog=0
         c.set_source(g); c.paint(); c.restore()
     c.set_source_rgba(.92, .93, .96, 1); c.set_line_width(12 * sc); c.new_path(); c.arc(hx, hy, r, 0, 6.3); c.stroke()
     c.set_source_rgba(1, 1, 1, .55); c.set_line_width(8 * sc); c.new_path(); c.arc(hx, hy, r - 18 * sc, 3.6, 4.3); c.stroke()
-    A = Art(c, 5, OLC); A.ell(hx, hy + r - 8 * sc, r * .78, 26 * sc, H_("#b8bcc6"))
+    if collar: A = Art(c, 5, OLC); A.ell(hx, hy + r - 8 * sc, r * .78, 26 * sc, H_("#b8bcc6"))
     c.restore()
 
 def dot(c, x, y, col="#ffd25a", k=1.0, label=None):
