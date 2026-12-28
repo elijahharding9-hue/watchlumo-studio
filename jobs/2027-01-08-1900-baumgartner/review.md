@@ -37,3 +37,9 @@
 - 1,357 km/h = he overtakes an airliner (arms swept back, visible) in his vapour bell; "with nothing but your body" = a new POV past your own spread arms with the air rushing up.
 - Parachute lines run to his shoulders, hands on the risers, knees tuck for the landing. On the capsule he stands on the step gripping the door; quick dissolve out of the dark doorway (no dim wash).
 - Records: labels clear of both jumpers, the 2012 jumper looks up and points, arrow in the gap. Air shot: he drifts and turns; pull-out lands on "above". Sky is black: bigger helmet, fully in frame. "You fall": Earth stays far below, bigger figure, no blobs. Caption key-word pop reduced (no lost spaces).
+
+## Review 7 (v8): hook 6, polish 6
+- v9 hook: the step raised to ~56-64% of the height on struts, a bigger curved Earth; a violent drop (crash zoom 1→2.6, dense bright streaks, heavy shake) and a whip out to the wide third-person drop at 1.45 s (a speck falling off the capsule over the curved Earth), then close on him at 2.9 s.
+- Records: year box gone before the 2014 jumper rises; his label only after he lands on his line. Sky is black: stars drawn on screen (no black band). Under your boots: the full figure on the step edge over a big curved horizon. Air shot: thick arrow down to a brighter air band; figure clear of the box.
+- Did exactly this: the full capsule + step like the hook, then he leans and drops. Skydiver named: push into the door from 25.95 to a third of the frame; date/place and altitude in navy boxes.
+- Bigger small lines in number boxes; airliner twice the size, clear of the box; gloves with fingers; captions on every line after the title; louder boom with a thud; the balloon launch keeps moving.
