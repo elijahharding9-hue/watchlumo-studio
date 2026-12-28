@@ -43,3 +43,9 @@
 - Records: year box gone before the 2014 jumper rises; his label only after he lands on his line. Sky is black: stars drawn on screen (no black band). Under your boots: the full figure on the step edge over a big curved horizon. Air shot: thick arrow down to a brighter air band; figure clear of the box.
 - Did exactly this: the full capsule + step like the hook, then he leans and drops. Skydiver named: push into the door from 25.95 to a third of the frame; date/place and altitude in navy boxes.
 - Bigger small lines in number boxes; airliner twice the size, clear of the box; gloves with fingers; captions on every line after the title; louder boom with a thud; the balloon launch keeps moving.
+
+## Review 8 (v9): hook 6, polish 7
+- v10 frame 1: mid-step, one boot already out over the void; the step on the capsule's dark hull (no posts/floor); wind across the visor; a big "39 KM DOWN" depth line; a tighter title box.
+- "Faster than sound" gets its own picture: a Mach diagram, he outruns his own sound rings.
+- Grey gloves on every suit. Sky layer always covers the frame (no visible box). Airliner drops behind and out of frame, contrail from the tail, "JET ≈ 900 KM/H". Dial raised clear of the caption, JET/SOUND ticks labelled.
+- Door zoom goes through the dark doorway, not his arm. Records: bigger figures, the 2014 jumper rises then steps off, big "+2.4 KM", tags above heads, camera tilts up. Landing legs straight. Slide into the close-up from above (no caption on his face). No-plane icon fully in frame.
