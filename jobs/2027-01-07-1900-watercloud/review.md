@@ -18,3 +18,11 @@
 - Timeline: dashed Sun/Earth ghosts where they'll be born, ticks clear of the caption.
 - Ghost: big eyes above the black hole, which becomes its "O" mouth.
 - Number boxes show the full number (140,000,000,000,000) with 58 px lines that don't repeat the voice.
+
+## Review 6 (v7): hook 6, polish 6
+- Hook mush / no scale: v8 frame 1 = big Earth in front holding its one glowing ball of water (labelled), a sky-filling whirlpool round a bright black-hole disk behind. 1.7 s tilts up into the whirlpool with a racing counter; 4.6 s whips down to Earth; the oceans drain into the ball; dive into it.
+- Ending: mom's finger stays up; push into the boy's smug face on "remember", zoom through his eye into the hook. END cut to 37.7 so the voice runs into the loop; title/labels settled by 37.6.
+- Timeline: an eye ("the light we see") replaces the second Earth; bigger beam; "NO SUN. NO EARTH. YET." 72 px held ~1.1 s with dashed outlines.
+- Grid: slower doubling, jittered lattice, drops converge into the cloud (no double exposure).
+- Astronaut bigger and steeper, push to his face on "vapour". Black hole beat = dive toward the glowing disk with a roll.
+- Air vs cloud panels fill the frame; the lone molecule drifts with a trail. Speech bubble = empty glass + last drop. Captions chunked at phrase boundaries.
