@@ -33,3 +33,11 @@
 - Captions: no long chunks or hanging fragments. Breath particles fade before his face. Mom wags her finger; the bubble pops first, above her head; she's off the edge.
 - Astronaut drops straight through; big drops burst into mist as he hits them. Seesaw: slow push, back-ease level, thud + shake.
 - Timeline: nebula colour, bigger eye/Sun/Earth. "Biggest ocean": a tilted side-on angle. Eye zoom spread over ~10 frames; title waits until the zoom has settled.
+
+## Review 8 (v9): hook 6, polish 6
+- v10: the cloud is the hero: a glowing blue vapour swirl (black-hole glow turned down), the title arrow points at the swirl, "ALL OF EARTH'S WATER" drawn on screen at a fixed size.
+- No hard cut at 2.0: the crash goes fully black, then the side-on shot fades up out of the dark. Count starts at 1,000,000,000.
+- Timeline rebuilt as three pictures with no repeated labels: the light leaves the cloud for your eye → zoom into the light (white) → a giant clock spinning backwards → it flares into the newborn Sun, Earth pops in, the old light racing past underneath.
+- Mom: hands on hips, bubble up and to the side. "remember": the boy's eyes go wide, caption at the top, dive into a pupil.
+- Astronaut framed whole, breaststroke arms, no chest ring (astro collar flag). Breathing: big inhale, air streams in from the side and fades before his face.
+- Air vs cloud: push goes to the cloud box; counter in screen space. Stray SUN tag removed; ghost push reduced; irises lengthened.
