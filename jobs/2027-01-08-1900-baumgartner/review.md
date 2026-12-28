@@ -26,3 +26,8 @@
 - Removed the slow speed box from the opening. "You fall": a whip (no cross-fade ghost), then from above he drops away over cloud tops.
 - Dial shortened (1,000 → 1,357 by 19.8), then the supersonic shot: him in a vapour bell with streaks and shake, "1,357 KM/H / 1.25× THE SPEED OF SOUND", push in on his face for "nothing but your body".
 - Balloon: closer on the launch, close on a real pod with a lit door in the black sky. Sky is black: closer, proper door frame, smaller Sun. Under your boots: strongly curved Earth. Timer close-up: hands on his chest. Records: platforms + big tags + "+2.4 KM" arrow. Loop caption sits above the boots.
+
+## Review 5 (v6): hook 6, polish 7
+- v7 frame 1: the whole Earth far below as a dome with a glowing air line, a cloud layer and a tiny airliner + contrail for scale; chunky dark laced boots with soles/tread over the edge; wind rushing up and bigger shake; after the step a real plunge (crash zoom + tumbling horizon).
+- "Under your boots" framed on legs/boots (no half-cut helmet). "Sky is black" = new set: tilt up from a thin blue band to a hard white Sun in a black sky with your helmet in the corner.
+- BOOM flash is 2 frames under him (face clear). Out of the capsule through a dark doorway (no yellow tint). Number box fits its small line. Timer close-up: stars rush up, body tilted. Records: bigger figures, 2012 → 2014 flip, 1.5× tags. Air shot lower + still moving. Caption chunk split.
