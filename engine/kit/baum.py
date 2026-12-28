@@ -742,7 +742,7 @@ def landing(c, t):
             dk = cl((tt - land) / .5)
             for i in range(10): q.set_source_rgba(.85, .7, .5, .55 * (1 - dk)); q.new_path(); q.arc(x - 250 + i * 55, 1560 - 20 * dk - (i % 3) * 25 * dk, 40 + 80 * dk, 0, 6.3); q.fill()
             fig(q, x, 1560 - 450 * .55 + 30 * (1 - dk), .55, 0, tt, "happy", POSE["LAUNCH"] if tt > land + .3 else POSE["FLOAT"], legs="kick")
-    cam(c, fn, t, 560, lerp(820, 1380, seg(t, 29.3, 30.4)), lerp(1.0, 1.25, seg(t, 29.3, 30.7)))
+    cam(c, fn, t, 560, lerp(820, 1250, seg(t, 29.3, 30.4)), lerp(.95, 1.02, seg(t, 29.3, 30.7)))
 
 
 # ---- Two years later, someone jumped from even higher
@@ -865,7 +865,7 @@ def title(c):
 
 CAP = [(0, 4), (5, 8), (9, 10), (11, 12), (13, 16), (17, 18), (19, 20), (21, 22), (23, 26), (27, 29), (30, 32), (33, 36), (37, 39), (40, 42), (43, 44), (45, 48), (49, 53),
        (54, 55), (56, 58), (59, 61), (62, 66), (67, 70), (71, 73), (74, 76), (77, 78), (79, 81), (82, 84), (85, 87), (88, 90), (91, 93), (94, 95), (96, 99), (100, 100)]
-NOCAP = []
+NOCAP = [(2.7, 2.88)]
 def caption(c, t):
     if any(a <= t < b for a, b in NOCAP) or t > 35.25: return
     return karaoke(c, t, WORDS, CAP, END, y=780 if t > 33.6 else 1390, maxw=820, keys=True, edge=(1, 1, 1, .28))

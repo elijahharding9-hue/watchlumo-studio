@@ -85,3 +85,7 @@
 - BOOM is now Mach rings + cone lines + a shock ring (no white "spotlight"); same on the 1,357 km/h shot.
 - Dial: no tick marks beside the numbers (they read as minus signs), centred, no tiny figure. Helmet close-up: streaks behind the head.
 - Wide drop and "did exactly this" keep the capsule edge in frame. Records: the 2014 jumper arrives on "Two years later", the 2012 one reacts, the leap stays inside the frame.
+
+## Review 14 (v15): hook 7, polish 7 (PASS, second in a row)
+- Final: hid a 3-frame caption flash at 2.8 s; the landing camera keeps the parachute in frame.
+- Final file: media branch media/2027-01-08-1900-baumgartner.mp4 (35.5 s, -12.8 LUFS). vidIQ upload 3737832f, draft bda40d2f (YouTube + TikTok, planned Thu 7 Jan 19:00 UK, awaiting the owner's yes).
