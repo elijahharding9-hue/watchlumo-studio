@@ -41,3 +41,11 @@
 - Mom: hands on hips, bubble up and to the side. "remember": the boy's eyes go wide, caption at the top, dive into a pupil.
 - Astronaut framed whole, breaststroke arms, no chest ring (astro collar flag). Breathing: big inhale, air streams in from the side and fades before his face.
 - Air vs cloud: push goes to the cloud box; counter in screen space. Stray SUN tag removed; ghost push reduced; irises lengthened.
+
+## Review 9 (v10): hook 6, polish 6
+- v11 hook: a literal giant cloud of water in space (puffy, glowing, drops inside) filling the frame; tiny Earth and a pinprick "ALL OF EARTH'S WATER" with a pointer. The black hole stays hidden until "wrapped around a giant black hole". Stray arrow removed.
+- Crash into the cloud's white heart at 1.7, side-on shot comes up out of the white.
+- "Biggest ocean": pull out on the cloud dwarfing a tiny Earth; the cloud becomes a solid glowing ghost made of water.
+- Astronaut does a real crawl stroke going nowhere; breathing = arms rise with a deep breath, air streams in.
+- Kitchen: bubble beside her head (tail off her face), boy grins and points up, nobody touches; dive centred into his eye, fades to dark before the iris; caption gone before the push.
+- Seesaw: mound of ~55 suns, "20,000,000,000 SUNS = ONE BLACK HOLE". Eye, Earth and AIR box kept inside the frame.
