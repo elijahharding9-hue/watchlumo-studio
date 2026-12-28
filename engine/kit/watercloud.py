@@ -13,7 +13,7 @@ from capk import karaoke
 W, H = 1080, 1920
 WORDS = [[w, a, b] for w, a, b in json.load(open("/home/claude/watercloud/words.json"))]
 END = 38.0
-TITLE_UNTIL = 1.23
+TITLE_UNTIL = 2.72
 KID = random_casual("kid", 23, ME)
 MOMST = random_casual("mom", 31, MUM)
 rng = np.random.default_rng(7)
@@ -32,8 +32,8 @@ def seg(t, a, b): return ease(cl((t - a) / max(1e-6, b - a)))
 
 
 # ------------------------------------------------------------------ the cloud itself
-def cloud_core(c, cx, cy, s, t, ghost=0.0, bh=True, alpha=1.0):
-    R = 520 * s
+def cloud_core(c, cx, cy, s, t, ghost=0.0, bh=True, alpha=1.0, mist=0.0):
+    R = 520 * s; t = t * 2.4
     c.push_group()
     for k_, (L_, col) in enumerate(((620, "#2a5fb8"), (360, "#6fb6ff"))): glow(c, cx, cy, L_ * s, col, .35 if k_ == 0 else .45)
     c.save(); c.translate(cx, cy); c.rotate(-.18)
@@ -57,6 +57,10 @@ def cloud_core(c, cx, cy, s, t, ghost=0.0, bh=True, alpha=1.0):
     for i in range(60):                                                            # glittering ice/vapour sparkles
         r0 = .1 + (i * 0.618 % 1) * .95; a = i * 2.39 + t * (.32 / (.22 + r0)); x, y = R * r0 * math.cos(a), R * r0 * math.sin(a) * .42
         c.set_source_rgba(1, 1, 1, .45 + .4 * math.sin(t * 3 + i)); c.new_path(); c.arc(x, y, 3.0 * max(.6, s), 0, 6.3); c.fill()
+    for i in range(46):                                                            # the cloud is made of water drops riding the swirl
+        r0 = .15 + .85 * ((i * 0.618034) % 1); a = i * 2.39996 + t * (.32 / (.22 + r0)); x, y = R * r0 * math.cos(a), R * r0 * math.sin(a) * .42
+        if mist < 1: drop_shape(c, x, y, max(2.5, (5 + 7 * ((i * 7) % 3)) * s) * (1 + mist), k=.85 * (1 - mist))
+        if mist > 0: c.set_source_rgba(.9, .97, 1, .22 * mist); c.new_path(); c.arc(x, y, (30 + 40 * ((i * 7) % 3)) * s * mist, 0, 6.3); c.fill()
     if bh:
         c.push_group()
         g = cairo.RadialGradient(0, 0, 30 * s, 0, 0, 150 * s); g.add_color_stop_rgba(0, 1, .85, .55, .95); g.add_color_stop_rgba(1, 1, .5, .2, 0)
@@ -94,33 +98,39 @@ def drop_shape(c, x, y, r, k=1.0):
 
 
 # ------------------------------------------------------------------ scenes
+def ball_of(ex, ey, er): return ex + 1.55 * er, ey - .74 * er, .2 * er
+
+
+def stream_fx(c, t, k):                                                          # water streaks + drops pouring past the camera
+    if k <= 0: return
+    c.set_line_cap(1)
+    for i in range(44):
+        a = i * 2.39996; ph = ((t * 1.25 + i / 44) % 1); d0 = 50 + 1500 * ph ** 2; d1 = d0 + 60 + 520 * ph ** 2; ca, sa = math.cos(a), math.sin(a) * .85
+        c.set_source_rgba(.6, .9, 1, .75 * min(1, ph * 3) * k); c.set_line_width(3 + 12 * ph); c.new_path(); c.move_to(540 + d0 * ca, 820 + d0 * sa); c.line_to(540 + d1 * ca, 820 + d1 * sa); c.stroke()
+    for i in range(34):
+        a = i * 2.39996 + 1.1; ph = ((t * .9 + i / 34) % 1); d = 90 + 1300 * ph ** 2.2; x, y = 540 + d * math.cos(a), 820 + d * math.sin(a) * .8
+        if -120 < x < W + 120 and -120 < y < H + 120: drop_shape(c, x, y, 6 + 80 * ph ** 2.4, k=min(1, ph * 4) * .95 * k)
+
+
 def hook(c, ta, labels=1.0):
     space_bg(c, ta)
     crash = ease(cl(ta / .4)) if ta >= 0 else 0.0
-    s = 1.55 + .45 * crash + .12 * cl((ta - .4) / .83) if ta >= 0 else 1.55
+    s = 1.6 + .3 * crash + .1 * cl((ta - .4) / .83) if ta >= 0 else 1.6
     shk = (1 - crash) * 10 if ta >= 0 else 0
     c.save(); c.translate(shk * math.sin(ta * 70), shk * math.cos(ta * 53))
-    cloud_core(c, 540, 980, s, ta * 2.6, bh=False)
-    c.set_line_cap(1)
-    for i in range(44):                                                             # streaks of water pouring past the camera
-        a = i * 2.39996; ph = ((ta * 1.25 + i / 44) % 1); d0 = 50 + 1500 * ph ** 2; d1 = d0 + 60 + 520 * ph ** 2
-        ca, sa = math.cos(a), math.sin(a) * .85
-        c.set_source_rgba(.6, .9, 1, .75 * min(1, ph * 3)); c.set_line_width(3 + 12 * ph)
-        c.new_path(); c.move_to(540 + d0 * ca, 980 + d0 * sa); c.line_to(540 + d1 * ca, 980 + d1 * sa); c.stroke()
-    for i in range(30):
-        a = i * 2.39996 + 1.1; ph = ((ta * .9 + i / 30) % 1); d = 90 + 1300 * ph ** 2.2
-        x, y = 540 + d * math.cos(a), 980 + d * math.sin(a) * .8
-        if -60 < x < W + 60 and -60 < y < H + 60: drop_shape(c, x, y, 5 + 34 * ph ** 2, k=min(1, ph * 4) * .95)
+    cloud_core(c, 540, 820, s, ta, bh=1.0)
+    stream_fx(c, ta, 1.0)
     c.restore()
-    tiny_earth(c, 820, 1560, 62, ta)
-    water_ball(c, 820 + 99, 1560 - 93, 23)
+    er = 230 + 10 * crash if ta >= 0 else 230
+    tiny_earth(c, 430, 1500, er, ta)
+    bx, by, br = ball_of(430, 1500, er); water_ball(c, bx, by, br)
     if labels > 0:
-        c.set_source_rgba(1, 1, 1, .9 * labels); c.set_line_width(4); c.set_dash([12, 10]); c.new_path(); c.move_to(912, 1440); c.line_to(860, 1360); c.stroke(); c.set_dash([])
-        E.tag(c, 740, 1320, "ALL EARTH'S WATER", labels, 46, "#ffffff")
+        c.set_source_rgba(1, 1, 1, .95 * labels); c.set_line_width(6); c.set_dash([14, 10]); c.new_path(); c.move_to(bx + 10, by - br - 10); c.line_to(bx + 40, by - br - 90); c.stroke(); c.set_dash([])
+        E.tag(c, min(bx, 760), by - br - 140, "ALL EARTH'S WATER", labels, 64, "#ffffff")
 
 
-KF = {"cs": [(1.23, 2.12), (2.6, .8), (4.6, .6), (5.1, .35)], "cx": [(1.23, 540), (2.6, 330), (4.6, 280), (5.1, 180)], "cy": [(1.23, 980), (2.6, 420), (4.6, 380), (5.1, 300)],
-      "ex": [(1.23, 820), (2.6, 720), (4.6, 760), (5.1, 540)], "ey": [(1.23, 1560), (2.6, 1180), (4.6, 1160), (5.1, 1180)], "er": [(1.23, 62), (2.6, 140), (4.6, 130), (5.1, 330), (6.0, 345)]}
+KF = {"cs": [(1.23, 2.0), (2.6, 1.35), (4.5, 1.75), (5.1, .5)], "cx": [(1.23, 540), (4.5, 540), (5.1, 200)], "cy": [(1.23, 820), (2.6, 720), (4.5, 700), (5.1, 300)],
+      "ex": [(1.23, 430), (2.6, 690), (4.6, 700), (5.1, 540)], "ey": [(1.23, 1500), (2.6, 1420), (4.6, 1420), (5.1, 1180)], "er": [(1.23, 240), (2.6, 115), (4.6, 115), (5.1, 330), (6.0, 345)]}
 def kv(name, t):
     pts = KF[name]
     if t <= pts[0][0]: return pts[0][1]
@@ -132,7 +142,8 @@ def kv(name, t):
 def compare(c, t):
     space_bg(c, t)
     cs, cx, cy = kv("cs", t), kv("cx", t), kv("cy", t)
-    cloud_core(c, cx, cy, cs, t * 2.2, bh=False, alpha=1 - .6 * seg(t, 4.8, 5.3))
+    cloud_core(c, cx, cy, cs, t, bh=1.0, alpha=1 - .6 * seg(t, 4.8, 5.3))
+    stream_fx(c, t, 1 - cl((t - 1.23) / .35))
     ex, ey, er = kv("ex", t), kv("ey", t), kv("er", t)
     tiny_earth(c, ex, ey, er, t)
     dr = seg(t, 5.25, 5.75)                                                          # the oceans drain into the one ball of water
@@ -140,21 +151,16 @@ def compare(c, t):
         c.save(); c.new_path(); c.arc(ex, ey, er, 0, 6.3); c.clip()
         E.globe(c, ex, ey, er, 20 + t * 30, 20, t, land="#4a9a52", ocean="#cdb98f", atmosphere=False, graticule=False); c.restore()
         c.push_group(); E.globe(c, ex, ey, er, 20 + t * 30, 20, t, land="#4a9a52", ocean="#2b6fc2", atmosphere=False, graticule=False); c.pop_group_to_source(); c.paint_with_alpha(1 - dr)
-    m = seg(t, 4.75, 5.3); bx, by = lerp(ex + 1.6 * min(er, 140), 860, m), lerp(ey - 1.5 * min(er, 140), 760, m); br = lerp(.37 * min(er, 140), 85, m) * (1 + .15 * back(dr) * (1 - dr))
+    m = seg(t, 4.75, 5.3); b0 = ball_of(ex, ey, min(er, 240))
+    bx, by, br = lerp(b0[0], 860, m), lerp(b0[1], 760, m), lerp(b0[2], 85, m)
+    if 2.8 < t < 4.7:                                                                # copies of that ball stream into the cloud, and it swells
+        kk = cl((t - 2.8) / .2) * (1 - cl((t - 4.5) / .2))
+        for i in range(14):
+            ph = (t * 1.1 + i / 14) % 1; x = lerp(bx, cx + 60 * math.sin(i), ph); y = lerp(by, cy, ph) - 260 * math.sin(math.pi * ph)
+            c.push_group(); water_ball(c, x, y, br * (1 - .6 * ph)); c.pop_group_to_source(); c.paint_with_alpha(kk * min(1, (1 - ph) * 5))
     water_ball(c, bx, by, br)
-    if 5.5 < t < 6.05: E.tag(c, 700, 620, "ALL EARTH'S WATER", cl((t - 5.5) / .2) * (1 - cl((t - 5.85) / .2)), 46, "#ffffff")
-    if 1.3 < t < 2.4: E.tag(c, min(bx - 40, 790), by - br - 60, "ALL EARTH'S WATER", 1 - cl((t - 2.1) / .25), 46, "#ffffff")
-    hp = cl((t - 2.75) / 1.8)                                                        # a mountain of those balls of water
-    if 2.7 < t < 4.75:
-        kk = 1 - cl((t - 4.5) / .2); n = int(2 + 54 * hp); rows = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]; k_ = 0
-        for r_, cnt in enumerate(rows):
-            for j_ in range(cnt):
-                if k_ >= n: break
-                hx = 330 + (j_ - (cnt - 1) / 2) * 52; hy = 1560 - r_ * 46; k_ += 1
-                c.push_group(); water_ball(c, hx, hy, 23); c.pop_group_to_source(); c.paint_with_alpha(kk)
-        for i in range(5):                                                           # copies flying from Earth's ball onto the pile
-            ph = (t * 2.2 + i / 5) % 1; x = lerp(bx, 330, ph); y = lerp(by, 1400, ph) - 220 * math.sin(math.pi * ph)
-            c.push_group(); water_ball(c, x, y, 20); c.pop_group_to_source(); c.paint_with_alpha(kk)
+    if t < 2.4: E.tag(c, min(bx, 760), by - br - 140, "ALL EARTH'S WATER", 1 - cl((t - 2.0) / .3), 64, "#ffffff")
+    if 5.5 < t < 6.05: E.tag(c, 700, 620, "ALL EARTH'S WATER", cl((t - 5.5) / .2) * (1 - cl((t - 5.85) / .2)), 56, "#ffffff")
     k = cl((t - 2.72) / .12) * (1 - cl((t - 4.5) / .15))
     if k > 0: counter(c, 540, 330, "140 TRILLION ×", "MORE WATER", k, size=96)
 
@@ -169,7 +175,7 @@ def sea(c, t):
 
 
 def lake(c, t):
-    z = 1.04 + .3 * seg(t, 7.6, 8.45); cam(c, lambda q, tt: L.loc(q, "park", tt), t, lerp(540, 800, seg(t, 7.6, 8.45)), lerp(960, 1400, seg(t, 7.6, 8.45)), z, clamp=True)
+    z = 1.04 + 1.3 * seg(t, 7.55, 8.3); cam(c, lambda q, tt: L.loc(q, "park", tt), t, lerp(540, 800, seg(t, 7.55, 8.3)), lerp(960, 1430, seg(t, 7.55, 8.3)), z, clamp=True)
 
 
 SPOUT = (180, 1040)
@@ -234,7 +240,7 @@ def multiply(c, t):
         c.set_source(pat); c.paint_with_alpha(1 - .7 * gather)
     c.restore()
     if gather > 0: cloud_core(c, 540, 1050, .95, t, bh=False, alpha=gather)
-    k = cl((t - 11.62) / .12) * (1 - cl((t - 12.95) / .15))
+    k = cl((t - 10.55) / .12) * (1 - cl((t - 12.95) / .15))
     if k > 0: counter(c, 540, 330, "140 TRILLION ×", "COPIES", k, size=96)
 
 
@@ -243,8 +249,7 @@ def blackhole(c, t):
     s = lerp(.95, 2.5, seg(t, 13.0, 15.1))
     cloud_core(c, 540, 1050, s, t, bh=seg(t, 13.15, 13.9))
     k = cl((t - 14.35) / .15) * (1 - cl((t - 15.05) / .1))
-    if k > 0:
-        arrow(c, 760, 760, 600, 990, "#ffffff", k, 14); E.tag(c, 790, 700, "BLACK HOLE", k, 56, "#ffcf5a")
+    if k > 0: pass
 
 
 def seesaw(c, t):
@@ -272,28 +277,31 @@ def seesaw(c, t):
         ph = (t * 1.6 + i / 6) % 1; sx = Lh - 50 + (i * 37) % 100; sy = -760 + ph * 640
         if pile < 1:
             glow(c, sx, sy, 36, "#ffd25a", .6); c.set_source_rgb(1, .85, .3); c.new_path(); c.arc(sx, sy, 16, 0, 6.3); c.fill()
-            if i == 0 and t < 16.4: E.tag(c, sx + 90, sy, "SUN", 1 - cl((t - 16.2) / .2), 40, "#ffffff")
+            if i == 0 and t < 16.4: E.tag(c, sx + 110, sy, "SUN", 1 - cl((t - 16.2) / .2), 58, "#ffffff")
     c.restore()
-    k = cl((t - 15.6) / .12) * (1 - cl((t - 17.5) / .12))
+    k = cl((t - 15.15) / .12) * (1 - cl((t - 17.5) / .12))
     if k > 0: counter(c, 540, 330, "20 BILLION ×", "HEAVIER THAN THE SUN", k, size=96)
 
 
-SWIM = dict(L=(150, 165, False), R=(40, 30, False))
 def swim(c, t, close=0.0):
     space_bg(c, t)
-    cloud_core(c, 540, 980, 3.0, t * 1.4, bh=False)
-    ph = math.sin(t * 6); po = dict(L=(95 + 60 * ph, 120 + 30 * ph, False), R=(95 - 60 * ph, 120 - 30 * ph, False), legs="kick")
-    z = 1 + 1.1 * close
-    def fn(q, tt):
-        rot = math.radians(95 + 6 * math.sin(t * 2))
-        astro(q, 540, 940, .9, rot, t, "shocked", po)
-        q.save(); q.translate(540, 940); q.rotate(rot)                               # snorkel, attached to the helmet
-        q.set_source_rgb(*H_("#ff7a2f")); q.set_line_width(14); q.set_line_cap(1); q.new_path(); q.move_to(110, -250); q.curve_to(170, -280, 175, -360, 140, -390); q.stroke(); q.restore()
-    cam(c, fn, t, lerp(540, 680, close), lerp(960, 900, close), z)
-    for i in range(16):                                                             # vapour slipping past / through the gloves
+    mist = seg(t, 18.4, 19.4)
+    cloud_core(c, 540, 980, 3.0, t, bh=False, mist=mist)
+    for i in range(16):                                                             # vapour drifting past, behind him
         ph2 = (t * .5 + i / 16) % 1; mx = 1180 - ph2 * 1400; my = 420 + (i * 97) % 1100
-        c.set_source_rgba(.85, .95, 1, .18 + .12 * close); c.new_path(); c.arc(mx, my, 60 + 50 * ((i * 7) % 3), 0, 6.3); c.fill()
-    if close > .5: E.tag(c, 540, 380, "JUST VAPOUR", cl((close - .5) / .3), 60, "#bfe6ff")
+        c.set_source_rgba(.85, .95, 1, .16 + .2 * mist); c.new_path(); c.arc(mx, my, 60 + 50 * ((i * 7) % 3), 0, 6.3); c.fill()
+    fl = seg(t, 18.3, 18.6)                                                          # strokes turn into flailing: there's nothing to push against
+    sp_ = 7 + 6 * fl; ph = math.sin(t * sp_); ph2 = math.sin(t * sp_ * 1.37 + 1)
+    po = dict(L=(90 + 85 * ph, 110 + 50 * ph2, False), R=(90 - 85 * ph2, 110 - 50 * ph, False), legs="float")
+    if close > 0: po = dict(L=(95 + 20 * ph, 60 + 20 * ph2, False), R=(95 + 20 * ph2, 60 + 20 * ph, False), legs="float")
+    z = 1 + 1.0 * close
+    def fn(q, tt):
+        rot = math.radians(lerp(95 + 10 * math.sin(t * 7), 12 + 5 * math.sin(t * 5), close))
+        astro(q, 540, 940 + 18 * math.sin(t * 7), .9, rot, t * 3, "scared" if fl > .5 else "shocked", po)
+        if close < .5:
+            q.save(); q.translate(540, 940); q.rotate(rot)                               # snorkel, attached to the helmet
+            q.set_source_rgb(*H_("#ff7a2f")); q.set_line_width(14); q.set_line_cap(1); q.new_path(); q.move_to(110, -250); q.curve_to(170, -280, 175, -360, 140, -390); q.stroke(); q.restore()
+    cam(c, fn, t, lerp(540, 540, close), lerp(960, 760, close), z)
 
 
 def freezer_scene(c, t):
@@ -308,7 +316,7 @@ def freezer_scene(c, t):
         c.set_source_rgb(.35, .6, 1); c.rectangle(x - 16, lvl, 32, y1 + 30 - lvl); c.fill(); c.new_path(); c.arc(x, y1 + 50, 44, 0, 6.3); c.fill()
         for yy, lab, col in ((y0 + 330, "FREEZER", "#ffffff"), (y1 - 40, "THE CLOUD", "#ffcf5a")):
             c.set_source_rgb(*OLC); c.set_line_width(6); c.new_path(); c.move_to(x + 34, yy); c.line_to(x + 80, yy); c.stroke()
-            E.tag(c, x + 210, yy, lab, k * (1 if lab == "FREEZER" else cl((t - 20.6) / .2)), 44, col)
+            E.tag(c, x + 230, yy, lab, k * (1 if lab == "FREEZER" else cl((t - 20.6) / .2)), 60, col)
 
 
 def thinner(c, t):
@@ -319,21 +327,26 @@ def thinner(c, t):
         A = Art(c, 8, OLC); A.shape(lambda q: rr(q, -200, -280, 200, 280, 26), H_("#162447"))
         rr2 = np.random.default_rng(3 if n > 1 else 9)
         for i in range(n):
-            x = rr2.uniform(-180, 180) + 6 * math.sin(t * 9 + i); y = rr2.uniform(-260, 260) + 6 * math.cos(t * 8 + i * 1.7)
+            x = rr2.uniform(-180, 180) + 14 * math.sin(t * 11 + i); y = rr2.uniform(-260, 260) + 14 * math.cos(t * 9 + i * 1.7)
             c.set_source_rgb(.6, .85, 1); c.new_path(); c.arc(x, y, 8 if n > 1 else 12, 0, 6.3); c.fill()
+            if n == 1 and t > 22.2: c.set_source_rgba(1, .85, .35, .9 * cl((t - 22.2) / .3)); c.set_line_width(6); c.new_path(); c.arc(x, y, 40 + 10 * math.sin(t * 6), 0, 6.3); c.stroke()
         c.restore()
-        E.tag(c, bx, 1080 + 340 * k, lab, k, 52, "#ffffff")
-    kk = cl((t - 22.05) / .12) * (1 - cl((t - 23.4) / .12))
+        E.tag(c, bx, 1080 + 340 * k, lab, k, 56, "#ffffff")
+
+    kk = cl((t - 21.3) / .12) * (1 - cl((t - 23.4) / .12))
     if kk > 0: counter(c, 540, 330, "300 TRILLION ×", "THINNER", kk, size=96)
 
 
 def breathe_fn(q, tt):
         t = tt
         kitchen_base(q, tt)
-        sw = 1 + .05 * math.sin(math.pi * cl((t - 23.6) / .9))
+        sw = 1 + .08 * math.sin(math.pi * cl((t - 23.6) / .9))
         q.save(); q.translate(560, 1700); q.scale(1, sw); q.translate(-560, -1700)
         inh = math.sin(math.pi * cl((t - 23.55) / 1.0))
-        act(q, "kid", KID, 560, 1700 - 25 * inh, 1.3, t, "shocked", dict(L=(60 + 40 * inh, 40, False), R=(60 + 40 * inh, 40, False)), 3, shadow_w=False, look_at=(560, 0))
+        act(q, "kid", KID, 560, 1700 - 25 * inh, 1.3, t, "shocked" if t < 24.2 else "happy", POSE["HEART"], 3, shadow_w=False, look_at=(560, 0))
+        pf = cl((t - 24.15) / .4)
+        if 0 < pf < 1:
+            for j_ in range(5): q.set_source_rgba(1, 1, 1, .6 * (1 - pf)); q.new_path(); q.arc(560 + 60 + 120 * pf + 30 * j_, 1700 - 1.3 * 470 + 20 - 10 * j_, 18 + 30 * pf, 0, 6.3); q.fill()
         q.restore()
         mx, my = 560 + 20, 1700 - 1.3 * 470
         for i in range(26):                                                         # the air you're breathing flows in
@@ -366,34 +379,40 @@ def lightbeam(c, t, pull=0.0):
         c.set_source_rgba(1, 1, 1, .85 * pull); c.set_line_width(6)
         for i in range(13):
             tx = lerp(x0, x1, i / 12); c.new_path(); c.move_to(tx, y0 + 40); c.line_to(tx, y0 + (95 if i % 3 == 0 else 70)); c.stroke()
-        E.tag(c, x0 + 70, y0 + 150, "LIGHT LEAVES", pull, 50, "#ffffff"); E.tag(c, x1 - 40, y1 + 150, "TODAY", pull, 50, "#ffffff")
-    k = cl((t - 26.25) / .12) * (1 - cl((t - 28.0) / .12))
-    if k > 0: counter(c, 540, 330, "12 BILLION YEARS", "AGO", k, size=96)
+
+    k = cl((t - 25.95) / .12) * (1 - cl((t - 28.0) / .12))
 
 
+
+def tl_cam(c, t):
+    e = seg(t, 26.35, 27.0); px = lerp(180, 960, cl((t - 25.0) / 5.9))
+    fn = (lambda q, tt: lightbeam(q, tt, seg(tt, 26.15, 26.7))) if t < 28.0 else before
+    cam(c, fn, t, lerp(540, min(px + 60, 820), e), lerp(960, 860, e), 1 + 1.05 * e)
 def before(c, t):
     lightbeam(c, t, 1.0)
     x0, y0, x1 = 180, 1000, 960
-    k = cl((t - 28.05) / .2)
+    k = cl((t - 28.05) / .2) * (1 - cl((cl((t - 25.0) / 5.9) - .64) / .04))
     if k > 0:                                                                       # no Sun, no Earth yet: dashed ghosts
         c.set_source_rgba(1, 1, 1, .75 * k); c.set_line_width(6); c.set_dash([14, 12])
         for cx_, r_ in ((230, 80), (390, 40)): c.new_path(); c.arc(cx_, 720, r_, 0, 6.3); c.stroke()
-        c.set_dash([]); E.tag(c, 300, 560, "NO SUN. NO EARTH.", k, 50, "#ffcf5a")
+        c.set_dash([]); 0 and E.tag(c, 330, 600, "NO SUN. NO EARTH.", k * (1 - cl((cl((t - 25.0) / 5.9) - .64) / .04)), 34, "#ffcf5a")
     sx = lerp(x0, x1, .66); bk = cl((cl((t - 25.0) / 5.9) - .66) / .05)
     if bk > 0:                                                                      # they're born as the light passes them
         glow(c, sx, 720, 380 * (1 - bk) + 10, "#ffffff", .9 * (1 - bk))
         glow(c, sx, 720, 200 * back(bk), "#ffd25a", .8); c.set_source_rgb(1, .82, .25); c.new_path(); c.arc(sx, 720, 70 * back(bk), 0, 6.3); c.fill()
         tiny_earth(c, sx + 150, 740, 34 * back(bk), t)
         c.set_source_rgba(1, 1, 1, .8 * bk); c.set_line_width(5); c.set_dash([12, 10]); c.new_path(); c.move_to(sx, 800); c.line_to(sx, y0 + 30); c.stroke(); c.set_dash([])
-        E.tag(c, sx + 70, 880, "SUN + EARTH", bk, 50, "#ffffff")
+        E.tag(c, sx + 40, 860, "SUN + EARTH", bk * (1 - cl((t - 30.08) / .15)), 36, "#ffffff")
 
 
 def biggest(c, t, ghost=0.0):
     space_bg(c, t)
-    s = lerp(.7, 1.6, seg(t, 30.3, 32.2))
-    cloud_core(c, 540, 1080, s, t * 1.8, ghost=ghost)
-    k = cl((t - 30.95) / .2) * (1 - cl((t - 32.2) / .15))
-    if k > 0: E.tag(c, 540, 470, "BIGGEST OCEAN EVER FOUND", k, 60, "#ffcf5a")
+    s = lerp(1.2, 1.7, seg(t, 30.3, 32.2))
+    cloud_core(c, 540, 900, s, t, ghost=ghost)
+    if ghost < .99:
+        gk = 1 - ghost; er = 110
+        c.push_group(); tiny_earth(c, 820, 1560, er, t); bx, by, br = ball_of(820, 1560, er); water_ball(c, bx - 260, by - 40, br); c.pop_group_to_source(); c.paint_with_alpha(gk)
+
     if ghost > 0:                                                                   # the vapour takes a ghostly shape
         gk = ghost * (.75 + .25 * math.sin(t * 3)); y = 980 - 40 * math.sin(t * 1.6); gs = 1.6 * back(cl((t - 32.22) / .4))
         c.save(); c.translate(540, y); c.scale(gs, gs)
@@ -403,7 +422,7 @@ def biggest(c, t, ghost=0.0):
         for sd in (-1, 1): c.set_source_rgba(.05, .1, .25, .85 * gk); c.new_path(); c.save(); c.translate(sd * 60, -60); c.scale(1, 1.4); c.arc(0, 0, 24, 0, 6.3); c.restore(); c.fill()
         c.new_path(); c.save(); c.translate(0, 30); c.scale(1.2, 1); c.arc(0, 0, 22, 0, 6.3); c.restore(); c.set_source_rgba(.05, .1, .25, .7 * gk); c.fill()
         c.restore()
-        if t > 32.6: E.tag(c, 540, 470, "EARLY UNIVERSE", cl((t - 32.6) / .3), 56, "#bfe6ff")
+
 
 
 def rare_fn(q, tt):
@@ -429,6 +448,22 @@ def remember_z(c, t):                                                           
 
 
 def world(c, t):
+    world0(c, t)
+    sk = cl((t - 26.5) / .3) * (1 - cl((t - 30.0) / .25))                          # riding the light: streaks rushing past
+    if sk > 0:
+        c.set_line_cap(1)
+        for i in range(40):
+            y = (i * 211) % 1700 + 110; sp = 1400 + (i * 37) % 900; ln = 120 + (i * 53) % 260
+            x = W + 300 - ((t * sp + i * 377) % (W + 700))
+            c.set_source_rgba(1, .93, .7, (.18 + .25 * ((i * 7) % 3) / 2) * sk); c.set_line_width(2 + (i % 3) * 2)
+            c.new_path(); c.move_to(x, y); c.line_to(x + ln, y); c.stroke()
+    k = cl((t - 25.95) / .12) * (1 - cl((t - 28.0) / .12))                         # screen-space number box over the moving timeline
+    if k > 0: counter(c, 540, 330, "12 BILLION YEARS", "AGO", k, size=96)
+    nk = cl((t - 28.05) / .15) * (1 - cl((t - 28.7) / .12))
+    if nk > 0: E.tag(c, 540, 520, "NO SUN. NO EARTH.", nk, 64, "#ffcf5a")
+
+
+def world0(c, t):
     ta = t - END
     if t < 1.23: hook(c, t)
     elif t < 6.0: compare(c, t)
@@ -451,15 +486,14 @@ def world(c, t):
     elif t < 20.0: slide(c, t, lambda q, tt: swim(q, tt, 1.0), freezer_scene, cl((t - 19.8) / .2), W, 0)
     elif t < 21.05: freezer_scene(c, t)
     elif t < 21.25: slide(c, t, freezer_scene, thinner, cl((t - 21.05) / .2), 0, H)
-    elif t < 23.22: thinner(c, t)
-    elif t < 23.6: iris(c, t, lambda q, tt: cam(q, thinner, tt, lerp(540, 300, ease(cl((tt - 23.22) / .38))), lerp(960, 1080, ease(cl((tt - 23.22) / .38))), 1 + 6 * ease(cl((tt - 23.22) / .38))), breathe, 540, 960, cl((t - 23.3) / .3))
+    elif t < 23.22: cam(c, thinner, t, 540, 960, 1 + .12 * seg(t, 21.4, 23.2))
+    elif t < 23.6: iris(c, t, lambda q, tt: cam(q, thinner, tt, lerp(540, 300, ease(cl((tt - 23.22) / .38))), lerp(960, 1080, ease(cl((tt - 23.22) / .38))), 1.12 + 6 * ease(cl((tt - 23.22) / .38))), breathe, 540, 960, cl((t - 23.3) / .3))
     elif t < 24.45: breathe(c, t)
     elif t < 24.8: window_z(c, t)
     elif t < 25.1: iris(c, t, window_z, lightbeam, 540, 960, cl((t - 24.8) / .3))
     elif t < 26.15: lightbeam(c, t)
-    elif t < 28.0: cam(c, lambda q, tt: lightbeam(q, tt, seg(tt, 26.15, 26.7)), t, 540, 960, 1 + .1 * seg(t, 26.2, 30.25))
-    elif t < 30.25: cam(c, before, t, 540, 960, 1 + .1 * seg(t, 26.2, 30.25))
-    elif t < 30.5: iris(c, t, lambda q, tt: cam(q, before, tt, 540, 960, 1.1), biggest, 540 + (180 - 540) * 1.1, 960 + (1000 - 960) * 1.1, cl((t - 30.25) / .25))
+    elif t < 30.25: tl_cam(c, t)
+    elif t < 30.5: slide(c, t, tl_cam, biggest, cl((t - 30.25) / .25), -W, 0)
     elif t < 32.15: biggest(c, t)
     elif t < 34.3: cam(c, lambda q, tt: biggest(q, tt, seg(tt, 32.2, 32.5)), t, 540, lerp(960, 900, seg(t, 32.6, 34.2)), 1 + .5 * seg(t, 32.6, 34.2))
     elif t < 34.5: slide(c, t, lambda q, tt: cam(q, lambda q2, t2: biggest(q2, t2, 1.0), tt, 540, 900, 1.5), rare, cl((t - 34.3) / .2), W, 0)
@@ -476,9 +510,9 @@ def hook_in(c, t):                                                              
 
 
 def title(c):
-    rr(c, 30, 200, 1050, 480, 40); c.set_source_rgba(.04, .06, .15, .97); c.fill()
-    outline_text(c, "140 TRILLION ×", 540, 315, 108, AMBER, 14)
-    outline_text(c, "EARTH'S OCEANS", 540, 425, 84, "#ffffff", 12)
+    rr(c, 30, 190, 1050, 470, 40); c.set_source_rgba(.04, .06, .15, .97); c.fill()
+    outline_text(c, "THIS CLOUD =", 540, 290, 84, "#ffffff", 12)
+    outline_text(c, "140 TRILLION OCEANS", 540, 405, 84, AMBER, 14)
 
 
 PHRASES = ["There's a cloud in space", "holding a hundred and forty trillion times", "more water than all of Earth's oceans.", "Every sea,", "every lake,",
@@ -496,7 +530,7 @@ def build_caps():
     assert i == len(WORDS), (i, len(WORDS))
     return out
 CAP = build_caps()
-NOCAP = [(2.7, 4.71), (11.6, 12.97), (15.58, 17.52), (22.0, 23.42), (26.22, 28.0)]
+NOCAP = [(2.7, 4.71), (10.55, 12.97), (15.15, 17.52), (21.3, 23.42), (25.95, 28.0)]
 def caption(c, t):
     if any(a <= t < b for a, b in NOCAP): return
     return karaoke(c, t, WORDS, CAP, END, y=1390, maxw=900, keys=True, edge=(1, 1, 1, .28))
@@ -508,8 +542,8 @@ def frame(i):
     t = i / CC.FPS
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); c.set_line_join(1)
     world(c, t)
-    tk = 1.0 if t < TITLE_UNTIL else cl((t - 37.45) / .4)
-    if tk > 0: c.push_group(); title(c); c.pop_group_to_source(); c.paint_with_alpha(tk)
+    tk = (1 - cl((t - 2.5) / .22)) if t < TITLE_UNTIL else cl((t - 37.45) / .4)
+    if tk > 0: c.save(); c.translate(0, -60 * (1 - tk) if t < TITLE_UNTIL else 0); c.push_group(); title(c); c.pop_group_to_source(); c.paint_with_alpha(tk); c.restore()
     s.flush(); img = np.ndarray((H, W, 4), np.uint8, s.get_data()).copy()
     if t < END - .5:
         for a, b in BLUR_H:
