@@ -144,18 +144,36 @@ def alt(c, t):                                                                  
     outline_text(c, "ALTITUDE", 852, 660, 34, "#9fd0ff", 0); outline_text(c, f"{int(h):,} M", 852, 732, 62, "#ffffff", 0)
 
 
+def leg(q, x, by, s, flip, lift=0.0):
+    A = Art(q, 7, OLC)
+    A.poly([(x - 62 * s, by + 120 * s), (x + 62 * s, by + 120 * s), (x + 78 * s, by + 760 * s), (x - 78 * s, by + 760 * s)], H_("#e6e8ee"), smooth=False)   # shin
+    q.set_source_rgba(.6, .63, .7, 1); q.set_line_width(6); q.new_path(); q.move_to(x - 66 * s, by + 470 * s); q.curve_to(x - 20 * s, by + 500 * s, x + 20 * s, by + 500 * s, x + 66 * s, by + 470 * s); q.stroke()
+    A.ell(x, by + 640 * s, 74 * s, 46 * s, H_("#c9ccd4"))                                                                                                      # knee pad
+    boot(q, x, by, s, flip)
+
+
 def pov_world(q, tt, lean, step):
     space_bg(q, tt)
-    p = P_(); p.er = 2600; p.ecx = 540; p.ecy = 720 + 2600; p.lon = -100 + tt * 2; p.lat0 = 30; earth_draw(q, tt, p)
+    ze = 1 + .045 * tt                                                               # vertigo: the ground keeps sinking away
+    q.save(); q.translate(540, 900); q.scale(ze, ze); q.translate(-540, -900)
+    p = P_(); p.er = 2300; p.ecx = 540; p.ecy = 640 + 2300; p.lon = -100 + tt * 2; p.lat0 = 30; earth_draw(q, tt, p)
     for i in range(9):                                                               # clouds far below
-        cx_ = (i * 190 + tt * 60) % 1400 - 160; cy_ = 960 + (i * 137) % 600
-        for dx_, r_ in ((-40, 34), (0, 46), (42, 32)): q.set_source_rgba(1, 1, 1, .55); q.new_path(); q.arc(cx_ + dx_, cy_, r_, 0, 6.3); q.fill()
-    q.save(); q.translate(0, 1000 * lean)
-    A = Art(q, 7, OLC); A.shape(lambda r_: rr(r_, 150, 1500, 930, 2300, 20), H_("#d8b23a"))
-    for i in range(12): q.set_source_rgba(.15, .15, .2, .45); q.new_path(); q.move_to(170 + i * 66, 1506); q.line_to(205 + i * 66, 1506); q.line_to(175 + i * 66, 1560); q.line_to(140 + i * 66, 1560); q.close_path(); q.fill()
-    boot(q, 420, 1720 + 8 * math.sin(tt * 3), 1.05, 1)
-    boot(q, 660 + 20 * step, 1720 - 230 * step + 8 * math.sin(tt * 3 + 1), 1.05 * (1 + .12 * step), -1)
+        cx_ = (i * 190 + tt * 60) % 1400 - 160; cy_ = 760 + (i * 137) % 480
+        for dx_, r_ in ((-30, 26), (0, 34), (32, 24)): q.set_source_rgba(1, 1, 1, .55); q.new_path(); q.arc(cx_ + dx_, cy_, r_, 0, 6.3); q.fill()
     q.restore()
+    q.save(); q.translate(0, 1300 * lean)
+    A = Art(q, 7, OLC); A.shape(lambda r_: rr(r_, 110, 1220, 970, 2500, 18), H_("#d8b23a"))
+    for i in range(13): q.set_source_rgba(.15, .15, .2, .5); q.new_path(); q.move_to(130 + i * 64, 1226); q.line_to(165 + i * 64, 1226); q.line_to(135 + i * 64, 1282); q.line_to(100 + i * 64, 1282); q.close_path(); q.fill()
+    leg(q, 410, 1345 + 6 * math.sin(tt * 3), 1.0, 1)
+    leg(q, 670 + 20 * step, 1345 - 200 * step + 6 * math.sin(tt * 3 + 1), 1.0 + .12 * step, -1)
+    q.restore()
+
+
+def wind(c, t, k=1.0):                                                              # wind tearing past, from frame 0
+    c.set_line_cap(1)
+    for i in range(34):
+        ph = (t * (1.3 + .4 * (i % 3)) + i / 34) % 1; y = (i * 263) % 1900 + 10; x = 1250 - ph * 1500
+        c.set_source_rgba(1, 1, 1, .32 * math.sin(math.pi * ph) * k); c.set_line_width(2 + (i % 3)); c.new_path(); c.move_to(x, y); c.line_to(x + 150 + 60 * (i % 2), y - 22); c.stroke()
 
 
 def pov_open(c, t, tl, ox=0.0, oy=0.0, oz=1.0):
@@ -164,15 +182,16 @@ def pov_open(c, t, tl, ox=0.0, oy=0.0, oz=1.0):
     lean = ease(cl((tl - .5) / .45)) if tl >= 0 else 0.0
     dive = ease(cl((tl - .5) / .6)) if tl >= 0 else 0.0
     z = 1.0 + .45 * ease(cl((tl - .9) / 2.0)) if tl >= 0 else 1.0
-    sh = (6 + 10 * dive)
+    sh = (8 + 10 * dive)
     shx, shy = sh * math.sin(tl * 23) + 3 * math.sin(tl * 51), sh * math.cos(tl * 19 + 1) + 3 * math.sin(tl * 47)
-    cam(c, lambda q, tt: pov_world(q, tl, lean, step), t, 540 + shx + ox, lerp(960, 1650, dive) + shy + oy, z * oz, .02 * math.sin(tl * 1.3))
+    cam(c, lambda q, tt: pov_world(q, tl, lean, step), t, 540 + shx + ox, lerp(960, 1100, dive) + shy + oy, z * oz, .02 * math.sin(tl * 1.3))
     if dive > 0:                                                                     # the world rushing up at you
         c.set_line_cap(1)
         for i in range(44):
             a_ = i * 2.39996; ph = (tl * 1.6 + i / 44) % 1; r0 = 90 + 1000 * ph ** 2; r1 = r0 + 60 + 260 * ph
             c.set_source_rgba(1, 1, 1, .5 * ph * dive); c.set_line_width(2 + 5 * ph); c.new_path(); c.move_to(540 + r0 * math.cos(a_), 960 + r0 * math.sin(a_)); c.line_to(540 + r1 * math.cos(a_), 960 + r1 * math.sin(a_)); c.stroke()
     else: specks(c, tl)
+    wind(c, tl, 1 - dive)
     visor(c, 1.0)
     if tl >= 0: alt(c, tl)
 
@@ -181,14 +200,13 @@ def fall3(c, t):                                                                
     u = cl((t - 2.85) / 2.45)
     space_bg(c, t)
     cam(c, lambda q, tt: big_earth(q, tt), t, 600, lerp(1500, 1300, u), lerp(1.0, 1.7, u ** 1.2))
-    zi = lerp(1.9, 1.0, ease(cl((t - 2.85) / .3)))
-    x, y = 540 + 14 * math.sin(t * 11), 860 + 10 * math.cos(t * 9); rot = 168 + 6 * math.sin(t * 3); sc = .62 * zi
-    shock(c, t, x, y, rot, sc, 4.6)
+    zi = 1.0
+    x, y = 540 + 14 * math.sin(t * 11), 860 + 10 * math.cos(t * 9); rot = 150 + 25 * math.sin(t * 1.7); sc = .7 * zi
     fig(c, x, y, sc, rot, t, "unsure", SUIT_FALL)
     I.speedlines(c, t, 1.0, -math.pi / 2, 36)
     k = cl((t - 2.95) / .15) * (1 - cl((t - 5.1) / .2))
     if k > 0:
-        v = 1357 * ease(u) ** 1.3
+        v = 9.8 * (t - .3) * 3.6
         rr(c, 660, 500, 1045, 650, 30); c.set_source_rgba(.04, .06, .15, .85 * k); c.fill()
         outline_text(c, "SPEED", 852, 550, 34, "#ff9a7a" if v > 1100 else "#9fd0ff", 0); outline_text(c, f"{int(v):,} KM/H", 852, 622, 58, "#ffffff", 0)
 
@@ -256,12 +274,16 @@ def no_rocket(c, t):
 # ---- Just you in a pressure suit, above almost all of the air
 def suit_world(c, t):
     vista(c, t, 1380, 9000, 540, -100)
-    cx, cy, sc = 470, 820 + 10 * math.sin(t * 1.4), 1.0
+    cx, cy, sc = 470, 900 + 10 * math.sin(t * 1.4), 1.0
     fig(c, cx, cy, sc, 10 + 3 * math.sin(t * 1.1), t, "unsure", dict(L=(28 + 6 * math.sin(t * 2), 35, False), R=(28 + 6 * math.sin(t * 2 + 1), 35, False), legs="kick"), look=(cx + 200, 2400))
     hx, hy, r = cx, cy - 284 * sc, 150 * sc                                          # the Earth reflected in the visor
     c.set_source_rgba(1, 1, 1, .5); c.set_line_width(8); c.new_path(); c.arc(hx, hy, r - 22, 3.7, 4.3); c.stroke()
     k = cl((t - 9.25) / .3)                                                          # how much air is below you
     if k > 0:
+        c.save(); c.translate(540, 1380 + 9000); 
+        for w_, al in ((60, .25), (26, .5), (10, .9)): c.set_source_rgba(.5, .8, 1, al * k); c.set_line_width(w_); c.new_path(); c.arc(0, 0, 9000, math.pi * 1.42, math.pi * 1.58); c.stroke()
+        c.restore()
+    if False:
         x0, y0, y1 = 920, 420, 1240
         rr(c, x0 - 70, y0 - 40, x0 + 70, y1 + 40, 56); c.set_source_rgba(.04, .06, .15, .88 * k); c.fill(); c.set_source_rgba(1, 1, 1, .8 * k); c.set_line_width(5); rr(c, x0 - 70, y0 - 40, x0 + 70, y1 + 40, 56); c.stroke()
         g = cairo.LinearGradient(0, y0 + 60, 0, y1); g.add_color_stop_rgba(0, .45, .7, 1, .75 * k); g.add_color_stop_rgba(1, .7, .9, 1, 1 * k)
@@ -275,19 +297,24 @@ def suit_world(c, t):
 def suit_cam(c, t):
     zin = 2.4 + .25 * seg(t, 7.3, 8.8); zout = .98
     u = seg(t, 8.85, 9.6)
-    cam(c, suit_world, t, 540, lerp(536, 960, u), lerp(zin, zout, u))
+    cam(c, suit_world, t, 540, lerp(616, 960, u), lerp(zin, zout, u))
+    k = cl((t - 9.25) / .3)
+    if k > 0:
+        counter2(c, 540, 330, "99% OF THE AIR", "IS BELOW YOU", k)
+        arrow(c, 980, 520, 980, 1300, "#ffffff", k, 14)
 
 
 # ---- The sky is black (looking up out of your visor)
 def sky_black(c, t):
     def fn(q, tt):
-        space_bg(q, tt, drift=-30 * tt)
-        sx, sy = 780, 620
+        space_bg(q, tt, drift=-20 * tt)
+        sx, sy = 800, 300
         glow(q, sx, sy, 520, "#fff3d0", .75); q.set_source_rgb(1, .98, .9); q.new_path(); q.arc(sx, sy, 80, 0, 6.3); q.fill()
-        for i in range(10): a_ = i * .628 + tt * .2; q.set_source_rgba(1, .97, .85, .22); q.set_line_width(10); q.new_path(); q.move_to(sx + 110 * math.cos(a_), sy + 110 * math.sin(a_)); q.line_to(sx + 300 * math.cos(a_), sy + 300 * math.sin(a_)); q.stroke()
-        p = P_(); p.er = 9000; p.ecx = 540; p.ecy = 2380 + 9000; p.lon = 30; p.lat0 = I.lat_for(9000); earth_draw(q, tt, p)
-    cam(c, fn, t, 540, lerp(1100, 900, seg(t, 11.0, 12.3)), 1.05, .04 * math.sin(t))
-    visor(c, 1.0)
+        big_earth(q, tt, 1700, 3300)
+        capsule(q, tt)
+        fig(q, 470, 826, .52, -4, tt, "shocked", dict(L=(30, 20, False), R=(150, 40, False), legs="kick"), look=(800, -200))
+    u = seg(t, 11.0, 12.3)
+    cam(c, fn, t, lerp(480, 560, u), lerp(1000, 640, u), lerp(1.35, 1.05, u))
 
 
 # ---- The Earth curves under your boots (POV looking down)
@@ -350,14 +377,57 @@ def plummet_world(c, t):
     fig(c, x, y, .78, rot, t, "unsure", SUIT_FALL)
 
 
+def helmet_close(c, t):
+    def fn(q, tt):
+        space_bg(q, tt, drift=-260 * tt)
+        p = P_(); p.er = 9000; p.ecx = 540; p.ecy = 2300 + 9000; p.lon = -96; p.lat0 = I.lat_for(9000); earth_draw(q, tt, p)
+        fig(q, 540 + 10 * math.sin(tt * 19), 1560 + 8 * math.cos(tt * 23), 1.75, 4 * math.sin(tt * 7), tt, "scared", dict(L=(70 + 25 * math.sin(tt * 9), 60, False), R=(70 + 25 * math.sin(tt * 8 + 1), 60, False), legs="kick"))
+    cam(c, fn, t, 540, 960, lerp(1.0, 1.12, seg(t, 15.4, 16.9)))
+    for i in range(30):                                                             # air screaming past
+        ph = (t * 3.2 + i / 30) % 1; x = (i * 233) % 1080; y = 2050 - ph * 2400
+        c.set_source_rgba(1, 1, 1, .4); c.set_line_width(3 + (i % 3) * 2); c.new_path(); c.move_to(x, y); c.line_to(x, y - 300); c.stroke()
+    s_ = int(round(34 * ease(cl((t - 15.4) / 1.0))))
+    counter2(c, 540, 330, f"0:{s_:02d}", "SECONDS OF FREE FALL", cl((t - 15.38) / .12))
+
+
+def vapour_cone(c, t, x, y, rot, sc, t0):                                           # an opaque white shock cone, behind him
+    k = cl((t - t0) / .15) * (1 - cl((t - t0 - 1.0) / .3))
+    if k <= 0: return
+    a = math.radians(rot); hx, hy = x + 360 * sc * math.sin(a), y - 360 * sc * math.cos(a)
+    L = 900 * sc
+    for j, (al, sh) in enumerate(((.5, 1.25), (.92, 1.0))):                          # a bell of vapour wrapping his body, ending in a soft rim
+        c.save(); c.translate(hx, hy); c.rotate(a)
+        w = L * .62 * sh
+        g = cairo.LinearGradient(0, 0, 0, L * sh); g.add_color_stop_rgba(0, .97, .98, 1, al * k); g.add_color_stop_rgba(.8, .93, .96, 1, al * .8 * k); g.add_color_stop_rgba(1, .9, .95, 1, 0)
+        c.new_path(); c.move_to(0, -30 * sc); c.curve_to(w * .5, 0, w * .9, L * sh * .55, w, L * sh); c.curve_to(w * .4, L * sh * 1.08, -w * .4, L * sh * 1.08, -w, L * sh); c.curve_to(-w * .9, L * sh * .55, -w * .5, 0, 0, -30 * sc); c.close_path()
+        c.set_source(g); c.fill(); c.restore()
+
+
+def boom_world(c, t):
+    space_bg(c, t)
+    p = P_(); p.er = 9000; p.ecx = 540; p.ecy = 1700 + 9000; p.lon = -96; p.lat0 = I.lat_for(9000); earth_draw(c, t, p)
+    for i in range(22):
+        ph = (t * 2.2 + i / 22) % 1; x = (i * 233) % 1300 - 100 + 500 * ph; y = 2000 - ph * 2300
+        c.set_source_rgba(1, 1, 1, .35); c.set_line_width(4 + (i % 3) * 2); c.new_path(); c.move_to(x, y); c.line_to(x - 110, y - 260); c.stroke()
+    x, y, rot = 600, 960, 140 + 5 * math.sin(t * 3)
+    vapour_cone(c, t, x, y, rot, .72, 17.5)
+    fig(c, x, y, .72, rot, t, "shocked" if t > 17.55 else "unsure", SUIT_FALL)
+
+
 def plummet(c, t):
+    if t < 16.75: return helmet_close(c, t)
+    if t < 16.95: return slide(c, t, helmet_close, plummet, cl((t - 16.75) / .2), W, 0) if False else _plummet(c, t)
+    return _plummet(c, t)
+
+
+def _plummet(c, t):
     shk = 16 * math.exp(-max(0, t - 17.6) * 6) * (t > 17.6)
-    cam(c, plummet_world, t, 540 + shk * math.sin(t * 71), 960 + shk * math.cos(t * 53), 1.0 + .1 * seg(t, 15.4, 18.4))
-    if 15.34 <= t < 16.8:
-        s = int(round(34 * ease(cl((t - 15.4) / 1.0))))
-        counter2(c, 540, 330, f"0:{s:02d}", "SECONDS OF FREE FALL", cl((t - 15.38) / .12) * (1 - cl((t - 16.74) / .06)))
+    cam(c, boom_world, t, 540 + shk * math.sin(t * 71), 960 + shk * math.cos(t * 53), lerp(1.15, 1.0, seg(t, 16.8, 17.5)))
     fl = cl((t - 17.52) / .1) * (1 - cl((t - 17.7) / .3))
     if fl > 0: c.set_source_rgba(1, 1, 1, .7 * fl); c.paint()
+    bk = cl((t - 17.58) / .12) * (1 - cl((t - 18.25) / .15))
+    if bk > 0:
+        c.save(); c.translate(560, 520); c.rotate(-.1); q_ = back(min(1, bk * 1.3)); c.scale(q_, q_); outline_text(c, "BOOM!", 0, 40, 170, "#ffcf5a", 18); c.restore()
 
 
 # ---- 1,357 km/h
@@ -377,13 +447,12 @@ def dial(c, t):
         if big: outline_text(c, str(v), cx + (R - 115) * math.cos(a_), cy + (R - 115) * math.sin(a_) + 18, 54, "#ffffff", 6)
     for v, lab, col in ((900, "AIRLINER", "#9fd0ff"), (1100, "SOUND", "#ff6a5a")):
         a_ = ang(v); c.set_source_rgba(*H_(col), 1); c.set_line_width(14); c.new_path(); c.arc(cx, cy, R + 8, a_ - .03, a_ + .03); c.stroke()
-        tag(c, min(max(cx + (R + 70) * math.cos(a_), 250), 830), cy + (R + 110) * math.sin(a_), lab, 1, 56, col)
     v = 1000 + 357 * ease(cl((t - 18.55) / 2.2))
     a_ = ang(v); c.set_source_rgb(1, .82, .3); c.set_line_width(16); c.set_line_cap(1); c.new_path(); c.move_to(cx, cy); c.line_to(cx + (R - 70) * math.cos(a_), cy + (R - 70) * math.sin(a_)); c.stroke()
     c.new_path(); c.arc(cx, cy, 30, 0, 6.3); c.fill()
     outline_text(c, f"{int(v):,}", cx, cy + 190, 120, AMBER, 12); outline_text(c, "KM/H", cx, cy + 260, 48, "#ffffff", 6)
     c.restore()
-    if t > 20.4: counter2(c, 540, 330, "1.25 × SOUND", "FASTER THAN AN AIRLINER", cl((t - 20.45) / .15))
+    if t > 20.4: counter2(c, 540, 330, "1.25× SPEED OF SOUND", "≈ 1.5× A JET AIRLINER", cl((t - 20.45) / .15))
 
 
 # ---- with nothing but your body
@@ -446,8 +515,9 @@ def balloon_cam(c, t):
     cap_y = by + bs * (lerp(700, 520, up) * .9 + 60)
     push = ease(cl((t - 26.5) / .75))
     fx, fy, rot = jumper_at(t, 540, cap_y, bs)
-    cx, cy = lerp(540, fx, push), lerp(960, fy + 20, push)
-    cam(c, balloon_scene, t, cx, cy, lerp(lerp(1.06, 1.0, seg(t, 23.45, 24.6)), 4.6, push) * (1 + 6 * ease(cl((t - 27.25) / .2)) ** 2))
+    zt = ease(cl((t - 27.1) / .2))
+    cx, cy = lerp(lerp(540, fx, push), 540, zt), lerp(lerp(960, fy + 20, push), cap_y + 5, zt)
+    cam(c, balloon_scene, t, cx, cy, lerp(lerp(1.06, 1.0, seg(t, 23.45, 24.6)), 4.6, push) * (1 + 14 * ease(cl((t - 27.15) / .27)) ** 2))
     st = cl((t - 23.5) / .2) * (1 - cl((t - 24.8) / .2))                           # TRUE STORY stamp
     if st > 0:
         c.save(); c.translate(540, 420); c.rotate(-.12); c.scale(back(min(1, st * 1.2)), back(min(1, st * 1.2)))
@@ -474,7 +544,7 @@ def landing(c, t):
         g = cairo.LinearGradient(0, 0, 0, 1300); g.add_color_stop_rgb(0, .32, .58, .9); g.add_color_stop_rgb(1, .95, .78, .6); q.set_source(g); q.rectangle(-200, -200, W + 400, 1500); q.fill()
         q.set_source_rgb(.85, .55, .32); q.rectangle(-200, 1300, W + 400, 900); q.fill()
         for mx, mw, mh in ((160, 300, 110), (620, 380, 150), (980, 260, 90)): q.set_source_rgb(.7, .4, .26); q.new_path(); q.move_to(mx - mw / 2, 1300); q.line_to(mx - mw / 3, 1300 - mh); q.line_to(mx + mw / 3, 1300 - mh); q.line_to(mx + mw / 2, 1300); q.close_path(); q.fill()
-        land = 30.3; u = cl((tt - 29.2) / (land - 29.2)); fy = lerp(500, 1560, ease(u) if u < 1 else 1)
+        land = 30.3; u = cl((tt - 29.2) / (land - 29.2)); fy = lerp(1000, 1560, ease(u) if u < 1 else 1)
         x = 560 + 30 * math.sin(tt * 1.5) * (1 - u)
         chute(q, x, fy - 420, .9, 1 - cl((tt - land - .25) / .35))
         if tt < land: fig(q, x, fy - 450 * .55, .55, 3 * math.sin(tt * 2), tt, "unsure", POSE["FLOAT"], legs="kick")
@@ -482,7 +552,7 @@ def landing(c, t):
             dk = cl((tt - land) / .5)
             for i in range(10): q.set_source_rgba(.85, .7, .5, .55 * (1 - dk)); q.new_path(); q.arc(x - 250 + i * 55, 1560 - 20 * dk - (i % 3) * 25 * dk, 40 + 80 * dk, 0, 6.3); q.fill()
             fig(q, x, 1560 - 450 * .55 + 30 * (1 - dk), .55, 0, tt, "happy", POSE["LAUNCH"] if tt > land + .3 else POSE["FLOAT"], legs="kick")
-    cam(c, fn, t, 560, lerp(900, 1380, seg(t, 29.3, 30.4)), lerp(1.0, 1.25, seg(t, 29.3, 30.7)))
+    cam(c, fn, t, 560, lerp(820, 1380, seg(t, 29.3, 30.4)), lerp(1.0, 1.25, seg(t, 29.3, 30.7)))
 
 
 # ---- Two years later, someone jumped from even higher
@@ -496,36 +566,40 @@ def boots_side(c, t):                                                           
 
 
 def did_this(c, t):                                                                  # 27.45-29.2: exactly this
-    jump_scene(c, t, t - 27.75, 450, 910, 1.42, zin=27.42)
+    jump_scene(c, t, t - 27.75, 470, 740, 1.42, zin=27.42)
+    wk = 1 - cl((t - 27.42) / .25)
+    if wk > 0: c.set_source_rgba(1, .86, .5, wk); c.paint()
+
+
+def hy_(km): return 1520 - (km - 36) * 150
 
 
 def heights(c, t):
     def fn(q, tt):
-        g = cairo.LinearGradient(0, -900, 0, 2400); g.add_color_stop_rgb(0, .01, .015, .05); g.add_color_stop_rgb(1, .05, .1, .25); q.set_source(g); q.rectangle(-300, -1200, W + 600, 3800); q.fill()
-        for x, y, r, ph in I.STARS: q.set_source_rgba(1, 1, 1, .5); q.new_path(); q.arc(x, y - 600, r, 0, 6.3); q.fill()
-        p = P_(); p.er = 9000; p.ecx = 540; p.ecy = 2100 + 9000; p.lon = -100; p.lat0 = I.lat_for(9000); earth_draw(q, tt, p)
-        q.set_source_rgba(1, 1, 1, .9); q.set_line_width(6); q.new_path(); q.move_to(400, ky_(0)); q.line_to(400, ky_(45)); q.stroke()
-        for km in range(30, 46):
-            q.set_line_width(5 if km % 5 == 0 else 3); q.new_path(); q.move_to(370 if km % 5 == 0 else 382, ky_(km)); q.line_to(418, ky_(km)); q.stroke()
-            if km % 5 == 0: outline_text(q, f"{km} KM", 305, ky_(km) + 11, 30, "#ffffff", 4)
-        lines = ((39.0, "2012: 39 KM", "#ffffff", 30.9), (41.4, "2014: 41.4 KM", "#ffb347", 31.75))
-        for km, yr, col, t0 in lines:                                                   # lines first, figures on top
+        g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, .01, .015, .05); g.add_color_stop_rgb(1, .05, .1, .25); q.set_source(g); q.rectangle(-300, -300, W + 600, H + 600); q.fill()
+        for x, y, r, ph in I.STARS: q.set_source_rgba(1, 1, 1, .5); q.new_path(); q.arc(x, y, r, 0, 6.3); q.fill()
+        p = P_(); p.er = 9000; p.ecx = 540; p.ecy = 1780 + 9000; p.lon = -100; p.lat0 = I.lat_for(9000); earth_draw(q, tt, p)
+        q.set_source_rgba(1, 1, 1, .9); q.set_line_width(6); q.new_path(); q.move_to(190, hy_(36)); q.line_to(190, hy_(43)); q.stroke()
+        for km in range(36, 44):
+            q.set_line_width(5); q.new_path(); q.move_to(170, hy_(km)); q.line_to(212, hy_(km)); q.stroke()
+            outline_text(q, f"{km}", 120, hy_(km) + 14, 40, "#ffffff", 5)
+        outline_text(q, "KM", 120, hy_(43) - 50, 34, "#9fd0ff", 4)
+        for km, col, t0 in ((39.0, "#ffffff", 30.9), (41.4, "#ffb347", 31.8)):
             k = cl((tt - t0) / .3)
-            if k <= 0: continue
-            y = ky_(km); q.set_source_rgba(*H_(col), .85 * k); q.set_line_width(5); q.set_dash([16, 12]); q.new_path(); q.move_to(420, y); q.line_to(420 + 600 * k, y); q.stroke(); q.set_dash([])
-        k1 = back(cl((tt - 30.95) / .35))
-        if k1 > 0: sc = .3 * k1; fig(q, 600, ky_(39.0) - 450 * sc, sc, 0, tt, "unsure", POSE["FLOAT"], legs="kick"); tag(q, 640, ky_(39.0) + 50, "2012: 39 KM", k1, 44, "#ffffff")
-        u2 = ease(cl((tt - 31.75) / .8))
-        if tt > 31.75:
-            km2 = lerp(37.5, 41.4, u2); sc = .3
-            fig(q, 860, ky_(km2) - 450 * sc + 6 * math.sin(tt * 3), sc, 0, tt, "happy", POSE["LAUNCH"], legs="kick", st=ORANGE)
-            tag(q, 690, ky_(41.4) - 300, "2014: 41.4 KM", cl((tt - 32.4) / .3), 44, "#ffb347")
-    cam(c, fn, t, 620, lerp(ky_(37.6), ky_(39.6), seg(t, 31.3, 33.3)), lerp(1.2, 1.35, seg(t, 30.9, 33.5)))
+            if k > 0: y = hy_(km); q.set_source_rgba(*H_(col), .85 * k); q.set_line_width(5); q.set_dash([16, 12]); q.new_path(); q.move_to(215, y); q.line_to(215 + 820 * k, y); q.stroke(); q.set_dash([])
+        k1 = back(cl((tt - 30.95) / .35)); sc = .44
+        if k1 > 0: fig(q, 560, hy_(39.0) - 450 * sc * k1, sc * k1, 0, tt, "unsure", POSE["FLOAT"], legs="kick")
+        u2 = ease(cl((tt - 31.8) / .7))
+        if tt > 31.8: fig(q, 850, hy_(lerp(37.6, 41.4, u2)) - 450 * sc + 6 * math.sin(tt * 3), sc, 0, tt, "happy", POSE["LAUNCH"], legs="kick", st=ORANGE)
+        kt = cl((tt - 31.83) / .25)
+        tag(q, 560, hy_(39.0) + 60, "2012: 39 KM", kt, 50, "#ffffff"); tag(q, 850, hy_(41.4) + 60, "2014: 41.4 KM", kt, 50, "#ffb347")
+    cam(c, fn, t, 540, lerp(1000, 900, seg(t, 30.9, 33.5)), lerp(1.0, 1.08, seg(t, 30.9, 33.5)))
 
 
 # ---- timeline
 def world(c, t):
-    if t < 2.85: pov_open(c, t, t)
+    if t < 2.75: pov_open(c, t, t)
+    elif t < 2.95: slide(c, t, lambda q, tt: pov_open(q, tt, tt), fall3, cl((t - 2.75) / .2), 0, H)
     elif t < 5.25: fall3(c, t)
     elif t < 5.45: slide(c, t, fall3, no_plane, cl((t - 5.25) / .2), W, 0)
     elif t < 6.25: no_plane(c, t)
@@ -539,14 +613,16 @@ def world(c, t):
     elif t < 14.35: boots_side(c, t)
     elif t < 14.66: I.mixs(c, t, lambda q, tt: cam(q, boots_side, tt, 540, 960, 1 + 5 * ease(cl((tt - 14.35) / .25)) ** 2), overhead, cl((t - 14.5) / .16))
     elif t < 15.3: overhead(c, t)
-    elif t < 15.5: slide(c, t, overhead, plummet, cl((t - 15.3) / .2), W, 0)
-    elif t < 18.4: plummet(c, t)
-    elif t < 18.6: slide(c, t, plummet, dial, cl((t - 18.4) / .2), 0, -H)
+    elif t < 15.5: slide(c, t, overhead, helmet_close, cl((t - 15.3) / .2), W, 0)
+    elif t < 16.75: helmet_close(c, t)
+    elif t < 16.95: slide(c, t, helmet_close, _plummet, cl((t - 16.75) / .2), W, 0)
+    elif t < 18.4: _plummet(c, t)
+    elif t < 18.6: slide(c, t, _plummet, dial, cl((t - 18.4) / .2), 0, -H)
     elif t < 21.6: dial(c, t)
     elif t < 21.8: slide(c, t, dial, body_close, cl((t - 21.6) / .2), W, 0)
     elif t < 23.2: body_close(c, t)
     elif t < 23.45: slide(c, t, body_close, balloon_cam, cl((t - 23.2) / .25), 0, H)
-    elif t < 27.45: balloon_cam(c, t)
+    elif t < 27.42: balloon_cam(c, t)
     elif t < 29.15: did_this(c, t)
     elif t < 29.35: slide(c, t, did_this, landing, cl((t - 29.15) / .2), 0, H)
     elif t < 30.85: landing(c, t)
@@ -565,15 +641,15 @@ def title(c):
 
 CAP = [(0, 4), (5, 8), (9, 10), (11, 12), (13, 16), (17, 18), (19, 20), (21, 22), (23, 26), (27, 29), (30, 32), (33, 36), (37, 39), (40, 42), (43, 44), (45, 48), (49, 53),
        (54, 58), (59, 61), (62, 66), (67, 70), (71, 73), (74, 76), (77, 78), (79, 81), (82, 84), (85, 87), (88, 90), (91, 93), (94, 95), (96, 99), (100, 100)]
-NOCAP = [(15.34, 16.75), (18.45, 21.65)]
+NOCAP = [(15.34, 16.8), (18.45, 21.65)]
 def caption(c, t):
     if any(a <= t < b for a, b in NOCAP) or t > 35.25: return
     return karaoke(c, t, WORDS, CAP, END, y=1390, maxw=820, keys=True, edge=(1, 1, 1, .28))
 
 
-BLUR_Z = [(14.35, 14.75), (2.75, 2.98), (27.25, 27.55)]
-BLUR_H = [(5.25, 5.45), (6.25, 6.45), (15.3, 15.5), (21.6, 21.8), (30.85, 31.05), (33.55, 33.75)]
-BLUR_V = [(7.1, 7.3), (10.85, 11.05), (12.25, 12.45), (18.4, 18.6), (23.2, 23.45), (29.15, 29.35)]
+BLUR_Z = [(14.35, 14.75), (27.25, 27.55)]
+BLUR_H = [(16.75, 16.95), (5.25, 5.45), (6.25, 6.45), (15.3, 15.5), (21.6, 21.8), (30.85, 31.05), (33.55, 33.75)]
+BLUR_V = [(2.75, 2.95), (7.1, 7.3), (10.85, 11.05), (12.25, 12.45), (18.4, 18.6), (23.2, 23.45), (29.15, 29.35)]
 def frame(i):
     t = i / CC.FPS
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); c.set_line_join(1)
