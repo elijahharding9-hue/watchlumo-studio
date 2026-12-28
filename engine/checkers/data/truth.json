@@ -541,5 +541,21 @@
   "hold_resid": 21.7,
   "source": "Windsor last_28d, pulled 2026-12-27",
   "motion_check": "first3 13.1, median 4.17, opening place 1.8s, 17 places, 4.9 cuts/10s; no flags (media/santa.mp4)"
+ },
+ {
+  "id": null,
+  "title": "Christmas Island Turns Red Every Single Year",
+  "job": "2026-12-25-crabs",
+  "seconds": 34.6,
+  "views": 1207,
+  "stayed": 62.6,
+  "avg_view": 89.2,
+  "likes": 23,
+  "shares": 2,
+  "subs": 0,
+  "script": "There's a real place called Christmas Island. And every year, it gets taken over... by crabs. Not a few. Up to a hundred million. Bright red. All walking to the sea. They cross roads. They cross gardens. You open your front door... crab. So the island built them their own bridge. Five meters high. And the crabs actually use it. People even clear the roads with rakes and leaf blowers. Imagine that job. \"What do you do?\" \"I blow crabs off the road.\" At the beach, they wait for the right moon, drop their eggs in the sea... and walk all the way home. So... Merry Christmas. Would you live there?",
+  "hold_resid": 5.5,
+  "source": "Windsor last_28d, pulled 2026-12-28",
+  "motion_check": "first3 7.1, median 4.68, opening place 2.2s, 14 places, 3.8 cuts/10s, longest place 8.2s; no flags (media/crabs.mp4)"
  }
 ]
