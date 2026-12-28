@@ -229,7 +229,7 @@ def astro(c, cx, cy, sc, rot, t, exp, pose, seed=3, look=None, tether=0.0, fog=0
         c.set_source_rgba(.5, .52, .58, 1); c.set_line_width(4 * sc); c.new_path()
         for k in range(5): an = -.9 + k * .45; c.move_to(ex, ey); c.line_to(ex + 40 * sc * math.cos(an), ey + 40 * sc * math.sin(an))
         c.stroke()
-    acting.LIGHT = dict(x=cx + 700, shade=.26, rim=(1, .95, .85), rim_a=.5, rim_w=5)
+    acting.LIGHT = dict(x=cx + 700, shade=.26, rim=(1, .95, .85), rim_a=.5, rim_w=max(.6, 5 * min(1.0, sc / .5)))
     if legs: c.save(); c.rectangle(cx - 3000, fy - 4000, 6000, 4000 - 385 * sc); c.clip()
     act(c, kind, st or ASTRO, cx, fy, sc, t + 1000, exp, pose, seed, shadow_w=False, look_at=look)
     if legs: c.restore()

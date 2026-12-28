@@ -77,3 +77,11 @@
 - 7.2-10.85 on the step: a "REWIND: 39 KM UP / BEFORE THE JUMP" cue, breathing fog on the visor, he glances down, the camera pans and pushes; then a new POV straight up at the black sky and hard Sun for "The sky is black".
 - Countdown 0:34 → 0:00 "UNTIL MACH 1". Desert ground fills the frame, tether lines visible, push-in starts earlier so the skydiver isn't tiny. Jet faces away, contrail off-screen. End caption sits above "39 KM DOWN" with a gap.
 - Records: bigger boxed pills clear of helmets and feet, the 2014 jumper actually leaps off, camera tilts up.
+
+## Review 13 (v14): hook 7, polish 7 (PASS) - then the real defects it found were fixed in v15
+- The see-through look on the tiny capsule figure (rim light not scaled to figure size; issjump now scales rim width) and the floating "ball" (stars zoomed with the camera) are fixed.
+- Labels moved clear of helmets; the 99% box fades before the whip; captions clear of feet on the step shots.
+- Falling poses varied: belly-down arch at 3 s, tumbling beside the crossed-out plane/rocket.
+- BOOM is now Mach rings + cone lines + a shock ring (no white "spotlight"); same on the 1,357 km/h shot.
+- Dial: no tick marks beside the numbers (they read as minus signs), centred, no tiny figure. Helmet close-up: streaks behind the head.
+- Wide drop and "did exactly this" keep the capsule edge in frame. Records: the 2014 jumper arrives on "Two years later", the 2012 one reacts, the leap stays inside the frame.
