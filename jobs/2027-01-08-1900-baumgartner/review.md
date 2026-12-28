@@ -31,3 +31,9 @@
 - v7 frame 1: the whole Earth far below as a dome with a glowing air line, a cloud layer and a tiny airliner + contrail for scale; chunky dark laced boots with soles/tread over the edge; wind rushing up and bigger shake; after the step a real plunge (crash zoom + tumbling horizon).
 - "Under your boots" framed on legs/boots (no half-cut helmet). "Sky is black" = new set: tilt up from a thin blue band to a hard white Sun in a black sky with your helmet in the corner.
 - BOOM flash is 2 frames under him (face clear). Out of the capsule through a dark doorway (no yellow tint). Number box fits its small line. Timer close-up: stars rush up, body tilted. Records: bigger figures, 2012 → 2014 flip, 1.5× tags. Air shot lower + still moving. Caption chunk split.
+
+## Review 6 (v7): hook 7, polish 6
+- v8: grey strapped suit boots (no sneaker look); ice glints instead of rain-like streaks while standing.
+- 1,357 km/h = he overtakes an airliner (arms swept back, visible) in his vapour bell; "with nothing but your body" = a new POV past your own spread arms with the air rushing up.
+- Parachute lines run to his shoulders, hands on the risers, knees tuck for the landing. On the capsule he stands on the step gripping the door; quick dissolve out of the dark doorway (no dim wash).
+- Records: labels clear of both jumpers, the 2012 jumper looks up and points, arrow in the gap. Air shot: he drifts and turns; pull-out lands on "above". Sky is black: bigger helmet, fully in frame. "You fall": Earth stays far below, bigger figure, no blobs. Caption key-word pop reduced (no lost spaces).
