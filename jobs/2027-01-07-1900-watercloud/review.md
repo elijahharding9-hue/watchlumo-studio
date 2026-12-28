@@ -26,3 +26,10 @@
 - Grid: slower doubling, jittered lattice, drops converge into the cloud (no double exposure).
 - Astronaut bigger and steeper, push to his face on "vapour". Black hole beat = dive toward the glowing disk with a roll.
 - Air vs cloud panels fill the frame; the lone molecule drifts with a trail. Speech bubble = empty glass + last drop. Captions chunked at phrase boundaries.
+
+## Review 7 (v8): hook 6, polish 7
+- Hook: v9 frame 1 = the cloud/black hole fills the top two-thirds (scale 4), 64 fast water streaks at the camera, Earth small in the corner, its one glowing ball of water (r 62) in front with a label; arrow from the title to the cloud; faster pull-back.
+- New angle at 1.7 s: crash into the black hole, then a side-on tracking shot of the disc with the count stepping 1,000 → 140,000,000,000,000 (a click per step, ding at the end); whip down to Earth at 4.6 s.
+- Captions: no long chunks or hanging fragments. Breath particles fade before his face. Mom wags her finger; the bubble pops first, above her head; she's off the edge.
+- Astronaut drops straight through; big drops burst into mist as he hits them. Seesaw: slow push, back-ease level, thud + shake.
+- Timeline: nebula colour, bigger eye/Sun/Earth. "Biggest ocean": a tilted side-on angle. Eye zoom spread over ~10 frames; title waits until the zoom has settled.
