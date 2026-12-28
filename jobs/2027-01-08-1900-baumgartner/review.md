@@ -20,3 +20,9 @@
 - Different angle every time: timer = helmet close-up in the wind; sound barrier = diagonal shot with an opaque vapour bell wrapped behind him, a flash, "BOOM!" and shake; body = belly-down.
 - Air: one big "99% OF THE AIR IS BELOW YOU" with an arrow to the glowing atmosphere. Sky is black = him on the ledge looking up at the Sun in a black sky. Dial: "1.25× SPEED OF SOUND / ≈1.5× A JET AIRLINER".
 - Capsule: zoom through the lit window, out of the light into the big jump (no crotch close-up, no double jump). Chute open from the first landing frame. Records: 36-43 km only, figures twice the size, both tags on "someone".
+
+## Review 4 (v5): hook 6, polish 6.5
+- v6 frame 1: a thin step over a sheer void, a strongly curved Earth with a glowing air line and black sky; boots with red bands; crash-zoom past the boots as you step (0.35 s); no slow HUD.
+- Removed the slow speed box from the opening. "You fall": a whip (no cross-fade ghost), then from above he drops away over cloud tops.
+- Dial shortened (1,000 → 1,357 by 19.8), then the supersonic shot: him in a vapour bell with streaks and shake, "1,357 KM/H / 1.25× THE SPEED OF SOUND", push in on his face for "nothing but your body".
+- Balloon: closer on the launch, close on a real pod with a lit door in the black sky. Sky is black: closer, proper door frame, smaller Sun. Under your boots: strongly curved Earth. Timer close-up: hands on his chest. Records: platforms + big tags + "+2.4 KM" arrow. Loop caption sits above the boots.
