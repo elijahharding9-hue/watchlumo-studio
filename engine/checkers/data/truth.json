@@ -557,5 +557,37 @@
   "hold_resid": 5.5,
   "source": "Windsor last_28d, pulled 2026-12-28",
   "motion_check": "first3 7.1, median 4.68, opening place 2.2s, 14 places, 3.8 cuts/10s, longest place 8.2s; no flags (media/crabs.mp4)"
+ },
+ {
+  "id": "2io1uonkr18",
+  "title": "The Moon Is Leaving Us",
+  "job": "2026-12-26-moonleaving",
+  "seconds": 30.9,
+  "views": 900,
+  "stayed": 46.0,
+  "avg_view": 76.7,
+  "likes": 11,
+  "shares": 0,
+  "subs": 0,
+  "script": "The moon is leaving you. Right now. And it didn't even say goodbye. It moves about an inch and a half further away every year. That's about as fast as your fingernails grow. We know because astronauts left mirrors up there. Scientists still fire lasers at them today, and time how long the light takes to come back. Every birthday, it's a little further away. And one day, it'll look too small to cover the sun. No more total eclipses. Ever. Don't panic. That's hundreds of millions of years away. So... if you could text the moon one thing, what would you say?",
+  "hold_resid": -10.0,
+  "source": "Windsor last_28d, pulled 2026-12-29",
+  "motion_check": "first3 5.0, median 1.68, longest near-still 1.1s, opening place 4.5s, 11 places, 2.9 cuts/10s, longest place 4.5s; flags LOW_MOTION, DARK(soft) (media/moon-leaving.mp4)"
+ },
+ {
+  "id": "r2R4ieacgkM",
+  "title": "Sleep Paralysis: Your Body's Off Switch",
+  "job": "2026-12-26-offswitch",
+  "seconds": 32.2,
+  "views": 2054,
+  "stayed": 52.8,
+  "avg_view": 86.7,
+  "likes": 34,
+  "shares": 0,
+  "subs": 3,
+  "script": "You wake up. You can see your room. But you can't move. At all. Don't worry. Your body's just forgotten to turn itself back on. Every night when you dream, your brain switches your muscles off. Otherwise you'd act it all out. You'd be fighting a dragon... in your kitchen. But sometimes your brain wakes up first. It's called sleep paralysis. About one in ten people get it. And because you're still half dreaming, you might see someone in the corner. It's your coat. It's always your coat. It can't hurt you. It lasts a few seconds, maybe a few minutes. Then... click. You're back. So... has it ever happened to you?",
+  "hold_resid": 1.0,
+  "source": "Windsor last_28d, pulled 2026-12-29",
+  "motion_check": "first3 2.0, median 1.95, longest near-still 1.9s, opening place 4.8s, 11 places, 3.7 cuts/10s, longest place 5.5s; flags FIRST3_SLOW, LOW_MOTION, LONG_STILL (media/off-switch-v2.mp4, the posted version)"
  }
 ]
