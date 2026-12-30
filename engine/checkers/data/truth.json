@@ -589,5 +589,21 @@
   "hold_resid": 1.0,
   "source": "Windsor last_28d, pulled 2026-12-29",
   "motion_check": "first3 2.0, median 1.95, longest near-still 1.9s, opening place 4.8s, 11 places, 3.7 cuts/10s, longest place 5.5s; flags FIRST3_SLOW, LOW_MOTION, LONG_STILL (media/off-switch-v2.mp4, the posted version)"
+ },
+ {
+  "id": null,
+  "title": "You've Actually Never Swallowed a Spider in Your Sleep 🕷️",
+  "job": "2026-12-27-spiders",
+  "seconds": 37.9,
+  "views": 1010,
+  "stayed": 55.2,
+  "avg_view": 69.3,
+  "likes": 5,
+  "shares": 0,
+  "subs": 2,
+  "script": "You've never swallowed a spider in your sleep. Not once. You've heard it, right? Eight spiders a year, crawling into your mouth while you sleep. It's fake. Nobody can even find where that number came from. And it'll never happen. Spiders feel the world through vibrations... and you, asleep, are an earthquake. Your heart thumping. Your chest rising and falling. Maybe you snore. To a spider, that's a giant monster breathing in the dark. So it stays far, far away. Which means the scariest thing in your bedroom at night... is you. So who told you the eight spiders thing?",
+  "hold_resid": -11.9,
+  "source": "Windsor last_28d, pulled 2026-12-30",
+  "motion_check": "first3 4.0, median 3.86, longest near-still 2.9s at 5.9s, opening place 3.8s, 15 places, 2.4 cuts/10s, longest place 10.5s; flags LONG_PLACE(soft), FIRST3_SLOW, LONG_STILL, DARK(soft) (media/spiders.mp4)"
  }
 ]
