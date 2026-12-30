@@ -209,7 +209,9 @@ def night(view):
     elif view == "net": cam = camera_look((.5, 4.0, 3.1), (-.1, 11.0, 1.5), 26, W, H)
     elif view == "ledge": cam = camera_look((3.0, 6.2, 8.9), (.3, 11.8, 10.4), 30, W, H)
     elif view == "down": cam = camera_look((.05, 11.55, 11.0), (.4, 8.6, 0), 22, W, H)
-    else: cam = camera_look((1.0, 9.6, 1.45), (.5, 0, 2.1), 26, W, H)
+    elif view == "crowd_cu": cam = camera_look((1.45, 7.7, 1.62), (1.05, 5.3, 1.15), 30, W, H)
+    elif view == "ledge_cu": cam = camera_look((1.35, 9.6, 10.75), (-.15, 11.74, 10.55), 32, W, H)
+    else: cam = camera_look((1.0, 9.8, 2.55), (.5, 0, 1.0), 26, W, H)
     os.environ.setdefault("EXPO", "-0.35")
     render(cam, W, H)
 
@@ -444,5 +446,5 @@ def kitchen():
     render(cam, W, H)
 
 
-{"hallway": hallway, "classroom": classroom, "classroom2": lambda: classroom(True), "classroom3": lambda: classroom(True, "wide"), "classteach": lambda: classroom(False, "teacher"), "night_bldg": lambda: night("bldg"), "night_net": lambda: night("net"), "night_ledge": lambda: night("ledge"), "night_down": lambda: night("down"), "night_crowd": lambda: night("crowd"), "street": street, "office": office, "kitchen": kitchen}[NAME]()
+{"hallway": hallway, "classroom": classroom, "classroom2": lambda: classroom(True), "classroom3": lambda: classroom(True, "wide"), "classteach": lambda: classroom(False, "teacher"), "night_bldg": lambda: night("bldg"), "night_net": lambda: night("net"), "night_ledge": lambda: night("ledge"), "night_down": lambda: night("down"), "night_crowd": lambda: night("crowd"), "night_ledge_cu": lambda: night("ledge_cu"), "night_crowd_cu": lambda: night("crowd_cu"), "street": street, "office": office, "kitchen": kitchen}[NAME]()
 print("done", NAME)

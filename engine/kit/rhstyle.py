@@ -98,7 +98,7 @@ def head(c, x, y, R, o, t):
     c.save(); c.new_path(); c.arc(x, y, R, 0, 2 * math.pi); c.clip()                          # rim light on the lit edge
     a0 = -math.pi * .42 if L >= 0 else math.pi * .58
     c.new_path(); c.arc(x - (1 if L >= 0 else -1) * R * .06, y + R * .03, R * .97, a0, a0 + math.pi * .78)
-    c.set_source_rgba(1, .97, .9, .55 * abs(L)); c.set_line_width(R * .09); c.stroke(); c.restore()
+    rc = o.get("rim"); c.set_source_rgba(*(rc or (1, .97, .9)), (.55 * abs(L)) if rc is None else .8); c.set_line_width(R * (.09 if rc is None else .12)); c.stroke(); c.restore()
     c.new_path(); c.arc(x, y, R, 0, 2 * math.pi); c.set_source_rgba(*INK); c.set_line_width(max(3.0, R * .085)); c.stroke()
     if hair == "spiky":                                                                           # the hero: brown spikes over the outline
         c.new_path(); n = 10
@@ -187,6 +187,26 @@ def head(c, x, y, R, o, t):
         c.new_path(); c.move_to(x - R * .08 + lx, y - R * .04 + ly); c.line_to(x + R * .08 + lx, y - R * .04 + ly); c.stroke()
     m = o.get("mouth", "smile"); mx, my = x + lx * 1.1, y + R * .42 + ly
     amt = None
+    vis = o.get("vis")
+    if m == "talk" and vis:                                                                        # word-driven mouth shapes
+        a_ = min(1.0, o.get("amt", .6)); c.set_source_rgba(*INK); c.set_line_width(R * .07); c.set_line_cap(1); c.new_path()
+        if vis == "closed" or a_ < .1:
+            c.move_to(mx - R * .12, my); c.curve_to(mx - R * .04, my + R * .02, mx + R * .04, my + R * .02, mx + R * .12, my); c.stroke(); return
+        if vis == "o":
+            rw, rh = R * (.09 + .05 * a_), R * (.11 + .07 * a_)
+        elif vis == "wide":
+            rw, rh = R * (.22 + .04 * a_), R * (.08 + .14 * a_)
+        elif vis == "f":
+            rw, rh = R * .16, R * .05
+        else:
+            rw, rh = R * (.16 + .03 * a_), R * (.07 + .11 * a_)
+        c.save(); c.translate(mx, my); c.scale(rw, rh); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+        if vis in ("wide", "mid") and rh > R * .08:
+            c.new_path(); c.save(); c.translate(mx, my - rh * .55); c.scale(rw * .7, rh * .28); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.set_source_rgba(1, 1, 1, .95); c.fill()
+            c.new_path(); c.save(); c.translate(mx, my + rh * .5); c.scale(rw * .55, rh * .35); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.set_source_rgba(.85, .35, .45); c.fill()
+        if vis == "f":
+            c.new_path(); c.rectangle(mx - rw * .6, my - rh * 1.2, rw * 1.2, rh * .9); c.set_source_rgba(1, 1, 1, .95); c.fill()
+        return
     if m == "talk":
         amt = o.get("amt")
         if amt is None: amt = 1.0 if (t * 7.5) % 2 < 1 else 0.0
@@ -213,7 +233,9 @@ def person(c, x, y, s, t, o=None):
     walk = o.get("walk", 0.0); p = t * 2 * math.pi * walk
     bob = abs(math.sin(p)) * 9 * s if walk else 2 * s * math.sin(t * 2.1)
     L = o.get("light", 0.6); tn = o.get("turn", 0.0)
-    c.save(); c.translate(x, y - bob); c.scale(s, s)
+    ph = o.get("bph", 0.0) * 1.7
+    sway = 0.0 if (walk or o.get("seated") or o.get("still")) else 2.6 * math.sin(t * 1.15 + ph)
+    c.save(); c.translate(x + sway * s, y - bob); c.scale(s, s)
     if o.get("shadow", True) and not o.get("seated"):                                             # soft contact shadow on the floor
         c.save(); c.translate(0, bob / s); c.scale(1, .22)
         g = cairo.RadialGradient(0, 0, 0, 0, 0, 115); g.add_color_stop_rgba(0, .1, .06, .2, .42); g.add_color_stop_rgba(.6, .1, .06, .2, .22); g.add_color_stop_rgba(1, .1, .06, .2, 0)
@@ -251,26 +273,40 @@ def person(c, x, y, s, t, o=None):
           "cross": ((30, -196), (-30, -186)), "up": ((-92, -420), (92, -420)), "cheeks": ((-52, -318), (52, -318)),
           "chest": ((-88, -130 + sw), (14, -206)), "shh": ((-88, -130 + sw), (4, -288)), "cup": ((-104, -404 + 12 * math.sin(t * 8)), (50, -298)),
           "jump": ((-120, -400), (120, -400)), "hold": ((-104, -176), (104, -176)), "reach": ((-70, -128), (128, -230))}
-    tg = o.get("arms_custom") or TG.get(arms, TG["idle"])
-    sleeve = top if outfit != "suit" else hexc("#1b1a24")
-    hands = []; late = []
-    if o.get("blanket"): tg = ()                                                                   # arms are under the blanket
+    g = o.get("gesture", 0.0)
+    if g and arms in ("idle", "chest"):                                                            # talking hand beats
+        TG["idle"] = (TG["idle"][0], (lerp(88, 74, g), lerp(-130, -222, g)))
     ELB = {"mouth": ((-74, -176), (74, -178)), "cheeks": ((-92, -200), (92, -200)), "chest": (None, (84, -168)), "shh": (None, (76, -184)),
            "cup": (None, (100, -214))}
-    for sd, (tx, ty) in (((-1, tg[0]), (1, tg[1])) if tg else ()):
+    FRONT = ("mouth", "cheeks", "cross", "desk", "chest", "shh", "cup")
+    def solve(name, sd):
+        tg_ = TG.get(name, TG["idle"]); tx, ty = tg_[0 if sd < 0 else 1]
         sx, sy = sd * 56, -250; l1, l2 = 70.0, 66.0
-        if arms in ELB and ELB[arms][0 if sd < 0 else 1] is not None:                             # hands to face/chest: elbows stay low by the sides
-            ex, ey = ELB[arms][0 if sd < 0 else 1]; hx, hy = tx, ty
-            late.append(((sx, sy), (ex, ey), (hx, hy))); hands.append((hx, hy)); continue
+        if name in ELB and ELB[name][0 if sd < 0 else 1] is not None:
+            ex, ey = ELB[name][0 if sd < 0 else 1]; return ex, ey, tx, ty, True
         dx, dy = tx - sx, ty - sy; d = max(1e-3, min(l1 + l2 - .5, math.hypot(dx, dy)))
         a0 = math.atan2(dy, dx); ca = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d); ca = max(-1, min(1, ca))
-        el = a0 + sd * math.acos(ca) * (-1 if arms in ("cross", "hips") else 1)                         # elbows bend outward
+        el = a0 + sd * math.acos(ca) * (-1 if name in ("cross", "hips") else 1)                    # elbows bend outward
         ex, ey = sx + l1 * math.cos(el), sy + l1 * math.sin(el)
-        hx, hy = ex + l2 * math.cos(math.atan2(ty - ey, tx - ex)), ey + l2 * math.sin(math.atan2(ty - ey, tx - ex))
-        c.set_line_cap(1); c.set_line_join(1); c.new_path(); c.move_to(sx, sy); c.line_to(ex, ey); c.line_to(hx, hy)
-        c.set_source_rgba(*INK); c.set_line_width(36); c.stroke_preserve(); c.set_source_rgba(*sleeve); c.set_line_width(26); c.stroke()
+        an = math.atan2(ty - ey, tx - ex); return ex, ey, ex + l2 * math.cos(an), ey + l2 * math.sin(an), False
+    afrom = o.get("arms_from"); ak = o.get("arms_k", 1.0)
+    if afrom == arms: afrom = None
+    sleeve = top if outfit != "suit" else hexc("#1b1a24")
+    hands = []; late = []
+    for sd in ((-1, 1) if not o.get("blanket") else ()):                                           # arms are under a blanket
+        ex, ey, hx, hy, fr = solve(arms, sd)
+        if afrom:                                                                                   # blend from the previous pose (ak may overshoot past 1)
+            ex0, ey0, hx0, hy0, fr0 = solve(afrom, sd)
+            ex, ey, hx, hy = lerp(ex0, ex, ak), lerp(ey0, ey, ak), lerp(hx0, hx, ak), lerp(hy0, hy, ak)
+            fr = fr if ak > .5 else fr0
+        sx, sy = sd * 56, -250
+        if fr: late.append(((sx, sy), (ex, ey), (hx, hy)))
+        else:
+            c.set_line_cap(1); c.set_line_join(1); c.new_path(); c.move_to(sx, sy); c.line_to(ex, ey); c.line_to(hx, hy)
+            c.set_source_rgba(*INK); c.set_line_width(36); c.stroke_preserve(); c.set_source_rgba(*sleeve); c.set_line_width(26); c.stroke()
         hands.append((hx, hy))
-    front_hands = arms in ("mouth", "cheeks", "cross", "desk", "chest", "shh", "cup") and bool(hands)
+    dom = arms if (not afrom or ak > .5) else afrom
+    front_hands = dom in FRONT and bool(hands)
     # torso
     c.new_path(); c.move_to(-60, -262); c.curve_to(-66, -200, -62, -150, -56, -114); c.line_to(56, -114); c.curve_to(62, -150, 66, -200, 60, -262)
     c.curve_to(30, -278, -30, -278, -60, -262); c.close_path()
@@ -326,10 +362,12 @@ def person(c, x, y, s, t, o=None):
         c.new_path(); c.move_to(-60, -200); c.curve_to(-50, -170, -44, -140, -46, -104); c.set_source_rgba(*shade(bc, .75)); c.set_line_width(6); c.stroke()
         for (hx, hy) in hands[:0]: pass
         mitten(c, -10, -190, 17); mitten(c, 14, -194, 17)
-    ho = dict(o); head(c, tn * 6, -330, 62, ho, t)
+    tilt = o.get("tilt", 0.0) + (.035 * math.sin(t * 1.3 + ph) if not walk else .02 * math.sin(p))
+    c.save(); c.translate(tn * 6, -262); c.rotate(tilt); c.translate(-tn * 6, 262)
+    ho = dict(o); head(c, tn * 6, -330, 62, ho, t); c.restore()
     if front_hands:
         for (hx, hy) in hands: mitten(c, hx, hy, 17)
-        if arms == "shh":
+        if dom == "shh" and (not afrom or ak > .8):
             hx, hy = hands[1]; rr(c, hx - 5, hy - 30, hx + 5, hy - 6, 5); fs(c, (0.99, 0.99, 1.0), 3.5)
     c.restore()
 

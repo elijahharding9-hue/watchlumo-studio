@@ -57,6 +57,38 @@ ENV = _env()
 def amt(t): i = int(t * FPS); return float(ENV[i]) if 0 <= i < len(ENV) else 0.0
 
 
+WORDS = json.load(open("/home/claude/watchlumo-studio/jobs/nolie-story/words.json"))
+def vis_at(t):
+    """mouth shape from the word being spoken at time t (letter at the same fraction of the word)"""
+    for w, a, b in WORDS:
+        if a <= t < b:
+            L = [ch for ch in w.lower() if ch.isalpha()]
+            if not L: return "closed"
+            ch = L[min(len(L) - 1, int((t - a) / max(1e-3, b - a) * len(L)))]
+            if ch in "mbp": return "closed"
+            if ch in "ouwq": return "o"
+            if ch in "ai": return "wide"
+            if ch in "fv": return "f"
+            return "mid"
+    return "closed"
+
+
+def lip(t, on=True):
+    if not on: return dict(mouth="flat")
+    return dict(mouth="talk", amt=amt(t), vis=vis_at(t))
+
+
+def pose(t, keys, dur=.3):
+    """keys = [(t0, preset), ...]: eased, slightly overshooting blend into each new pose"""
+    prev, cur, tk = None, keys[0][1], -99.0
+    for tt, pz in keys[1:]:
+        if t >= tt: prev, cur, tk = cur, pz, tt
+    k = (t - tk) / dur
+    if prev is None or k >= 1: return dict(arms=cur)
+    e = 1 - (1 - k) ** 3 + .05 * math.sin(math.pi * k)
+    return dict(arms=cur, arms_from=prev, arms_k=e)
+
+
 # ---------------------------------------------------------------- compositor
 def cam_m(pl, cx, cy, z, rot=0.0):
     k = z * PW / pl.W; c_, s_ = math.cos(rot), math.sin(rot)
@@ -84,7 +116,7 @@ def comp(pl, t, cam, actors, bg=None, dof=0.0, ov=None):
         S = cairo.ImageSurface(cairo.FORMAT_ARGB32, PW, PH); c = cairo.Context(S)
         c.translate(PW / 2, PH / 2); c.rotate(rot); c.scale(k, k); c.translate(-(cx + dx), -(cy + dy)); a["draw"](c, t)
         L = np.ndarray((PH, PW, 4), np.uint8, S.get_data()).astype(np.float32) / 255
-        m = cv2.GaussianBlur((zz > a["d"] - .45).astype(np.float32), (0, 0), 1.2)[..., None]
+        m = cv2.GaussianBlur((zz > a.get("mask_d", a["d"]) - .45).astype(np.float32), (0, 0), 1.2)[..., None]
         L *= m; L[..., :3] *= pl.tint; return L
     def over(img, L): return L[..., :3] * 255 + img * (1 - L[..., 3:4])
     for a in acts:                                                         # out-of-focus cast first, then the blur, then the sharp cast
@@ -153,7 +185,7 @@ def shot(t):
     if t < 7.3:                                                             # S3b close: the truth comes out, hands slap over mouth
         pl = plate("classroom2"); u = seg(t, 5.45, 7.3); trap = t > 5.95
         cast = [actor(pl, .2, 2.72, dict(top="#5a9e6f", hair="slick", bph=1.5, look=(-.1, -.02), brow="worry" if trap else "flat", lid=0,
-                                         mouth="talk" if not trap else "open", amt=1.0 if (t * 7.5) % 2 < 1 else 0.0, arms="mouth" if trap else "desk"), hip=.45),
+                                         mouth="talk" if not trap else "open", amt=1.0 if (t * 7.5) % 2 < 1 else 0.0, **pose(t, [(0, "desk"), (5.95, "mouth")], .18)), hip=.45),
                 actor(pl, 2.0, 3.4, dict(top="#7a8fe0", hair="bun", look=(-.3, 0), arms="cheeks" if t > 6.2 else "desk", mouth="o" if t > 6.2 else "flat"), hip=.45, blur=True)]
         def ov(c, tt): bubble(c, 540, 110, "No. I was gaming all night.", cl((tt - 5.5) / .3), 44, (0, 1))
         px, py, sc, d = pl.place(.2, 2.72, hip=.45)
@@ -171,13 +203,13 @@ def shot(t):
         return comp(pl, t, (bx, by + 45, lerp(z0 * .93, z0 * 1.0, u)), [], bg=street_bg(t))
     if t < 11.95:                                                           # S4c the hero shrugs
         pl = plate("street"); u = seg(t, 11.55, 11.95); px, py, sc, d = pl.place(-.2, 2.7)
-        cast = [actor(pl, -.2, 2.7, dict(HERO, look=(.05, -.05), turn=.2, brow="up", mouth="flat", arms="shrug"), t=t)]
+        cast = [actor(pl, -.2, 2.7, dict(HERO, look=(.05, -.05), turn=.2, brow="up", mouth="flat", **pose(t, [(0, "idle"), (11.6, "shrug")], .25)), t=t)]
         return comp(pl, t, (px, py - 250 * sc, lerp(1.6, 1.75, u)), cast, bg=street_bg(t), dof=3.0)
     if t < 14.15:                                                           # S5 office: the ten-second interview (over the hero's shoulder)
         pl = plate("office"); u = seg(t, 11.95, 14.15)
         talk = tt_iv = (t < 12.85 or 13.45 < t < 14.0)
         cast = [actor(pl, 0.0, 3.3, dict(outfit="suit", pants="#1b1a24", glasses=True, look=(.18, 0), turn=.2, mouth="talk", amt=1.0 if talk and (t * 7.5) % 2 < 1 else 0.0,
-                                         arms="desk" if t < 13.4 else "point"), h=1.75, hip=.5),
+                                         **pose(t, [(0, "desk"), (13.42, "point")], .3)), h=1.75, hip=.5),
                 actor(pl, 1.15, .75, dict(HERO, back=True), t=t)]
         def ov(c, tt):
             bubble(c, 330, 120, "Why do you want this job?", cl((tt - 12.0) / .25) * (tt < 12.86), 40, (.3, 1))
@@ -188,14 +220,13 @@ def shot(t):
         return comp(pl, t, (lerp(835, 850, u), lerp(660, 650, u), lerp(1.55, 1.66, u)), cast, ov=ov)
     if t < 16.75:                                                           # S6a kitchen two-shot: mom asks
         pl = plate("kitchen"); u = seg(t, 14.15, 16.75)
-        cast = [actor(pl, -.7, 2.3, dict(MOM, look=(.22, 0), turn=.35, mouth="talk" if 14.5 < t < 16.3 else "smile", amt=1.0 if (t * 7.5) % 2 < 1 else 0.0,
-                                         brow="up", arms="hips"), h=1.7),
+        cast = [actor(pl, -.7, 2.3, dict(MOM, look=(.22, 0), turn=.35, brow="up", arms="hips", **(lip(t) if 15.0 < t < 16.3 else dict(mouth="smile"))), h=1.7),
                 actor(pl, .75, 2.5, dict(HERO, look=(-.22, 0), turn=-.35, mouth="flat", brow="flat"), t=t)]
-        def ov(c, tt): bubble(c, 360, 115, "Do you like my new haircut?", cl((tt - 14.5) / .3), 40, (-.3, 1))
+        ov = None
         return comp(pl, t, (lerp(800, 815, u), lerp(660, 650, u), lerp(1.48, 1.58, u)), cast, ov=ov)
     if t < 18.15:                                                           # S6b hero close-up, lip-synced to the voice: "It looks like a helmet."
         pl = plate("kitchen"); u = seg(t, 16.75, 18.15); px, py, sc, d = pl.place(.75, 2.5)
-        cast = [actor(pl, .75, 2.5, dict(HERO, look=(-.25, 0), turn=-.4, mouth="talk", amt=amt(t) if t < 18.0 else 0.0, brow="flat"), t=t),
+        cast = [actor(pl, .75, 2.5, dict(HERO, look=(-.25, 0), turn=-.4, brow="flat", **lip(t, t < 18.0)), t=t),
                 actor(pl, -.7, 2.3, dict(MOM, look=(.25, 0), turn=.35, mouth="smile", brow="up", arms="hips"), h=1.7, blur=True)]
         return comp(pl, t, (px - 40, py - 320 * sc + 45, lerp(2.3, 2.55, u)), cast, dof=4.5)
     u = seg(t, 18.15, END)                                                  # S7 mom close-up: she just nods... because she knew
