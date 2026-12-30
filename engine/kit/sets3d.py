@@ -135,6 +135,88 @@ def render(cam, W, H, extra=None):
     zpass()
 
 
+def car(x, y, rot, col=(.03, .03, .04)):
+    body = mat(f"car{x}{y}", col, .15, metal=.6); glass_ = mat("cglass", lin(C("#1a2233")), .05); tyre = mat("ctyre", (.02, .02, .02), .8); chrome = mat("cchrome", (.85, .85, .9), .15, metal=1)
+    c_, s_ = math.cos(rot), math.sin(rot)
+    def P(dx, dy, z): return (x + dx * c_ - dy * s_, y + dx * s_ + dy * c_, z)
+    box(P(0, 0, .62), (4.8, 1.85, .62), body, rot=(0, 0, rot), bevel=.12); box(P(-.25, 0, 1.15), (2.6, 1.7, .55), body, rot=(0, 0, rot), bevel=.15)
+    box(P(-.25, 0, 1.15), (2.5, 1.74, .42), glass_, rot=(0, 0, rot), bevel=.08)
+    for dx in (-1.55, 1.55):
+        for dy in (-.88, .88): cyl(P(dx, dy, .36), .36, .26, tyre, 20, (math.pi / 2, 0, rot))
+    box(P(2.42, 0, .7), (.05, 1.4, .18), chrome, rot=(0, 0, rot), bevel=0)
+
+
+def hallway2():
+    """the hero hallway, rebuilt dense: glossy floor, posters, notice board, trophy case, plants, bags, a real street outside"""
+    W, H = 1620, 1290
+    floor = tiles("floor2", lin(C("#f3ead8")), lin(C("#e2d3b8")), 8.0, .07)
+    box((0, 15, -.05), (4.4, 34, .1), floor, bevel=0)
+    wall = mat("wall2", lin(C("#f1e6cf")), .8); ceil = mat("ceil2", lin(C("#f8f2e6")), .9); trim = mat("trim2", lin(C("#a8703f")), .55)
+    box((0, 15, 3.05), (4.4, 34, .1), ceil, bevel=0); box((-2.2, 15, 1.5), (.1, 34, 3.1), wall, bevel=0); box((0, 31.5, 1.5), (4.4, .1, 3.1), wall, bevel=0)
+    box((-2.13, 15, .55), (.05, 34, 1.1), mat("wainscot", lin(C("#d9c4a0")), .6), bevel=0); box((-2.1, 15, 1.12), (.08, 34, .06), trim, bevel=0)
+    door = mat("door2", lin(C("#b9845a")), .45); glassm = mat("gl2", lin(C("#bfe3f5")), .05, 1.0, lin(C("#dff3ff")))
+    for dx in (-.55, .55): box((dx, 31.42, 1.05), (1.0, .08, 2.1), door); box((dx, 31.38, 1.45), (.45, .02, .6), glassm, bevel=0)
+    cols = ["#e8b33a", "#e87ca0", "#4fb0a5", "#e8883a", "#7a8fe0", "#9a6bd1", "#5aa04a"]; LM = [mat(f"lk2{i}", lin(C(h)), .32) for i, h in enumerate(cols)]
+    vent = mat("vent2", lin(C("#2b2340")), .6); metal = mat("metal2", (.8, .8, .82), .25, metal=1)
+    stick = [mat(f"st{i}", lin(C(h)), .6) for i, h in enumerate(["#ffffff", "#ffd34d", "#ff7aa8", "#7fd3ff"])]
+    y = 1.2; k = 0
+    while y < 30.5:
+        if 9.0 < y < 11.6 or 19.5 < y < 22.0: y += .55; continue                                # gaps: notice board + trophy case
+        m = LM[k % len(LM)]; box((-1.84, y + .27, 1.0), (.42, .52, 1.95), m, bevel=.015)
+        for v in range(4): box((-1.625, y + .27, 1.74 - v * .07), (.01, .3, .025), vent, bevel=0)
+        box((-1.62, y + .44, 1.0), (.02, .03, .16), metal, bevel=0)
+        if k % 3 == 1: box((-1.62, y + .2, 1.35 + (k % 2) * .2), (.01, .14, .1), stick[k % 4], bevel=0)
+        y += .55; k += 1
+    board = mat("cork2", lin(C("#c7a06a")), .8); frm = mat("frm2", lin(C("#7d5a3c")), .5)
+    box((-2.1, 10.3, 1.55), (.06, 2.4, 1.2), frm); box((-2.06, 10.3, 1.55), (.04, 2.2, 1.0), board, bevel=0)
+    for i in range(9): box((-2.03, 9.4 + (i % 5) * .42, 1.35 + (i // 5) * .45), (.01, .3, .34), stick[i % 4], bevel=0)
+    case = mat("case2", lin(C("#8a5a35")), .4); gold = mat("gold", lin(C("#e8b33a")), .2, metal=1); caseglass = mat("caseglass", (.9, .95, 1), .02)
+    box((-1.92, 20.75, .95), (.36, 2.3, 1.9), case)
+    for i in range(5): cyl((-1.9, 19.9 + i * .42, 1.45 if i % 2 else 1.0), .07, .28, gold, 16); sph((-1.9, 19.9 + i * .42, 1.65 if i % 2 else 1.2), .1, gold)
+    poster_cols = ["#e85a5a", "#3b6fd1", "#f2c230", "#5aa04a", "#9a6bd1", "#e8883a"]
+    for i, yy in enumerate((3.0, 6.6, 13.5, 17.2, 24.5, 27.8)):
+        box((-2.1, yy, 2.45), (.04, .7, .55), mat(f"pst{i}", lin(C(poster_cols[i])), .7), bevel=.005); box((-2.07, yy, 2.45), (.01, .5, .3), stick[0], bevel=0)
+    banner = mat("banner", lin(C("#3b6fd1")), .7); box((0, 8.0, 2.78), (3.6, .04, .34), banner, bevel=0)
+    pot = mat("pot2", lin(C("#c86f4a")), .5); leaf = mat("leaf3", lin(C("#4f9a5a")), .7)
+    for yy in (5.0, 15.4, 26.0):
+        cyl((-1.75, yy, .25), .22, .5, pot, 20)
+        for j in range(6): sph((-1.75 + R.uniform(-.2, .2), yy + R.uniform(-.15, .15), .7 + R.uniform(0, .45)), .2, leaf, 1, 1, 1.5)
+    bagcols = ["#3b6fd1", "#e85a5a", "#5aa04a", "#e8b33a"]
+    for i, yy in enumerate((2.3, 7.4, 12.8, 18.4, 23.6)):
+        bm = mat(f"bag{i}", lin(C(bagcols[i % 4])), .6); box((-1.5, yy, .22), (.32, .42, .44), bm, bevel=.08); box((-1.36, yy, .16), (.06, .3, .22), mat(f"bagp{i}", lin(C("#2b2340")), .6), bevel=.03)
+    fountain = mat("fountain", (.85, .86, .9), .2, metal=.7); box((-1.95, 14.2, .85), (.3, .5, .3), fountain, bevel=.05)
+    # right side: big windows onto a real street
+    for yy in range(0, 33, 3): box((2.2, yy, 1.5), (.32, .45, 3.1), wall)
+    box((2.22, 15, .45), (.2, 34, .9), wall, bevel=0); box((2.22, 15, 2.85), (.2, 34, .5), wall, bevel=0)
+    sill = mat("sill2", (.95, .93, .9), .4); box((2.05, 15, .93), (.14, 34, .07), sill, bevel=0); box((2.08, 15, 2.58), (.06, 34, .06), sill, bevel=0)
+    walk_ = mat("owalk", lin(C("#d6cfc2")), .7); road = mat("oroad", lin(C("#5c5868")), .8); grass = mat("ograss", lin(C("#8cc06a")), .9)
+    box((4.0, 15, -.06), (3.4, 60, .1), grass, bevel=0); box((6.5, 15, -.05), (1.8, 60, .1), walk_, bevel=0); box((10.5, 15, -.06), (6.2, 60, .1), road, bevel=0)
+    box((14.6, 15, -.04), (2.0, 60, .12), walk_, bevel=0)
+    for k2 in range(-6, 12): box((10.5, k2 * 3.4, -.005), (.12, 1.6, .01), mat("odash", (.95, .95, .9), .5), bevel=0)
+    for yy in (2.0, 7.8, 13.5, 19.6, 26.0): car(8.6, yy, math.pi / 2)
+    car(12.4, 10.5, -math.pi / 2, lin(C("#b5452f")))
+    trunk = mat("otrunk", lin(C("#6b4a2b")), .8); leafo = mat("oleaf", lin(C("#6aa84f")), .75)
+    for yy in range(0, 34, 5): tree(5.4, yy + 1.5, .85, leafo, trunk)
+    fac = ["#e9a77b", "#f0cf8a", "#d98a8a", "#e8d6b8", "#c9a3cf", "#f2b8a0"]; winm = mat("owin", lin(C("#bcd7ec")), .1, .3, lin(C("#dceaf5"))); trm = mat("otrim", (.97, .96, .93), .5)
+    y0 = -4.0
+    while y0 < 36:
+        wdt = R.uniform(4.5, 6.5); hgt = R.uniform(10, 16); fm = mat(f"fac{y0}", lin(C(R.choice(fac))), .75)
+        box((18.5, y0 + wdt / 2, hgt / 2), (3.0, wdt - .15, hgt), fm, bevel=.04)
+        for wy in range(int(wdt // 1.4)):
+            for wz in range(int(hgt // 2.4)):
+                box((16.98, y0 + .8 + wy * 1.4, 1.6 + wz * 2.4), (.05, .8, 1.2), winm, bevel=0); box((16.95, y0 + .8 + wy * 1.4, .98 + wz * 2.4), (.08, 1.0, .08), trm, bevel=0)
+        box((16.9, y0 + wdt / 2, 2.9), (.6, wdt - .4, .12), mat(f"awn2{y0}", lin(C(R.choice(["#e85a5a", "#4fb0a5", "#3b6fd1"]))), .6), rot=(0, math.radians(-15), 0))
+        y0 += wdt
+    sky_plane((40, 15, 8), (90, 30), rot=(math.pi / 2, 0, math.pi / 2))
+    beam = mat("beam2", lin(C("#a8703f")), .55); lamp = mat("lamp2", (1, 1, 1), .5, 6.0, (1, .97, .88))
+    for yy in range(2, 32, 4): box((0, yy, 2.93), (4.4, .22, .16), beam)
+    for yy in range(1, 31, 3): box((0, yy + .5, 2.985), (.9, 1.2, .03), lamp, bevel=0)
+    sun((58, 0, 118), 4.6); area((0, -1.5, 2.6), (75, 0, 0), 260, 3.5)
+    world((.75, .82, .95), .5)
+    cam = camera((-.15, -.4, 1.2), (90, 0, 0), 24, W, H)
+    render(cam, W, H)
+
+
 def night(view):
     big = view == "bldg"
     W, H = (1620, 2400) if big else (1620, 1290)
@@ -446,5 +528,5 @@ def kitchen():
     render(cam, W, H)
 
 
-{"hallway": hallway, "classroom": classroom, "classroom2": lambda: classroom(True), "classroom3": lambda: classroom(True, "wide"), "classteach": lambda: classroom(False, "teacher"), "night_bldg": lambda: night("bldg"), "night_net": lambda: night("net"), "night_ledge": lambda: night("ledge"), "night_down": lambda: night("down"), "night_crowd": lambda: night("crowd"), "night_ledge_cu": lambda: night("ledge_cu"), "night_crowd_cu": lambda: night("crowd_cu"), "street": street, "office": office, "kitchen": kitchen}[NAME]()
+{"hallway": hallway, "hallway2": hallway2, "classroom": classroom, "classroom2": lambda: classroom(True), "classroom3": lambda: classroom(True, "wide"), "classteach": lambda: classroom(False, "teacher"), "night_bldg": lambda: night("bldg"), "night_net": lambda: night("net"), "night_ledge": lambda: night("ledge"), "night_down": lambda: night("down"), "night_crowd": lambda: night("crowd"), "night_ledge_cu": lambda: night("ledge_cu"), "night_crowd_cu": lambda: night("crowd_cu"), "street": street, "office": office, "kitchen": kitchen}[NAME]()
 print("done", NAME)
