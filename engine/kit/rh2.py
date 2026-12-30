@@ -37,18 +37,6 @@ def tube(c, pts, w, col, ow=3.6):
     c.set_source_rgba(*INK); c.set_line_width(w + ow * 2); c.stroke_preserve(); c.set_source_rgba(*col); c.set_line_width(w); c.stroke()
 
 
-def glove(c, x, y, ang, side=1, curl=.3, k=1.0):
-    """cartoon glove at the wrist (x, y), hand pointing along ang; side = thumb side"""
-    c.save(); c.translate(x, y); c.rotate(ang - math.pi / 2); c.scale(k, k)
-    for i, (fx, fl) in enumerate(((-9, 19), (-3, 23), (3.5, 22), (9.5, 18))):                    # fingers, slightly curled
-        c.save(); c.translate(fx * 1.05, 18); c.rotate((i - 1.5) * .09 * side)
-        rr(c, -4.6, 0, 4.6, fl * (1 - .3 * curl), 4.6); fs(c, GLOVE, 3.0); c.restore()
-    c.new_path(); c.save(); c.translate(0, 13); c.scale(15.5, 14); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); fs(c, GLOVE, 3.2)
-    c.save(); c.translate(-12.5 * side, 10); c.rotate(-.75 * side); rr(c, -5.2, 0, 5.2, 16, 5.2); fs(c, GLOVE, 3.0); c.restore()
-    for fx in (-6, 0, 6.5): c.new_path(); c.move_to(fx, 22); c.line_to(fx, 27); c.set_source_rgba(*GSHADE); c.set_line_width(2.2); c.stroke()
-    c.restore()
-
-
 # ------------------------------------------------------------------ head
 def head2(c, x, y, R, o, t):
     L = o.get("light", .6); tn = o.get("turn", 0.0); hair = o.get("hair")
@@ -62,7 +50,16 @@ def head2(c, x, y, R, o, t):
     g = cairo.LinearGradient(x + L * R, y, x - L * R, y + R * .4); g.add_color_stop_rgba(0, *HSHADE, 0); g.add_color_stop_rgba(1, *HSHADE, .45); c.set_source(g); c.paint()
     c.restore()
     hairs(c, x, y, hx, R, hair, o, back=False)
-    c.new_path(); c.arc(x, y, R, 0, 2 * math.pi); c.set_source_rgba(*INK); c.set_line_width(R * .075); c.stroke()
+    if o.get("back") and hair not in ("cap", "beanie", "helmet", "ffhelmet", None):          # back of the head: mostly hair
+        col = hexc(o.get("hair_col", {"swoop": "#1d1a2b", "curly": "#d9a53a", "bob": "#2a2030", "bun": "#6b3d24", "spiky": "#4a2e1f",
+                                      "buzz": "#3a2a22", "tuft": "#7a4a2a"}.get(hair, "#2a2030")))
+        c.save(); c.new_path(); c.arc(x, y, R, 0, 2 * math.pi); c.clip()
+        smooth(c, [(x - R * 1.1, y + R * (.45 if hair == "bob" else .12)), (x - R * 1.1, y - R * 1.2), (x + R * 1.1, y - R * 1.2), (x + R * 1.1, y + R * (.45 if hair == "bob" else .12)),
+                   (x + R * .5, y + R * (.55 if hair == "bob" else .25)), (x - R * .5, y + R * (.55 if hair == "bob" else .25))], tension=.3)
+        c.set_source_rgba(*col); c.fill()
+        c.new_path(); c.move_to(x - R * .5, y - R * .7); c.curve_to(x - R * .1, y - R * .9, x + R * .3, y - R * .85, x + R * .6, y - R * .6)
+        c.set_source_rgba(1, 1, 1, .16); c.set_line_width(R * .08); c.stroke(); c.restore()
+    c.new_path(); c.arc(x, y, R, 0, 2 * math.pi); c.set_source_rgba(*INK); c.set_line_width(R * .062); c.stroke()
     hairs(c, x, y, hx, R, hair, o, back=False, over=True)
     if o.get("back"): return
     lx, ly = o.get("look", (0, 0)); lx = (lx + tn * .3) * R; ly *= R
@@ -70,8 +67,8 @@ def head2(c, x, y, R, o, t):
     lid = 1.0 if blink else o.get("lid", 0.0)
     br = o.get("brow", "flat")
     for sd in (-1, 1):
-        sp = .3 * (1 - .25 * tn * sd); ex, ey = x + sd * R * sp + lx, y + R * .04 + ly
-        ew, eh = R * .155 * (1 + .15 * tn * sd), R * .235
+        sp = .38 * (1 - .25 * tn * sd); ex, ey = x + sd * R * sp + lx, y + R * .12 + ly
+        ew, eh = R * .165 * (1 + .15 * tn * sd), R * .25
         if o.get("wink") and sd == 1 or lid > .85:
             c.new_path(); c.move_to(ex - ew * 1.1, ey); c.curve_to(ex - ew * .4, ey + eh * .35, ex + ew * .4, ey + eh * .35, ex + ew * 1.1, ey)
             c.set_source_rgba(*INK); c.set_line_width(R * .06); c.set_line_cap(1); c.stroke()
@@ -96,7 +93,7 @@ def head2(c, x, y, R, o, t):
         c.new_path(); c.move_to(*p0); c.curve_to(p0[0] + R * .07, p1[1] - R * .045, p2[0] - R * .07, p1[1] - R * .045, *p2)
         c.curve_to(p2[0] - R * .06, p1[1] + R * .055, p0[0] + R * .06, p1[1] + R * .055, *p0); c.close_path()
         c.set_source_rgba(*INK); c.fill()
-    mouth2(c, x + lx * 1.05, y + R * .5 + ly, R, o, t)
+    mouth2(c, x + lx * 1.05, y + R * .56 + ly, R, o, t)
     if o.get("blush"):
         for sd in (-1, 1):
             c.new_path(); c.save(); c.translate(x + sd * R * .52 + lx * .8, y + R * .35 + ly); c.scale(R * .13, R * .065); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
@@ -210,59 +207,184 @@ def hairs(c, x, y, hx, R, hair, o, back=False, over=False):
         c.new_path(); c.move_to(hx, y - R * .95); c.line_to(hx + R * .25, y - R * .72); c.line_to(hx, y - R * .48); c.line_to(hx - R * .25, y - R * .72); c.close_path(); fs(c, hexc("#f2c230"), R * .045)
 
 
-# ------------------------------------------------------------------ body
+# ------------------------------------------------------------------ body (v2: matched to the reference's proportions)
+# units at s=1: feet on y=0, head top ~ -420. Head is ~31% of height, torso narrower than the head, sleeves hang
+# straight down the sides, big relaxed gloves at the thigh, straight baggy trousers, small dome sneakers.
+HR, HY = 66, -354            # head radius / centre
+SHX, SHY = 55, -270          # shoulder joints
+L1, L2 = 58.0, 54.0          # upper arm, forearm (shoulder -> wrist)
+HEM = -152                   # bottom of the top
+OW = 3.3                     # body outline width
+
+
+def HOOD(ts):
+    return [(-75 * ts, -326), (-70 * ts, -350), (-34, -362), (34, -362), (70 * ts, -350), (75 * ts, -326), (70 * ts, -292), (38, -280), (-38, -280), (-70 * ts, -292)]
+
+
+def capsule(c, p0, p1, r0, r1):
+    a = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+    c.new_sub_path(); c.arc(p0[0], p0[1], r0, a + math.pi / 2, a + 3 * math.pi / 2)
+    c.arc(p1[0], p1[1], r1, a - math.pi / 2, a + math.pi / 2); c.close_path()
+
+
+def limb(c, segs, col, light_side=1, hi=True, fold=None, dark=.8):
+    """segs: [(p0, p1, r0, r1), ...] drawn as one soft union shape with an ink outline."""
+    c.new_path()
+    for (p0, p1, r0, r1) in segs: capsule(c, p0, p1, r0 + OW, r1 + OW)
+    c.set_source_rgba(*INK); c.fill()
+    c.new_path()
+    for (p0, p1, r0, r1) in segs: capsule(c, p0, p1, r0, r1)
+    c.set_source_rgba(*col); c.fill_preserve(); c.save(); c.clip()
+    for (p0, p1, r0, r1) in segs:                                              # shade the side away from the light
+        a = math.atan2(p1[1] - p0[1], p1[0] - p0[0]); nx, ny = -math.sin(a), math.cos(a)
+        if nx * light_side > 0: nx, ny = -nx, -ny
+        off = (r0 + r1) * .5 * .62
+        c.new_path(); c.move_to(p0[0] + nx * off, p0[1] + ny * off); c.line_to(p1[0] + nx * off, p1[1] + ny * off)
+        c.set_source_rgba(*shade(col, dark), .42); c.set_line_width((r0 + r1) * .5 * .8); c.set_line_cap(1); c.stroke()
+        if hi:                                                                 # puffy highlight dashes on the lit side
+            hx0 = p0[0] - nx * off * .78; hy0 = p0[1] - ny * off * .78; dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+            for (u0, u1) in ((.22, .42), (.52, .62)):
+                c.new_path(); c.move_to(hx0 + dx * u0, hy0 + dy * u0); c.line_to(hx0 + dx * u1, hy0 + dy * u1)
+                c.set_source_rgba(*tint(col, .42), .85); c.set_line_width(3.2); c.stroke()
+    c.restore()
+    if fold:
+        (fx, fy, fa) = fold                                                    # crease at a bent joint
+        c.new_path(); c.move_to(fx - 9 * math.cos(fa), fy - 9 * math.sin(fa)); c.curve_to(fx, fy + 3, fx, fy + 3, fx + 9 * math.cos(fa), fy + 9 * math.sin(fa))
+        c.set_source_rgba(*shade(col, .55)); c.set_line_width(2.8); c.set_line_cap(1); c.stroke()
+
+
+def glove(c, x, y, ang, side=1, curl=.3, k=1.0, fist=False):
+    """cartoon glove at the wrist (x, y), fingers pointing along ang; side = which side the thumb is on"""
+    c.save(); c.translate(x, y); c.rotate(ang - math.pi / 2); c.scale(k, k)
+    if fist:
+        rr(c, -15, -2, 15, 27, 12); fs(c, GLOVE, 3.4)
+        for fx in (-9, -3, 3, 9):
+            c.new_path(); c.arc(fx, 25, 5.4, 0, 2 * math.pi); fs(c, GLOVE, 2.6)
+        c.save(); c.translate(-6 * side, 12); c.rotate(1.35 * side); rr(c, -5, -2, 5, 17, 5); fs(c, GLOVE, 2.8); c.restore()
+        c.restore(); return
+    fl = ((-10.6, 17.5, .05), (-3.6, 20.0, .015), (3.6, 19.5, -.015), (10.6, 16.0, -.05)) if curl > .05 else ((-11.5, 19, .2), (-4, 22.5, .07), (4, 22, -.06), (11.5, 18, -.2))
+    for (fx, ln, rot) in fl:                                                   # fingers, slightly curled together
+        c.save(); c.translate(fx, 17); c.rotate(rot * side + curl * .12 * side)
+        rr(c, -6.0, -4, 6.0, ln * (1 - .38 * curl), 6.0); fs(c, GLOVE, 2.4); c.restore()
+    rr(c, -15.5, -2, 15.5, 24, 11); fs(c, GLOVE, 3.3)                          # palm over the finger roots
+    c.save(); rr(c, -15.5, -2, 15.5, 24, 11); c.clip()
+    g = cairo.LinearGradient(-15 * side, 0, 15 * side, 0); g.add_color_stop_rgba(0, *GSHADE, 0); g.add_color_stop_rgba(1, *GSHADE, .55)
+    c.set_source(g); c.paint(); c.restore()
+    for fx in (-7.5, 0, 7.5):
+        c.new_path(); c.move_to(fx, 17); c.line_to(fx, 23); c.set_source_rgba(*INK, .55); c.set_line_width(1.8); c.stroke()
+    c.save(); c.translate(-12.5 * side, 8); c.rotate(.42 * side)                # thumb on top
+    rr(c, -5.8, -3, 5.8, 15, 5.8); fs(c, GLOVE, 2.8); c.restore()
+    c.restore()
+
+
+def shoe_front(c, x, y, col, stripe, k=1.0):
+    c.save(); c.translate(x, y); c.scale(k, k)
+    c.new_path(); c.move_to(-18, -4); c.curve_to(-19, -20, -11, -31, 0, -31); c.curve_to(11, -31, 19, -20, 18, -4); c.close_path()
+    fs(c, col, 3.6)
+    c.save(); c.new_path(); c.move_to(-18, -4); c.curve_to(-19, -20, -11, -31, 0, -31); c.curve_to(11, -31, 19, -20, 18, -4); c.close_path(); c.clip()
+    g = cairo.LinearGradient(-18, 0, 18, -20); g.add_color_stop_rgba(0, *GSHADE, .55); g.add_color_stop_rgba(.6, *GSHADE, 0); c.set_source(g); c.paint(); c.restore()
+    c.new_path(); c.move_to(-9, -14); c.line_to(9, -14); c.set_source_rgba(*stripe); c.set_line_width(4); c.set_line_cap(1); c.stroke()
+    rr(c, -19.5, -7, 19.5, 0, 3); fs(c, stripe, 3.2)
+    c.restore()
+
+
+def shoe_side(c, x, y, col, stripe, dr=1, k=1.0):
+    c.save(); c.translate(x, y); c.scale(dr * k, k)
+    smooth(c, [(-15, -3), (-15, -16), (-4, -21), (10, -16), (24, -9), (26, -3)], tension=.35); fs(c, col, 3.6)
+    c.new_path(); c.move_to(-6, -12); c.line_to(12, -10); c.set_source_rgba(*stripe); c.set_line_width(4); c.set_line_cap(1); c.stroke()
+    rr(c, -17, -6, 27, 0, 3); fs(c, stripe, 3.2)
+    c.restore()
+
+
+def trouser_front(c, sd, fy, pants, k=1.0, xo=0.0):
+    """one trouser leg, front view: from under the hem down to the shoe at height fy"""
+    ti, to = sd * 1.0 + xo, sd * 42.0 + xo; bi, bo = sd * 6.0 * k + xo * 1.3, sd * 44.0 * k + xo * 1.3; yt, yb = HEM - 14, fy - 25 * k
+    def path():
+        c.new_path(); c.move_to(ti, yt); c.line_to(to, yt)
+        c.curve_to(to + sd * 2.5, yt + (yb - yt) * .4, bo + sd * 1.5, yb - (yb - yt) * .3, bo, yb)
+        c.curve_to(bo - sd * 10, yb + 5 * k, bi + sd * 10, yb + 5 * k, bi, yb)
+        c.curve_to(bi - sd * 1, yb - (yb - yt) * .3, ti, yt + (yb - yt) * .4, ti, yt); c.close_path()
+    path(); fs(c, pants, OW / .8)
+    c.save(); path(); c.clip()
+    g = cairo.LinearGradient(ti, 0, to, 0); g.add_color_stop_rgba(0, 0, 0, .05, .32); g.add_color_stop_rgba(.45, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, .05, .18)
+    c.set_source(g); c.paint()
+    for (u, w_, a_) in ((.36, 1.8, .28), (.7, 1.5, .2)):                      # long fold lines like pressed trousers
+        x0 = lerp(ti, to, u); x1 = lerp(bi, bo, u)
+        c.new_path(); c.move_to(x0, yt + 30); c.curve_to(x0 + sd * 2, lerp(yt, yb, .45), x1 - sd * 2, lerp(yt, yb, .7), x1, yb - 8)
+        c.set_source_rgba(*tint(pants, .3), a_); c.set_line_width(w_); c.stroke()
+    c.restore()
+
+
 def person2(c, x, y, s, t, o=None):
     o = o or {}
     top = hexc(o.get("top", "#2f6fe8")); pants = hexc(o.get("pants", "#1f2450")); outfit = o.get("outfit", "hoodie")
-    shoe = hexc(o.get("shoe", "#f4f4fa")); stripe = hexc(o.get("stripe", "#4f8fe8"))
+    shoe = hexc(o.get("shoe", "#f4f4fa")); stripe = hexc(o.get("stripe", "#3f7fe0"))
     walk = o.get("walk", 0.0); p = t * 2 * math.pi * walk; tn = o.get("turn", 0.0); L = o.get("light", .6); ph = o.get("bph", 0.0) * 1.7
-    bob = abs(math.sin(p)) * 8 * s if walk else 1.8 * s * math.sin(t * 2.1 + ph)
-    sway = 0.0 if (walk or o.get("still")) else 2.4 * math.sin(t * 1.15 + ph)
-    c.save(); c.translate(x + sway * s, y - bob); c.scale(s, s)
+    back = o.get("back", False); lside = 1 if L >= 0 else -1
+    bob = abs(math.sin(p)) * 6 * s if walk else 1.4 * s * math.sin(t * 2.1 + ph)
+    sway = 0.0 if (walk or o.get("still")) else 1.8 * math.sin(t * 1.15 + ph)
+    c.save(); c.translate(x + sway * s, y); c.scale(s, s)
     if o.get("shadow", True):
-        c.save(); c.translate(0, bob / s); c.scale(1, .2)
-        g = cairo.RadialGradient(0, 0, 0, 0, 0, 105); g.add_color_stop_rgba(0, .08, .05, .18, .45); g.add_color_stop_rgba(.6, .08, .05, .18, .22); g.add_color_stop_rgba(1, .08, .05, .18, 0)
-        c.set_source(g); c.arc(0, 0, 105, 0, 2 * math.pi); c.fill(); c.restore()
-    # ---- legs + sneakers
-    for sd, lph in ((-1, 0.0), (1, math.pi)):
-        hx_, hy_ = sd * 25, -188
-        lift = max(0.0, math.sin(p + lph)) if walk else 0.0
-        if walk and abs(tn) >= .45:
-            dr = 1 if tn > 0 else -1; a = .38 * math.sin(p + lph) * dr; bend = max(0.0, math.sin(p + lph + 1.9)) * .7 * dr
-            kx, ky = hx_ + 84 * math.sin(a), hy_ + 84 * math.cos(a); fx, fy = kx + 80 * math.sin(a - bend), ky + 80 * math.cos(a - bend)
+        c.save(); c.scale(1, .2)
+        g = cairo.RadialGradient(0, 0, 0, 0, 0, 82); g.add_color_stop_rgba(0, .08, .05, .18, .5); g.add_color_stop_rgba(.6, .08, .05, .18, .24); g.add_color_stop_rgba(1, .08, .05, .18, 0)
+        c.set_source(g); c.arc(0, 0, 82, 0, 2 * math.pi); c.fill(); c.restore()
+    c.translate(0, -bob / s)
+    body_col = top if outfit != "suit" else hexc("#1b1a24")
+    sleeve = body_col
+    ts = 1 - .1 * min(1, abs(tn))                                              # 3/4 view: body a bit narrower
+    tx = tn * 7                                                                # front details slide toward the turn
+    profile = walk and abs(tn) >= .85
+    # ---- legs + shoes
+    if outfit != "dress" or True:
+        if profile:
+            dr = 1 if tn > 0 else -1
+            order = sorted(((-1, 0.0), (1, math.pi)), key=lambda q: math.sin(p + q[1]))
+            for sd, lph in order:
+                a = .3 * math.sin(p + lph) * dr; bend = max(0.0, -math.sin(p + lph + .6)) * .55
+                hx_, hy_ = sd * 5, HEM - 8
+                kx, ky = hx_ + 82 * math.sin(a), hy_ + 82 * math.cos(a)
+                fx, fy = kx + 78 * math.sin(a - bend * dr), ky + 78 * math.cos(a - bend * dr)
+                fy = min(fy, 0.0)
+                col = pants if math.sin(p + lph) >= 0 else shade(pants, .82)
+                limb(c, [((hx_, hy_), (kx, ky), 19, 19), ((kx, ky), (fx, fy - 20), 19, 20)], col, lside, hi=False, dark=.8)
+                shoe_side(c, fx + 3 * dr, fy, shoe if math.sin(p + lph) >= 0 else shade(shoe, .9), stripe, dr, .95)
         else:
-            kx, ky = hx_ + sd * 4 * lift, hy_ + 84 - 8 * lift; fx, fy = hx_ + sd * 2, hy_ + 166 - 30 * lift
-        tube(c, [(hx_, hy_), (kx, ky), (fx, fy - 6)], 38, pants)
-        c.new_path(); c.move_to(kx - 10, ky - 6); c.curve_to(kx - 3, ky + 2, kx + 3, ky + 2, kx + 10, ky - 6); c.set_source_rgba(*shade(pants, .6)); c.set_line_width(3); c.stroke()
-        c.new_path(); c.move_to(fx - 14, fy - 22); c.line_to(fx - 6, fy - 14); c.set_source_rgba(*shade(pants, .6)); c.set_line_width(3); c.stroke()
-        fd = sd * .35 + (1 if tn > .2 else (-1 if tn < -.2 else 0)) * .8
-        c.save(); c.translate(fx, fy); smooth(c, [(-20 + fd * 8, -10), (12 + fd * 14, -12), (26 + fd * 16, 0), (24 + fd * 14, 8), (-22 + fd * 6, 8), (-24 + fd * 6, -2)])
-        fs(c, shoe, 4); c.new_path(); c.move_to(-20 + fd * 6, 4); c.line_to(24 + fd * 14, 4); c.set_source_rgba(*INK); c.set_line_width(2.5); c.stroke()
-        c.new_path(); c.move_to(-12 + fd * 8, -3); c.line_to(10 + fd * 12, -6); c.set_source_rgba(*stripe); c.set_line_width(4.5); c.stroke(); c.restore()
-    # ---- arm targets
-    sw = 9 * math.sin(p) if walk else 3 * math.sin(t * 1.7 + ph)
+            for sd, lph in ((-1, 0.0), (1, math.pi)):
+                fw = math.sin(p + lph) if walk else 0.0                         # +1 = this foot forward (lower on screen)
+                fy = 5 * fw if walk else 0.0; kk = 1 + .05 * fw
+                fx = sd * 23 * ts + (tn * 4)
+                shoe_front(c, fx, fy, shoe, stripe, .98 * kk)
+                trouser_front(c, sd, fy, pants, kk, tn * 3)
+            c.new_path(); c.move_to(tn * 3, HEM - 10); c.line_to(tn * 3 + .5, HEM + 34)  # crotch line
+            c.set_source_rgba(*INK, .8); c.set_line_width(2.6); c.stroke()
+    # ---- arm solve
+    sw = 7 * math.sin(p) if walk else 2.5 * math.sin(t * 1.7 + ph)
     arms = o.get("arms", "walk" if walk else "idle")
-    TG = {"idle": ((-74, -150 + sw), (74, -150 - sw)), "walk": ((-76 - sw * .5, -152), (76 - sw * .5, -152)),
-          "mouth": ((-14, -322), (14, -320)), "shrug": ((-128, -300), (128, -300)), "point": ((-92, -150), (170, -340)),
-          "hips": ((-74, -200), (74, -200)), "desk": ((-44, -196), (44, -196)), "wave": ((-92, -150), (118, -420 + 14 * math.sin(t * 9))),
-          "up": ((-96, -470), (96, -470)), "cheeks": ((-46, -346), (46, -346)), "chest": ((-92, -150 + sw), (14, -258)),
-          "shh": ((-92, -150 + sw), (4, -326)), "cup": ((-108, -452 + 12 * math.sin(t * 8)), (50, -348)), "jump": ((-120, -450), (120, -450)),
-          "hold": ((-108, -222), (108, -222)), "reach": ((-92, -150), (126, -280)), "phone": ((-92, -150), (24, -250)), "book": ((-30, -220), (30, -220))}
+    TG = {"idle": ((-63, -160 + sw * .3), (63, -160 - sw * .3)), "carry": ((-50, -161), (63 + sw * .4, -161 + sw)), "walk": ((-63 + sw * .4, -161 - sw), (63 + sw * .4, -161 + sw)),
+          "shrug": ((-122, -236), (122, -236)), "point": ((-63, -160), (150, -300)), "hips": ((-58, -192), (58, -192)),
+          "wave": ((-63, -160), (96, -368 + 12 * math.sin(t * 9))), "up": ((-84, -420), (84, -420)), "jump": ((-112, -380), (112, -380)),
+          "hold": ((-98, -206), (98, -206)), "reach": ((-63, -160), (128, -250)), "desk": ((-40, -190), (40, -190)),
+          "mouth": ((-16, -292), (16, -290)), "cheeks": ((-50, -298), (50, -298)), "chest": ((-63, -160 + sw * .3), (14, -234)),
+          "shh": ((-63, -160 + sw * .3), (6, -290)), "cup": ((-100, -400 + 10 * math.sin(t * 8)), (46, -300)),
+          "phone": ((-63, -160), (18, -228)), "book": ((-28, -210), (28, -210)), "watch": ((22, -224), (44, -238))}
+    BEND = {"point": 1, "reach": 1, "shrug": 1, "wave": 1, "up": 1, "jump": 1, "hold": 1}       # +1 = elbow down, else elbow out
+    ELB = {"mouth": ((-40, -222), (40, -222)), "cheeks": ((-74, -222), (74, -222)), "chest": (None, (74, -204)), "shh": (None, (66, -212)),
+           "cup": (None, (92, -230)), "phone": (None, (70, -196)), "book": ((-66, -198), (66, -198)), "desk": ((-70, -204), (70, -204)),
+           "watch": ((-62, -212), (72, -204))}
+    FRONT = ("mouth", "cheeks", "desk", "chest", "shh", "cup", "phone", "book", "watch")
     g_ = o.get("gesture", 0.0)
-    if g_ and arms in ("idle",): TG["idle"] = (TG["idle"][0], (lerp(92, 70, g_), lerp(-150, -262, g_)))
-    ELB = {"mouth": ((-78, -228), (78, -230)), "cheeks": ((-96, -250), (96, -250)), "chest": (None, (86, -210)), "shh": (None, (80, -230)),
-           "cup": (None, (104, -262)), "phone": (None, (78, -205)), "book": ((-74, -205), (74, -205))}
-    FRONT = ("mouth", "cheeks", "desk", "chest", "shh", "cup", "phone", "book")
+    if g_ and arms == "idle": TG["idle"] = (TG["idle"][0], (lerp(63, 110, g_), lerp(-160, -228, g_)))
+    if g_ and arms == "idle": BEND["idle"] = 1
 
     def solve(name, sd):
-        tg_ = TG.get(name, TG["idle"]); tx, ty = tg_[0 if sd < 0 else 1]; sx, sy = sd * 62, -288; l1, l2 = 72.0, 68.0
+        tg_ = TG.get(name, TG["idle"]); tx_, ty_ = tg_[0 if sd < 0 else 1]; sx, sy = sd * SHX * ts, SHY
         if name in ELB and ELB[name][0 if sd < 0 else 1] is not None:
-            ex, ey = ELB[name][0 if sd < 0 else 1]; return ex, ey, tx, ty, True
-        dx, dy = tx - sx, ty - sy; d = max(1e-3, min(l1 + l2 - .5, math.hypot(dx, dy)))
-        a0 = math.atan2(dy, dx); ca = max(-1, min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))
-        el = a0 + sd * math.acos(ca) * (-1 if name in ("hips",) else 1)
-        ex, ey = sx + l1 * math.cos(el), sy + l1 * math.sin(el); an = math.atan2(ty - ey, tx - ex)
-        return ex, ey, ex + l2 * math.cos(an), ey + l2 * math.sin(an), False
+            ex, ey = ELB[name][0 if sd < 0 else 1]; return ex, ey, tx_, ty_, True
+        dx, dy = tx_ - sx, ty_ - sy; d = max(1e-3, min(L1 + L2 - .3, math.hypot(dx, dy)))
+        a0 = math.atan2(dy, dx); ca = max(-1, min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)))
+        el = a0 + (sd if BEND.get(name) == 1 else -sd) * math.acos(ca)
+        ex, ey = sx + L1 * math.cos(el), sy + L1 * math.sin(el); an = math.atan2(ty_ - ey, tx_ - ex)
+        return ex, ey, ex + L2 * math.cos(an), ey + L2 * math.sin(an), False
     afrom = o.get("arms_from"); ak = o.get("arms_k", 1.0)
     if afrom == arms: afrom = None
     sols = []
@@ -272,96 +394,138 @@ def person2(c, x, y, s, t, o=None):
             ex0, ey0, hx0, hy0, fr0 = solve(afrom, sd); ex, ey, hx, hy = lerp(ex0, ex, ak), lerp(ey0, ey, ak), lerp(hx0, hx, ak), lerp(hy0, hy, ak); fr = fr if ak > .5 else fr0
         sols.append((sd, ex, ey, hx, hy, fr))
     dom = arms if (not afrom or ak > .5) else afrom
-    sleeve = top if outfit not in ("suit",) else hexc("#1b1a24")
 
-    def draw_arm(sd, ex, ey, hx, hy):
-        sx, sy = sd * 62, -288
-        tube(c, [(sx, sy), (ex, ey)], 40, sleeve); tube(c, [(ex, ey), (hx, hy)], 35, sleeve)
-        c.new_path(); c.arc(sx, sy, 19, 0, 2 * math.pi); c.set_source_rgba(*sleeve); c.fill()
-        c.new_path(); c.arc(ex, ey, 13, 0, 2 * math.pi); c.set_source_rgba(*sleeve); c.fill()                 # smooth elbow
-        an = math.atan2(hy - ey, hx - ex)
-        c.new_path(); c.move_to(ex - 12 * math.cos(an + 1.2), ey - 12 * math.sin(an + 1.2)); c.line_to(ex + 6 * math.cos(an + 1.2), ey + 6 * math.sin(an + 1.2))
-        c.set_source_rgba(*shade(sleeve, .62)); c.set_line_width(3.5); c.stroke()
-        cx_, cy_ = hx - 10 * math.cos(an), hy - 10 * math.sin(an)                                             # ribbed cuff
-        tube(c, [(cx_ - 8 * math.cos(an), cy_ - 8 * math.sin(an)), (cx_ + 4 * math.cos(an), cy_ + 4 * math.sin(an))], 32, tint(sleeve, .12) if outfit != "suit" else (0.95, 0.95, 1.0), 3.5)
+    def draw_arm(sd, ex, ey, hx, hy, front=False):
+        sx, sy = sd * SHX * ts, SHY
+        a1 = math.atan2(ey - sy, ex - sx); a2 = math.atan2(hy - ey, hx - ex); bendang = abs((a2 - a1 + math.pi) % (2 * math.pi) - math.pi)
+        fold = (ex, ey, a2 + math.pi / 2) if bendang > .35 else None
+        limb(c, [((sx, sy), (ex, ey), 21, 19.5), ((ex, ey), (hx, hy), 19.5, 17)], sleeve, lside, hi=outfit in ("hoodie", "coat", "jacket", "pjs"), fold=fold)
+        an = a2; cx_, cy_ = hx - 7 * math.cos(an), hy - 7 * math.sin(an)            # ribbed cuff
+        cuff = tint(sleeve, .1) if outfit != "suit" else (0.96, 0.96, 1.0)
+        c.save(); c.translate(cx_, cy_); c.rotate(an)
+        rr(c, -8, -18, 8, 18, 5); fs(c, shade(cuff, .94), OW / .8)
+        if outfit in ("hoodie", "sweater", "pjs"):
+            for k_ in range(-3, 4):
+                c.new_path(); c.move_to(-5, k_ * 4.6); c.line_to(5, k_ * 4.6); c.set_source_rgba(*shade(cuff, .7)); c.set_line_width(1.4); c.stroke()
+        c.restore()
         return an
     if o.get("blanket"): sols = []
     # ---- torso
-    torso = [(-36, -310), (-62, -300), (-74, -278), (-74, -236), (-68, -200), (-64, -184), (64, -184), (68, -200), (74, -236), (74, -278), (62, -300), (36, -310)]
-    if outfit == "dress":
-        torso = [(-34, -308), (-58, -298), (-66, -270), (-64, -226), (-60, -200), (-84, -140), (84, -140), (60, -200), (64, -226), (66, -270), (58, -298), (34, -308)]
-    if outfit in ("hoodie", "pjs", "coat", "sweater", "jacket", "dress", "suit"):
-        hood = [(-58, -300), (-60, -318), (-44, -334), (44, -334), (60, -318), (58, -300)]
-        if outfit == "hoodie" and not o.get("back"):
-            smooth(c, hood, closed=True); fs(c, shade(top, .82), 4.5)                                       # the hood behind the head
-    body_col = top if outfit != "suit" else hexc("#1b1a24")
-    smooth(c, torso); fs(c, body_col, 4.8)
-    c.save(); smooth(c, torso); c.clip()
-    g = cairo.LinearGradient(L * 80, -300, -L * 80, -190); g.add_color_stop_rgba(0, 1, 1, 1, .2); g.add_color_stop_rgba(.45, 0, 0, 0, 0); g.add_color_stop_rgba(1, .05, .03, .15, .35)
+    def torso_path():
+        if outfit == "dress":
+            pts = [(-32, -292), (-54, -286), (-64, -268), (-63, -236), (-58, -206), (-76, -148), (-80, -132), (80, -132), (76, -148), (58, -206), (63, -236), (64, -268), (54, -286), (32, -292)]
+        else:
+            pts = [(-32, -292), (-55, -287), (-68, -271), (-69, -242), (-64, -206), (-58, -168), (-57, HEM), (57, HEM), (58, -168), (64, -206), (69, -242), (68, -271), (55, -287), (32, -292)]
+        smooth(c, [(px * ts, py_) for (px, py_) in pts])
+    if outfit == "hoodie" and not back:                                        # hood bunched behind the head
+        smooth(c, HOOD(ts))
+        fs(c, shade(top, .78), OW / .8)
+        c.save(); smooth(c, HOOD(ts)); c.clip()
+        c.new_path(); c.arc(0, HY, HR + 7, 0, 2 * math.pi); c.set_source_rgba(.05, .03, .15, .35); c.fill(); c.restore()   # inner shadow of the hood
+    torso_path(); fs(c, body_col, OW / .8)
+    c.save(); torso_path(); c.clip()
+    g = cairo.LinearGradient(L * 70, -290, -L * 70, -150); g.add_color_stop_rgba(0, 1, 1, 1, .16); g.add_color_stop_rgba(.5, 0, 0, 0, 0); g.add_color_stop_rgba(1, .05, .03, .15, .3)
     c.set_source(g); c.paint()
-    if outfit == "hoodie":
-        rr(c, -70, -200, 70, -182, 6); c.set_source_rgba(*shade(top, .88)); c.fill()                       # hem band
-        for k in range(-8, 9): c.new_path(); c.move_to(k * 8, -198); c.line_to(k * 8, -184); c.set_source_rgba(*shade(top, .7)); c.set_line_width(1.6); c.stroke()
-        c.new_path(); c.move_to(-70, -200); c.line_to(70, -200); c.set_source_rgba(*INK, .7); c.set_line_width(2.5); c.stroke()
-        for (a, b) in (((-70, -262), (-50, -246)), ((70, -262), (50, -246)), ((-66, -222), (-46, -214)), ((66, -222), (46, -214))):   # folds
-            c.new_path(); c.move_to(*a); c.curve_to(a[0] * .9, a[1] + 6, b[0] * 1.1, b[1] - 2, *b); c.set_source_rgba(*shade(top, .62)); c.set_line_width(3.2); c.stroke()
+    if outfit in ("hoodie", "sweater", "pjs"):
+        c.new_path(); c.rectangle(-80, HEM - 15, 160, 18); c.set_source_rgba(*shade(body_col, .86)); c.fill()                # ribbed hem band
+        for k_ in range(-6, 7): c.new_path(); c.move_to(k_ * 9, HEM - 12); c.line_to(k_ * 9, HEM - 2); c.set_source_rgba(*shade(body_col, .76), .8); c.set_line_width(1.3); c.stroke()
+        c.new_path(); c.move_to(-80, HEM - 15); c.line_to(80, HEM - 15); c.set_source_rgba(*INK, .75); c.set_line_width(2.4); c.stroke()
+    if not back:
+        for (a, b, cc) in (((-50, -262), (-30, -252), .66), ((50, -262), (30, -252), .66), ((-56, -200), (-38, -192), .7), ((56, -200), (38, -192), .7)):
+            c.new_path(); c.move_to(a[0] * ts + tx, a[1]); c.curve_to(a[0] * .9 * ts + tx, a[1] + 5, b[0] * 1.05 * ts + tx, b[1] - 2, b[0] * ts + tx, b[1])
+            c.set_source_rgba(*shade(body_col, cc)); c.set_line_width(2.6); c.set_line_cap(1); c.stroke()
+        if outfit in ("hoodie", "sweater"):
+            for (a, b) in (((-36 * lside, -268), (-30 * lside, -246)), ((-44 * lside, -238), (-40 * lside, -222))):    # light streaks
+                c.new_path(); c.move_to(a[0] + tx, a[1]); c.line_to(b[0] + tx, b[1]); c.set_source_rgba(*tint(body_col, .45), .7); c.set_line_width(3); c.stroke()
     c.restore()
-    if outfit == "hoodie" and not o.get("back"):
-        smooth(c, [(-40, -244), (40, -244), (48, -206), (-48, -206)], tension=.15); fs(c, shade(top, .93), 3.8)   # kangaroo pocket
+    if outfit == "hoodie" and not back:                                         # kangaroo pocket
+        pk = [(-36 + tx, -222), (36 + tx, -222), (45 + tx, -172), (-45 + tx, -172)]
+        smooth(c, [(px * ts, py_) for (px, py_) in pk], tension=.12); fs(c, shade(top, .93), 3.6)
+        c.new_path(); c.move_to(-36 * ts + tx, -222); c.line_to(36 * ts + tx, -222); c.set_source_rgba(*shade(top, .62)); c.set_line_width(3); c.stroke()
         for sd in (-1, 1):
-            c.new_path(); c.move_to(sd * 40, -244); c.curve_to(sd * 30, -236, sd * 34, -216, sd * 48, -207); c.set_source_rgba(*INK); c.set_line_width(3); c.stroke()
-            c.new_path(); c.move_to(sd * 36, -240); c.line_to(sd * 42, -212); c.set_source_rgba(*tint(top, .35)); c.set_line_width(1.8); c.set_dash([5, 4]); c.stroke(); c.set_dash([])
+            c.new_path(); c.move_to(sd * 36 * ts + tx, -222); c.curve_to(sd * 28 * ts + tx, -212, sd * 32 * ts + tx, -186, sd * 45 * ts + tx, -173)
+            c.set_source_rgba(*INK); c.set_line_width(2.8); c.stroke()
     if outfit == "jacket":
-        poly(c, [(-20, -306), (0, -240), (20, -306)]); fs(c, hexc(o.get("shirt", "#f2efe6")), 3.5)
-        c.new_path(); c.move_to(0, -240); c.line_to(0, -186); c.set_source_rgba(*INK); c.set_line_width(3.5); c.stroke()
-        for sd in (-1, 1): poly(c, [(sd * 20, -306), (sd * 36, -270), (sd * 14, -262)]); fs(c, shade(top, .85), 3.5)
+        poly(c, [(-18 + tx, -292), (tx, -232), (18 + tx, -292)]); fs(c, hexc(o.get("shirt", "#f2efe6")), 3.4)
+        c.new_path(); c.move_to(tx, -232); c.line_to(tx, HEM); c.set_source_rgba(*INK); c.set_line_width(3.2); c.stroke()
+        for sd in (-1, 1): poly(c, [(sd * 18 + tx, -292), (sd * 34 + tx, -258), (sd * 12 + tx, -250)]); fs(c, shade(top, .85), 3.2)
     if outfit == "suit":
-        poly(c, [(-16, -310), (0, -246), (16, -310)]); fs(c, (0.98, 0.98, 1.0), 3.5)
-        poly(c, [(-5, -300), (0, -252), (5, -300)]); c.set_source_rgba(*hexc(o.get("tie", "#3a2f6b"))); c.fill()
-    if outfit == "sweater":
-        c.new_path(); c.move_to(-26, -308); c.line_to(0, -276); c.line_to(26, -308); c.set_source_rgba(*INK); c.set_line_width(4); c.stroke()
+        poly(c, [(-15 + tx, -294), (tx, -236), (15 + tx, -294)]); fs(c, (0.98, 0.98, 1.0), 3.2)
+        poly(c, [(-5 + tx, -286), (tx, -240), (5 + tx, -286)]); c.set_source_rgba(*hexc(o.get("tie", "#3a2f6b"))); c.fill()
     if outfit == "pjs":
-        for (dx, dy) in ((-30, -270), (22, -284), (-12, -226), (34, -210), (-40, -200), (10, -196)):
-            c.new_path(); c.arc(dx, dy, 5, 0, 2 * math.pi); c.set_source_rgba(1, 1, .8, .9); c.fill()
-        for yy in (-288, -255, -222): c.new_path(); c.arc(0, yy, 4.5, 0, 2 * math.pi); c.set_source_rgba(*INK); c.fill()
+        for (dx, dy) in ((-30, -262), (22, -272), (-12, -222), (34, -206), (-40, -196), (10, -186)):
+            c.new_path(); c.arc(dx * ts + tx, dy, 5, 0, 2 * math.pi); c.set_source_rgba(1, 1, .8, .9); c.fill()
     if outfit == "coat":
-        c.save(); smooth(c, torso); c.clip()
-        for yy in (-258, -214):
-            c.new_path(); c.rectangle(-90, yy, 180, 15); c.set_source_rgb(*hexc("#f2e14a")); c.fill()
-            c.new_path(); c.rectangle(-90, yy + 5, 180, 5); c.set_source_rgb(.85, .88, .92); c.fill()
+        c.save(); torso_path(); c.clip()
+        for yy in (-246, -204):
+            c.new_path(); c.rectangle(-90, yy, 180, 14); c.set_source_rgb(*hexc("#f2e14a")); c.fill()
+            c.new_path(); c.rectangle(-90, yy + 4.5, 180, 5); c.set_source_rgb(.85, .88, .92); c.fill()
         c.restore()
-    if o.get("backpack") and not o.get("back"):                                                        # straps over the shoulders
+    if o.get("backpack") and not back:                                          # straps over the shoulders
         bc = hexc(o["backpack"])
         for sd in (-1, 1):
-            c.new_path(); c.move_to(sd * 44, -304); c.curve_to(sd * 56, -270, sd * 58, -240, sd * 56, -214); c.set_source_rgba(*INK); c.set_line_width(17); c.stroke_preserve()
-            c.set_source_rgba(*bc); c.set_line_width(11); c.stroke()
-    if o.get("back"):
+            c.new_path(); c.move_to(sd * 40 * ts + tx * .5, -290); c.curve_to(sd * 50 * ts, -258, sd * 52 * ts, -228, sd * 50 * ts, -200)
+            c.set_source_rgba(*INK); c.set_line_width(16); c.set_line_cap(1); c.stroke_preserve(); c.set_source_rgba(*bc); c.set_line_width(10); c.stroke()
+    if back:
         if o.get("backpack"):
-            rr(c, -56, -300, 56, -196, 22); fs(c, hexc(o["backpack"]), 4.5); rr(c, -40, -252, 40, -206, 12); fs(c, shade(hexc(o["backpack"]), .85), 3.5)
-        else:
-            smooth(c, [(-56, -306), (0, -326), (56, -306), (40, -268), (-40, -268)]); fs(c, shade(top, .86), 4.5)
-    for (sd, ex, ey, hx, hy, fr) in sols:                                                              # side arms, over the torso edge
+            bc = hexc(o["backpack"])
+            rr(c, -50, -284, 50, -186, 20); fs(c, bc, 4.2); rr(c, -36, -240, 36, -196, 11); fs(c, shade(bc, .85), 3.4)
+            c.new_path(); c.move_to(-30, -270); c.line_to(30, -270); c.set_source_rgba(*shade(bc, .6)); c.set_line_width(2.4); c.stroke()
+        elif outfit == "hoodie":
+            smooth(c, [(-50, -292), (0, -306), (50, -292), (34, -250), (0, -240), (-34, -250)]); fs(c, shade(top, .86), 3.8)
+    for (sd, ex, ey, hx, hy, fr) in sols:                                       # side arms, over the torso edge
         if not fr:
-            an = draw_arm(sd, ex, ey, hx, hy); glove(c, hx, hy, an, -sd, .3, 1.12)
+            an = draw_arm(sd, ex, ey, hx, hy)
+            fist = dom in ("jump",)
+            hang = dom in ("idle", "walk", "carry")
+            if dom == "shrug":                                                  # open palms up, fingers out to the side
+                glove(c, hx, hy, (-.3 if sd > 0 else math.pi + .3), -sd, 0, 1.22)
+            elif dom == "carry" and sd == -1:                                   # fist holding a book at the side
+                c.save(); c.translate(hx + 4, hy + 18); c.rotate(-.12)
+                rr(c, -15, -34, 15, 34, 3); fs(c, hexc(o.get("book", "#e8553a")), 3.2)
+                c.new_path(); c.move_to(-9, -34); c.line_to(-9, 34); c.set_source_rgba(*INK, .5); c.set_line_width(2); c.stroke(); c.restore()
+                c.save(); c.translate(hx, hy + 6); c.scale(1.18, 1.18)           # front-on fist: fingers wrapped round the book
+                rr(c, -15, -8, 13, 24, 9); fs(c, GLOVE, 3.2)
+                for i in range(4):
+                    rr(c, -2, -6 + i * 7.6, 19, 2.6 + i * 7.6, 4.2); fs(c, GLOVE, 2.4)
+                rr(c, -17, -10, 6, -1, 4.5); fs(c, GLOVE, 2.6)
+                c.restore()
+            else:
+                glove(c, hx, hy, an - (sd * .22 if hang else 0), sd if hang else -sd, .45 if hang else (0 if dom in ("reach", "wave", "up") else .25), 1.22, fist)
     # ---- head
-    tilt = o.get("tilt", 0.0) + (.03 * math.sin(t * 1.3 + ph) if not walk else .018 * math.sin(p))
-    c.save(); c.translate(tn * 6, -306); c.rotate(tilt); c.translate(-tn * 6, 306)
-    head2(c, tn * 6, -364, 58, dict(o), t); c.restore()
-    if outfit == "hoodie" and not o.get("back"):                                                       # collar + drawstrings over the chin line
-        smooth(c, [(-46, -312), (-30, -300), (0, -296), (30, -300), (46, -312), (32, -318), (0, -312), (-32, -318)], tension=.3); fs(c, shade(top, .9), 3.8)
+    tilt = o.get("tilt", 0.0) + (.025 * math.sin(t * 1.3 + ph) if not walk else .015 * math.sin(p))
+    c.save(); c.translate(tx * .8, -292); c.rotate(tilt); c.translate(-tx * .8, 292)
+    head2(c, tx * .8, HY, HR, dict(o), t); c.restore()
+    if not back and outfit in ("hoodie",):                                      # front rim of the hood around the chin
+        cp = [(-66 * ts, -305), (-46, -287), (tx * .6, -279), (46, -287), (66 * ts, -305), (48 * ts, -307), (24, -297), (tx * .6, -293), (-24, -297), (-48 * ts, -307)]
+        smooth(c, cp, tension=.35); fs(c, shade(top, .9), OW / .8)
         for sd in (-1, 1):
-            pts = [(sd * 12, -300), (sd * 16, -282), (sd * 11, -266), (sd * 15, -250), (sd * 14, -240)]
+            b0 = sd * 10 + tx * .6
+            pts = [(b0, -288), (b0 + sd * 5, -272), (b0, -258), (b0 + sd * 5, -244), (b0 + sd * 3, -234)]
             smooth(c, pts, closed=False); c.set_source_rgba(*INK); c.set_line_width(9.5); c.set_line_cap(1); c.stroke()
-            smooth(c, pts, closed=False); c.set_source_rgba(*hexc(o.get("strings", "#62d6ea"))); c.set_line_width(5); c.stroke()
-            rr(c, sd * 14 - 5, -244, sd * 14 + 5, -230, 3); fs(c, shade(hexc(o.get("strings", "#62d6ea")), .7), 2.8)
+            smooth(c, pts, closed=False); c.set_source_rgba(*hexc(o.get("strings", "#62d6ea"))); c.set_line_width(5.2); c.stroke()
+            rr(c, b0 + sd * 3 - 4.5, -238, b0 + sd * 3 + 4.5, -224, 2.5); fs(c, shade(hexc(o.get("strings", "#62d6ea")), .72), 2.6)
+    if not back and outfit in ("sweater", "pjs", "coat"):                       # crew collar
+        smooth(c, [(-44, -300), (-26, -288), (tx * .6, -284), (26, -288), (44, -300), (28, -298), (tx * .6, -292), (-28, -298)], tension=.3)
+        fs(c, shade(body_col, .88), 3.2)
     if o.get("blanket"):
         bc = hexc(o["blanket"])
-        smooth(c, [(-60, -320), (-104, -260), (-96, -150), (96, -150), (104, -260), (60, -320), (0, -330)], tension=.35); fs(c, bc, 5)
-        c.new_path(); c.move_to(-12, -318); c.curve_to(-20, -250, -8, -190, -4, -152); c.set_source_rgba(*INK, .7); c.set_line_width(4); c.stroke()
-        glove(c, -12, -240, math.pi / 2, 1, .7); glove(c, 16, -246, math.pi / 2, -1, .7)
-    for (sd, ex, ey, hx, hy, fr) in sols:                                                              # front arms over the torso
+        smooth(c, [(-56, -300), (-96, -244), (-90, -140), (90, -140), (96, -244), (56, -300), (0, -310)], tension=.35); fs(c, bc, 4.5)
+        c.new_path(); c.move_to(-12, -298); c.curve_to(-20, -236, -8, -180, -4, -142); c.set_source_rgba(*INK, .7); c.set_line_width(3.6); c.stroke()
+        glove(c, -12, -232, math.pi / 2, 1, .7, 1.1); glove(c, 16, -238, math.pi / 2, -1, .7, 1.1)
+    for (sd, ex, ey, hx, hy, fr) in sols:                                       # front arms over the chest
         if fr:
-            an = draw_arm(sd, ex, ey, hx, hy); glove(c, hx, hy, an, -sd, .5, 1.12)
+            an = draw_arm(sd, ex, ey, hx, hy, True)
+            if dom == "watch" and sd == -1:
+                glove(c, hx, hy, an, 1, .6, 1.15, fist=True)
+                c.save(); c.translate(hx - 6 * math.cos(an), hy - 6 * math.sin(an)); c.rotate(an)
+                rr(c, -5, -13, 5, 13, 3); fs(c, hexc("#2a2a3a"), 2.4); c.restore()
+            elif dom == "phone" and sd == 1:
+                glove(c, hx, hy, an, -sd, .5, 1.15)
+                c.save(); c.translate(hx + 14 * math.cos(an), hy + 14 * math.sin(an)); c.rotate(an - math.pi / 2 - .5)
+                rr(c, -13, -20, 13, 20, 4); fs(c, hexc("#22223a"), 2.6); rr(c, -9, -15, 9, 15, 2); c.set_source_rgba(.55, .8, 1, .9); c.fill(); c.restore()
+            else:
+                glove(c, hx, hy, an, -sd, .5, 1.15)
             if dom == "shh" and sd == 1 and (not afrom or ak > .8):
-                c.save(); c.translate(hx, hy); rr(c, -5, -34, 5, -6, 5); fs(c, GLOVE, 3.2); c.restore()
+                c.save(); c.translate(hx, hy); rr(c, -5, -34, 5, -6, 5); fs(c, GLOVE, 3.0); c.restore()
     c.restore()

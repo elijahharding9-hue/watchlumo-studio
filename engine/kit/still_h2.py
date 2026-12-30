@@ -18,19 +18,19 @@ def actor2(pl, x, y, o, h=1.62, blur=False):
 
 def still(t=1.0):
     pl = F0.NPlate("hallway2", tint=(.95, .98, 1.02), light=.9)
-    cast = [actor2(pl, .3, 1.45, dict(HERO, walk=.9, mouth="smile", look=(0, 0), turn=.05, arms="book" if False else "walk")),
-            actor2(pl, -1.15, 1.95, dict(top="#6b4a32", hair="cap", backpack="#4fb0a5", strings="#e8dcc0", arms="phone", turn=.55, look=(.25, .15), mouth="flat")),
+    cast = [actor2(pl, .05, 1.85, dict(HERO, walk=.9, mouth="smile", look=(0, 0), turn=.05, arms="carry")),
+            actor2(pl, -1.15, 1.95, dict(top="#6b4a32", hair="cap", backpack="#4fb0a5", outfit="sweater", pants="#b39a6a", stripe="#8a8aa0", arms="watch", turn=.35, look=(.2, .2), mouth="flat")),
             actor2(pl, -.55, 3.1, dict(top="#7fae8f", hair="swoop", back=True, backpack="#3b3b4f"), h=1.66),
             actor2(pl, 1.15, 4.2, dict(top="#e87ca0", hair="bob", backpack="#7a8fe0", outfit="sweater", pants="#2a2a3a", turn=-.3, look=(-.2, 0), mouth="smile"), h=1.55),
             actor2(pl, 1.55, 5.0, dict(top="#d9a07a", hair="curly", turn=-.5, look=(-.25, 0), mouth="talk", amt=.6), h=1.6),
             actor2(pl, -1.35, 5.6, dict(top="#3b6fd1", hair="beanie", cap_col="#e85a5a", arms="book", look=(.2, 0)), h=1.64),
             actor2(pl, -.85, 6.4, dict(top="#a7d3b0", hair="tuft", backpack="#e85a5a", turn=.4, look=(.3, 0), mouth="talk", amt=.5), h=1.5),
             actor2(pl, .55, 7.4, dict(top="#9fb8d8", hair="bun", back=True, backpack="#e8b33a", walk=.8), h=1.58),
-            actor2(pl, 1.35, 8.6, dict(top="#b5452f", hair="swoop", outfit="jacket", turn=-.6, walk=.8), h=1.68),
-            actor2(pl, -1.2, 9.5, dict(top="#5aa04a", hair="bob", backpack="#e85a5a", walk=.8, turn=.6), h=1.56),
+            actor2(pl, 1.35, 8.6, dict(top="#b5452f", hair="swoop", outfit="jacket", turn=-.4, walk=.8), h=1.68),
+            actor2(pl, -1.2, 9.5, dict(top="#5aa04a", hair="bob", backpack="#e85a5a", walk=.8, turn=.4), h=1.56),
             actor2(pl, .1, 10.8, dict(top="#e8b33a", hair="cap", cap_col="#3b6fd1", back=True), h=1.6),
             actor2(pl, 1.3, 12.0, dict(top="#c9a3cf", hair="tuft", back=True), h=1.5),
-            actor2(pl, -1.3, 13.2, dict(top="#4fb0a5", hair="curly", turn=.6, walk=.8), h=1.6)]
+            actor2(pl, -1.3, 13.2, dict(top="#4fb0a5", hair="curly", turn=.4, walk=.8), h=1.6)]
     return N.comp(pl, t, (790, 720, 1.08), cast)
 
 
