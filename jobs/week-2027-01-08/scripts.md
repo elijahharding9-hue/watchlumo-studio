@@ -12,16 +12,14 @@ And it's today.
 What's your resolution... and what day are you on? Because today is the day...
 Sources: Strava 2018 analysis of 31.5M January activities, biggest drop (17.3%) on the 2nd Friday (Cycling Weekly, BikeRadar). NOTE: Strava's newer data (with Runna) moved its Quitter's Day to the 2nd Tuesday (Tue 12 Jan 2027, endurance.biz); the 2nd-Friday date is still the widely used one (Deseret, nationaltoday), so the script says "on the second Friday... they called it Quitter's Day" (true of the original study). 66 days: Lally et al. 2010, UCL (median 66 days, range 18-254) - hedged "scientists think".
 
-## Fri 8 Jan 19:00 | You wake up in | You Wake Up in the Year 1,000,000 (REWRITE v2, flowing, sequel to the 3026 hit)
-Frame 1: you asleep in a glass museum case, a crowd of future people pressing against the glass, a sign "YEAR 1,000,000".
-You wake up in the year one million, and you're lying in a glass box with a whole crowd staring at you, because to them you're basically a caveman.
-[curious] And there's this little kid pressing his face against the glass, asking his mom if you bite.
-[mischievously] And behind him there are two scientists holding your phone like it's treasure, because they've spent fifty years trying to work out why it says "one percent".
-[surprised] So you point up at the sky to show them Orion, but the stars have drifted so far that Orion doesn't even exist anymore, so they just think you're waving.
-[amazed] And then the tour guide reads your label out loud... "Ancient human. Diet: chicken nuggets. Main skill: scrolling."
-And the whole crowd laughs.
-[mischievously] So what would YOUR label say? Because when you wake up...
-Fact: over ~1 million years stars' own motions scramble the constellations (Orion's shape gone; Betelgeuse likely exploded long before) - stated loosely as "drifted so far".
+## Fri 8 Jan 19:00 | You wake up in | You Wake Up in the Year 1,000,000 (Everyone's Gone) 🤖 (v3, owner picked story B)
+Frame 1: you in pyjamas in a gleaming, totally empty future city, a robot frozen mid-step dropping its tray, title "YEAR 1,000,000".
+You wake up in the year one million, and the first thing you notice is the silence. No cars, no people, nothing.
+[curious] So you walk outside, and the whole city is perfect, like someone cleans it every morning... but it's completely empty.
+[surprised] And then something rolls up behind you, and it's a robot, and it just freezes, because you're the first human body it's seen in nine hundred thousand years.
+[amazed] So it takes you into this massive building, and inside there are billions of tiny glowing lights, and the robot says that's everyone, because they all uploaded their minds and left their bodies behind.
+[nervous] And then you see one light flickering... and it's got your name on it.
+[mischievously] So which one's the real you? Because when you wake up...
 
 ## Sat 9 Jan 08:00 | 24 hours | You Have to Say NO to Everything for 24 Hours 🙅
 Frame 1: a big red "NO" stamp on your forehead, a free ice-cream being held out to you, timer 23:59:59.
