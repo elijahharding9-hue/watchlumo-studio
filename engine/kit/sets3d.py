@@ -124,6 +124,16 @@ def render(cam, W, H, extra=None):
     bpy.context.view_layer.update()                                                                 # make sure the aimed camera's matrix is current
     inv = cam.matrix_world.inverted()
     json.dump({"W": W, "H": H, "lens": cam.data.lens, "sensor": 36, "zmax": ZMAX, "inv": [list(row) for row in inv], **(extra or {})}, open(f"{OUT}/{NAME}.json", "w"))
+    if os.environ.get("RAYDBG"):
+        dg = bpy.context.evaluated_depsgraph_get(); sl = [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN"][0]
+        d = sl.matrix_world.to_3x3() @ Vector((0, 0, 1))
+        for pt in ((0, 3, .01), (-1, 5, .01)):
+          p0 = Vector(pt)
+          for step in range(6):
+            hit, loc, nrm, idx, ob, mx = sc.ray_cast(dg, p0, d)
+            if not hit: print("RAY clear to sky from", tuple(round(v, 2) for v in p0)); break
+            print("RAY", pt, ob.name, tuple(round(v, 2) for v in loc), "shadow:", ob.visible_shadow, "objloc", tuple(round(v, 2) for v in ob.location)); p0 = loc + d * .01
+        return
     if os.environ.get("JSONONLY"): return
     if not os.environ.get("ZONLY"):
         for o in FG: o.hide_render = True
@@ -215,6 +225,129 @@ def hallway2():
     world((.75, .82, .95), .5)
     cam = camera((-.15, -.4, 1.2), (90, 0, 0), 24, W, H)
     render(cam, W, H)
+
+
+def grid_mat(name, c1, c2, mortar, size=.6, rough=.15, msize=.018, noise=0.0):
+    """big square tiles with grout lines (brick texture, no offset)"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    br = nt.nodes.new("ShaderNodeTexBrick"); br.offset = 0.0; br.squash = 1.0
+    br.inputs["Color1"].default_value = c1 + (1,); br.inputs["Color2"].default_value = c2 + (1,); br.inputs["Mortar"].default_value = mortar + (1,)
+    br.inputs["Scale"].default_value = 1.0 / size; br.inputs["Mortar Size"].default_value = msize; br.inputs["Brick Width"].default_value = 1.0; br.inputs["Row Height"].default_value = 1.0
+    br.inputs["Bias"].default_value = 0.0
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], br.inputs["Vector"])
+    nt.links.new(br.outputs["Color"], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = rough
+    try: b.inputs["Specular IOR Level"].default_value = .6
+    except Exception: pass
+    return m
+
+
+def haze_plane(loc, size, rot, col=(.93, .96, 1.0), fac=.3):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=rot); o = bpy.context.object; o.scale = (size[0], size[1], 1)
+    m = bpy.data.materials.new("haze"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial"); mx = nt.nodes.new("ShaderNodeMixShader"); tr = nt.nodes.new("ShaderNodeBsdfTransparent"); em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = col + (1,); em.inputs["Strength"].default_value = 1.3; mx.inputs[0].default_value = fac
+    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
+    o.data.materials.append(m)
+    try: o.visible_shadow = False
+    except Exception: pass
+    return o
+
+
+def hallway3():
+    """the hallway rebuilt to match the reference: low camera, a whole wall of tall sunny windows onto a hazy street, wooden
+    ceiling beams with long strip lights, glossy big-tile floor with sun streaks, wooden window ledge, saturated lockers"""
+    W, H = 1620, 1290
+    floor = grid_mat("floor3", lin(C("#f6efde")), lin(C("#f1e8d4")), lin(C("#ddd0b4")), .62, .06, .008)
+    box((0, 15, -.05), (4.6, 40, .1), floor, bevel=0)
+    wall = mat("wall3", lin(C("#f2e4c6")), .85); trim = mat("trim3", lin(C("#b8763f")), .5)
+    ceil = grid_mat("ceil3", lin(C("#f7f3ea")), lin(C("#f3eee4")), lin(C("#d8d0c0")), .62, .9, .03)
+    box((0, 15, 3.15), (4.6, 40, .1), ceil, bevel=0)
+    box((-2.25, 15, 1.6), (.1, 40, 3.3), wall, bevel=0); box((0, 34.5, 1.6), (4.6, .1, 3.3), wall, bevel=0)
+    door = mat("door3", lin(C("#b9845a")), .45); glassm = mat("gl3", lin(C("#bfe3f5")), .05, 1.0, lin(C("#dff3ff")))
+    for dx in (-.55, .55): box((dx, 34.42, 1.05), (1.0, .08, 2.1), door); box((dx, 34.38, 1.45), (.45, .02, .6), glassm, bevel=0)
+    # lockers: saturated, two-tone vents, dark plinth
+    cols = ["#d9532e", "#2f9a90", "#e07a36", "#c9443f", "#e8a83a", "#3a9a8c", "#d8663a", "#b84a3a", "#e08a3a"]
+    LM = [mat(f"lk3{i}", lin(C(h)), .35) for i, h in enumerate(cols)]
+    vent = mat("vent3", lin(C("#2b2340")), .6); metal = mat("metal3", (.8, .8, .82), .25, metal=1); plinth = mat("plinth3", lin(C("#5a2a35")), .6)
+    stick = [mat(f"st3{i}", lin(C(h)), .6) for i, h in enumerate(["#ffffff", "#ffd34d", "#ff7aa8", "#7fd3ff"])]
+    y = -1.5; k = 0
+    while y < 33.5:
+        if 12.0 < y < 13.4 or 23.5 < y < 25.0: y += .5; continue
+        m = LM[k % len(LM)]; box((-1.98, y + .25, 1.08), (.46, .48, 1.95), m, bevel=.012)
+        for v in range(3): box((-1.75, y + .25, 1.82 - v * .07), (.01, .28, .025), vent, bevel=0)
+        for v in range(3): box((-1.75, y + .25, .42 - v * .07), (.01, .28, .025), vent, bevel=0)
+        box((-1.745, y + .42, 1.08), (.02, .03, .16), metal, bevel=0)
+        if k % 4 == 2: box((-1.745, y + .2, 1.38), (.01, .14, .1), stick[k % 4], bevel=0)
+        y += .5; k += 1
+    box((-1.98, 16, .05), (.5, 37, .1), plinth, bevel=0)
+    box((-1.98, 16, 2.07), (.5, 37, .04), trim, bevel=0)
+    poster_cols = ["#d9433a", "#f2c230", "#3b6fd1", "#5aa04a", "#e8883a", "#9a6bd1", "#d9433a"]
+    for i, yy in enumerate((.6, 4.2, 8.0, 15.4, 19.0, 27.0, 31.0)):
+        box((-2.18, yy, 2.55), (.04, .62, .78), mat(f"pst3{i}", lin(C(poster_cols[i])), .7), bevel=.005)
+        box((-2.15, yy, 2.62), (.01, .42, .3), stick[0], bevel=0); box((-2.15, yy, 2.33), (.01, .42, .08), stick[(i + 1) % 4], bevel=0)
+    pot = mat("pot3", lin(C("#c86f4a")), .5); leaf = mat("leaf4", lin(C("#5aa85a")), .7)
+    leaf2 = mat("leaf5", lin(C("#3f8a48")), .7)
+    for yy in (2.2, 10.5, 21.0):                                                   # leafy pot plants: lots of small drooping leaves
+        cyl((-1.98, yy, 2.2), .15, .24, pot, 16)
+        for j in range(26):
+            ang = R.uniform(0, 2 * math.pi); rr_ = R.uniform(.05, .3); zz_ = 2.38 + R.uniform(0, .38) - rr_ * .5
+            o = sph((-1.98 + math.cos(ang) * rr_ * .6, yy + math.sin(ang) * rr_, zz_), .07, leaf if j % 3 else leaf2, 1, 2.2, .45)
+            o.rotation_euler = (R.uniform(-.6, .6), R.uniform(-.4, .4), ang)
+    case = mat("case3", lin(C("#8a5a35")), .4); gold = mat("gold3", lin(C("#e8b33a")), .2, metal=1)
+    box((-2.02, 24.25, .95), (.36, 1.4, 1.9), case)
+    for i in range(3): cyl((-2.0, 23.8 + i * .45, 1.2), .07, .28, gold, 16); sph((-2.0, 23.8 + i * .45, 1.42), .1, gold)
+    board = mat("cork3", lin(C("#c7a06a")), .8); frm = mat("frm3", lin(C("#7d5a3c")), .5)
+    box((-2.18, 12.7, 1.5), (.06, 1.3, 1.0), frm); box((-2.14, 12.7, 1.5), (.04, 1.15, .85), board, bevel=0)
+    for i in range(6): box((-2.11, 12.3 + (i % 3) * .38, 1.32 + (i // 3) * .38), (.01, .28, .3), stick[i % 4], bevel=0)
+    # right side: wooden-topped ledge and a whole wall of tall windows
+    ledge = mat("ledge3", lin(C("#ecc48d")), .6); ltop = mat("ltop3", lin(C("#b9763f")), .35); base = mat("lbase3", lin(C("#6e2a3a")), .5)
+    stripe = mat("lstripe3", lin(C("#d9703a")), .6)
+    box((2.05, 15, .48), (.4, 40, .96), ledge, bevel=0); box((1.98, 15, .99), (.56, 40, .07), ltop, bevel=.01)
+    box((1.84, 15, .07), (.04, 40, .14), base, bevel=0); box((1.845, 15, .62), (.01, 40, .05), stripe, bevel=0)
+    mull = mat("mull3", lin(C("#f6f3ec")), .5)
+    for yy in [i * 2.3 - 1.0 for i in range(17)]: box((2.2, yy, 2.08), (.2, .2, 2.2), mull)
+    box((2.22, 15, 3.0), (.24, 40, .32), mull, bevel=0); box((2.2, 15, 2.66), (.12, 40, .06), mull, bevel=0)
+    # outside: sunny, hazy street
+    walk_ = mat("owalk3", lin(C("#e3d8c5")), .7); road = mat("oroad3", lin(C("#6a6575")), .8); grass = mat("ograss3", lin(C("#97c86a")), .9)
+    box((4.2, 15, -.06), (3.6, 70, .1), grass, bevel=0); box((6.8, 15, -.05), (1.8, 70, .1), walk_, bevel=0); box((10.8, 15, -.06), (6.2, 70, .1), road, bevel=0)
+    box((14.9, 15, -.04), (2.0, 70, .12), walk_, bevel=0)
+    hedge = mat("hedge3", lin(C("#6fae4c")), .8)
+    for yy in range(-6, 40, 1): sph((2.9, yy + .5, .55), .55, hedge, 1, 1.1, .9)
+    for k2 in range(-8, 14): box((10.8, k2 * 3.4, -.005), (.12, 1.6, .01), mat("odash3", (.95, .95, .9), .5), bevel=0)
+    for yy in (-2.0, 3.6, 9.0, 14.4, 20.0, 25.4, 31.0): car(9.0, yy, math.pi / 2)
+    car(12.6, 7.0, -math.pi / 2, lin(C("#c9603a"))); car(12.6, 22.0, -math.pi / 2, lin(C("#d9c3a0")))
+    trunk = mat("otrunk3", lin(C("#7a5638")), .8); leafo = mat("oleaf3", lin(C("#8cc65a")), .75)
+    for yy in range(-6, 40, 5): tree(7.7, yy + 1.5, .7, leafo, trunk)
+    for yy in range(-3, 40, 6): tree(16.2, yy, .75, leafo, trunk)
+    fac = ["#f3d9b1", "#f0c9a5", "#ecb8a8", "#f5e6c8", "#e2cde6", "#f2c49a"]; winm = mat("owin3", lin(C("#a9c6dc")), .1, .2, lin(C("#dceaf5"))); trm = mat("otrim3", (.97, .96, .93), .5)
+    y0 = -8.0
+    while y0 < 42:
+        wdt = R.uniform(4.5, 6.5); hgt = R.uniform(11, 17); fm = mat(f"fac3{y0}", lin(C(R.choice(fac))), .75)
+        box((19.0, y0 + wdt / 2, hgt / 2), (3.0, wdt - .15, hgt), fm, bevel=.04)
+        for wy in range(int(wdt // 1.4)):
+            for wz in range(int(hgt // 2.6)):
+                box((17.48, y0 + .8 + wy * 1.4, 1.7 + wz * 2.6), (.05, .75, 1.25), winm, bevel=0); box((17.45, y0 + .8 + wy * 1.4, 1.05 + wz * 2.6), (.1, .95, .08), trm, bevel=0)
+        box((17.4, y0 + wdt / 2, 3.0), (.6, wdt - .4, .12), mat(f"awn3{y0}", lin(C(R.choice(["#e85a5a", "#4fb0a5", "#3b6fd1", "#f2c230"]))), .6), rot=(0, math.radians(-15), 0))
+        box((19.0, y0 + wdt / 2, hgt + .2), (3.2, wdt, .3), trm, bevel=.03)
+        y0 += wdt
+    sk = sky_plane((45, 15, 10), (100, 40), rot=(math.pi / 2, 0, math.pi / 2))
+    skn = sk.data.materials[0].node_tree.nodes; [n for n in skn if n.type == 'EMISSION'][0].inputs['Strength'].default_value = 1.05
+    haze_plane((2.45, 15, 1.9), (40, 2.4), (math.pi / 2, 0, math.pi / 2), fac=.1)
+    # ceiling: wooden cross beams + long strip lights
+    beam = mat("beam3", lin(C("#b8763f")), .5); tube = mat("tube3", (1, 1, 1), .5, 4.5, (1, .98, .92)); tcase = mat("tcase3", (.9, .9, .9), .5)
+    for yy in range(-1, 35, 2): box((0, yy, 3.0), (4.6, .26, .2), beam)
+    for yy in range(-1, 34, 2):
+        for xx in (-.62, .62):
+            box((xx, yy + 1.0, 3.085), (.2, 1.5, .04), tcase, bevel=0); box((xx, yy + 1.0, 3.06), (.09, 1.4, .03), tube, bevel=0)
+    for o in bpy.data.objects:                                                    # the street outside never shades the school
+        if o.type == "MESH" and min((o.matrix_world @ Vector(v)).x for v in o.bound_box) > 2.6:
+            try: o.visible_shadow = False
+            except Exception: pass
+    sun((0, 56, 22), float(os.environ.get("SUNE", 6.5)), (1, .9, .74), 2)
+    world((.74, .84, 1.0), .55)
+    cam = camera_look((.55, -.8, .95), (-1.55, 19.2, 2.3), 19, W, H)
+    render(cam, W, H)
+
 
 
 def night(view):
@@ -528,5 +661,5 @@ def kitchen():
     render(cam, W, H)
 
 
-{"hallway": hallway, "hallway2": hallway2, "classroom": classroom, "classroom2": lambda: classroom(True), "classroom3": lambda: classroom(True, "wide"), "classteach": lambda: classroom(False, "teacher"), "night_bldg": lambda: night("bldg"), "night_net": lambda: night("net"), "night_ledge": lambda: night("ledge"), "night_down": lambda: night("down"), "night_crowd": lambda: night("crowd"), "night_ledge_cu": lambda: night("ledge_cu"), "night_crowd_cu": lambda: night("crowd_cu"), "street": street, "office": office, "kitchen": kitchen}[NAME]()
+{"hallway": hallway, "hallway2": hallway2, "hallway3": hallway3, "classroom": classroom, "classroom2": lambda: classroom(True), "classroom3": lambda: classroom(True, "wide"), "classteach": lambda: classroom(False, "teacher"), "night_bldg": lambda: night("bldg"), "night_net": lambda: night("net"), "night_ledge": lambda: night("ledge"), "night_down": lambda: night("down"), "night_crowd": lambda: night("crowd"), "night_ledge_cu": lambda: night("ledge_cu"), "night_crowd_cu": lambda: night("crowd_cu"), "street": street, "office": office, "kitchen": kitchen}[NAME]()
 print("done", NAME)

@@ -64,11 +64,11 @@ def head2(c, x, y, R, o, t):
     if o.get("back"): return
     lx, ly = o.get("look", (0, 0)); lx = (lx + tn * .3) * R; ly *= R
     tb = t + o.get("bph", 0.0); blink = t > .6 and (tb % 3.3) < .12
-    lid = 1.0 if blink else o.get("lid", 0.0)
+    lid = 1.0 if blink else o.get("lid", .2)
     br = o.get("brow", "flat")
     for sd in (-1, 1):
-        sp = .38 * (1 - .25 * tn * sd); ex, ey = x + sd * R * sp + lx, y + R * .12 + ly
-        ew, eh = R * .165 * (1 + .15 * tn * sd), R * .25
+        sp = .41 * (1 - .25 * tn * sd); ex, ey = x + sd * R * sp + lx, y + R * .11 + ly
+        ew, eh = R * .195 * (1 + .15 * tn * sd), R * .24
         if o.get("wink") and sd == 1 or lid > .85:
             c.new_path(); c.move_to(ex - ew * 1.1, ey); c.curve_to(ex - ew * .4, ey + eh * .35, ex + ew * .4, ey + eh * .35, ex + ew * 1.1, ey)
             c.set_source_rgba(*INK); c.set_line_width(R * .06); c.set_line_cap(1); c.stroke()
@@ -76,24 +76,28 @@ def head2(c, x, y, R, o, t):
             c.new_path(); c.save(); c.translate(ex, ey); c.scale(ew, eh); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
             g = cairo.LinearGradient(ex, ey - eh, ex, ey + eh); g.add_color_stop_rgb(0, *EYE); g.add_color_stop_rgb(.55, *EYE); g.add_color_stop_rgb(1, *EYE2)
             c.set_source(g); c.fill()
-            c.new_path(); c.arc(ex + ew * .32, ey - eh * .42, ew * .42, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, .96); c.fill()
-            c.new_path(); c.arc(ex - ew * .3, ey + eh * .38, ew * .2, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, .8); c.fill()
-            if lid > 0:                                                                          # heavy upper lid
-                c.save(); c.new_path(); c.save(); c.translate(ex, ey); c.scale(ew * 1.25, eh * 1.12); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.clip()
-                c.new_path(); c.rectangle(ex - ew * 2, ey - eh * 1.3, ew * 4, eh * 2.1 * lid); c.set_source_rgba(*tint(HSHADE, .5)); c.fill(); c.restore()
-                yl = ey - eh * 1.1 + eh * 2.1 * lid
-                c.new_path(); c.move_to(ex - ew * 1.15, yl + eh * .08); c.curve_to(ex - ew * .4, yl - eh * .1, ex + ew * .4, yl - eh * .1, ex + ew * 1.15, yl + eh * .08)
-                c.set_source_rgba(*INK); c.set_line_width(R * .055); c.set_line_cap(1); c.stroke()
+            yl = ey - eh * 1.05 + eh * 2.1 * lid                                               # upper lid line
+            hy_ = max(ey - eh * .42, yl + ew * .55) if lid > 0 else ey - eh * .42
+            c.new_path(); c.arc(ex + ew * .3, hy_, ew * .38, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, .96); c.fill()
+            c.new_path(); c.arc(ex - ew * .32, ey + eh * .45, ew * .17, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, .75); c.fill()
+            if lid > 0:                                                                          # heavy upper lid: skin down to a thick ink line
+                c.save(); c.new_path(); c.save(); c.translate(ex, ey); c.scale(ew * 1.3, eh * 1.15); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.clip()
+                c.new_path(); c.move_to(ex - ew * 2, ey - eh * 1.4); c.line_to(ex + ew * 2, ey - eh * 1.4); c.line_to(ex + ew * 2, yl + eh * .06)
+                c.curve_to(ex + ew * .4, yl - eh * .08, ex - ew * .4, yl - eh * .08, ex - ew * 2, yl + eh * .06); c.close_path()
+                c.set_source_rgba(*HEAD); c.fill(); c.restore()
+                wl = ew * (1.0 + .25 * min(1, lid * 2.5))
+                c.new_path(); c.move_to(ex - wl * sd * -1 if False else ex - wl, yl + eh * .07); c.curve_to(ex - ew * .4, yl - eh * .09, ex + ew * .4, yl - eh * .09, ex + wl, yl + eh * .07)
+                c.set_source_rgba(*INK); c.set_line_width(R * .06); c.set_line_cap(1); c.stroke()
         # eyebrows: thick tapered strokes
         tilt = {"flat": 0, "smug": .2, "worry": .4, "angry": -.5, "up": .15, "sad": .5}.get(br, 0) * sd
         lift = {"up": -.07, "worry": -.03, "sad": -.02, "angry": .04}.get(br, 0) * R
         if br == "smug" and sd == 1: tilt = -.25; lift = -.06 * R
-        bx, by = ex, ey - eh - R * .17 + lift
-        p0 = (bx - R * .2, by - tilt * R * .16 + R * .025); p1 = (bx, by - R * .045); p2 = (bx + R * .2, by + tilt * R * .16 + R * .025)
+        bx, by = ex - sd * R * .02, ey - eh - R * .085 + lift
+        p0 = (bx - R * .24, by - tilt * R * .18 + R * .02); p1 = (bx, by - R * .04); p2 = (bx + R * .24, by + tilt * R * .18 + R * .02)
         c.new_path(); c.move_to(*p0); c.curve_to(p0[0] + R * .07, p1[1] - R * .045, p2[0] - R * .07, p1[1] - R * .045, *p2)
         c.curve_to(p2[0] - R * .06, p1[1] + R * .055, p0[0] + R * .06, p1[1] + R * .055, *p0); c.close_path()
         c.set_source_rgba(*INK); c.fill()
-    mouth2(c, x + lx * 1.05, y + R * .56 + ly, R, o, t)
+    mouth2(c, x + lx * 1.05, y + R * .54 + ly, R, o, t)
     if o.get("blush"):
         for sd in (-1, 1):
             c.new_path(); c.save(); c.translate(x + sd * R * .52 + lx * .8, y + R * .35 + ly); c.scale(R * .13, R * .065); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
@@ -152,7 +156,7 @@ def hairs(c, x, y, hx, R, hair, o, back=False, over=False):
         if hair == "bob":
             c.save(); c.new_path(); c.arc(x, y, R * 1.02, 0, 2 * math.pi); c.clip()
             smooth(c, [(hx - R * 1.05, y + R * .35), (hx - R * 1.0, y - R * .5), (hx, y - R * 1.1), (hx + R * 1.0, y - R * .5), (hx + R * 1.05, y + R * .35),
-                       (hx + R * .75, y + R * .3), (hx + R * .7, y - R * .3), (hx, y - R * .42), (hx - R * .7, y - R * .3), (hx - R * .75, y + R * .3)])
+                       (hx + R * .84, y + R * .3), (hx + R * .8, y - R * .32), (hx, y - R * .46), (hx - R * .8, y - R * .32), (hx - R * .84, y + R * .3)])
             c.set_source_rgba(*col); c.fill(); c.restore()
         if hair == "spiky":
             c.save(); c.new_path(); c.arc(x, y, R, 0, 2 * math.pi); c.clip()
@@ -417,6 +421,12 @@ def person2(c, x, y, s, t, o=None):
         else:
             pts = [(-32, -292), (-55, -287), (-68, -271), (-69, -242), (-64, -206), (-58, -168), (-57, HEM), (57, HEM), (58, -168), (64, -206), (69, -242), (68, -271), (55, -287), (32, -292)]
         smooth(c, [(px * ts, py_) for (px, py_) in pts])
+    if o.get("backpack") and not back:                                          # the bag itself, peeking out either side of the body
+        bc = hexc(o["backpack"])
+        rr(c, -92 * ts, -292, 92 * ts, -168, 26); fs(c, shade(bc, .9), OW / .8)
+        for sd in (-1, 1):
+            rr(c, sd * 92 * ts - (14 if sd > 0 else -14) - 10, -250, sd * 92 * ts - (14 if sd > 0 else -14) + 10, -196, 7); fs(c, shade(bc, .78), 2.8)
+        c.new_path(); c.arc(0, -300, 16, math.pi, 2 * math.pi); c.set_source_rgba(*INK); c.set_line_width(9); c.stroke_preserve(); c.set_source_rgba(*bc); c.set_line_width(4.5); c.stroke()
     if outfit == "hoodie" and not back:                                        # hood bunched behind the head
         smooth(c, HOOD(ts))
         fs(c, shade(top, .78), OW / .8)
