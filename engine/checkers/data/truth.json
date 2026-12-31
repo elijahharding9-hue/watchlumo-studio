@@ -605,5 +605,37 @@
   "hold_resid": -11.9,
   "source": "Windsor last_28d, pulled 2026-12-30",
   "motion_check": "first3 4.0, median 3.86, longest near-still 2.9s at 5.9s, opening place 3.8s, 15 places, 2.4 cuts/10s, longest place 10.5s; flags LONG_PLACE(soft), FIRST3_SLOW, LONG_STILL, DARK(soft) (media/spiders.mp4)"
+ },
+ {
+  "id": null,
+  "title": "There's a Star as Cold as Your Fridge 🥶",
+  "job": "2026-12-28-coldstar",
+  "seconds": 33.8,
+  "views": 897,
+  "stayed": 54.4,
+  "avg_view": 91.7,
+  "likes": 14,
+  "shares": 0,
+  "subs": 0,
+  "script": "About seven light years away, there's a star as cold as the inside of your fridge. Well... a failed star. Scientists call it a brown dwarf. It formed like a star, but it never got big enough to light up. So instead of burning, it just... went cold. Fly right up to it and you wouldn't even see it. It's pitch black. You'd need a heat camera just to find it. It's one of our closest neighbours in space... and nobody even noticed it until twenty fourteen. So if something that close can hide in the dark... what else is out there that we just can't see?",
+  "hold_resid": 7.4,
+  "source": "Windsor last_28d, pulled 2026-12-31",
+  "motion_check": "first3 7.2, median 7.92, longest near-still 0.5s, opening place 3.2s, 23 places, 10.7 cuts/10s, longest place 4.0s; flags DARK(soft) only (media/cold-star.mp4, committed 21 Dec; may not be the final posted cut)"
+ },
+ {
+  "id": null,
+  "title": "What If You Had to Say YES to Everything for 24 Hours? 😳",
+  "job": "2026-12-28-sayyes",
+  "seconds": 34.5,
+  "views": 7805,
+  "stayed": 46.1,
+  "avg_view": 100.1,
+  "likes": 73,
+  "shares": 1,
+  "subs": 3,
+  "script": "For the next twenty-four hours, you have to say yes to everything. At first it's great. Mom asks if you want pancakes. Yes. Your friend asks if you want to come over. Yes. Then your little brother asks if he can have your room... Yes. A stranger asks you to hold his parrot. Yes. Your aunt asks who wants to wash every single dish from Christmas dinner... and your hand goes up on its own. By lunch, you've agreed to three birthday parties, a bike race, and a haircut you did NOT want. Then someone asks, \"Do you want to do this again tomorrow?\" And you say...",
+  "hold_resid": 16.3,
+  "source": "Windsor last_28d, pulled 2026-12-31",
+  "motion_check": "first3 8.9, median 18.43, longest near-still 0.3s, opening place 4.8s, 20 places, 29.3 cuts/10s, longest place 7.0s; NO flags (media/say-yes.mp4, committed 21 Dec; HISTORY says a v3 rebuild was posted, so length/motion may differ from the posted cut)"
  }
 ]

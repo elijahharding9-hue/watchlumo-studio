@@ -121,8 +121,8 @@
   "hold": 38,
   "risk": "'Well... a failed star' takes back the hook in line two, and the rest is a short fact list with no twist or escalation, so the middle may sag after a strong opening.",
   "made": "2026-12-23 blind script checker (SCRIPT_CHECK v3)",
-  "actual_stayed": null,
-  "actual_avg_view": null,
+  "actual_stayed": 54.4,
+  "actual_avg_view": 91.7,
   "predicted_stayed_shrunk": 56.8
  },
  {
@@ -135,8 +135,8 @@
   "hold": 85,
   "risk": "A 'What if' title with small everyday stakes (pancakes, a friend) on a familiar Yes-Day premise gives a weak hook, even though the escalation and loop cliffhanger should hold.",
   "made": "2026-12-23 blind script checker (SCRIPT_CHECK v3)",
-  "actual_stayed": null,
-  "actual_avg_view": null,
+  "actual_stayed": 46.1,
+  "actual_avg_view": 100.1,
   "predicted_stayed_shrunk": 51.2
  },
  {
