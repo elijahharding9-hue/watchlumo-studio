@@ -104,6 +104,40 @@ def zpass():
     r.filepath = f"{OUT}/{NAME}_z.png"; bpy.ops.render.render(write_still=True)
 
 
+
+def render_seq(cam, W, H, spec):
+    """spec: {"name": seqname, "frames": [[x, y, z, tx, ty, tz, lens], ...], "only": [i, ...] (optional)}
+    writes sets/<seqname>/bg_0000.png, z_0000.png ... and cams.json (per-frame inverse matrices)"""
+    od = f"{OUT}/{spec['name']}"; os.makedirs(od, exist_ok=True)
+    r = sc.render; r.use_persistent_data = True
+    frames = spec["frames"]; todo = spec.get("only", list(range(len(frames)))); cams = []
+    def setcam(fr):
+        x, y, z, tx, ty, tz, lens = fr
+        cam.location = (x, y, z); d = Vector((tx, ty, tz)) - Vector((x, y, z)); cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+        cam.data.lens = lens; bpy.context.view_layer.update()
+    for i, fr in enumerate(frames):
+        setcam(fr); inv = cam.matrix_world.inverted(); cams.append({"lens": fr[6], "inv": [list(row) for row in inv]})
+    json.dump({"W": W, "H": H, "sensor": 36, "zmax": ZMAX, "pct": r.resolution_percentage, "cams": cams}, open(f"{od}/cams.json", "w"))
+    import time
+    if not os.environ.get("ZONLY"):
+        for i in todo:
+            t0 = time.time(); setcam(frames[i]); r.filepath = f"{od}/bg_{i:04d}.png"; bpy.ops.render.render(write_still=True)
+            print(f"SEQ bg {i} {time.time() - t0:.1f}s", flush=True)
+    for o in bpy.data.objects:
+        if o.type in ("MESH", "FONT"): o.hide_render = False
+    m = bpy.data.materials.new("zmat"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial"); e = nt.nodes.new("ShaderNodeEmission"); cd = nt.nodes.new("ShaderNodeCameraData")
+    dv = nt.nodes.new("ShaderNodeMath"); dv.operation = "DIVIDE"; dv.inputs[1].default_value = ZMAX
+    nt.links.new(cd.outputs["View Z Depth"], dv.inputs[0]); nt.links.new(dv.outputs[0], e.inputs["Color"]); nt.links.new(e.outputs[0], out.inputs[0])
+    sc.view_layers[0].material_override = m; sc.world.node_tree.nodes["Background"].inputs[1].default_value = 0.0
+    sc.cycles.samples = 1; sc.cycles.use_denoising = False; sc.cycles.filter_width = 0.01; sc.cycles.max_bounces = 0
+    sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "None"; sc.view_settings.exposure = 0.0
+    r.image_settings.color_mode = "RGB"; r.image_settings.color_depth = "16"
+    for i in todo:
+        t0 = time.time(); setcam(frames[i]); r.filepath = f"{od}/z_{i:04d}.png"; bpy.ops.render.render(write_still=True)
+        print(f"SEQ z {i} {time.time() - t0:.1f}s", flush=True)
+
+
 ZMAX = 60.0
 def camera_look(loc, target, lens, W, H):
     bpy.ops.object.camera_add(location=loc); cam = bpy.context.object
@@ -135,6 +169,8 @@ def render(cam, W, H, extra=None):
             print("RAY", pt, ob.name, tuple(round(v, 2) for v in loc), "shadow:", ob.visible_shadow, "objloc", tuple(round(v, 2) for v in ob.location)); p0 = loc + d * .01
         return
     if os.environ.get("JSONONLY"): return
+    if os.environ.get("SEQ"):                                                     # animated camera: SEQ = json path list
+        return render_seq(cam, W, H, json.load(open(os.environ["SEQ"])))
     if not os.environ.get("ZONLY"):
         for o in FG: o.hide_render = True
         r.filepath = f"{OUT}/{NAME}_bg.png"; bpy.ops.render.render(write_still=True)
