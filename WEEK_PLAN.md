@@ -1,3 +1,14 @@
+# UPDATE 31 Dec 2026 (owner: "do what you think will work... make the next two weeks... schedule them all", may quit if this doesn't work)
+Owner has pre-approved scheduling for this two-week push (no need to show drafts). Bar: 2+ videos over 5K views in two weeks.
+DONE: Wolf Moon pair scheduled (Mon 18 Jan 08:00 Don't miss, Thu 21 Jan 08:00 TONIGHT) - engine/kit/wolf.py.
+EMPTY SLOTS: Fri 8 Jan -> Sun 17 Jan (both slots), Mon 18 19:00, Tue 19, Wed 20, Thu 21 19:00, Fri 22.
+NEXT (in order, only the two winning formats - timely events + "you" premise like Say YES / Year 3026 / Worst Thing):
+ 1. Say NO to Everything for 24 Hours (sequel to the 12K Say YES hit) - adapt engine/kit/sayyes3.py world. Fri 8 Jan 08:00.
+ 2. You Wake Up 100 Years Ago (1927) - "you wake up in a TIME" lane (y3026 template). Not the year-100000 idea (owner hated it).
+ 3. Blue Monday Mon 18 Jan 19:00 (light, "saddest day" was a PR invention - hedge).
+ 4. Everything You Say Comes True for 24 Hours / You Can't Lie for 24 Hours.
+Build lean: reuse a proven template, one sheet check, render, schedule. No new art styles.
+
 # NEW PLAN (27 Dec 2026, from vidIQ breakout data + our scoreboard; doc: https://claude.ai/artifact/GnVp8S3UXtQWJ6YNdo7Wn5)
 2 a day, 08:00 + 19:00 UK, from Thu 7 Jan (every slot to Wed 6 Jan is already scheduled).
 Weekly mix of 14: POV physics what-if 5-6 | Space Is Scary 3-4 | You Wake Up In 2 | Sky alert pair (Don't miss ~3 days before + TONIGHT 08:00 on the day) for every real event | 2 test slots. Everyday silly what-ifs paused.
