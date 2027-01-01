@@ -137,3 +137,4 @@
 - 2027-01-10 08:00 | For 24 Hours, You Can Freeze Time... But Someone Else Is Moving ('24 hours' what-if, creepy twist + 'who is it?' comment bait) | YT+TikTok scheduled, vidIQ post 8dd282d9
 - 2027-01-18 19:00 | TODAY Is The 'Saddest Day Of The Year'... And It's Fake (Blue Monday = 2005 Sky Travel PR; absurd true history, timely) | YT+TikTok scheduled, vidIQ post da252846
 - 2027-01-11 08:00 | This 35-Minute Flight Lands The Day BEFORE It Takes Off (Samoa -> American Samoa, 2 birthdays; Samoa skipped 30 Dec 2011) | YT+TikTok scheduled, vidIQ post e6b95c99
+- 2027-01-13 08:00 | A Man Sold The Eiffel Tower... And Got Away With It (Absurd True History: Victor Lustig 1925, 'you' are the scrap dealer) | YT+TikTok scheduled, vidIQ post 40aa07af
