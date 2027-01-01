@@ -520,3 +520,10 @@ and the only cut is the loop back to frame 1. Template: engine/kit/sayyes2.py (w
 - 1 Jan 2027 (owner screenshots): "Someone Is Already Living In 2027" (timely New Year + you) = TikTok 6,597 views, 322 likes (~5%), 27 comments, 36 saves in a day vs YouTube 1.6K/16 likes. Sky alert "THIS SUNDAY: That Bright Star" = 165.5% avg viewed on YouTube. Untimely what-if "Everyone Near You Can Hear Your Thoughts" = 22 views in 20h. RULE: timely > untimely; TikTok is where engagement is; end on a comment question.
 
 84. (1 Jan 2027, owner angry: "what is this visual style? ... we have sets and scenes that you swap to... more detail in the sets") NEVER build a Short on the flat wish.py "came-true" engine again (plain gradient backgrounds + hard cuts = the old style). Every video uses engine/kit/flyworld.py: detailed sets from locations.py (or custom detailed sets) laid side by side, ONE camera that whip-pans between them, pushes into close-ups on punchlines, tilts up to the sky; grown-up cast (qtonight HERO), thin outlines, film grade, karaoke captions. Templates: sayno2.py (rooms what-if), eclipse2.py (one street + sky that changes, lab). The 13 flat Shorts of 9-20 Jan are being rebuilt this way, soonest first; each swap = vidiq_social_post_draft_update(replaceScheduled, new media, full settings) and it needs a 2nd try on YouTube ("temporarilyUnavailable" the first time), then publish.
+
+## 85. NEVER REPEAT A TOPIC: check HISTORY.md first (owner, 1 Jan 2027)
+The 9-20 Jan batch repeated 5 topics we had already made: Eiffel Tower, Emu War, the raspberry cloud (Sgr B2, 1 Dec),
+Freeze Time (8 Dec) and the sun disappearing, plus Say NO (a copy of Say YES, 28 Dec). The owner kept them because they were
+already scheduled: "never ever make this mistake again". Before pitching or writing ANY script, run
+`python3 engine/topic_check.py "<key word>" "<other key word>"` for every topic (names, places, the main thing).
+Any match = pick a different topic. No sequels or flipped versions of old videos unless the owner asks for one.

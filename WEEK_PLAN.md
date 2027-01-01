@@ -82,4 +82,5 @@ REBUILD (owner chose "rebuild, soonest first", 1 Jan 16:10): flat versions stay 
 - DONE: Sat 9 08:00 Say NO (sayno2.py), Sat 9 19:00 Eclipse (eclipse2.py). Old flat YouTube uploads were made private with no date by the swap (e.g. N0R5efc9WSY); owner can delete them in Studio.
 - DONE (flyworld, swapped): Sat 9 Say NO + Eclipse, Sun 10 Freeze + Dance, Mon 11 Samoa, Wed 13 Eiffel, Thu 14 Ant, Fri 15 Neutron, Sat 16 Animals, Sun 17 Raspberry, Mon 18 Blue Monday, Tue 19 Emu, Wed 20 Reflection. ALL 13 REBUILT + SWAPPED (1 Jan).
 - Gotcha: never draw a prop at scale 0 (cairo INVALID_MATRIX); inside the render pool it HANGS instead of erroring. Test every 3rd frame before render.
+- RULE 85: run engine/topic_check.py on every topic before pitching. The 9-20 Jan batch repeated 5 old topics.
 - NEXT: nothing left to rebuild. Schedule is full to Wed 20 Jan; make new videos (flyworld) from Thu 21.
