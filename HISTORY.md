@@ -139,3 +139,4 @@
 - 2027-01-11 08:00 | This 35-Minute Flight Lands The Day BEFORE It Takes Off (Samoa -> American Samoa, 2 birthdays; Samoa skipped 30 Dec 2011) | YT+TikTok scheduled, vidIQ post e6b95c99
 - 2027-01-13 08:00 | A Man Sold The Eiffel Tower... And Got Away With It (Absurd True History: Victor Lustig 1925, 'you' are the scrap dealer) | YT+TikTok scheduled, vidIQ post 40aa07af
 - 2027-01-14 08:00 | For 24 Hours, You're The Size Of An Ant ('24 hours' what-if: bed mountain, cat dinosaur, vacuum cliffhanger) | YT+TikTok scheduled, vidIQ post b83f11e8
+- 2027-01-15 08:00 | A Sugar Cube Of This Star Weighs A Billion Tons (neutron star what-if, NASA fact; space) | YT+TikTok scheduled, vidIQ post 51a5418b

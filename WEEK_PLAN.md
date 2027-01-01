@@ -62,11 +62,12 @@ SAY "MOM", NEVER "MUM" (owner, 5 Dec). HOOK RULE (owner, 5 Dec): line 1 must gra
 | Tue 12 | Quitter's Day | EMPTY |
 | Wed 13 | Eiffel Tower con | EMPTY |
 | Thu 14 | Size Of An Ant | EMPTY |
-| Fri 15 - Sun 17 | EMPTY | EMPTY |
+| Fri 15 | Neutron star sugar cube | EMPTY |
+| Sat 16 - Sun 17 | EMPTY | EMPTY |
 | Mon 18 | Wolf Moon: Don't Miss | Blue Monday Is Fake |
 | Tue 19 - Wed 20 | EMPTY | EMPTY |
 | Thu 21 | Wolf Moon TONIGHT | EMPTY |
 Next to fill first: one 08:00 video per empty day (Wed 13 -> Wed 20). Engines: kit/{sayno,eclipse,freeze,bluemon,yday}.py are copy-and-edit templates (wish.py engine; ~150 lines each).
 GOTCHA: vidiq_social_post_draft_update on a YouTube destination RESETS its publishAt to none. Always resend publishAt + privacyStatus in the same update and check scheduledFor before publishing.
 GOTCHA: wt_() keys are case-sensitive and count every match: 'one hundred AND twenty' shifts later 'and' keys. Check the words list before keying shots.
-GOTCHA: mixdown true peak can pass 0 dBFS after AAC (ant video hit +1.2). Check 'Peak' in the mixdown line; if above -0.5, rerun with alimiter limit 0.7 (see /tmp/mixdown_ant.py idea).
+GOTCHA: mixdown true peak can pass 0 dBFS after AAC (ant video hit +1.2). Check 'Peak' in the mixdown line; if above -0.5, rerun with alimiter limit 0.7 (engine/kit/mixdown_safe.py does this).
