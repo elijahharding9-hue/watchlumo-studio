@@ -1,0 +1,4 @@
+# Sources: Victor Lustig sells the Eiffel Tower (1925)
+- Posed as a Ministry of Posts and Telegraphs official, forged letters to scrap dealers, secret meeting at the Hotel de Crillon, tower "too expensive", sold for scrap to the highest bidder: https://en.wikipedia.org/wiki/Victor_Lustig ; https://www.smithsonianmag.com/history/the-smoothest-con-man-that-ever-lived-29861908/
+- Picked Andre Poisson, took the payment plus a bribe, fled to Austria; Poisson too embarrassed to go to police: https://thehustle.co/originals/the-con-man-who-sold-the-eiffel-tower-twice-1 ; https://www.ripleys.com/stories/sold-eiffel-tower
+- Came back months later and ran the same con again (this mark went to police): https://www.mentalfloss.com/article/12809/smooth-operator-how-victor-lustig-sold-eiffel-tower ; hedged as "tries to sell it again" (Fortune: "tried to sell ... twice")
