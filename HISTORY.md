@@ -143,3 +143,4 @@
 - 2027-01-16 08:00 | For 24 Hours, You Can Understand Animals... And Your Cat Has A Secret ('24 hours' what-if, creepy cat twist) | YT+TikTok scheduled, vidIQ post 64255c87
 - 2027-01-17 08:00 | There's A Cloud In Space That Might Taste Like Raspberries (Sagittarius B2: ethyl formate + propyl cyanide twist; space) | YT+TikTok scheduled, vidIQ post 3198a925
 - 2027-01-19 08:00 | Australia Went To War With Emus... And Lost (Absurd True History, 1932; 'you' are the farmer; no shooting shown) | YT+TikTok scheduled, vidIQ post 02c2109d
+- 2027-01-20 08:00 | For 24 Hours, Your Reflection Stops Copying You (creepy '24 hours' what-if, empty-mirror twist) | YT+TikTok scheduled, vidIQ post 372ad256

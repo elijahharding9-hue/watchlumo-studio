@@ -67,9 +67,13 @@ SAY "MOM", NEVER "MUM" (owner, 5 Dec). HOOK RULE (owner, 5 Dec): line 1 must gra
 | Sun 17 | Raspberry space cloud | EMPTY |
 | Mon 18 | Wolf Moon: Don't Miss | Blue Monday Is Fake |
 | Tue 19 | Emu War | EMPTY |
-| Wed 20 | EMPTY | EMPTY |
+| Wed 20 | Reflection Stops Copying You | EMPTY |
 | Thu 21 | Wolf Moon TONIGHT | EMPTY |
 Next to fill first: one 08:00 video per empty day (Wed 13 -> Wed 20). Engines: kit/{sayno,eclipse,freeze,bluemon,yday}.py are copy-and-edit templates (wish.py engine; ~150 lines each).
 GOTCHA: vidiq_social_post_draft_update on a YouTube destination RESETS its publishAt to none. Always resend publishAt + privacyStatus in the same update and check scheduledFor before publishing.
 GOTCHA: wt_() keys are case-sensitive and count every match: 'one hundred AND twenty' shifts later 'and' keys. Check the words list before keying shots.
 GOTCHA: mixdown true peak can pass 0 dBFS after AAC (ant video hit +1.2). Check 'Peak' in the mixdown line; if above -0.5, rerun with alimiter limit 0.7 (engine/kit/mixdown_safe.py does this).
+
+STATUS 1 Jan (end of push): one 08:00 post every day Wed 6 -> Thu 21 Jan (plus 19:00 on 6, 7, 8, 9, 18 Jan). Nothing yet for Fri 22 Jan onward.
+Mix this run: what-if 'you' stories (Say NO, Freeze Time, Ant, Animals, Reflection), space (Eclipse, Neutron, Raspberry cloud), true history (Eiffel con, Emu War, Blue Monday, Samoa).
+When the numbers come in (~1 week), compare these three groups on views + likes per 1K and lean into the winner (LEARNINGS.md).
