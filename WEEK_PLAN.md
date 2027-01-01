@@ -57,7 +57,7 @@ SAY "MOM", NEVER "MUM" (owner, 5 Dec). HOOK RULE (owner, 5 Dec): line 1 must gra
 | Thu 7 | ISS jump | Baumgartner |
 | Fri 8 | Nobody Can Lie | Everything You Say Comes True |
 | Sat 9 | Say NO to Everything | Eclipse: Sun Disappears 6 Min |
-| Sun 10 | Freeze Time | EMPTY |
+| Sun 10 | Freeze Time | Dancing Plague 1518 |
 | Mon 11 | Land The Day Before (Samoa) | EMPTY |
 | Tue 12 | Quitter's Day | EMPTY |
 | Wed 13 | Eiffel Tower con | EMPTY |

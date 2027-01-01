@@ -144,3 +144,4 @@
 - 2027-01-17 08:00 | There's A Cloud In Space That Might Taste Like Raspberries (Sagittarius B2: ethyl formate + propyl cyanide twist; space) | YT+TikTok scheduled, vidIQ post 3198a925
 - 2027-01-19 08:00 | Australia Went To War With Emus... And Lost (Absurd True History, 1932; 'you' are the farmer; no shooting shown) | YT+TikTok scheduled, vidIQ post 02c2109d
 - 2027-01-20 08:00 | For 24 Hours, Your Reflection Stops Copying You (creepy '24 hours' what-if, empty-mirror twist) | YT+TikTok scheduled, vidIQ post 372ad256
+- 2027-01-10 19:00 | In 1518, A Whole City Couldn't Stop Dancing (Absurd True History: Strasbourg dancing plague; 'cure' = more dancing) | YT+TikTok scheduled, vidIQ post d314c057
