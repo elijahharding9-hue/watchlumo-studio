@@ -80,6 +80,6 @@ When the numbers come in (~1 week), compare these three groups on views + likes 
 
 REBUILD (owner chose "rebuild, soonest first", 1 Jan 16:10): flat versions stay scheduled as backup until swapped.
 - DONE: Sat 9 08:00 Say NO (sayno2.py), Sat 9 19:00 Eclipse (eclipse2.py). Old flat YouTube uploads were made private with no date by the swap (e.g. N0R5efc9WSY); owner can delete them in Studio.
-- DONE (flyworld, swapped): Sat 9 Say NO + Eclipse, Sun 10 Freeze + Dance, Mon 11 Samoa, Wed 13 Eiffel, Thu 14 Ant, Fri 15 Neutron.
+- DONE (flyworld, swapped): Sat 9 Say NO + Eclipse, Sun 10 Freeze + Dance, Mon 11 Samoa, Wed 13 Eiffel, Thu 14 Ant, Fri 15 Neutron, Sat 16 Animals.
 - Gotcha: never draw a prop at scale 0 (cairo INVALID_MATRIX); inside the render pool it HANGS instead of erroring. Test every 3rd frame before render.
-- NEXT: Sat 16 Animals, Sun 17 Raspberry, Mon 18 Blue Monday, Tue 19 Emu, Wed 20 Reflection. Voices + words.json are already in each job folder / /home/claude/<name>/: visuals only.
+- NEXT: Sun 17 Raspberry, Mon 18 Blue Monday, Tue 19 Emu, Wed 20 Reflection. Voices + words.json are already in each job folder / /home/claude/<name>/: visuals only.
