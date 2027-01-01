@@ -64,7 +64,7 @@ SAY "MOM", NEVER "MUM" (owner, 5 Dec). HOOK RULE (owner, 5 Dec): line 1 must gra
 | Thu 14 | Size Of An Ant | EMPTY |
 | Fri 15 | Neutron star sugar cube | EMPTY |
 | Sat 16 | Understand Animals | EMPTY |
-| Sun 17 | EMPTY | EMPTY |
+| Sun 17 | Raspberry space cloud | EMPTY |
 | Mon 18 | Wolf Moon: Don't Miss | Blue Monday Is Fake |
 | Tue 19 - Wed 20 | EMPTY | EMPTY |
 | Thu 21 | Wolf Moon TONIGHT | EMPTY |
