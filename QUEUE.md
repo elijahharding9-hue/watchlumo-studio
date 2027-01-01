@@ -45,3 +45,34 @@ Facts: walking 1.4 m/s x 1,000,000 = 1,400 km/s; London-New York 5,570 km = 4 s;
 
 ## LONG VIDEO PICK (owner, 6 Dec 2026)
 "What If You Were The Last Person On Earth? (Full Version)": day 1, week 1, 1 year, 10 years, 100 years, then the twist (a message from someone else). Stickman style. NOT made yet: owner will say when. Research similar long videos first.
+
+# READY TO VOICE (written 1 Jan 2027, owner pre-approved the two-week push: voice, build, schedule without asking)
+Build lean on a proven template. Slots still empty: Fri 8 Jan 19:00, Sat 9 to Sun 17 Jan (both slots), Mon 18 19:00, Tue 19, Wed 20, Thu 21 19:00, Fri 22.
+
+## A. Say NO to Everything for 24 Hours (sequel to the 12K Say YES) -> Fri 8 Jan 19:00 or Sat 9 Jan 08:00
+Needs its own world (Say YES props are all yes-actions). Reuse sayyes3 rooms, new beats.
+For the next twenty-four hours, you have to say no to everything.
+[curious] At first it's easy. Mom asks if you want broccoli. No. Your teacher asks if you did your homework. No... wait.
+[mischievously] Then your best friend holds up two tickets to the biggest game of the year... and your mouth says no.
+[amazed] A man in a suit asks if you want a free car. No. Your crush asks if you want to hang out. No!
+[tense] By lunch, you've turned down a puppy, a pizza, and a million dollars.
+[excited] Then someone asks, "Do you want to stop saying no?" And you say...
+
+## B. Everything You Say Comes True for 24 Hours (sequel to the 11K "Worst Thing You Could Say If It Came True")
+For the next twenty-four hours, everything you say comes true.
+[curious] You test it. You say, "I wish I had a pizza," and one lands on your bed, still hot.
+[excited] You tell your mom she deserves a holiday... and she's gone. Just a postcard on the fridge.
+[mischievously] Your little brother won't stop talking, so you mutter, "I wish you'd be quiet"... and he can't make a sound.
+[nervous] Then your teacher asks why your homework is late. You panic and say, "The dog ate it." And suddenly... you have a dog. And he's still hungry.
+[tense] So you stop talking. All day. Not one word.
+Then your best friend asks, "Are you okay?" What do you say?
+
+## C. You Wake Up 100 Years Ago ("you wake up in a TIME" lane, 3026 got 28K). VERIFY: 1927 loaf ~9-10 cents (US), iceboxes common, gas lamps only in some places (hedge).
+You wake up, and it's nineteen twenty-seven.
+[curious] Your phone is just a brick. No signal, no screen... only your own face staring back.
+You run downstairs and the fridge is a wooden box with a block of ice inside. Mom is scrubbing your clothes by hand.
+[surprised] You try to order a pizza... and nobody has ever heard of one being delivered. A loaf of bread costs about ten cents.
+[mischievously] So you tell everyone that one day, people will carry a computer in their pocket... and they laugh you right out of the house.
+[amazed] That night, the sky is full of stars you've never seen, because there's barely any light to hide them.
+[tense] Then it hits you. Nobody here can send you back.
+Which year would you wake up in?
