@@ -1,0 +1,2 @@
+Quitter's Day = day people most often break New Year fitness routines (Strava, coined Jan 2018). Strava x Runna 2027 data: Tuesday 12 January 2027 (second Tuesday) - endurance.biz/2026/industry-news/strava-x-runna-data-pinpoints-second-tuesday-of-january-as-quitters-day
+Older/popular date was the second Friday (Deseret 21 Dec 2026 still says Jan 8). Strava analysed ~98-108 million activities (bikeradar, gearjunkie) -> "millions of workouts" is safe.
