@@ -77,3 +77,7 @@ GOTCHA: mixdown true peak can pass 0 dBFS after AAC (ant video hit +1.2). Check 
 STATUS 1 Jan (end of push): one 08:00 post every day Wed 6 -> Thu 21 Jan (plus 19:00 on 6, 7, 8, 9, 18 Jan). Nothing yet for Fri 22 Jan onward.
 Mix this run: what-if 'you' stories (Say NO, Freeze Time, Ant, Animals, Reflection), space (Eclipse, Neutron, Raspberry cloud), true history (Eiffel con, Emu War, Blue Monday, Samoa).
 When the numbers come in (~1 week), compare these three groups on views + likes per 1K and lean into the winner (LEARNINGS.md).
+
+REBUILD (owner chose "rebuild, soonest first", 1 Jan 16:10): flat versions stay scheduled as backup until swapped.
+- DONE: Sat 9 08:00 Say NO (sayno2.py), Sat 9 19:00 Eclipse (eclipse2.py). Old flat YouTube uploads were made private with no date by the swap (e.g. N0R5efc9WSY); owner can delete them in Studio.
+- NEXT: Sun 10 Freeze Time + Dancing Plague, Mon 11 Samoa, Wed 13 Eiffel, Thu 14 Ant, Fri 15 Neutron, Sat 16 Animals, Sun 17 Raspberry, Mon 18 Blue Monday, Tue 19 Emu, Wed 20 Reflection. Voices + words.json are already in each job folder / /home/claude/<name>/: visuals only.
