@@ -637,5 +637,37 @@
   "hold_resid": 16.3,
   "source": "Windsor last_28d, pulled 2026-12-31",
   "motion_check": "first3 8.9, median 18.43, longest near-still 0.3s, opening place 4.8s, 20 places, 29.3 cuts/10s, longest place 7.0s; NO flags (media/say-yes.mp4, committed 21 Dec; HISTORY says a v3 rebuild was posted, so length/motion may differ from the posted cut)"
+ },
+ {
+  "id": null,
+  "title": "Your Phone Is 10x Dirtier Than a Toilet Seat 🤢",
+  "job": "2026-12-29-phone",
+  "seconds": 51.1,
+  "views": 986,
+  "stayed": 60.5,
+  "avg_view": 60.8,
+  "likes": 13,
+  "shares": 1,
+  "subs": 1,
+  "script": "Your phone is dirtier than a toilet seat. About ten times dirtier. Scientists swabbed phones and toilet seats... and the phones came back with roughly ten times more bacteria. Here's why. Someone cleans the toilet. Nobody cleans your phone. And it goes everywhere you go. The kitchen counter. The bus seat. The gym floor. And yes... the bathroom. In one survey, eight out of ten young people admitted they scroll on the toilet. Then you wash your hands... and pick the phone straight back up. One study found people touch their phones about two thousand six hundred times a day. Every touch picks something up... and puts something back down. The good news? Scientists think most of those germs are harmless, and a quick wipe now and then makes a big difference. But next time you press it against your face to call someone... just remember...",
+  "hold_resid": -12.4,
+  "source": "Windsor last_28d, pulled 2027-01-01",
+  "motion_check": "first3 11.0, median 6.10, longest near-still 1.0s, opening place 4.8s, 29 places, 19.2 cuts/10s, longest place 7.0s; NO flags (media/phone-dirtier.mp4)"
+ },
+ {
+  "id": null,
+  "title": "What If Your Phone Read Every Message Out Loud? 😳",
+  "job": "2026-12-29-readaloud",
+  "seconds": 44.0,
+  "views": 1203,
+  "stayed": 54.9,
+  "avg_view": 74.9,
+  "likes": 8,
+  "shares": 0,
+  "subs": 1,
+  "script": "Every message you get is read out loud now. At full volume. In front of everyone. It starts funny. Your mom texts about dinner, and your phone announces it to the whole bus. Then it gets worse. A group chat you forgot you were in. Forty messages, one after another, all read out loud, in a voice that never gets tired. In class, your crush finally texts back... and the whole room hears it before you do. You can't mute it. You can't turn it down. The phone just clears its throat and starts again. But here's the twist. This already exists. Real phones have a setting that reads your messages out loud, built for people who can't see their screens. So what's the first message you'd never want read out loud?",
+  "hold_resid": -2.3,
+  "source": "Windsor last_28d, pulled 2027-01-01",
+  "motion_check": "first3 21.6, median 10.76, longest near-still 0.3s, opening place 4.0s, 21 places, 23.6 cuts/10s, longest place 5.5s; NO flags (media/2026-12-29-readaloud.mp4)"
  }
 ]

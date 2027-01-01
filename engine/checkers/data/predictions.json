@@ -149,8 +149,8 @@
   "hold": 52,
   "risk": "'Dirtier than a toilet seat' is a very familiar internet claim, and 52 s of stacked stats has no escalation; the 'good news' line deflates it before the loop.",
   "made": "2026-12-23 blind script checker (SCRIPT_CHECK v3)",
-  "actual_stayed": null,
-  "actual_avg_view": null,
+  "actual_stayed": 60.5,
+  "actual_avg_view": 60.8,
   "predicted_stayed_shrunk": 54.8
  },
  {
@@ -163,8 +163,8 @@
   "hold": 57,
   "risk": "A 'What if' title on a mild premise; the accessibility-setting twist is weak as a payoff, and there is no loop.",
   "made": "2026-12-23 blind script checker (SCRIPT_CHECK v3)",
-  "actual_stayed": null,
-  "actual_avg_view": null,
+  "actual_stayed": 54.9,
+  "actual_avg_view": 74.9,
   "predicted_stayed_shrunk": 52.0
  },
  {
