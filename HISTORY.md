@@ -140,3 +140,4 @@
 - 2027-01-13 08:00 | A Man Sold The Eiffel Tower... And Got Away With It (Absurd True History: Victor Lustig 1925, 'you' are the scrap dealer) | YT+TikTok scheduled, vidIQ post 40aa07af
 - 2027-01-14 08:00 | For 24 Hours, You're The Size Of An Ant ('24 hours' what-if: bed mountain, cat dinosaur, vacuum cliffhanger) | YT+TikTok scheduled, vidIQ post b83f11e8
 - 2027-01-15 08:00 | A Sugar Cube Of This Star Weighs A Billion Tons (neutron star what-if, NASA fact; space) | YT+TikTok scheduled, vidIQ post 51a5418b
+- 2027-01-16 08:00 | For 24 Hours, You Can Understand Animals... And Your Cat Has A Secret ('24 hours' what-if, creepy cat twist) | YT+TikTok scheduled, vidIQ post 64255c87
