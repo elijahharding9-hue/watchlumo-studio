@@ -142,3 +142,4 @@
 - 2027-01-15 08:00 | A Sugar Cube Of This Star Weighs A Billion Tons (neutron star what-if, NASA fact; space) | YT+TikTok scheduled, vidIQ post 51a5418b
 - 2027-01-16 08:00 | For 24 Hours, You Can Understand Animals... And Your Cat Has A Secret ('24 hours' what-if, creepy cat twist) | YT+TikTok scheduled, vidIQ post 64255c87
 - 2027-01-17 08:00 | There's A Cloud In Space That Might Taste Like Raspberries (Sagittarius B2: ethyl formate + propyl cyanide twist; space) | YT+TikTok scheduled, vidIQ post 3198a925
+- 2027-01-19 08:00 | Australia Went To War With Emus... And Lost (Absurd True History, 1932; 'you' are the farmer; no shooting shown) | YT+TikTok scheduled, vidIQ post 02c2109d
