@@ -669,5 +669,37 @@
   "hold_resid": -2.3,
   "source": "Windsor last_28d, pulled 2027-01-01",
   "motion_check": "first3 21.6, median 10.76, longest near-still 0.3s, opening place 4.0s, 21 places, 23.6 cuts/10s, longest place 5.5s; NO flags (media/2026-12-29-readaloud.mp4)"
+ },
+ {
+  "id": null,
+  "title": "You're Taller In The Morning 📏",
+  "job": "2026-12-30-taller",
+  "seconds": 52.6,
+  "views": 963,
+  "stayed": 60.9,
+  "avg_view": 57.9,
+  "likes": 9,
+  "shares": 0,
+  "subs": 0,
+  "script": "You're shorter right now than you were this morning. Not a tiny bit. Almost two centimetres. Your spine is a stack of bones, and between each one is a squishy disc, like a little jelly cushion full of water. The second you get out of bed, gravity starts pressing down. Walking to school. Sitting in class. Carrying your bag. Every step squeezes a bit of water out of those discs... and you sink. By bedtime, you've shrunk. But then you lie down. And all night, the discs soak the water back up, like sponges. You wake up taller. Every single day. Now take gravity away completely. Astronauts in space can grow up to five centimetres. One astronaut spent a year in space and came home two inches taller than his identical twin brother. So if you ever need to be measured... do it at breakfast. Because right now...",
+  "hold_resid": -14.5,
+  "source": "Windsor last_28d, pulled 2027-01-02",
+  "motion_check": "first3 10.6, median 6.48, longest near-still 0.4s, opening place 3.0s, 35 places, 12.9 cuts/10s, longest place 7.2s; NO flags (media/2026-12-30-taller.mp4)"
+ },
+ {
+  "id": null,
+  "title": "What If Your Search History Went Public For A Day? 😳",
+  "job": "2026-12-30-search",
+  "seconds": 47.5,
+  "views": 925,
+  "stayed": 53.8,
+  "avg_view": 71.6,
+  "likes": 12,
+  "shares": 0,
+  "subs": 1,
+  "script": "Every search you've ever made is now on a billboard. At seven a.m., everyone's search history went public. For one day. Your mom sees yours first. \"How to boil an egg.\" \"How long do you boil an egg.\" \"Why did my egg explode.\" At school, it's on every screen. \"How to look cool without trying.\" \"Is it normal to practise talking in the mirror.\" Your best friend's says, \"How to beat my best friend at everything.\" Your teacher's says, \"How to look like you know the answer.\" And your crush... searched your name. By lunch, nobody can look at anybody. But here's the twist. Your searches are already being saved. On newer accounts, every single one is kept for eighteen months. On older ones... until you delete them. So what's the first search you'd delete before seven a.m.?",
+  "hold_resid": -3.5,
+  "source": "Windsor last_28d, pulled 2027-01-02",
+  "motion_check": "first3 12.7, median 6.04, longest near-still 0.3s, opening place 1.8s, 30 places, 18.3 cuts/10s, longest place 5.0s; NO flags (media/2026-12-30-search.mp4)"
  }
 ]

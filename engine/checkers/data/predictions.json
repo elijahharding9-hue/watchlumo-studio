@@ -177,8 +177,8 @@
   "hold": 50,
   "risk": "A familiar body fact explained at lecture pace for 53 s; the spine and jelly-cushion stretch slows things down before the astronaut-twin payoff.",
   "made": "2026-12-23 blind script checker (SCRIPT_CHECK v3)",
-  "actual_stayed": null,
-  "actual_avg_view": null,
+  "actual_stayed": 60.9,
+  "actual_avg_view": 57.9,
   "predicted_stayed_shrunk": 54.0
  },
  {
@@ -191,8 +191,8 @@
   "hold": 72,
   "risk": "A 'What if' title; the Google 18-month retention twist turns a funny escalation into a lecture right after the crush peak.",
   "made": "2026-12-23 blind script checker (SCRIPT_CHECK v3)",
-  "actual_stayed": null,
-  "actual_avg_view": null,
+  "actual_stayed": 53.8,
+  "actual_avg_view": 71.6,
   "predicted_stayed_shrunk": 53.0
  },
  {
